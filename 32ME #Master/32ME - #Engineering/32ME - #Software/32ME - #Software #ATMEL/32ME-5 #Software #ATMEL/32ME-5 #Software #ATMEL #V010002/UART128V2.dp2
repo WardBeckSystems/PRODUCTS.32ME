@@ -1,0 +1,1 @@
+UART128V2.o: H:\Engineering\RD\RD22-MADI\Software\NEW_LED_DRIV\MADI\ATMEL_FRONT\V010002\UART128V2.h C:\iccv715avr\include\iom128v.h C:\iccv715avr\include\macros.h H:\Engineering\RD\RD22-MADI\Software\NEW_LED_DRIV\MADI\ATMEL_FRONT\V010002\common.h C:\iccv715avr\include\eeprom.h

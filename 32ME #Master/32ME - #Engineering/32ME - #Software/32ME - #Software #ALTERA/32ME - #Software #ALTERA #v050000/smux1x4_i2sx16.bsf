@@ -1,0 +1,274 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 1991-2011 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+*/
+(header "symbol" (version "1.1"))
+(symbol
+	(rect 16 16 368 432)
+	(text "smux1x4_i2sx16" (rect 5 0 104 12)(font "Arial" ))
+	(text "inst" (rect 8 400 36 412)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "sw_32_64" (rect 0 0 56 12)(font "Arial" ))
+		(text "sw_32_64" (rect 21 27 77 39)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32)(line_width 1))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "smux_select[1..0]" (rect 0 0 120 12)(font "Arial" ))
+		(text "smux_select[1..0]" (rect 21 43 141 55)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48)(line_width 3))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "smux1_mclk" (rect 0 0 70 12)(font "Arial" ))
+		(text "smux1_mclk" (rect 21 59 91 71)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 1))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "smux1_fsyncin_oneshot" (rect 0 0 148 12)(font "Arial" ))
+		(text "smux1_fsyncin_oneshot" (rect 21 75 169 87)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 1))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "i2s_fsyncin_oneshot" (rect 0 0 134 12)(font "Arial" ))
+		(text "i2s_fsyncin_oneshot" (rect 21 91 155 103)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96)(line_width 1))
+	)
+	(port
+		(pt 0 112)
+		(input)
+		(text "smux1_data1" (rect 0 0 77 12)(font "Arial" ))
+		(text "smux1_data1" (rect 21 107 98 119)(font "Arial" ))
+		(line (pt 0 112)(pt 16 112)(line_width 1))
+	)
+	(port
+		(pt 0 128)
+		(input)
+		(text "smux1_data2" (rect 0 0 77 12)(font "Arial" ))
+		(text "smux1_data2" (rect 21 123 98 135)(font "Arial" ))
+		(line (pt 0 128)(pt 16 128)(line_width 1))
+	)
+	(port
+		(pt 0 144)
+		(input)
+		(text "smux1_data3" (rect 0 0 77 12)(font "Arial" ))
+		(text "smux1_data3" (rect 21 139 98 151)(font "Arial" ))
+		(line (pt 0 144)(pt 16 144)(line_width 1))
+	)
+	(port
+		(pt 0 160)
+		(input)
+		(text "smux1_data4" (rect 0 0 77 12)(font "Arial" ))
+		(text "smux1_data4" (rect 21 155 98 167)(font "Arial" ))
+		(line (pt 0 160)(pt 16 160)(line_width 1))
+	)
+	(port
+		(pt 0 176)
+		(input)
+		(text "smux1_data5" (rect 0 0 77 12)(font "Arial" ))
+		(text "smux1_data5" (rect 21 171 98 183)(font "Arial" ))
+		(line (pt 0 176)(pt 16 176)(line_width 1))
+	)
+	(port
+		(pt 0 192)
+		(input)
+		(text "smux1_data6" (rect 0 0 77 12)(font "Arial" ))
+		(text "smux1_data6" (rect 21 187 98 199)(font "Arial" ))
+		(line (pt 0 192)(pt 16 192)(line_width 1))
+	)
+	(port
+		(pt 0 208)
+		(input)
+		(text "smux1_data7" (rect 0 0 77 12)(font "Arial" ))
+		(text "smux1_data7" (rect 21 203 98 215)(font "Arial" ))
+		(line (pt 0 208)(pt 16 208)(line_width 1))
+	)
+	(port
+		(pt 0 224)
+		(input)
+		(text "smux1_data8" (rect 0 0 77 12)(font "Arial" ))
+		(text "smux1_data8" (rect 21 219 98 231)(font "Arial" ))
+		(line (pt 0 224)(pt 16 224)(line_width 1))
+	)
+	(port
+		(pt 352 32)
+		(output)
+		(text "test_smux1_fsync" (rect 0 0 113 12)(font "Arial" ))
+		(text "test_smux1_fsync" (rect 218 27 331 39)(font "Arial" ))
+		(line (pt 352 32)(pt 336 32)(line_width 1))
+	)
+	(port
+		(pt 352 48)
+		(output)
+		(text "i2s_sclk" (rect 0 0 56 12)(font "Arial" ))
+		(text "i2s_sclk" (rect 275 43 331 55)(font "Arial" ))
+		(line (pt 352 48)(pt 336 48)(line_width 1))
+	)
+	(port
+		(pt 352 64)
+		(output)
+		(text "i2s_lrclk" (rect 0 0 63 12)(font "Arial" ))
+		(text "i2s_lrclk" (rect 268 59 331 71)(font "Arial" ))
+		(line (pt 352 64)(pt 336 64)(line_width 1))
+	)
+	(port
+		(pt 352 80)
+		(output)
+		(text "i2s1" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s1" (rect 303 75 331 87)(font "Arial" ))
+		(line (pt 352 80)(pt 336 80)(line_width 1))
+	)
+	(port
+		(pt 352 96)
+		(output)
+		(text "i2s2" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s2" (rect 303 91 331 103)(font "Arial" ))
+		(line (pt 352 96)(pt 336 96)(line_width 1))
+	)
+	(port
+		(pt 352 112)
+		(output)
+		(text "i2s3" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s3" (rect 303 107 331 119)(font "Arial" ))
+		(line (pt 352 112)(pt 336 112)(line_width 1))
+	)
+	(port
+		(pt 352 128)
+		(output)
+		(text "i2s4" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s4" (rect 303 123 331 135)(font "Arial" ))
+		(line (pt 352 128)(pt 336 128)(line_width 1))
+	)
+	(port
+		(pt 352 144)
+		(output)
+		(text "i2s5" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s5" (rect 303 139 331 151)(font "Arial" ))
+		(line (pt 352 144)(pt 336 144)(line_width 1))
+	)
+	(port
+		(pt 352 160)
+		(output)
+		(text "i2s6" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s6" (rect 303 155 331 167)(font "Arial" ))
+		(line (pt 352 160)(pt 336 160)(line_width 1))
+	)
+	(port
+		(pt 352 176)
+		(output)
+		(text "i2s7" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s7" (rect 303 171 331 183)(font "Arial" ))
+		(line (pt 352 176)(pt 336 176)(line_width 1))
+	)
+	(port
+		(pt 352 192)
+		(output)
+		(text "i2s8" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s8" (rect 303 187 331 199)(font "Arial" ))
+		(line (pt 352 192)(pt 336 192)(line_width 1))
+	)
+	(port
+		(pt 352 208)
+		(output)
+		(text "i2s9" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s9" (rect 303 203 331 215)(font "Arial" ))
+		(line (pt 352 208)(pt 336 208)(line_width 1))
+	)
+	(port
+		(pt 352 224)
+		(output)
+		(text "i2s10" (rect 0 0 35 12)(font "Arial" ))
+		(text "i2s10" (rect 296 219 331 231)(font "Arial" ))
+		(line (pt 352 224)(pt 336 224)(line_width 1))
+	)
+	(port
+		(pt 352 240)
+		(output)
+		(text "i2s11" (rect 0 0 35 12)(font "Arial" ))
+		(text "i2s11" (rect 296 235 331 247)(font "Arial" ))
+		(line (pt 352 240)(pt 336 240)(line_width 1))
+	)
+	(port
+		(pt 352 256)
+		(output)
+		(text "i2s12" (rect 0 0 35 12)(font "Arial" ))
+		(text "i2s12" (rect 296 251 331 263)(font "Arial" ))
+		(line (pt 352 256)(pt 336 256)(line_width 1))
+	)
+	(port
+		(pt 352 272)
+		(output)
+		(text "i2s13" (rect 0 0 35 12)(font "Arial" ))
+		(text "i2s13" (rect 296 267 331 279)(font "Arial" ))
+		(line (pt 352 272)(pt 336 272)(line_width 1))
+	)
+	(port
+		(pt 352 288)
+		(output)
+		(text "i2s14" (rect 0 0 35 12)(font "Arial" ))
+		(text "i2s14" (rect 296 283 331 295)(font "Arial" ))
+		(line (pt 352 288)(pt 336 288)(line_width 1))
+	)
+	(port
+		(pt 352 304)
+		(output)
+		(text "i2s15" (rect 0 0 35 12)(font "Arial" ))
+		(text "i2s15" (rect 296 299 331 311)(font "Arial" ))
+		(line (pt 352 304)(pt 336 304)(line_width 1))
+	)
+	(port
+		(pt 352 320)
+		(output)
+		(text "i2s16" (rect 0 0 35 12)(font "Arial" ))
+		(text "i2s16" (rect 296 315 331 327)(font "Arial" ))
+		(line (pt 352 320)(pt 336 320)(line_width 1))
+	)
+	(port
+		(pt 352 336)
+		(output)
+		(text "outreg1_out[47..0]" (rect 0 0 127 12)(font "Arial" ))
+		(text "outreg1_out[47..0]" (rect 204 331 331 343)(font "Arial" ))
+		(line (pt 352 336)(pt 336 336)(line_width 3))
+	)
+	(port
+		(pt 352 352)
+		(output)
+		(text "madiChanActive[15..0]" (rect 0 0 148 12)(font "Arial" ))
+		(text "madiChanActive[15..0]" (rect 183 347 331 359)(font "Arial" ))
+		(line (pt 352 352)(pt 336 352)(line_width 3))
+	)
+	(port
+		(pt 352 368)
+		(output)
+		(text "error" (rect 0 0 35 12)(font "Arial" ))
+		(text "error" (rect 296 363 331 375)(font "Arial" ))
+		(line (pt 352 368)(pt 336 368)(line_width 1))
+	)
+	(drawing
+		(rectangle (rect 16 16 336 400)(line_width 1))
+	)
+)

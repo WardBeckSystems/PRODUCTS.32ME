@@ -1,0 +1,75 @@
+module mu_gen_wrapper	# (
+	parameter sys_clk_freq = 2,	// 2 for 98.304Mhz, 3 for 196.608Mhz
+	
+	// following parameters are not meant to be changed by user
+	parameter keep_phase_for_i2sout = 1,  // When set to 1, i2s output relative phase relationships are the
+											// same as i2s input.  When set to 0, relative phase relationship
+										// are preserved for TDM output even though they are staggered.
+	parameter fir_48k_taps_const = 7'd63,
+	parameter fir_96k_taps_const = 7'd63,
+	parameter mu_denom_width = 26
+	//parameter mu_sync_adj_en = 0	// allow dynamic adjustment of fifo pointer based
+								// on jitter, experimental only.  Must set to 0.  
+								// It is basically unnecessary to meet AES jitter spec 
+								// (with sine characteristics)
+	)
+	(
+	input reset,
+	input clk,
+	input i2s_good,
+	input EofFrame,
+	input [3:1]ch_pair_ID,
+	input [3:1] ch_pair_next_rd_idx,
+	input so_ch_pair_period_fast,	//start of channel pair period at clk domain
+	output [6:0] word_waddr,   //upper address bits of write data in the dual-ported ram
+						// word_waddr is the same for ChA & chB. 7 bits for 2 m4ks, 6 bits for 1
+	output ready_4farrow,
+	output [mu_denom_width-1: 0] mu_numer,
+	output [mu_denom_width-1: 0] mu_denom,	
+	output [6:0] word_raddr,
+	output [1:0] in_fsamp,	//determine if the signal is 32/44.1 or 48/96 Khz
+	output mu_sync_err  // resync when mu_sync_err happen
+	);
+
+generate if (sys_clk_freq == 2)
+	mu_gen_sysclk_2 	mu_gen_2(
+		.reset(reset),
+		.clk(clk),
+		.i2s_good(i2s_good),
+		.ch_pair_ID(ch_pair_ID),		
+		.ch_pair_next_rd_idx(ch_pair_next_rd_idx),
+		.so_ch_pair_period_fast (so_ch_pair_period_fast),
+		.EofFrame(EofFrame),
+		// output
+		.word_waddr(word_waddr),
+		.ready_4farrow(ready_4farrow),
+		.mu_numer(mu_numer),
+		.mu_denom(mu_denom),
+		.word_raddr(word_raddr),
+		.in_fsamp(in_fsamp),
+		.mu_sync_err(mu_sync_err)
+		);
+		
+else 	
+		mu_gen_sysclk_3 	mu_gen_3(
+		.reset(reset),
+		.clk(clk),
+		.i2s_good(i2s_good),
+		.ch_pair_ID(ch_pair_ID),		
+		.ch_pair_next_rd_idx(ch_pair_next_rd_idx),
+		.so_ch_pair_period_fast (so_ch_pair_period_fast),
+		.EofFrame(EofFrame),
+		// output
+		.word_waddr(word_waddr),
+		.ready_4farrow(ready_4farrow),
+		.mu_numer(mu_numer),
+		.mu_denom(mu_denom),
+		.word_raddr(word_raddr),
+		.in_fsamp(in_fsamp),
+		.mu_sync_err(mu_sync_err)
+		);
+endgenerate
+
+endmodule
+
+

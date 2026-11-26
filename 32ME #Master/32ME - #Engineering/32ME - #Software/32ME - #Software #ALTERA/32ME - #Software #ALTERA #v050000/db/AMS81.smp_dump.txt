@@ -1,0 +1,209 @@
+
+State Machine - |AMS81|resampler:inst39|mu_gen_dpram_intf:prch[0].mu_gen|sm_denom_avger
+Name sm_denom_avger.davger_done sm_denom_avger.davger_sum_64x18 sm_denom_avger.davger_wr_rd_ram18 sm_denom_avger.000 sm_denom_avger.davger_wr_denom 
+sm_denom_avger.000 0 0 0 0 0 
+sm_denom_avger.davger_wr_rd_ram18 0 0 1 1 0 
+sm_denom_avger.davger_sum_64x18 0 1 0 1 0 
+sm_denom_avger.davger_done 1 0 0 1 0 
+sm_denom_avger.davger_wr_denom 0 0 0 1 1 
+
+State Machine - |AMS81|resampler:inst39|mu_gen_dpram_intf:prch[0].mu_gen|samp_cnt_left_shift
+Name samp_cnt_left_shift.00 samp_cnt_left_shift.10 samp_cnt_left_shift.01 
+samp_cnt_left_shift.00 0 0 0 
+samp_cnt_left_shift.01 1 0 1 
+samp_cnt_left_shift.10 1 1 0 
+
+State Machine - |AMS81|resampler:inst38|mu_gen_dpram_intf:prch[0].mu_gen|sm_denom_avger
+Name sm_denom_avger.davger_done sm_denom_avger.davger_sum_64x18 sm_denom_avger.davger_wr_rd_ram18 sm_denom_avger.000 sm_denom_avger.davger_wr_denom 
+sm_denom_avger.000 0 0 0 0 0 
+sm_denom_avger.davger_wr_rd_ram18 0 0 1 1 0 
+sm_denom_avger.davger_sum_64x18 0 1 0 1 0 
+sm_denom_avger.davger_done 1 0 0 1 0 
+sm_denom_avger.davger_wr_denom 0 0 0 1 1 
+
+State Machine - |AMS81|resampler:inst38|mu_gen_dpram_intf:prch[0].mu_gen|samp_cnt_left_shift
+Name samp_cnt_left_shift.00 samp_cnt_left_shift.10 samp_cnt_left_shift.01 
+samp_cnt_left_shift.00 0 0 0 
+samp_cnt_left_shift.01 1 0 1 
+samp_cnt_left_shift.10 1 1 0 
+
+State Machine - |AMS81|resampler:inst37|mu_gen_dpram_intf:prch[0].mu_gen|sm_denom_avger
+Name sm_denom_avger.davger_done sm_denom_avger.davger_sum_64x18 sm_denom_avger.davger_wr_rd_ram18 sm_denom_avger.000 sm_denom_avger.davger_wr_denom 
+sm_denom_avger.000 0 0 0 0 0 
+sm_denom_avger.davger_wr_rd_ram18 0 0 1 1 0 
+sm_denom_avger.davger_sum_64x18 0 1 0 1 0 
+sm_denom_avger.davger_done 1 0 0 1 0 
+sm_denom_avger.davger_wr_denom 0 0 0 1 1 
+
+State Machine - |AMS81|resampler:inst37|mu_gen_dpram_intf:prch[0].mu_gen|samp_cnt_left_shift
+Name samp_cnt_left_shift.00 samp_cnt_left_shift.10 samp_cnt_left_shift.01 
+samp_cnt_left_shift.00 0 0 0 
+samp_cnt_left_shift.01 1 0 1 
+samp_cnt_left_shift.10 1 1 0 
+
+State Machine - |AMS81|aes3_2_i2s:inst36|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|aes3_2_i2s:inst35|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|aes3_2_i2s:inst34|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|aes3_2_i2s:inst33|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|aes3_2_i2s:inst32|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|aes3_2_i2s:inst31|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|aes3_2_i2s:inst30|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|aes3_2_i2s:inst29|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|aes3_2_i2s:inst28|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|aes3_2_i2s:inst27|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|aes3_2_i2s:inst26|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|aes3_2_i2s:inst25|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|aes3_2_i2s:inst24|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|aes3_2_i2s:inst23|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|aes3_2_i2s:inst22|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|resampler:inst19|mu_gen_dpram_intf:prch[0].mu_gen|sm_denom_avger
+Name sm_denom_avger.davger_done sm_denom_avger.davger_sum_64x18 sm_denom_avger.davger_wr_rd_ram18 sm_denom_avger.000 sm_denom_avger.davger_wr_denom 
+sm_denom_avger.000 0 0 0 0 0 
+sm_denom_avger.davger_wr_rd_ram18 0 0 1 1 0 
+sm_denom_avger.davger_sum_64x18 0 1 0 1 0 
+sm_denom_avger.davger_done 1 0 0 1 0 
+sm_denom_avger.davger_wr_denom 0 0 0 1 1 
+
+State Machine - |AMS81|resampler:inst19|mu_gen_dpram_intf:prch[0].mu_gen|samp_cnt_left_shift
+Name samp_cnt_left_shift.00 samp_cnt_left_shift.10 samp_cnt_left_shift.01 
+samp_cnt_left_shift.00 0 0 0 
+samp_cnt_left_shift.01 1 0 1 
+samp_cnt_left_shift.10 1 1 0 
+
+State Machine - |AMS81|aes3_2_i2s:inst|sm_get_half_bits
+Name sm_get_half_bits.sg_measure_3 sm_get_half_bits.sg_measure_2b sm_get_half_bits.sg_measure_2 sm_get_half_bits.sg_measure_1b sm_get_half_bits.sg_measure_0 sm_get_half_bits.sg_measure_1 
+sm_get_half_bits.sg_measure_1 0 0 0 0 0 0 
+sm_get_half_bits.sg_measure_0 0 0 0 0 1 1 
+sm_get_half_bits.sg_measure_1b 0 0 0 1 0 1 
+sm_get_half_bits.sg_measure_2 0 0 1 0 0 1 
+sm_get_half_bits.sg_measure_2b 0 1 0 0 0 1 
+sm_get_half_bits.sg_measure_3 1 0 0 0 0 1 
+
+State Machine - |AMS81|i2s_2_aes3:inst21|sm_aes_tx
+Name sm_aes_tx.st_aes_parity sm_aes_tx.st_aes_ctldata_send sm_aes_tx.st_aes_audio_send sm_aes_tx.st_aes_preamble_send sm_aes_tx.st_aes_preamble_start sm_aes_tx.st_aes_idle 
+sm_aes_tx.st_aes_idle 0 0 0 0 0 0 
+sm_aes_tx.st_aes_preamble_start 0 0 0 0 1 1 
+sm_aes_tx.st_aes_preamble_send 0 0 0 1 0 1 
+sm_aes_tx.st_aes_audio_send 0 0 1 0 0 1 
+sm_aes_tx.st_aes_ctldata_send 0 1 0 0 0 1 
+sm_aes_tx.st_aes_parity 1 0 0 0 0 1 

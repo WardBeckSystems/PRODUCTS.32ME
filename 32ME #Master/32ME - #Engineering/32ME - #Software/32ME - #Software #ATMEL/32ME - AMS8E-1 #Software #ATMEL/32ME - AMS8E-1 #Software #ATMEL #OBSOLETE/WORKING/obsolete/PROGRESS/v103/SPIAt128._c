@@ -1,0 +1,520 @@
+#include "SPIAt128.h"
+
+/*******************************************************************/
+//SPI initialisation
+// clock rate: 1228799hz
+void spi_init(void)
+{
+ SPCR = 0xCC; //setup SPI
+ SPSR = 0x00; //setup SPI
+}
+/*****************************************************************/
+void SPI_control(void)
+{
+ if (buffer_count >= SPI_BUFFER_CONSTANT){
+ 	SPI_disable1();
+	}
+ else if (loop_counter == LOOP_CONSTANT){
+	SPI_enable1();
+	}
+ else
+  	loop_counter++;
+	
+}
+
+	
+void SPI_disable1(void)
+{
+ SPCR &= ~0x80;		  // disable the SPI interrupt
+ buffer_full = NO;
+ loop_counter = 0;
+ buffer_count = 0;
+}
+
+void SPI_enable1(void)
+{
+ SPCR |= 0x80;		 // enable the SPI interrupt
+ buffer_full = NO;
+ loop_counter = 0;
+}
+
+	
+void SPI_disable(void)
+{
+ SPCR &= ~0x80;		  // disable the SPI interrupt
+ buffer_full = NO;
+ //loop_counter = 0;
+ //buffer_count = 0;
+}
+
+void SPI_enable(void)
+{
+ SPCR |= 0x80;		 // enable the SPI interrupt
+ buffer_full = NO;
+ //loop_counter = 0;
+}
+/*****************************************************************/
+#pragma interrupt_handler spi_stc_isr:18
+void spi_stc_isr(void)
+{
+ 
+ //byte in SPDR has been sent/received
+
+ if (frame_sync == NO){
+ 	frame_sync2 = frame_sync1;		  		//move the previous byte to the MSByte
+	frame_sync1 = SPDR;						//move the new byte to the LSByte
+	
+	if (frame_sync2 == 0x02 && frame_sync1 == 0xCF){
+	   frame_sync = YES;	   			   //if frame sync has been received, put the rest of data in the array
+	   receive_in = 0;					   //reset index
+	   }
+	 }   
+ 
+ else if (frame_sync == YES){
+ 	if (receive_in < 134){
+	   SPI_data_buffer[receive_in] = SPDR;		//if frame sync has been received load buffer
+	   receive_in++;				  			//increment index
+	   }
+	else{
+	   SPI_data_buffer[135] = SPDR;				//if frame sync has been received load buffer
+	   frame_sync = NO;		  					//look for next frame sync
+	   buffer_full = YES;						//buffer is full, allow for translation
+	   }
+	}
+
+}
+
+/****************************************************************/
+/*  This is the section for the SPI								*/
+/****************************************************************/
+void SPI_translation(void)
+{
+ if (buffer_full == YES){
+ 	SPI_disable();
+	
+	RAW_bitstream_format = BITSTREAM_FORMAT_MASK & SPI_data_buffer[0];
+	RAW_dolby_frame_rate = DOLBY_FRAME_RATE_MASK & SPI_data_buffer[0];
+	RAW_program_configuration = PROGRAM_CONFIGURATION_MASK & SPI_data_buffer[3];
+	RAW_dolby_digital_data_rate = DOLBY_DATA_RATE_MASK & SPI_data_buffer[29];
+	RAW_DD_program_configuration = PROGRAM_DD_CONFIGURATION_MASK & SPI_data_buffer[13];
+	RAW_LFE_configuration = PROGRAM_LFE_MASK & SPI_data_buffer[12];
+	RAW_dolby_samplerate = SAMPLERATE_MASK & SPI_data_buffer[3];
+	
+	if (ProgramNumber == NO1){
+	   RAW_DD_dialogue_normalization1 = DIALOGUE_NORMALIZATION_MASK & SPI_data_buffer[13];
+	   RAW_dolby_bitstream_mode1 = BITSTREAM_MODE_MASK & SPI_data_buffer[12];
+	   RAW_center_mixlevel1 = CENTER_MIXLEVEL_MASK & SPI_data_buffer[12];
+	   RAW_surround_mixlevel1 = SURROUND_MIXLEVEL_MASK & SPI_data_buffer[12];
+	   RAW_rf_overmodulation1 = RF_OVERMODULATION_MASK & SPI_data_buffer[29];
+	   RAW_dolby_surround_mode1 = SURROUND_MODE_MASK & SPI_data_buffer[29];
+	   
+	   RAW_begin_gain1_1 = BEGIN_GAIN_MASK1 & SPI_data_buffer[92];
+	   RAW_begin_gain1_2 = BEGIN_GAIN_MASK2 & SPI_data_buffer[93];
+	   
+	   RAW_end_gain1_1 = END_GAIN_MASK1 & SPI_data_buffer[110];
+	   RAW_end_gain1_2 = END_GAIN_MASK2 & SPI_data_buffer[111];
+	   
+	   RAW_audio_production_info1 = AUDIO_PRODUCTION_MASK & SPI_data_buffer[28];
+	   RAW_extra_bitstream_mode1_1 = EXTRA_BITSTREAM1_MASK & SPI_data_buffer[44];
+	   RAW_extra_bitstream_mode2_1 = EXTRA_BITSTREAM2_MASK & SPI_data_buffer[60];
+	   
+	   RAW_original_bitstream1 = ORIGINAL_BITSTREAM_MASK & SPI_data_buffer[61];
+	   RAW_copyright1 = COPYRIGHT_MASK & SPI_data_buffer[61];
+	   RAW_DC_highpass_filter1 = DC_HIGHPASS_FILTER_MASK & SPI_data_buffer[61];
+	   RAW_bandwidth_lowpass_filter1 = BANDWIDTH_LOWPASS_FILTER_MASK & SPI_data_buffer[61];
+	   RAW_LFE_lowpass_filter1 = LFE_LOWPASS_FILTER_MASK & SPI_data_buffer[61];
+	   RAW_surround_3db_attn1 = SURROUND_3DB_ATTN_MASK & SPI_data_buffer[61];
+	   RAW_surround_90_phase_shift1 = SURROUND_90_PHASE_SHIFT_MASK & SPI_data_buffer[61];
+		  
+	   if (RAW_extra_bitstream_mode1_1 != 0){
+	   	  // bitstream #1 information
+		  RAW_DD_lt_rt_surround_mix1 = LT_RT_SURROUND_MIX_MASK & SPI_data_buffer[44];
+	   	  RAW_DD_lt_rt_center_mix1 = LT_RT_CENTER_MIX_MASK & SPI_data_buffer[44];
+	   	  RAW_DD_stereo_downmix1 = STEREO_DOWNMIX_MASK & SPI_data_buffer[45];
+	   	  RAW_DD_lo_ro_center_mix1 = LO_RO_CENTER_MIX_MASK & SPI_data_buffer[45];
+	   	  RAW_DD_lo_ro_surround_mix1 = LO_RO_SURROUND_MIX_MASK & SPI_data_buffer[45];
+	   	  }
+	   if (RAW_extra_bitstream_mode2_1 != 0){
+	   	  // bitstream #2 information
+		  RAW_dolby_surround_ex1 = DOLBY_SURROUND_EX_MASK & SPI_data_buffer[60];
+	   	  RAW_dolby_headphone1 = DOLBY_HEADPHONE_MASK & SPI_data_buffer[60];
+	   	  RAW_ad_converter1 = AD_CONVERTER_MASK & SPI_data_buffer[60];
+	   	  RAW_dynamic_range_gain_exist1 = DYNAMIC_RANGE_GAIN_EXIST_MASK & SPI_data_buffer[60];
+	   	  RAW_compression_gain_exist1 = COMPRESSION_GAIN_EXIST_MASK & SPI_data_buffer[60];
+	   	  RAW_dynamic_range_gain1 = DYNAMIC_RANGE_GAIN_MASK & SPI_data_buffer[77];
+	   	  RAW_compression_gain1 = COMPRESSION_GAIN_MASK & SPI_data_buffer[76];
+	   	  }
+	   if (RAW_audio_production_info1 != 0){
+	   	  // audio production information
+		  RAW_DD_mix_level1 = MIX_LEVEL_MASK & SPI_data_buffer[28];
+	   	  RAW_DD_room_type1 = ROOM_TYPE_MASK & SPI_data_buffer[28];
+		  }
+	   }
+	if (ProgramNumber == NO2){
+	   RAW_DD_dialogue_normalization2 = DIALOGUE_NORMALIZATION_MASK & SPI_data_buffer[15];
+	   RAW_dolby_bitstream_mode2 = BITSTREAM_MODE_MASK & SPI_data_buffer[14];
+	   RAW_center_mixlevel2 = CENTER_MIXLEVEL_MASK & SPI_data_buffer[14];
+	   RAW_surround_mixlevel2 = SURROUND_MIXLEVEL_MASK & SPI_data_buffer[14];
+	   RAW_rf_overmodulation2 = RF_OVERMODULATION_MASK & SPI_data_buffer[31];
+	   RAW_dolby_surround_mode2 = SURROUND_MODE_MASK & SPI_data_buffer[31];
+	   	   
+	   RAW_begin_gain2_1 = BEGIN_GAIN_MASK1 & SPI_data_buffer[94];
+	   RAW_begin_gain2_2 = BEGIN_GAIN_MASK2 & SPI_data_buffer[95];
+	   
+	   RAW_end_gain2_1 = END_GAIN_MASK1 & SPI_data_buffer[112];
+	   RAW_end_gain2_2 = END_GAIN_MASK2 & SPI_data_buffer[113];
+	   
+	   RAW_audio_production_info2 = AUDIO_PRODUCTION_MASK & SPI_data_buffer[30];
+	   RAW_extra_bitstream_mode1_2 = EXTRA_BITSTREAM1_MASK & SPI_data_buffer[46];
+	   RAW_extra_bitstream_mode2_2 = EXTRA_BITSTREAM2_MASK & SPI_data_buffer[62];
+	   
+	   RAW_original_bitstream2 = ORIGINAL_BITSTREAM_MASK & SPI_data_buffer[63];
+   	   RAW_copyright2 = COPYRIGHT_MASK & SPI_data_buffer[63];
+	   RAW_DC_highpass_filter2 = DC_HIGHPASS_FILTER_MASK & SPI_data_buffer[63];
+	   RAW_bandwidth_lowpass_filter2 = BANDWIDTH_LOWPASS_FILTER_MASK & SPI_data_buffer[63];
+	   RAW_LFE_lowpass_filter2 = LFE_LOWPASS_FILTER_MASK & SPI_data_buffer[63];
+	   RAW_surround_3db_attn2 = SURROUND_3DB_ATTN_MASK & SPI_data_buffer[63];
+	   RAW_surround_90_phase_shift2 = SURROUND_90_PHASE_SHIFT_MASK & SPI_data_buffer[63];
+	   
+	   if (RAW_extra_bitstream_mode1_2 != 0){
+	   	  // bitstream information
+		  RAW_DD_lt_rt_surround_mix2 = LT_RT_SURROUND_MIX_MASK & SPI_data_buffer[46];
+	   	  RAW_DD_lt_rt_center_mix2 = LT_RT_CENTER_MIX_MASK & SPI_data_buffer[46];
+	   	  RAW_DD_stereo_downmix2 = STEREO_DOWNMIX_MASK & SPI_data_buffer[47];
+	   	  RAW_DD_lo_ro_center_mix2 = LO_RO_CENTER_MIX_MASK & SPI_data_buffer[47];
+	   	  RAW_DD_lo_ro_surround_mix2 = LO_RO_SURROUND_MIX_MASK & SPI_data_buffer[47];
+	   	  }
+	   if (RAW_extra_bitstream_mode2_2 != 0){
+	   	  // bitstream #2 information
+		  RAW_dolby_surround_ex2 = DOLBY_SURROUND_EX_MASK & SPI_data_buffer[62];
+	   	  RAW_dolby_headphone2 = DOLBY_HEADPHONE_MASK & SPI_data_buffer[62];
+	   	  RAW_ad_converter2 = AD_CONVERTER_MASK & SPI_data_buffer[62];
+	   	  RAW_dynamic_range_gain_exist2 = DYNAMIC_RANGE_GAIN_EXIST_MASK & SPI_data_buffer[62];
+	   	  RAW_compression_gain_exist2 = COMPRESSION_GAIN_EXIST_MASK & SPI_data_buffer[62];
+	   	  RAW_dynamic_range_gain2 = DYNAMIC_RANGE_GAIN_MASK & SPI_data_buffer[79];
+	   	  RAW_compression_gain2 = COMPRESSION_GAIN_MASK & SPI_data_buffer[78];
+	   	  }
+	   if (RAW_audio_production_info2 != 0){
+	   	  // audio production information
+		  RAW_DD_mix_level2 = MIX_LEVEL_MASK & SPI_data_buffer[30];
+	   	  RAW_DD_room_type2 = ROOM_TYPE_MASK & SPI_data_buffer[30];
+	   	  }
+	   }
+	if (ProgramNumber == NO3){
+	   RAW_DD_dialogue_normalization3 = DIALOGUE_NORMALIZATION_MASK & SPI_data_buffer[17];
+	   RAW_dolby_bitstream_mode3 = BITSTREAM_MODE_MASK & SPI_data_buffer[16];
+	   RAW_center_mixlevel3 = CENTER_MIXLEVEL_MASK & SPI_data_buffer[16];
+	   RAW_surround_mixlevel3 = SURROUND_MIXLEVEL_MASK & SPI_data_buffer[16];
+	   RAW_rf_overmodulation3 = RF_OVERMODULATION_MASK & SPI_data_buffer[33];
+	   RAW_dolby_surround_mode3 = SURROUND_MODE_MASK & SPI_data_buffer[33];
+	   
+	   RAW_begin_gain3_1 = BEGIN_GAIN_MASK1 & SPI_data_buffer[96];
+	   RAW_begin_gain3_2 = BEGIN_GAIN_MASK2 & SPI_data_buffer[97];
+	   
+	   RAW_end_gain3_1 = END_GAIN_MASK1 & SPI_data_buffer[114];
+	   RAW_end_gain3_2 = END_GAIN_MASK2 & SPI_data_buffer[115];
+	   
+	   RAW_audio_production_info3 = AUDIO_PRODUCTION_MASK & SPI_data_buffer[32];
+	   RAW_extra_bitstream_mode1_3 = EXTRA_BITSTREAM1_MASK & SPI_data_buffer[48];
+	   RAW_extra_bitstream_mode2_3 = EXTRA_BITSTREAM2_MASK & SPI_data_buffer[64];
+	   
+	   RAW_original_bitstream3 = ORIGINAL_BITSTREAM_MASK & SPI_data_buffer[65];
+	   RAW_copyright3 = COPYRIGHT_MASK & SPI_data_buffer[65];
+	   RAW_DC_highpass_filter3 = DC_HIGHPASS_FILTER_MASK & SPI_data_buffer[65];
+	   RAW_bandwidth_lowpass_filter3 = BANDWIDTH_LOWPASS_FILTER_MASK & SPI_data_buffer[65];
+	   RAW_LFE_lowpass_filter3 = LFE_LOWPASS_FILTER_MASK & SPI_data_buffer[65];
+	   RAW_surround_3db_attn3 = SURROUND_3DB_ATTN_MASK & SPI_data_buffer[65];
+	   RAW_surround_90_phase_shift3 = SURROUND_90_PHASE_SHIFT_MASK & SPI_data_buffer[65];
+		  
+	   
+	   if (RAW_extra_bitstream_mode1_3 != 0){
+	   	  // bitstream information
+		  RAW_DD_lt_rt_surround_mix3 = LT_RT_SURROUND_MIX_MASK & SPI_data_buffer[48];
+	   	  RAW_DD_lt_rt_center_mix3 = LT_RT_CENTER_MIX_MASK & SPI_data_buffer[48];
+	   	  RAW_DD_stereo_downmix3 = STEREO_DOWNMIX_MASK & SPI_data_buffer[49];
+	   	  RAW_DD_lo_ro_center_mix3 = LO_RO_CENTER_MIX_MASK & SPI_data_buffer[49];
+	   	  RAW_DD_lo_ro_surround_mix3 = LO_RO_SURROUND_MIX_MASK & SPI_data_buffer[49];
+	   	  }
+	   if (RAW_extra_bitstream_mode2_3 != 0){
+	   	  // bitstream #2 information
+		  RAW_dolby_surround_ex3 = DOLBY_SURROUND_EX_MASK & SPI_data_buffer[64];
+	   	  RAW_dolby_headphone3 = DOLBY_HEADPHONE_MASK & SPI_data_buffer[64];
+	   	  RAW_ad_converter3 = AD_CONVERTER_MASK & SPI_data_buffer[64];
+	   	  RAW_dynamic_range_gain_exist3 = DYNAMIC_RANGE_GAIN_EXIST_MASK & SPI_data_buffer[64];
+	   	  RAW_compression_gain_exist3 = COMPRESSION_GAIN_EXIST_MASK & SPI_data_buffer[64];
+	   	  RAW_dynamic_range_gain3 = DYNAMIC_RANGE_GAIN_MASK & SPI_data_buffer[81];
+	   	  RAW_compression_gain3 = COMPRESSION_GAIN_MASK & SPI_data_buffer[80];
+	   	  }
+	   if (RAW_audio_production_info3 != 0){
+	   	  // audio production information
+		  RAW_DD_mix_level3 = MIX_LEVEL_MASK & SPI_data_buffer[32];
+	   	  RAW_DD_room_type3 = ROOM_TYPE_MASK & SPI_data_buffer[32];
+	   	  }
+	   }
+	if (ProgramNumber == NO4){
+	   RAW_DD_dialogue_normalization4 = DIALOGUE_NORMALIZATION_MASK & SPI_data_buffer[19];
+	   RAW_dolby_bitstream_mode4 = BITSTREAM_MODE_MASK & SPI_data_buffer[18];
+	   RAW_center_mixlevel4 = CENTER_MIXLEVEL_MASK & SPI_data_buffer[18];
+	   RAW_surround_mixlevel4 = SURROUND_MIXLEVEL_MASK & SPI_data_buffer[18];
+	   RAW_rf_overmodulation4 = RF_OVERMODULATION_MASK & SPI_data_buffer[35];
+	   RAW_dolby_surround_mode4 = SURROUND_MODE_MASK & SPI_data_buffer[35];
+	    
+	   RAW_begin_gain4_1 = BEGIN_GAIN_MASK1 & SPI_data_buffer[98];
+	   RAW_begin_gain4_2 = BEGIN_GAIN_MASK2 & SPI_data_buffer[99];
+	   
+	   RAW_end_gain4_1 = END_GAIN_MASK1 & SPI_data_buffer[116];
+	   RAW_end_gain4_2 = END_GAIN_MASK2 & SPI_data_buffer[117];
+	   
+	   RAW_extra_bitstream_mode1_4 = EXTRA_BITSTREAM1_MASK & SPI_data_buffer[50];
+	   RAW_extra_bitstream_mode2_4 = EXTRA_BITSTREAM2_MASK & SPI_data_buffer[66];
+	   RAW_audio_production_info4 = AUDIO_PRODUCTION_MASK & SPI_data_buffer[34];
+  
+   	   RAW_original_bitstream4 = ORIGINAL_BITSTREAM_MASK & SPI_data_buffer[67];
+	   RAW_copyright4 = COPYRIGHT_MASK & SPI_data_buffer[67];
+	   RAW_DC_highpass_filter4 = DC_HIGHPASS_FILTER_MASK & SPI_data_buffer[67];
+	   RAW_bandwidth_lowpass_filter4 = BANDWIDTH_LOWPASS_FILTER_MASK & SPI_data_buffer[67];
+	   RAW_LFE_lowpass_filter4 = LFE_LOWPASS_FILTER_MASK & SPI_data_buffer[67];
+	   RAW_surround_3db_attn4 = SURROUND_3DB_ATTN_MASK & SPI_data_buffer[67];
+	   RAW_surround_90_phase_shift4 = SURROUND_90_PHASE_SHIFT_MASK & SPI_data_buffer[67];
+	   	  
+	   if (RAW_extra_bitstream_mode1_4 != 0){
+	   	  // bitstream information
+		  RAW_DD_lt_rt_surround_mix4 = LT_RT_SURROUND_MIX_MASK & SPI_data_buffer[50];
+	   	  RAW_DD_lt_rt_center_mix4 = LT_RT_CENTER_MIX_MASK & SPI_data_buffer[50];
+	   	  RAW_DD_stereo_downmix4 = STEREO_DOWNMIX_MASK & SPI_data_buffer[51];
+	   	  RAW_DD_lo_ro_center_mix4 = LO_RO_CENTER_MIX_MASK & SPI_data_buffer[51];
+	   	  RAW_DD_lo_ro_surround_mix4 = LO_RO_SURROUND_MIX_MASK & SPI_data_buffer[51];
+	   	  }
+	   if (RAW_extra_bitstream_mode2_4 != 0){
+	   	  // bitstream #2 information
+		  RAW_dolby_surround_ex4 = DOLBY_SURROUND_EX_MASK & SPI_data_buffer[66];
+	   	  RAW_dolby_headphone4 = DOLBY_HEADPHONE_MASK & SPI_data_buffer[66];
+	   	  RAW_ad_converter4 = AD_CONVERTER_MASK & SPI_data_buffer[66];
+	   	  RAW_dynamic_range_gain_exist4 = DYNAMIC_RANGE_GAIN_EXIST_MASK & SPI_data_buffer[66];
+	   	  RAW_compression_gain_exist4 = COMPRESSION_GAIN_EXIST_MASK & SPI_data_buffer[66];
+	   	  RAW_dynamic_range_gain4 = DYNAMIC_RANGE_GAIN_MASK & SPI_data_buffer[83];
+	   	  RAW_compression_gain4 = COMPRESSION_GAIN_MASK & SPI_data_buffer[82];
+	   	  }
+	   if (RAW_audio_production_info4 != 0){
+	   	  // audio production information
+		  RAW_DD_mix_level4 = MIX_LEVEL_MASK & SPI_data_buffer[34];
+	   	  RAW_DD_room_type4 = ROOM_TYPE_MASK & SPI_data_buffer[34];
+	   	  }
+	   }
+	if (ProgramNumber == NO5){
+	   RAW_DD_dialogue_normalization5 = DIALOGUE_NORMALIZATION_MASK & SPI_data_buffer[21];
+	   RAW_dolby_bitstream_mode5 = BITSTREAM_MODE_MASK & SPI_data_buffer[20];
+	   RAW_center_mixlevel5 = CENTER_MIXLEVEL_MASK & SPI_data_buffer[20];
+	   RAW_surround_mixlevel5 = SURROUND_MIXLEVEL_MASK & SPI_data_buffer[20];
+	   RAW_rf_overmodulation5 = RF_OVERMODULATION_MASK & SPI_data_buffer[37];
+	   RAW_dolby_surround_mode5 = SURROUND_MODE_MASK & SPI_data_buffer[37];
+	   
+	   RAW_begin_gain5_1 = BEGIN_GAIN_MASK1 & SPI_data_buffer[100];
+	   RAW_begin_gain5_2 = BEGIN_GAIN_MASK2 & SPI_data_buffer[101];
+	   
+	   RAW_end_gain5_1 = END_GAIN_MASK1 & SPI_data_buffer[118];
+	   RAW_end_gain5_2 = END_GAIN_MASK2 & SPI_data_buffer[119];
+	   
+	   RAW_audio_production_info5 = AUDIO_PRODUCTION_MASK & SPI_data_buffer[36];
+	   RAW_extra_bitstream_mode1_5 = EXTRA_BITSTREAM1_MASK & SPI_data_buffer[52];
+	   RAW_extra_bitstream_mode2_5 = EXTRA_BITSTREAM2_MASK & SPI_data_buffer[68];
+	   
+	   RAW_original_bitstream5 = ORIGINAL_BITSTREAM_MASK & SPI_data_buffer[69];
+	   RAW_copyright5 = COPYRIGHT_MASK & SPI_data_buffer[69];
+	   RAW_DC_highpass_filter5 = DC_HIGHPASS_FILTER_MASK & SPI_data_buffer[69];
+	   RAW_bandwidth_lowpass_filter5 = BANDWIDTH_LOWPASS_FILTER_MASK & SPI_data_buffer[69];
+	   RAW_LFE_lowpass_filter5 = LFE_LOWPASS_FILTER_MASK & SPI_data_buffer[69];
+	   RAW_surround_3db_attn5 = SURROUND_3DB_ATTN_MASK & SPI_data_buffer[69];
+	   RAW_surround_90_phase_shift5 = SURROUND_90_PHASE_SHIFT_MASK & SPI_data_buffer[69];
+	   
+	   if (RAW_extra_bitstream_mode1_5 != 0){
+	   	  // bitstream information
+		  RAW_DD_lt_rt_surround_mix5 = LT_RT_SURROUND_MIX_MASK & SPI_data_buffer[52];
+	   	  RAW_DD_lt_rt_center_mix5 = LT_RT_CENTER_MIX_MASK & SPI_data_buffer[52];
+	   	  RAW_DD_stereo_downmix5 = STEREO_DOWNMIX_MASK & SPI_data_buffer[53];
+	   	  RAW_DD_lo_ro_center_mix5 = LO_RO_CENTER_MIX_MASK & SPI_data_buffer[53];
+	   	  RAW_DD_lo_ro_surround_mix5 = LO_RO_SURROUND_MIX_MASK & SPI_data_buffer[53];
+	   	  }
+	   if (RAW_extra_bitstream_mode2_5 != 0){
+	   	  // bitstream #2 information
+		  RAW_dolby_surround_ex5 = DOLBY_SURROUND_EX_MASK & SPI_data_buffer[68];
+	   	  RAW_dolby_headphone5 = DOLBY_HEADPHONE_MASK & SPI_data_buffer[68];
+	   	  RAW_ad_converter5 = AD_CONVERTER_MASK & SPI_data_buffer[68];
+	   	  RAW_dynamic_range_gain_exist5 = DYNAMIC_RANGE_GAIN_EXIST_MASK & SPI_data_buffer[68];
+	   	  RAW_compression_gain_exist5 = COMPRESSION_GAIN_EXIST_MASK & SPI_data_buffer[68];
+	   	  RAW_dynamic_range_gain5 = DYNAMIC_RANGE_GAIN_MASK & SPI_data_buffer[85];
+	   	  RAW_compression_gain5 = COMPRESSION_GAIN_MASK & SPI_data_buffer[84];
+	   	  }
+	   if (RAW_audio_production_info5 != 0){
+	   	  // audio production information
+		  RAW_DD_mix_level5 = MIX_LEVEL_MASK & SPI_data_buffer[36];
+	   	  RAW_DD_room_type5 = ROOM_TYPE_MASK & SPI_data_buffer[36];
+	   	  }
+	   }
+	if (ProgramNumber == NO6){
+	   RAW_DD_dialogue_normalization6 = DIALOGUE_NORMALIZATION_MASK & SPI_data_buffer[23];
+	   RAW_dolby_bitstream_mode6 = BITSTREAM_MODE_MASK & SPI_data_buffer[22];
+	   RAW_center_mixlevel6 = CENTER_MIXLEVEL_MASK & SPI_data_buffer[22];
+	   RAW_surround_mixlevel6 = SURROUND_MIXLEVEL_MASK & SPI_data_buffer[22];
+	   RAW_rf_overmodulation6 = RF_OVERMODULATION_MASK & SPI_data_buffer[39];
+	   RAW_dolby_surround_mode6 = SURROUND_MODE_MASK & SPI_data_buffer[39];
+	   
+	   RAW_begin_gain6_1 = BEGIN_GAIN_MASK1 & SPI_data_buffer[102];
+	   RAW_begin_gain6_2 = BEGIN_GAIN_MASK2 & SPI_data_buffer[103];
+	   
+	   RAW_end_gain6_1 = END_GAIN_MASK1 & SPI_data_buffer[120];
+	   RAW_end_gain6_2 = END_GAIN_MASK2 & SPI_data_buffer[121];
+	   
+	   RAW_audio_production_info6 = AUDIO_PRODUCTION_MASK & SPI_data_buffer[38];
+	   RAW_extra_bitstream_mode1_6 = EXTRA_BITSTREAM1_MASK & SPI_data_buffer[54];
+	   RAW_extra_bitstream_mode2_6 = EXTRA_BITSTREAM2_MASK & SPI_data_buffer[70];
+	   
+	   RAW_original_bitstream6 = ORIGINAL_BITSTREAM_MASK & SPI_data_buffer[71];
+	   RAW_copyright6 = COPYRIGHT_MASK & SPI_data_buffer[71];
+	   RAW_DC_highpass_filter6 = DC_HIGHPASS_FILTER_MASK & SPI_data_buffer[71];
+	   RAW_bandwidth_lowpass_filter6 = BANDWIDTH_LOWPASS_FILTER_MASK & SPI_data_buffer[71];
+	   RAW_LFE_lowpass_filter6 = LFE_LOWPASS_FILTER_MASK & SPI_data_buffer[71];
+	   RAW_surround_3db_attn6 = SURROUND_3DB_ATTN_MASK & SPI_data_buffer[71];
+	   RAW_surround_90_phase_shift6 = SURROUND_90_PHASE_SHIFT_MASK & SPI_data_buffer[71];
+		
+	   if (RAW_extra_bitstream_mode1_6 != 0){
+	   	  // bitstream information
+		  RAW_DD_lt_rt_surround_mix6 = LT_RT_SURROUND_MIX_MASK & SPI_data_buffer[54];
+	   	  RAW_DD_lt_rt_center_mix6 = LT_RT_CENTER_MIX_MASK & SPI_data_buffer[54];
+	   	  RAW_DD_stereo_downmix6 = STEREO_DOWNMIX_MASK & SPI_data_buffer[55];
+	   	  RAW_DD_lo_ro_center_mix6 = LO_RO_CENTER_MIX_MASK & SPI_data_buffer[55];
+	   	  RAW_DD_lo_ro_surround_mix6 = LO_RO_SURROUND_MIX_MASK & SPI_data_buffer[55];
+	   	  }
+	   if (RAW_extra_bitstream_mode2_6 != 0){
+	   	  // bitstream #2 information
+		  RAW_dolby_surround_ex6 = DOLBY_SURROUND_EX_MASK & SPI_data_buffer[70];
+	   	  RAW_dolby_headphone6 = DOLBY_HEADPHONE_MASK & SPI_data_buffer[70];
+	   	  RAW_ad_converter6 = AD_CONVERTER_MASK & SPI_data_buffer[70];
+	   	  RAW_dynamic_range_gain_exist6 = DYNAMIC_RANGE_GAIN_EXIST_MASK & SPI_data_buffer[70];
+	   	  RAW_compression_gain_exist6 = COMPRESSION_GAIN_EXIST_MASK & SPI_data_buffer[70];
+	   	  RAW_dynamic_range_gain6 = DYNAMIC_RANGE_GAIN_MASK & SPI_data_buffer[87];
+	   	  RAW_compression_gain6 = COMPRESSION_GAIN_MASK & SPI_data_buffer[86];
+	   	  }
+	   if (RAW_audio_production_info6 != 0){
+	   	  // audio production information
+		  RAW_DD_mix_level6 = MIX_LEVEL_MASK & SPI_data_buffer[38];
+	   	  RAW_DD_room_type6 = ROOM_TYPE_MASK & SPI_data_buffer[38];
+	   	  }
+	   }
+	if (ProgramNumber == NO7){
+	   RAW_DD_dialogue_normalization7 = DIALOGUE_NORMALIZATION_MASK & SPI_data_buffer[25];
+	   RAW_dolby_bitstream_mode7 = BITSTREAM_MODE_MASK & SPI_data_buffer[24];
+	   RAW_center_mixlevel7 = CENTER_MIXLEVEL_MASK & SPI_data_buffer[24];
+	   RAW_surround_mixlevel7 = SURROUND_MIXLEVEL_MASK & SPI_data_buffer[24];
+	   RAW_rf_overmodulation7 = RF_OVERMODULATION_MASK & SPI_data_buffer[41];
+	   RAW_dolby_surround_mode7 = SURROUND_MODE_MASK & SPI_data_buffer[41];
+	   
+	   RAW_begin_gain7_1 = BEGIN_GAIN_MASK1 & SPI_data_buffer[104];
+	   RAW_begin_gain7_2 = BEGIN_GAIN_MASK2 & SPI_data_buffer[105];
+	   
+	   RAW_end_gain7_1 = END_GAIN_MASK1 & SPI_data_buffer[122];
+	   RAW_end_gain7_2 = END_GAIN_MASK2 & SPI_data_buffer[123];
+	   
+	   RAW_audio_production_info7 = AUDIO_PRODUCTION_MASK & SPI_data_buffer[40];
+	   RAW_extra_bitstream_mode1_7 = EXTRA_BITSTREAM1_MASK & SPI_data_buffer[56];
+	   RAW_extra_bitstream_mode2_7 = EXTRA_BITSTREAM2_MASK & SPI_data_buffer[72];
+	   
+	   RAW_original_bitstream7 = ORIGINAL_BITSTREAM_MASK & SPI_data_buffer[73];
+	   RAW_copyright7 = COPYRIGHT_MASK & SPI_data_buffer[73];
+	   RAW_DC_highpass_filter7 = DC_HIGHPASS_FILTER_MASK & SPI_data_buffer[73];
+	   RAW_bandwidth_lowpass_filter7 = BANDWIDTH_LOWPASS_FILTER_MASK & SPI_data_buffer[73];
+	   RAW_LFE_lowpass_filter7 = LFE_LOWPASS_FILTER_MASK & SPI_data_buffer[73];
+	   RAW_surround_3db_attn7 = SURROUND_3DB_ATTN_MASK & SPI_data_buffer[73];
+	   RAW_surround_90_phase_shift7 = SURROUND_90_PHASE_SHIFT_MASK & SPI_data_buffer[73];
+	   
+	   if (RAW_extra_bitstream_mode1_7 != 0){
+	   	  // bitstream information
+		  RAW_DD_lt_rt_surround_mix7 = LT_RT_SURROUND_MIX_MASK & SPI_data_buffer[56];
+	   	  RAW_DD_lt_rt_center_mix7 = LT_RT_CENTER_MIX_MASK & SPI_data_buffer[56];
+	   	  RAW_DD_stereo_downmix7 = STEREO_DOWNMIX_MASK & SPI_data_buffer[57];
+	   	  RAW_DD_lo_ro_center_mix7 = LO_RO_CENTER_MIX_MASK & SPI_data_buffer[57];
+	   	  RAW_DD_lo_ro_surround_mix7 = LO_RO_SURROUND_MIX_MASK & SPI_data_buffer[57];
+	   	  }
+	  if (RAW_extra_bitstream_mode2_7 != 0){
+	   	  // bitstream #2 information
+		  RAW_dolby_surround_ex7 = DOLBY_SURROUND_EX_MASK & SPI_data_buffer[72];
+	   	  RAW_dolby_headphone7 = DOLBY_HEADPHONE_MASK & SPI_data_buffer[72];
+	   	  RAW_ad_converter7 = AD_CONVERTER_MASK & SPI_data_buffer[72];
+	   	  RAW_dynamic_range_gain_exist7 = DYNAMIC_RANGE_GAIN_EXIST_MASK & SPI_data_buffer[72];
+	   	  RAW_compression_gain_exist7 = COMPRESSION_GAIN_EXIST_MASK & SPI_data_buffer[72];
+	   	  RAW_dynamic_range_gain7 = DYNAMIC_RANGE_GAIN_MASK & SPI_data_buffer[89];
+	   	  RAW_compression_gain7 = COMPRESSION_GAIN_MASK & SPI_data_buffer[88];
+	   	  }
+	    if (RAW_audio_production_info7 != 0){
+	   	  // audio production information
+		  RAW_DD_mix_level7 = MIX_LEVEL_MASK & SPI_data_buffer[40];
+	   	  RAW_DD_room_type7 = ROOM_TYPE_MASK & SPI_data_buffer[40];
+	   	  }
+	   }
+	if (ProgramNumber == NO8){
+	   RAW_DD_dialogue_normalization8 = DIALOGUE_NORMALIZATION_MASK & SPI_data_buffer[27];
+	   RAW_dolby_bitstream_mode8 = BITSTREAM_MODE_MASK & SPI_data_buffer[26];
+	   RAW_center_mixlevel8 = CENTER_MIXLEVEL_MASK & SPI_data_buffer[26];
+	   RAW_surround_mixlevel8 = SURROUND_MIXLEVEL_MASK & SPI_data_buffer[26];
+	   RAW_rf_overmodulation8 = RF_OVERMODULATION_MASK & SPI_data_buffer[43];
+	   RAW_dolby_surround_mode8 = SURROUND_MODE_MASK & SPI_data_buffer[43];
+	   
+	   RAW_begin_gain8_1 = BEGIN_GAIN_MASK1 & SPI_data_buffer[106];
+	   RAW_begin_gain8_2 = BEGIN_GAIN_MASK2 & SPI_data_buffer[107];
+	   
+	   RAW_end_gain8_1 = END_GAIN_MASK1 & SPI_data_buffer[124];
+	   RAW_end_gain8_2 = END_GAIN_MASK2 & SPI_data_buffer[125];
+	   
+	   RAW_audio_production_info8 = AUDIO_PRODUCTION_MASK & SPI_data_buffer[42];
+	   RAW_extra_bitstream_mode1_8 = EXTRA_BITSTREAM1_MASK & SPI_data_buffer[58];
+	   RAW_extra_bitstream_mode2_8 = EXTRA_BITSTREAM2_MASK & SPI_data_buffer[74];
+	   
+	   RAW_original_bitstream8 = ORIGINAL_BITSTREAM_MASK & SPI_data_buffer[75];
+	   RAW_copyright8 = COPYRIGHT_MASK & SPI_data_buffer[75];
+	   RAW_DC_highpass_filter8 = DC_HIGHPASS_FILTER_MASK & SPI_data_buffer[75];
+	   RAW_bandwidth_lowpass_filter8 = BANDWIDTH_LOWPASS_FILTER_MASK & SPI_data_buffer[75];
+	   RAW_LFE_lowpass_filter8 = LFE_LOWPASS_FILTER_MASK & SPI_data_buffer[75];
+	   RAW_surround_3db_attn8 = SURROUND_3DB_ATTN_MASK & SPI_data_buffer[75];
+	   RAW_surround_90_phase_shift8 = SURROUND_90_PHASE_SHIFT_MASK & SPI_data_buffer[75];
+	   
+	   if (RAW_extra_bitstream_mode1_8 != 0){
+	   	  // bitstream information
+		  RAW_DD_lt_rt_surround_mix8 = LT_RT_SURROUND_MIX_MASK & SPI_data_buffer[58];
+	   	  RAW_DD_lt_rt_center_mix8 = LT_RT_CENTER_MIX_MASK & SPI_data_buffer[58];
+	   	  RAW_DD_stereo_downmix8 = STEREO_DOWNMIX_MASK & SPI_data_buffer[59];
+	   	  RAW_DD_lo_ro_center_mix8 = LO_RO_CENTER_MIX_MASK & SPI_data_buffer[59];
+	   	  RAW_DD_lo_ro_surround_mix8 = LO_RO_SURROUND_MIX_MASK & SPI_data_buffer[59];
+	   	  }
+	   if (RAW_extra_bitstream_mode2_8 != 0){
+	   	  // bitstream #2 information
+		  RAW_dolby_surround_ex8 = DOLBY_SURROUND_EX_MASK & SPI_data_buffer[74];
+	   	  RAW_dolby_headphone8 = DOLBY_HEADPHONE_MASK & SPI_data_buffer[74];
+	   	  RAW_ad_converter8 = AD_CONVERTER_MASK & SPI_data_buffer[74];
+	   	  RAW_dynamic_range_gain_exist8 = DYNAMIC_RANGE_GAIN_EXIST_MASK & SPI_data_buffer[74];
+	   	  RAW_compression_gain_exist8 = COMPRESSION_GAIN_EXIST_MASK & SPI_data_buffer[74];
+	   	  RAW_dynamic_range_gain8 = DYNAMIC_RANGE_GAIN_MASK & SPI_data_buffer[91];
+	   	  RAW_compression_gain8 = COMPRESSION_GAIN_MASK & SPI_data_buffer[90];
+	   	  }
+	    if (RAW_audio_production_info8 != 0){
+	   	  // audio production information
+		  RAW_DD_mix_level8 = MIX_LEVEL_MASK & SPI_data_buffer[42];
+	   	  RAW_DD_room_type8 = ROOM_TYPE_MASK & SPI_data_buffer[42];
+	   	  }
+	   }
+	   
+	RAW_DD_description1 = DESCRIPTION_MASK & SPI_data_buffer[4];
+	RAW_DD_description2 = DESCRIPTION_MASK & SPI_data_buffer[5];
+	RAW_DD_description3 = DESCRIPTION_MASK & SPI_data_buffer[6];
+	RAW_DD_description4 = DESCRIPTION_MASK & SPI_data_buffer[7];
+	RAW_DD_description5 = DESCRIPTION_MASK & SPI_data_buffer[8];
+	RAW_DD_description6 = DESCRIPTION_MASK & SPI_data_buffer[9];
+	RAW_DD_description7 = DESCRIPTION_MASK & SPI_data_buffer[10];
+	RAW_DD_description8 = DESCRIPTION_MASK & SPI_data_buffer[11];
+
+	
+ 	buffer_full = NO;
+	buffer_count++;
+	
+	SPI_enable();
+	}
+}

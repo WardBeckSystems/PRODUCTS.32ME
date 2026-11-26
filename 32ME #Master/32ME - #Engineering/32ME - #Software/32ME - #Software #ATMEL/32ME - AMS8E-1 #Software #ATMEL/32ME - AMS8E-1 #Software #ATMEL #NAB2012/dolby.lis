@@ -1,0 +1,489 @@
+                        .module dolby.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+                        .area data(ram, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 0000           _reset_552::
+ 0000                   .blkb 1
+                        .area idata
+ 0000 FF                .byte 255
+                        .area data(ram, con, rel)
+ 0001                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 0001                   .dbsym e reset_552 _reset_552 c
+ 0001           _Dolby_card_installed::
+ 0001                   .blkb 1
+                        .area idata
+ 0001 00                .byte 0
+                        .area data(ram, con, rel)
+ 0002                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 0002                   .dbsym e Dolby_card_installed _Dolby_card_installed c
+ 0002           _Dolby_card_status::
+ 0002                   .blkb 1
+                        .area idata
+ 0002 00                .byte 0
+                        .area data(ram, con, rel)
+ 0003                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 0003                   .dbsym e Dolby_card_status _Dolby_card_status c
+ 0003           _dolby_counter::
+ 0003                   .blkb 2
+                        .area idata
+ 0003 0000              .word 0
+                        .area data(ram, con, rel)
+ 0005                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 0005                   .dbsym e dolby_counter _dolby_counter i
+ 0005           _pDolby_card_installed::
+ 0005                   .blkb 1
+                        .area idata
+ 0005 FF                .byte 255
+                        .area data(ram, con, rel)
+ 0006                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 0006                   .dbsym e pDolby_card_installed _pDolby_card_installed c
+ 0006           _cat_error_counter::
+ 0006                   .blkb 1
+                        .area idata
+ 0006 00                .byte 0
+                        .area data(ram, con, rel)
+ 0007                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 0007                   .dbsym e cat_error_counter _cat_error_counter c
+ 0007           _prologic_disable::
+ 0007                   .blkb 1
+                        .area idata
+ 0007 01                .byte 1
+                        .area data(ram, con, rel)
+ 0008                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 0008                   .dbsym e prologic_disable _prologic_disable c
+ 0008           _Dolby_card_stable::
+ 0008                   .blkb 1
+                        .area idata
+ 0008 00                .byte 0
+                        .area data(ram, con, rel)
+ 0009                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 0009                   .dbsym e Dolby_card_stable _Dolby_card_stable c
+ 0009           _dolby_read::
+ 0009                   .blkb 1
+                        .area idata
+ 0009 00                .byte 0
+                        .area data(ram, con, rel)
+ 000A                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 000A                   .dbsym e dolby_read _dolby_read c
+ 000A           _dolby_changed::
+ 000A                   .blkb 1
+                        .area idata
+ 000A 00                .byte 0
+                        .area data(ram, con, rel)
+ 000B                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 000B                   .dbsym e dolby_changed _dolby_changed c
+ 000B           _dolby_change_counter::
+ 000B                   .blkb 2
+                        .area idata
+ 000B 0000              .word 0
+                        .area data(ram, con, rel)
+ 000D                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 000D                   .dbsym e dolby_change_counter _dolby_change_counter i
+ 000D           _dolby_audio_cat_error::
+ 000D                   .blkb 1
+                        .area idata
+ 000D 00                .byte 0
+                        .area data(ram, con, rel)
+ 000E                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 000E                   .dbsym e dolby_audio_cat_error _dolby_audio_cat_error c
+ 000E           _dolby_audio_cat_error_counter::
+ 000E                   .blkb 2
+                        .area idata
+ 000E 0000              .word 0
+                        .area data(ram, con, rel)
+ 0010                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 0010                   .dbsym e dolby_audio_cat_error_counter _dolby_audio_cat_error_counter i
+ 0010           _dolby_error_check_complete::
+ 0010                   .blkb 1
+                        .area idata
+ 0010 00                .byte 0
+                        .area data(ram, con, rel)
+ 0011                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 0011                   .dbsym e dolby_error_check_complete _dolby_error_check_complete c
+ 0011           _dolby_audio_cat_not_error_counter::
+ 0011                   .blkb 2
+                        .area idata
+ 0011 0000              .word 0
+                        .area data(ram, con, rel)
+ 0013                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 0013                   .dbsym e dolby_audio_cat_not_error_counter _dolby_audio_cat_not_error_counter i
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-1\v1001\dolby.c
+ 0000                   .dbfunc e RESET_DOLBY _RESET_DOLBY fV
+                        .even
+ 0000           _RESET_DOLBY::
+ 0000                   .dbline -1
+ 0000                   .dbline 41
+ 0000           ; 
+ 0000           ; #include "common.h"
+ 0000           ; 
+ 0000           ; unsigned char reset_552 = 0xFF;
+ 0000           ; unsigned char Dolby_card_installed = NO;
+ 0000           ; unsigned char Dolby_card_status = NO;
+ 0000           ; unsigned int dolby_counter = 0;
+ 0000           ; unsigned char pDolby_card_installed = 0xFF;
+ 0000           ; unsigned char cat_error_counter = 0;
+ 0000           ; 
+ 0000           ; //unsigned char dialnorm_enable = NO, pdialnorm_enable = 0xFF;
+ 0000           ; //unsigned char dialnorm_settings = 0xFF;
+ 0000           ; unsigned char prologic_disable = YES;
+ 0000           ; unsigned char Dolby_card_stable = NO;
+ 0000           ; 
+ 0000           ; unsigned char dolby_read = NO;
+ 0000           ; unsigned char dolby_changed = NO;
+ 0000           ; unsigned int  dolby_change_counter = 0;
+ 0000           ; 
+ 0000           ; unsigned char dolby_audio_cat_error = NO;
+ 0000           ; unsigned int dolby_audio_cat_error_counter = 0;
+ 0000           ; unsigned char dolby_error_check_complete = NO;
+ 0000           ; unsigned int dolby_audio_cat_not_error_counter = 0;
+ 0000           ; 
+ 0000           ; void RESET_DOLBY(void);
+ 0000           ; void DOLBY_DECODER_STATUS(void);
+ 0000           ; void DOLBY_DECODER_STABILITY(void);
+ 0000           ; void init_DOLBY(void);
+ 0000           ; void DOLBY_CAT552_AUDIO_ERROR_CHECK(void);
+ 0000           ; extern RESET_SHARC(void);
+ 0000           ; 
+ 0000           ; /******************************************
+ 0000           ; void init_DOLBY(void)
+ 0000           ; {
+ 0000           ; 
+ 0000           ;  timer3_init();
+ 0000           ; }
+ 0000           ;  
+ 0000           ; /******************************************/
+ 0000           ; void RESET_DOLBY(void)
+ 0000           ; {
+ 0000                   .dbline 42
+ 0000           ;  if (Dolby_card_status == ERROR){ 
+ 0000 20900200          lds R2,_Dolby_card_status
+ 0004 2220              tst R2
+ 0006 01F5              brne L2
+ 0008           X0:
+ 0008                   .dbline 42
+ 0008                   .dbline 43
+ 0008           ;     if (dolby_counter <= (DOLBY_ERROR_COUNTER))  //increment counter, the value that is important is that it is greater than LOCK_COUNTER
+ 0008 80ED              ldi R24,2000
+ 000A 97E0              ldi R25,7
+ 000C 20900300          lds R2,_dolby_counter
+ 0010 30900400          lds R3,_dolby_counter+1
+ 0014 8215              cp R24,R2
+ 0016 9305              cpc R25,R3
+ 0018 38F0              brlo L4
+ 001A           X1:
+ 001A                   .dbline 44
+ 001A           ;          dolby_counter++;                       // increment counter
+ 001A C101              movw R24,R2
+ 001C 0196              adiw R24,1
+ 001E 90930400          sts _dolby_counter+1,R25
+ 0022 80930300          sts _dolby_counter,R24
+ 0026 27C0              xjmp L3
+ 0028           L4:
+ 0028                   .dbline 45
+ 0028           ;       else{
+ 0028                   .dbline 46
+ 0028           ;       Dolby_card_installed = NO;                // decoder error has occurred
+ 0028 2224              clr R2
+ 002A 20920100          sts _Dolby_card_installed,R2
+ 002E                   .dbline 47
+ 002E           ;               dolby_counter = 0;
+ 002E 3324              clr R3
+ 0030 30920400          sts _dolby_counter+1,R3
+ 0034 20920300          sts _dolby_counter,R2
+ 0038                   .dbline 50
+ 0038           ;               //reboot_device = YES;
+ 0038           ;               
+ 0038           ;               Dolby_card_status = OK;                   //reset counters and status
+ 0038 81E0              ldi R24,1
+ 003A 80930200          sts _Dolby_card_status,R24
+ 003E                   .dbline 55
+ 003E           ;               //reset_enable = YES;
+ 003E           ;               //reset_counter = RESET_VECTOR_CONSTANT;
+ 003E           ;               //clocks_stable = NO;
+ 003E           ;               //reset_552 = 0x00;
+ 003E           ;               PORTE &= ~BIT2;
+ 003E 1A98              cbi 0x3,2
+ 0040                   .dbline 56
+ 0040           ;               RESET_SHARC();
+ 0040 0E940000          xcall _RESET_SHARC
+ 0044                   .dbline 57
+ 0044           ;               PORTE |= BIT2;
+ 0044 1A9A              sbi 0x3,2
+ 0046                   .dbline 59
+ 0046           ;                       
+ 0046           ;               }
+ 0046                   .dbline 60
+ 0046           ;       }
+ 0046 17C0              xjmp L3
+ 0048           L2:
+ 0048                   .dbline 62
+ 0048           ;  
+ 0048           ;  else if (Dolby_card_status == OK){ 
+ 0048 80910200          lds R24,_Dolby_card_status
+ 004C 8130              cpi R24,1
+ 004E 51F4              brne L6
+ 0050           X2:
+ 0050                   .dbline 62
+ 0050                   .dbline 63
+ 0050           ;         Dolby_card_installed = YES;            //decoder is functioning ok
+ 0050 81E0              ldi R24,1
+ 0052 80930100          sts _Dolby_card_installed,R24
+ 0056                   .dbline 64
+ 0056           ;         dolby_counter = 0;
+ 0056 2224              clr R2
+ 0058 3324              clr R3
+ 005A 30920400          sts _dolby_counter+1,R3
+ 005E 20920300          sts _dolby_counter,R2
+ 0062                   .dbline 65
+ 0062           ;         }
+ 0062 09C0              xjmp L7
+ 0064           L6:
+ 0064                   .dbline 67
+ 0064           ; 
+ 0064           ;  else{ 
+ 0064                   .dbline 68
+ 0064           ;       Dolby_card_installed = YES;             // decoder is functioning ok
+ 0064 81E0              ldi R24,1
+ 0066 80930100          sts _Dolby_card_installed,R24
+ 006A                   .dbline 69
+ 006A           ;       dolby_counter = 0;                      //restart counter
+ 006A 2224              clr R2
+ 006C 3324              clr R3
+ 006E 30920400          sts _dolby_counter+1,R3
+ 0072 20920300          sts _dolby_counter,R2
+ 0076                   .dbline 70
+ 0076           ;       }       
+ 0076           L7:
+ 0076           L3:
+ 0076                   .dbline -2
+ 0076           L1:
+ 0076                   .dbline 0 ; func end
+ 0076 0895              ret
+ 0078                   .dbend
+ 0078                   .dbfunc e DOLBY_DECODER_STATUS _DOLBY_DECODER_STATUS fV
+                        .even
+ 0078           _DOLBY_DECODER_STATUS::
+ 0078                   .dbline -1
+ 0078                   .dbline 74
+ 0078           ; }
+ 0078           ; /*******************************************/
+ 0078           ; void DOLBY_DECODER_STATUS(void)
+ 0078           ; {
+ 0078                   .dbline 75
+ 0078           ;  if ((DOLBY_INSTALLED) == 0)
+ 0078 0F99              sbic 0x1,7
+ 007A 04C0              rjmp L9
+ 007C           X3:
+ 007C                   .dbline 76
+ 007C           ;    Dolby_card_status = ERROR;
+ 007C 2224              clr R2
+ 007E 20920200          sts _Dolby_card_status,R2
+ 0082 03C0              xjmp L10
+ 0084           L9:
+ 0084                   .dbline 78
+ 0084           ;  else
+ 0084           ;    Dolby_card_status = OK;
+ 0084 81E0              ldi R24,1
+ 0086 80930200          sts _Dolby_card_status,R24
+ 008A           L10:
+ 008A                   .dbline 80
+ 008A           ;  
+ 008A           ;  RESET_DOLBY();
+ 008A BADF              xcall _RESET_DOLBY
+ 008C                   .dbline -2
+ 008C           L8:
+ 008C                   .dbline 0 ; func end
+ 008C 0895              ret
+ 008E                   .dbend
+ 008E                   .dbfunc e DOLBY_CAT552_AUDIO_ERROR_CHECK _DOLBY_CAT552_AUDIO_ERROR_CHECK fV
+                        .even
+ 008E           _DOLBY_CAT552_AUDIO_ERROR_CHECK::
+ 008E                   .dbline -1
+ 008E                   .dbline 84
+ 008E           ; }
+ 008E           ; /*******************************************/
+ 008E           ; void DOLBY_CAT552_AUDIO_ERROR_CHECK(void)
+ 008E           ; {
+ 008E                   .dbline 85
+ 008E           ;  if (dolby_error_check_complete == NO){
+ 008E 20901000          lds R2,_dolby_error_check_complete
+ 0092 2220              tst R2
+ 0094 09F0              breq X8
+ 0096 4FC0              xjmp L12
+ 0098           X8:
+ 0098           X4:
+ 0098                   .dbline 85
+ 0098                   .dbline 86
+ 0098           ;   if ((DOLBY_AUDIO_CAT_ERROR_FLAG) != NO){
+ 0098 20906300          lds R2,99
+ 009C 21FE              sbrs R2,1
+ 009E 2AC0              rjmp L14
+ 00A0           X5:
+ 00A0                   .dbline 86
+ 00A0                   .dbline 87
+ 00A0           ;        dolby_audio_cat_not_error_counter = 0;
+ 00A0 2224              clr R2
+ 00A2 3324              clr R3
+ 00A4 30921200          sts _dolby_audio_cat_not_error_counter+1,R3
+ 00A8 20921100          sts _dolby_audio_cat_not_error_counter,R2
+ 00AC                   .dbline 88
+ 00AC           ;        if (dolby_audio_cat_error_counter <= DOLBY_CAT_AUDIO_ERROR_COUNTER)
+ 00AC 80E1              ldi R24,10000
+ 00AE 97E2              ldi R25,39
+ 00B0 20900E00          lds R2,_dolby_audio_cat_error_counter
+ 00B4 30900F00          lds R3,_dolby_audio_cat_error_counter+1
+ 00B8 8215              cp R24,R2
+ 00BA 9305              cpc R25,R3
+ 00BC 38F0              brlo L16
+ 00BE           X6:
+ 00BE                   .dbline 89
+ 00BE           ;               dolby_audio_cat_error_counter++;
+ 00BE C101              movw R24,R2
+ 00C0 0196              adiw R24,1
+ 00C2 90930F00          sts _dolby_audio_cat_error_counter+1,R25
+ 00C6 80930E00          sts _dolby_audio_cat_error_counter,R24
+ 00CA 35C0              xjmp L15
+ 00CC           L16:
+ 00CC                   .dbline 90
+ 00CC           ;        else{
+ 00CC                   .dbline 91
+ 00CC           ;                dolby_audio_cat_error = YES;
+ 00CC 81E0              ldi R24,1
+ 00CE 80930D00          sts _dolby_audio_cat_error,R24
+ 00D2                   .dbline 92
+ 00D2           ;                dolby_audio_cat_error_counter = 0;
+ 00D2 2224              clr R2
+ 00D4 3324              clr R3
+ 00D6 30920F00          sts _dolby_audio_cat_error_counter+1,R3
+ 00DA 20920E00          sts _dolby_audio_cat_error_counter,R2
+ 00DE                   .dbline 93
+ 00DE           ;                dolby_error_check_complete = YES;
+ 00DE 80931000          sts _dolby_error_check_complete,R24
+ 00E2                   .dbline 95
+ 00E2           ;                //ERROR_LED_ON;
+ 00E2           ;                cat_error_counter = YES;
+ 00E2 80930600          sts _cat_error_counter,R24
+ 00E6                   .dbline 97
+ 00E6           ;                
+ 00E6           ;                PORTE &= ~BIT2;
+ 00E6 1A98              cbi 0x3,2
+ 00E8                   .dbline 99
+ 00E8           ;                //RESET_SHARC();
+ 00E8           ;                wait_ms(500);
+ 00E8 04EF              ldi R16,500
+ 00EA 11E0              ldi R17,1
+ 00EC 0E940000          xcall _wait_ms
+ 00F0                   .dbline 100
+ 00F0           ;                PORTE |= BIT2;
+ 00F0 1A9A              sbi 0x3,2
+ 00F2                   .dbline 102
+ 00F2           ;               
+ 00F2           ;                }
+ 00F2                   .dbline 103
+ 00F2           ;        }
+ 00F2 21C0              xjmp L15
+ 00F4           L14:
+ 00F4                   .dbline 104
+ 00F4           ;   else{
+ 00F4                   .dbline 105
+ 00F4           ;        dolby_audio_cat_error_counter = 0;
+ 00F4 2224              clr R2
+ 00F6 3324              clr R3
+ 00F8 30920F00          sts _dolby_audio_cat_error_counter+1,R3
+ 00FC 20920E00          sts _dolby_audio_cat_error_counter,R2
+ 0100                   .dbline 106
+ 0100           ;        if (dolby_audio_cat_not_error_counter <= DOLBY_CAT_AUDIO_ERROR_COUNTER)
+ 0100 80E1              ldi R24,10000
+ 0102 97E2              ldi R25,39
+ 0104 20901100          lds R2,_dolby_audio_cat_not_error_counter
+ 0108 30901200          lds R3,_dolby_audio_cat_not_error_counter+1
+ 010C 8215              cp R24,R2
+ 010E 9305              cpc R25,R3
+ 0110 38F0              brlo L18
+ 0112           X7:
+ 0112                   .dbline 107
+ 0112           ;               dolby_audio_cat_not_error_counter++;
+ 0112 C101              movw R24,R2
+ 0114 0196              adiw R24,1
+ 0116 90931200          sts _dolby_audio_cat_not_error_counter+1,R25
+ 011A 80931100          sts _dolby_audio_cat_not_error_counter,R24
+ 011E 0BC0              xjmp L19
+ 0120           L18:
+ 0120                   .dbline 108
+ 0120           ;        else{
+ 0120                   .dbline 109
+ 0120           ;                dolby_audio_cat_error = NO;
+ 0120 2224              clr R2
+ 0122 20920D00          sts _dolby_audio_cat_error,R2
+ 0126                   .dbline 110
+ 0126           ;                dolby_audio_cat_not_error_counter = 0;
+ 0126 3324              clr R3
+ 0128 30921200          sts _dolby_audio_cat_not_error_counter+1,R3
+ 012C 20921100          sts _dolby_audio_cat_not_error_counter,R2
+ 0130                   .dbline 111
+ 0130           ;                dolby_error_check_complete = YES;
+ 0130 81E0              ldi R24,1
+ 0132 80931000          sts _dolby_error_check_complete,R24
+ 0136                   .dbline 112
+ 0136           ;                }
+ 0136           L19:
+ 0136                   .dbline 113
+ 0136           ;        }
+ 0136           L15:
+ 0136                   .dbline 114
+ 0136           ;    }
+ 0136           L12:
+ 0136                   .dbline -2
+ 0136           L11:
+ 0136                   .dbline 0 ; func end
+ 0136 0895              ret
+ 0138                   .dbend
+ 0138           ; }
+ 0138           ; /**************************************************
+ 0138           ; //TIMER3 initialize - prescale:64
+ 0138           ; // WGM: 0) Normal, TOP=0xFFFF
+ 0138           ; // desired value: 33mSec
+ 0138           ; // actual value: 32.992mSec (0.0%)
+ 0138           ; void timer3_init(void)
+ 0138           ; {
+ 0138           ;  TCCR3B = 0x00; //stop
+ 0138           ;  TCNT3H = 0xEF; //setup
+ 0138           ;  TCNT3L = 0xE4;
+ 0138           ;  OCR3AH = 0x00;
+ 0138           ;  OCR3AL = 0x0C;
+ 0138           ;  OCR3BH = 0x00;
+ 0138           ;  OCR3BL = 0x0C;
+ 0138           ;  OCR3CH = 0x00;
+ 0138           ;  OCR3CL = 0x0C;
+ 0138           ;  ICR3H  = 0x00;
+ 0138           ;  ICR3L  = 0x0C;
+ 0138           ;  TCCR3A = 0x00;
+ 0138           ;  TCCR3B = 0x03; //start Timer
+ 0138           ;  TIMSK3 = BIT0; //enable timer3 overflow interrupt
+ 0138           ; }
+ 0138           ; 
+ 0138           ; #define TIME_CONSTANT 1
+ 0138           ; /*********************************************************
+ 0138           ; #pragma interrupt_handler timer3_ovf_isr:iv_TIMER3_OVF
+ 0138           ; void timer3_ovf_isr(void)
+ 0138           ; {
+ 0138           ;  if (dolby_read == YES){
+ 0138           ;        if (dolby_change_counter <= TIME_CONSTANT)
+ 0138           ;               dolby_change_counter++;
+ 0138           ;        else{
+ 0138           ;                dolby_changed = YES;
+ 0138           ;                dolby_change_counter = 0;
+ 0138           ;                }
+ 0138           ;        }
+ 0138           ;  
+ 0138           ;  //if (reset_enable == YES)
+ 0138           ;  //   reset_interrupt_enable = YES;
+ 0138           ;       
+ 0138           ;  //for 33 ms use below
+ 0138           ;  TCNT3H = 0xEF; //reload counter high value
+ 0138           ;  TCNT3L = 0xE4; //reload counter low value
+ 0138           ; }
+ 0138           ; *****************************************************/
+ 0138           ;    

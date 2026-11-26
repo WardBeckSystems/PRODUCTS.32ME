@@ -1,0 +1,84 @@
+--altaccumulate CARRY_CHAIN="MANUAL" CARRY_CHAIN_LENGTH=48 DEVICE_FAMILY="Cyclone IV E" EXTRA_LATENCY=1 LPM_REPRESENTATION="SIGNED" WIDTH_IN=31 WIDTH_OUT=31 cin clken clock data overflow result sload
+--VERSION_BEGIN 11.1 cbx_altaccumulate 2011:10:31:21:11:05:SJ cbx_cycloneii 2011:10:31:21:11:05:SJ cbx_lpm_add_sub 2011:10:31:21:11:05:SJ cbx_mgl 2011:10:31:21:12:31:SJ cbx_stratix 2011:10:31:21:11:05:SJ cbx_stratixii 2011:10:31:21:11:05:SJ  VERSION_END
+
+
+-- Copyright (C) 1991-2011 Altera Corporation
+--  Your use of Altera Corporation's design tools, logic functions 
+--  and other software and tools, and its AMPP partner logic 
+--  functions, and any output files from any of the foregoing 
+--  (including device programming or simulation files), and any 
+--  associated documentation or information are expressly subject 
+--  to the terms and conditions of the Altera Program License 
+--  Subscription Agreement, Altera MegaCore Function License 
+--  Agreement, or other applicable license agreement, including, 
+--  without limitation, that your use is for the sole purpose of 
+--  programming logic devices manufactured by Altera and sold by 
+--  Altera or its authorized distributors.  Please refer to the 
+--  applicable agreement for further details.
+
+
+FUNCTION cycloneive_lcell_comb (cin, dataa, datab, datac, datad)
+WITH ( DONT_TOUCH, LUT_MASK, SUM_LUTC_INPUT)
+RETURNS ( combout, cout);
+
+--synthesis_resources = lut 31 reg 66 
+SUBDESIGN accum_g7i
+( 
+	cin	:	input;
+	clken	:	input;
+	clock	:	input;
+	data[30..0]	:	input;
+	overflow	:	output;
+	result[30..0]	:	output;
+	sload	:	input;
+) 
+VARIABLE 
+	acc_cella[30..0] : cycloneive_lcell_comb
+		WITH (
+			LUT_MASK = "96E8",
+			SUM_LUTC_INPUT = "cin"
+		);
+	acc_ff0a[30..0] : dffeas;
+	acc_ff1a[30..0] : dffeas;
+	carryout_reg2a[0..0] : dffe;
+	data_regr : dffe;
+	res_regr : dffe;
+	sload_reg1a[0..0] : dffe;
+	sload_wire[0..0]	: WIRE;
+	tmp_overflow	: WIRE;
+	tmp_sign_overflow	: WIRE;
+
+BEGIN 
+	acc_cella[].cin = ( acc_cella[29..15].cout, carryout_reg2a[0..0].q, acc_cella[13..0].cout, cin);
+	acc_cella[].dataa = ( acc_ff1a[30..15].q, acc_ff0a[14..0].q);
+	acc_cella[].datab = ( acc_ff0a[30..15].q, data[14..0]);
+	acc_cella[].datad = B"1111111111111111111111111111111";
+	acc_ff0a[].asdata = data[];
+	acc_ff0a[].clk = clock;
+	acc_ff0a[].d = ( data[30..15], acc_cella[14..0].combout);
+	acc_ff0a[].ena = clken;
+	acc_ff0a[].sload = sload;
+	acc_ff1a[].asdata = acc_ff0a[].q;
+	acc_ff1a[].clk = clock;
+	acc_ff1a[].d = ( acc_cella[30..15].combout, acc_ff0a[14..0].q);
+	acc_ff1a[].ena = clken;
+	acc_ff1a[].sload = sload_wire[0..0];
+	carryout_reg2a[].clk = clock;
+	carryout_reg2a[].d = ( acc_cella[14].cout);
+	carryout_reg2a[].ena = clken;
+	data_regr.clk = clock;
+	data_regr.d = acc_ff1a[30..30].q;
+	data_regr.ena = clken;
+	res_regr.clk = clock;
+	res_regr.d = ((! (acc_ff0a[30..30].q $ acc_ff1a[30..30].q)) & (! sload_wire[0..0]));
+	res_regr.ena = clken;
+	sload_reg1a[].clk = clock;
+	sload_reg1a[].d = ( sload);
+	sload_reg1a[].ena = clken;
+	overflow = tmp_overflow;
+	result[] = acc_ff1a[].q;
+	sload_wire[] = sload_reg1a[].q;
+	tmp_overflow = tmp_sign_overflow;
+	tmp_sign_overflow = (res_regr.q & (data_regr.q $ acc_ff1a[30..30].q));
+END;
+--VALID FILE

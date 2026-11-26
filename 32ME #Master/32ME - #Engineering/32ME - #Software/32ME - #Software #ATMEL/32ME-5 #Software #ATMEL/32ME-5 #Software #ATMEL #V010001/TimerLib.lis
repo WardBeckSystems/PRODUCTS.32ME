@@ -1,0 +1,584 @@
+                        .module TimerLib.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\Adam\32MEAL~1\V010000\TimerLib.c
+ 0000                   .dbfunc e timerInit _timerInit fV
+ 0000           ;      durationx -> R18
+ 0000           ;      timerSelx -> R16
+                        .even
+ 0000           _timerInit::
+ 0000                   .dbline -1
+ 0000                   .dbline 38
+ 0000           ; 
+ 0000           ; 
+ 0000           ; #include "TimerLib.h"
+ 0000           ; 
+ 0000           ; static int prescaleTimer1;
+ 0000           ; static int prescaleTimer2;
+ 0000           ; static int prescaleTimer3;
+ 0000           ; 
+ 0000           ; 
+ 0000           ; /*
+ 0000           ; void timerSetup(char timerSel, char modeSel, char compareSel, char prescaleSel, char interruptSel)
+ 0000           ; {
+ 0000           ;        if (timerSel == TIMER1)
+ 0000           ;        {       
+ 0000           ;                prescaleTimer1 = prescaleSel;
+ 0000           ;                
+ 0000           ;                if (modeSel == CTCMODE)
+ 0000           ;                {
+ 0000           ;                        TCCR1B |= (1 << WGM12);
+ 0000           ;                }
+ 0000           ;                if (compareSel == NOCOMPAREOUT)
+ 0000           ;                {
+ 0000           ;                }       
+ 0000           ;                        
+ 0000           ;        }      
+ 0000           ; }        
+ 0000           ; */
+ 0000           ; 
+ 0000           ; 
+ 0000           ; /*******************************************************************************
+ 0000           ; /* Name: timerInit
+ 0000           ; /* Desc: initializes the timer but does not enable the interrupt
+ 0000           ; /*
+ 0000           ; /*
+ 0000           ; /*
+ 0000           ; /******************************************************************************/
+ 0000           ; void timerInit(unsigned char timerSelx, unsigned char durationx)
+ 0000           ; {
+ 0000                   .dbline 39
+ 0000           ;        if (timerSelx == TIMER3)
+ 0000 0330              cpi R16,3
+ 0002 D1F4              brne L2
+ 0004           X0:
+ 0004                   .dbline 40
+ 0004           ;        {
+ 0004                   .dbline 42
+ 0004           ;        
+ 0004           ;                 CLI();                                                                        //DISABLE GLOBAL INTERRUPTS
+ 0004 F894              cli
+ 0006                   .dbline 45
+ 0006           ;        
+ 0006           ;                 //ETIMSK |= (1 << OCIE3B);                            //ENABLE TIMER3 OVERFLOW INTERRUPT
+ 0006           ;                 ETIFR |= (1 << OCF3B);
+ 0006 80917C00          lds R24,124
+ 000A 8860              ori R24,8
+ 000C 80937C00          sts 124,R24
+ 0010                   .dbline 47
+ 0010           ;                 
+ 0010           ;                 TCCR3B = 0;                                                   //DISABLE TIMER3
+ 0010 2224              clr R2
+ 0012 20928A00          sts 138,R2
+ 0016                   .dbline 49
+ 0016           ; 
+ 0016           ;                 TCNT3H = 0;                                   //SET TIMER3 TO 0
+ 0016 20928900          sts 137,R2
+ 001A                   .dbline 50
+ 001A           ;                 TCNT3L = 0;
+ 001A 20928800          sts 136,R2
+ 001E                   .dbline 52
+ 001E           ; 
+ 001E           ;                 OCR3BH = (62499 >> 8);                 //SET COMPARE VALUE = .5 SECONDS
+ 001E 84EF              ldi R24,244
+ 0020 80938500          sts 133,R24
+ 0024                   .dbline 53
+ 0024           ;                 OCR3BL = (62499 & 0XFF);
+ 0024 83E2              ldi R24,35
+ 0026 80938400          sts 132,R24
+ 002A                   .dbline 55
+ 002A           ;       
+ 002A           ;                 TCCR3B |= (1 << CS31 | 1 << CS30);            //START TIMER3 W/ PRESCALER=64
+ 002A 80918A00          lds R24,138
+ 002E 8360              ori R24,3
+ 0030 80938A00          sts 138,R24
+ 0034                   .dbline 57
+ 0034           ;        
+ 0034           ;                 SEI();                                                                        //ENABLE GLOBAL INTERRUPTS
+ 0034 7894              sei
+ 0036                   .dbline 58
+ 0036           ;        }
+ 0036 2DC0              xjmp L3
+ 0038           L2:
+ 0038                   .dbline 60
+ 0038           ;        // initialize timer 2 over flow interrupts
+ 0038           ;        else if (timerSelx == TIMER1)
+ 0038 0130              cpi R16,1
+ 003A B9F4              brne L4
+ 003C           X1:
+ 003C                   .dbline 61
+ 003C           ;        {
+ 003C                   .dbline 62
+ 003C           ;                 CLI();
+ 003C F894              cli
+ 003E                   .dbline 67
+ 003E           ;                 
+ 003E           ;                 //TIFR &= ~(1<<OCF1B); 
+ 003E           ;                 //TIMSK |= (1<<OCIE1B);
+ 003E           ;                 
+ 003E           ;                 TCCR1B = 0;   // 
+ 003E 2224              clr R2
+ 0040 2EBC              out 0x2e,R2
+ 0042                   .dbline 69
+ 0042           ;                 
+ 0042           ;                 TCNT1H = 0;                                                    // set timer1 counter to zero
+ 0042 2DBC              out 0x2d,R2
+ 0044                   .dbline 70
+ 0044           ;                 TCNT1L = 0;
+ 0044 2CBC              out 0x2c,R2
+ 0046                   .dbline 75
+ 0046           ;                 
+ 0046           ;                 //OCR1BH = durationHx;                                         // SET COMPARE VALUE TO 0.5 SECONDS
+ 0046           ;                 //OCR1BL = durationLx;
+ 0046           ;                 
+ 0046           ;                 OCR1BH = (durationx >> 8);                                     // SET COMPARE VALUE TO 0.5 SECONDS
+ 0046 222E              mov R2,R18
+ 0048 2694              lsr R2
+ 004A 2694              lsr R2
+ 004C 2694              lsr R2
+ 004E 2694              lsr R2
+ 0050 2694              lsr R2
+ 0052 2694              lsr R2
+ 0054 2694              lsr R2
+ 0056 2694              lsr R2
+ 0058 29BC              out 0x29,R2
+ 005A                   .dbline 76
+ 005A           ;                 OCR1BL = (durationx & 0xff);
+ 005A 822F              mov R24,R18
+ 005C 8F7F              andi R24,255
+ 005E 88BD              out 0x28,R24
+ 0060                   .dbline 84
+ 0060           ;                 
+ 0060           ;                 //ICR1H = (62499 >> 8);
+ 0060           ;                 //ICR1L = (62499 & 0xFF);
+ 0060           ;                 
+ 0060           ;                 // clear ETIFR ocf1c?
+ 0060           ;                 
+ 0060           ;                  
+ 0060           ;                 TCCR1B |= ((1<<CS12) | (1<<CS10)); // START TIMER W/ PRESACALER = 64
+ 0060 8EB5              in R24,0x2e
+ 0062 8560              ori R24,5
+ 0064 8EBD              out 0x2e,R24
+ 0066                   .dbline 86
+ 0066           ;                 
+ 0066           ;                 SEI();
+ 0066 7894              sei
+ 0068                   .dbline 88
+ 0068           ;                 
+ 0068           ;        }
+ 0068 14C0              xjmp L5
+ 006A           L4:
+ 006A                   .dbline 90
+ 006A           ;        
+ 006A           ;        else if (timerSelx == TIMER2)
+ 006A 0230              cpi R16,2
+ 006C 91F4              brne L6
+ 006E           X2:
+ 006E                   .dbline 91
+ 006E           ;        {
+ 006E                   .dbline 92
+ 006E           ;                 CLI();
+ 006E F894              cli
+ 0070                   .dbline 93
+ 0070           ;                 TCCR2 = 0;
+ 0070 2224              clr R2
+ 0072 25BC              out 0x25,R2
+ 0074                   .dbline 94
+ 0074           ;                 TCNT2 = 0;
+ 0074 24BC              out 0x24,R2
+ 0076                   .dbline 95
+ 0076           ;                 OCR2 = (durationx >>8);
+ 0076 222E              mov R2,R18
+ 0078 2694              lsr R2
+ 007A 2694              lsr R2
+ 007C 2694              lsr R2
+ 007E 2694              lsr R2
+ 0080 2694              lsr R2
+ 0082 2694              lsr R2
+ 0084 2694              lsr R2
+ 0086 2694              lsr R2
+ 0088 23BC              out 0x23,R2
+ 008A                   .dbline 97
+ 008A           ;                 
+ 008A           ;                 TCCR2 |= ((1<<CS21) | (1<< CS20)) // prescaler of 64
+ 008A 85B5              in R24,0x25
+ 008C 8360              ori R24,3
+ 008E 85BD              out 0x25,R24
+ 0090 7894              sei
+ 0092                   .dbline 102
+ 0092           ;                 
+ 0092           ;                 SEI();
+ 0092           ;        
+ 0092           ;        
+ 0092           ;        }
+ 0092           L6:
+ 0092           L5:
+ 0092           L3:
+ 0092                   .dbline -2
+ 0092           L1:
+ 0092                   .dbline 0 ; func end
+ 0092 0895              ret
+ 0094                   .dbsym r durationx 18 c
+ 0094                   .dbsym r timerSelx 16 c
+ 0094                   .dbend
+ 0094                   .dbfunc e timerOn _timerOn fV
+ 0094           ;      timerSelx -> R20
+                        .even
+ 0094           _timerOn::
+ 0094 4A93              st -y,R20
+ 0096 402F              mov R20,R16
+ 0098                   .dbline -1
+ 0098                   .dbline 113
+ 0098           ; }
+ 0098           ; 
+ 0098           ; /*******************************************************************************
+ 0098           ; /* Name timerOn
+ 0098           ; /* Desc: Enables the timer interrup.  Warning this function does not initialize
+ 0098           ; /*             the timer.
+ 0098           ; /*
+ 0098           ; /*
+ 0098           ; /******************************************************************************/
+ 0098           ; void timerOn(unsigned char timerSelx)
+ 0098           ; {
+ 0098                   .dbline 114
+ 0098           ;        if (timerSelx == TIMER3)
+ 0098 4330              cpi R20,3
+ 009A 41F4              brne L9
+ 009C           X3:
+ 009C                   .dbline 115
+ 009C           ;        {
+ 009C                   .dbline 117
+ 009C           ;        
+ 009C           ;                 CLI();                                                                        //DISABLE GLOBAL INTERRUPTS
+ 009C F894              cli
+ 009E                   .dbline 119
+ 009E           ;        
+ 009E           ;                 ETIMSK |= (1 << OCIE3B);                              //ENABLE TIMER3 OVERFLOW INTERRUPT
+ 009E 80917D00          lds R24,125
+ 00A2 8860              ori R24,8
+ 00A4 80937D00          sts 125,R24
+ 00A8                   .dbline 121
+ 00A8           ;                 
+ 00A8           ;                 SEI();                                                                        //ENABLE GLOBAL INTERRUPTS
+ 00A8 7894              sei
+ 00AA                   .dbline 122
+ 00AA           ;        }
+ 00AA 1CC0              xjmp L10
+ 00AC           L9:
+ 00AC                   .dbline 123
+ 00AC           ;        else if (timerSelx == TIMER1)
+ 00AC 4130              cpi R20,1
+ 00AE 69F4              brne L11
+ 00B0           X4:
+ 00B0                   .dbline 124
+ 00B0           ;        {
+ 00B0                   .dbline 125
+ 00B0           ;                 CLI();
+ 00B0 F894              cli
+ 00B2                   .dbline 126
+ 00B2           ;                 TCCR1B = 0;
+ 00B2 2224              clr R2
+ 00B4 2EBC              out 0x2e,R2
+ 00B6                   .dbline 127
+ 00B6           ;                 timerReset(TIMER1);
+ 00B6 01E0              ldi R16,1
+ 00B8 3AD0              xcall _timerReset
+ 00BA                   .dbline 128
+ 00BA           ;                 TCCR1B |= ((1<<CS12) | (1<<CS10)); // START TIMER W/ PRESACALER = 64
+ 00BA 8EB5              in R24,0x2e
+ 00BC 8560              ori R24,5
+ 00BE 8EBD              out 0x2e,R24
+ 00C0                   .dbline 129
+ 00C0           ;                 TIMSK |= (1<<OCIE1B);
+ 00C0 87B7              in R24,0x37
+ 00C2 8860              ori R24,8
+ 00C4 87BF              out 0x37,R24
+ 00C6                   .dbline 131
+ 00C6           ;                 
+ 00C6           ;                 SEI();
+ 00C6 7894              sei
+ 00C8                   .dbline 133
+ 00C8           ;        
+ 00C8           ;        }
+ 00C8 0DC0              xjmp L12
+ 00CA           L11:
+ 00CA                   .dbline 135
+ 00CA           ;        
+ 00CA           ;        else if (timerSelx == TIMER2)
+ 00CA 4230              cpi R20,2
+ 00CC 59F4              brne L13
+ 00CE           X5:
+ 00CE                   .dbline 136
+ 00CE           ;        {
+ 00CE                   .dbline 137
+ 00CE           ;                 CLI();
+ 00CE F894              cli
+ 00D0                   .dbline 138
+ 00D0           ;                 TCCR2 = 0;
+ 00D0 2224              clr R2
+ 00D2 25BC              out 0x25,R2
+ 00D4                   .dbline 139
+ 00D4           ;                 timerReset(timerSelx);
+ 00D4 042F              mov R16,R20
+ 00D6 2BD0              xcall _timerReset
+ 00D8                   .dbline 140
+ 00D8           ;                 TCCR2 |= ((1<<CS21) | (1<< CS20)); // prescaler of 64
+ 00D8 85B5              in R24,0x25
+ 00DA 8360              ori R24,3
+ 00DC 85BD              out 0x25,R24
+ 00DE                   .dbline 141
+ 00DE           ;                 TIMSK = (1<<OCIE2);
+ 00DE 80E8              ldi R24,128
+ 00E0 87BF              out 0x37,R24
+ 00E2                   .dbline 142
+ 00E2           ;                 SEI();
+ 00E2 7894              sei
+ 00E4                   .dbline 144
+ 00E4           ;                 
+ 00E4           ;        }
+ 00E4           L13:
+ 00E4           L12:
+ 00E4           L10:
+ 00E4                   .dbline -2
+ 00E4           L8:
+ 00E4                   .dbline 0 ; func end
+ 00E4 4991              ld R20,y+
+ 00E6 0895              ret
+ 00E8                   .dbsym r timerSelx 20 c
+ 00E8                   .dbend
+ 00E8                   .dbfunc e timerOff _timerOff fV
+ 00E8           ;      timerSelx -> R20
+                        .even
+ 00E8           _timerOff::
+ 00E8 4A93              st -y,R20
+ 00EA 402F              mov R20,R16
+ 00EC                   .dbline -1
+ 00EC                   .dbline 156
+ 00EC           ;        
+ 00EC           ; }
+ 00EC           ; 
+ 00EC           ; /******************************************************************************
+ 00EC           ; /* Name: timerOff
+ 00EC           ; /* Desc: Turns the timer interrupts off
+ 00EC           ; /*
+ 00EC           ; /*
+ 00EC           ; /*
+ 00EC           ; /******************************************************************************/
+ 00EC           ; void timerOff(unsigned char timerSelx)
+ 00EC           ; {
+ 00EC                   .dbline 157
+ 00EC           ;        if (timerSelx == TIMER3)
+ 00EC 4330              cpi R20,3
+ 00EE 51F4              brne L16
+ 00F0           X6:
+ 00F0                   .dbline 158
+ 00F0           ;        {
+ 00F0                   .dbline 160
+ 00F0           ;        
+ 00F0           ;                 CLI();                                                                        //DISABLE GLOBAL INTERRUPTS
+ 00F0 F894              cli
+ 00F2                   .dbline 162
+ 00F2           ;        
+ 00F2           ;                 ETIMSK &= ~(1 << OCIE3B);                             //ENABLE TIMER3 OVERFLOW INTERRUPT
+ 00F2 80917D00          lds R24,125
+ 00F6 877F              andi R24,247
+ 00F8 80937D00          sts 125,R24
+ 00FC                   .dbline 163
+ 00FC           ;                 timerReset(timerSelx);
+ 00FC 042F              mov R16,R20
+ 00FE 17D0              xcall _timerReset
+ 0100                   .dbline 164
+ 0100           ;                 SEI();                                                                        //ENABLE GLOBAL INTERRUPTS
+ 0100 7894              sei
+ 0102                   .dbline 165
+ 0102           ;        }
+ 0102 13C0              xjmp L17
+ 0104           L16:
+ 0104                   .dbline 166
+ 0104           ;        else if (timerSelx == TIMER1)
+ 0104 4130              cpi R20,1
+ 0106 41F4              brne L18
+ 0108           X7:
+ 0108                   .dbline 167
+ 0108           ;        {
+ 0108                   .dbline 168
+ 0108           ;                 CLI();
+ 0108 F894              cli
+ 010A                   .dbline 169
+ 010A           ;                 TIMSK &= ~(1<<OCIE1B);
+ 010A 87B7              in R24,0x37
+ 010C 877F              andi R24,247
+ 010E 87BF              out 0x37,R24
+ 0110                   .dbline 170
+ 0110           ;                 timerReset(timerSelx);
+ 0110 042F              mov R16,R20
+ 0112 0DD0              xcall _timerReset
+ 0114                   .dbline 171
+ 0114           ;                 SEI();
+ 0114 7894              sei
+ 0116                   .dbline 173
+ 0116           ;        
+ 0116           ;        }
+ 0116 09C0              xjmp L19
+ 0118           L18:
+ 0118                   .dbline 174
+ 0118           ;        else if (timerSelx == TIMER2)
+ 0118 4230              cpi R20,2
+ 011A 39F4              brne L20
+ 011C           X8:
+ 011C                   .dbline 175
+ 011C           ;        {
+ 011C                   .dbline 176
+ 011C           ;                 CLI();
+ 011C F894              cli
+ 011E                   .dbline 177
+ 011E           ;                 TIMSK &= ~(1<<OCIE2);
+ 011E 87B7              in R24,0x37
+ 0120 8F77              andi R24,127
+ 0122 87BF              out 0x37,R24
+ 0124                   .dbline 178
+ 0124           ;                 timerReset(timerSelx);
+ 0124 042F              mov R16,R20
+ 0126 03D0              xcall _timerReset
+ 0128                   .dbline 179
+ 0128           ;                 SEI();
+ 0128 7894              sei
+ 012A                   .dbline 180
+ 012A           ;        }
+ 012A           L20:
+ 012A           L19:
+ 012A           L17:
+ 012A                   .dbline -2
+ 012A           L15:
+ 012A                   .dbline 0 ; func end
+ 012A 4991              ld R20,y+
+ 012C 0895              ret
+ 012E                   .dbsym r timerSelx 20 c
+ 012E                   .dbend
+ 012E                   .dbfunc e timerReset _timerReset fV
+ 012E           ;      timerSelx -> R16
+                        .even
+ 012E           _timerReset::
+ 012E                   .dbline -1
+ 012E                   .dbline 186
+ 012E           ;        
+ 012E           ; 
+ 012E           ; }
+ 012E           ; 
+ 012E           ; void timerReset(char timerSelx)
+ 012E           ; { 
+ 012E                   .dbline 187
+ 012E           ;        if (timerSelx == TIMER3)
+ 012E 0330              cpi R16,3
+ 0130 31F4              brne L23
+ 0132           X9:
+ 0132                   .dbline 188
+ 0132           ;        {
+ 0132                   .dbline 189
+ 0132           ;               TCNT3H = 0;
+ 0132 2224              clr R2
+ 0134 20928900          sts 137,R2
+ 0138                   .dbline 190
+ 0138           ;               TCNT3L = 0;
+ 0138 20928800          sts 136,R2
+ 013C                   .dbline 191
+ 013C           ;        }
+ 013C 0AC0              xjmp L24
+ 013E           L23:
+ 013E                   .dbline 192
+ 013E           ;        else if (timerSelx == TIMER1)
+ 013E 0130              cpi R16,1
+ 0140 21F4              brne L25
+ 0142           X10:
+ 0142                   .dbline 193
+ 0142           ;        {
+ 0142                   .dbline 194
+ 0142           ;                 TCNT1H = 0;                                                    // set timer1 counter to zero
+ 0142 2224              clr R2
+ 0144 2DBC              out 0x2d,R2
+ 0146                   .dbline 195
+ 0146           ;                 TCNT1L = 0;
+ 0146 2CBC              out 0x2c,R2
+ 0148                   .dbline 196
+ 0148           ;        }
+ 0148 04C0              xjmp L26
+ 014A           L25:
+ 014A                   .dbline 197
+ 014A           ;        else if (timerSelx == TIMER2)
+ 014A 0230              cpi R16,2
+ 014C 11F4              brne L27
+ 014E           X11:
+ 014E                   .dbline 198
+ 014E           ;        {
+ 014E                   .dbline 199
+ 014E           ;                 TCNT2 = 0;
+ 014E 2224              clr R2
+ 0150 24BC              out 0x24,R2
+ 0152                   .dbline 200
+ 0152           ;        }
+ 0152           L27:
+ 0152           L26:
+ 0152           L24:
+ 0152                   .dbline -2
+ 0152           L22:
+ 0152                   .dbline 0 ; func end
+ 0152 0895              ret
+ 0154                   .dbsym r timerSelx 16 c
+ 0154                   .dbend
+                        .area bss(ram, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\Adam\32MEAL~1\V010000\TimerLib.c
+ 0000           _prescaleTimer3:
+ 0000                   .blkb 2
+ 0002                   .dbsym s prescaleTimer3 _prescaleTimer3 I
+ 0002           _prescaleTimer2:
+ 0002                   .blkb 2
+ 0004                   .dbsym s prescaleTimer2 _prescaleTimer2 I
+ 0004           _prescaleTimer1:
+ 0004                   .blkb 2
+ 0006                   .dbsym s prescaleTimer1 _prescaleTimer1 I
+ 0006           _time:
+ 0006                   .blkb 1
+ 0007                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\Adam\32MEAL~1\V010000\TimerLib.h
+ 0007                   .dbsym s time _time c
+ 0007           _timerSel:
+ 0007                   .blkb 1
+ 0008                   .dbsym s timerSel _timerSel c
+ 0008           ;        
+ 0008           ; 
+ 0008           ; }      
+ 0008           ; 
+ 0008           ; 
+ 0008           ; //unsigned char pushbuttonCounter = 0;
+ 0008           ; //unsigned int overflowCounter = 0;
+ 0008           ; 
+ 0008           ; /*#pragma interrupt_handler externalInterrupt_isr:6
+ 0008           ; void externalInterrupt_isr(unsigned char pushbuttonCounter, unsigned int overflowCounter)
+ 0008           ; {
+ 0008           ;        overflowCounter = 0;                                   //SET OVERFLOW COUNTER TO 0
+ 0008           ;        pushbuttonCounter++;                                   //INCREMENT PUSHBUTTON COUNTER
+ 0008           ;        pushbuttonTimer();                                             //START PUSHBUTTON TIMER
+ 0008           ; 
+ 0008           ; }*/
+ 0008           ; /*
+ 0008           ; #pragma interrupt_handler pushbuttonOverflow_isr:30
+ 0008           ; 
+ 0008           ; void pushbuttonOverflow_isr(void)
+ 0008           ; {
+ 0008           ;        overflowCounter++;
+ 0008           ;        
+ 0008           ;        if ((overflowCounter == 6) && (release1 == 0))  //button held for 3 seconds
+ 0008           ;        {
+ 0008           ;                       overflowCounter = 0;
+ 0008           ;                       pushbuttonCounter = 4;
+ 0008           ;                       //sample rate screen
+ 0008           ;        }
+ 0008           ;        if (overflowCounter == 20)                                              //no activity for 10 seconds
+ 0008           ;        {
+ 0008           ;                       overflowCounter = 0;
+ 0008           ;                       pushbuttonCounter = 0;
+ 0008           ;                       PROCESS_VOLUME_SETUP_INFORMATION;
+ 0008           ;        }
+ 0008           ; }*/
+ 0008           ; 
+ 0008           ; 
+ 0008           ; 
+ 0008           ; 

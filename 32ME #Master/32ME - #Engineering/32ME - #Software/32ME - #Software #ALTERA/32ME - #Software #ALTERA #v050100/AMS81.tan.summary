@@ -1,0 +1,216 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 4.153 ns
+From           : portc7
+To             : shift_in32:inst6|data[10]
+From Clock     : --
+To Clock       : portc6
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 28.054 ns
+From           : i2sx4_aes:inst8|aes4_pt_t
+To             : AES_OUT_4
+From Clock     : portc6
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 16.581 ns
+From           : altera37
+To             : AES8416_2
+From Clock     : --
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : 10.471 ns
+From           : DADA
+To             : CATMAPERR:inst36|shift_in_1[0]
+From Clock     : --
+To Clock       : portc6
+Failed Paths   : 0
+
+Type           : Worst-case Minimum tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 10.358 ns
+From           : shift_in32:inst6|q[23]
+To             : BYPASS4
+From Clock     : portc6
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case Minimum tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 8.495 ns
+From           : portc7
+To             : RFS1
+From Clock     : --
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Clock Setup: 'portc6'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 51.32 MHz ( period = 19.486 ns )
+From           : i2sx5_tdm:inst13|reset4
+To             : i2sx5_tdm:inst13|outreg[1]
+From Clock     : portc6
+To Clock       : portc6
+Failed Paths   : 0
+
+Type           : Clock Setup: 'RMCK1'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 54.81 MHz ( period = 18.246 ns )
+From           : i2sx5_tdm:inst13|reset4
+To             : i2sx5_tdm:inst13|outreg[1]
+From Clock     : RMCK1
+To Clock       : RMCK1
+Failed Paths   : 0
+
+Type           : Clock Setup: 'RMCK2'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 57.86 MHz ( period = 17.284 ns )
+From           : i2sx5_tdm:inst13|reset4
+To             : i2sx5_tdm:inst13|outreg[1]
+From Clock     : RMCK2
+To Clock       : RMCK2
+Failed Paths   : 0
+
+Type           : Clock Setup: 'RMCK3'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 57.86 MHz ( period = 17.284 ns )
+From           : i2sx5_tdm:inst13|reset4
+To             : i2sx5_tdm:inst13|outreg[1]
+From Clock     : RMCK3
+To Clock       : RMCK3
+Failed Paths   : 0
+
+Type           : Clock Setup: 'RMCK4'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 57.86 MHz ( period = 17.284 ns )
+From           : i2sx5_tdm:inst13|reset4
+To             : i2sx5_tdm:inst13|outreg[1]
+From Clock     : RMCK4
+To Clock       : RMCK4
+Failed Paths   : 0
+
+Type           : Clock Setup: 'AES5_REF_MCLK'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 57.86 MHz ( period = 17.284 ns )
+From           : i2sx5_tdm:inst13|reset4
+To             : i2sx5_tdm:inst13|outreg[1]
+From Clock     : AES5_REF_MCLK
+To Clock       : AES5_REF_MCLK
+Failed Paths   : 0
+
+Type           : Clock Setup: 'DSPCLK1'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 57.86 MHz ( period = 17.284 ns )
+From           : i2sx5_tdm:inst13|reset4
+To             : i2sx5_tdm:inst13|outreg[1]
+From Clock     : DSPCLK1
+To Clock       : DSPCLK1
+Failed Paths   : 0
+
+Type           : Clock Hold: 'portc6'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst8|aes4_pt_t
+To             : i2sx4_aes:inst8|aes4_pt_t
+From Clock     : portc6
+To Clock       : portc6
+Failed Paths   : 1304
+
+Type           : Clock Hold: 'RMCK1'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst8|aes4_pt_t
+To             : i2sx4_aes:inst8|aes4_pt_t
+From Clock     : RMCK1
+To Clock       : RMCK1
+Failed Paths   : 550
+
+Type           : Clock Hold: 'DSPCLK1'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst8|aes4_pt_t
+To             : i2sx4_aes:inst8|aes4_pt_t
+From Clock     : DSPCLK1
+To Clock       : DSPCLK1
+Failed Paths   : 330
+
+Type           : Clock Hold: 'AES5_REF_MCLK'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst8|aes4_pt_t
+To             : i2sx4_aes:inst8|aes4_pt_t
+From Clock     : AES5_REF_MCLK
+To Clock       : AES5_REF_MCLK
+Failed Paths   : 330
+
+Type           : Clock Hold: 'RMCK4'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst8|aes4_pt_t
+To             : i2sx4_aes:inst8|aes4_pt_t
+From Clock     : RMCK4
+To Clock       : RMCK4
+Failed Paths   : 330
+
+Type           : Clock Hold: 'RMCK3'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst8|aes4_pt_t
+To             : i2sx4_aes:inst8|aes4_pt_t
+From Clock     : RMCK3
+To Clock       : RMCK3
+Failed Paths   : 330
+
+Type           : Clock Hold: 'RMCK2'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst8|aes4_pt_t
+To             : i2sx4_aes:inst8|aes4_pt_t
+From Clock     : RMCK2
+To Clock       : RMCK2
+Failed Paths   : 330
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 3504
+
+--------------------------------------------------------------------------------------
+

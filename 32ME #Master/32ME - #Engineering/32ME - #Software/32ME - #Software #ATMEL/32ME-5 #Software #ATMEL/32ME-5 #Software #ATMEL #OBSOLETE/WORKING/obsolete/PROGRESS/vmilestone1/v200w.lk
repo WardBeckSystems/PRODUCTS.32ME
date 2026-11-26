@@ -1,0 +1,1 @@
+v200w.o common.o control.o AMS8-5.o eeprom.o SIEMENS8.o RotaryEncoder.o UARTAt128.o Atmega128Driver.o 

@@ -1,0 +1,88 @@
+EDA Netlist Writer report for AMS81
+Fri Apr 05 15:06:43 2013
+Quartus II 32-bit Version 11.1 Build 173 11/01/2011 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. EDA Netlist Writer Summary
+  3. Board-Level Settings
+  4. Board-Level Generated Files
+  5. EDA Netlist Writer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2011 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-------------------------------------------------------------------------------+
+; EDA Netlist Writer Summary                                                    ;
++---------------------------------------+---------------------------------------+
+; EDA Netlist Writer Status             ; Successful - Fri Apr 05 15:06:43 2013 ;
+; Revision Name                         ; AMS81                                 ;
+; Top-level Entity Name                 ; AMS81                                 ;
+; Family                                ; Cyclone IV E                          ;
+; Board Signal Integrity Files Creation ; Successful                            ;
++---------------------------------------+---------------------------------------+
+
+
++-----------------------------------------+
+; Board-Level Settings                    ;
++-------------------------------+---------+
+; Option                        ; Setting ;
++-------------------------------+---------+
+; Board Signal Integrity Format ; IBIS    ;
++-------------------------------+---------+
+
+
++-----------------------------------------------------------------------------+
+; Board-Level Generated Files                                                 ;
++-----------------------------------------------------------------------------+
+; Generated Files                                                             ;
++-----------------------------------------------------------------------------+
+; Board Signal Integrity                                                      ;
+;     H:/Engineering/RD/RD22-MADI/Software/FPGA/vcurrent/board/ibis/AMS81.ibs ;
++-----------------------------------------------------------------------------+
+
+
++-----------------------------+
+; EDA Netlist Writer Messages ;
++-----------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 32-bit EDA Netlist Writer
+    Info: Version 11.1 Build 173 11/01/2011 SJ Web Edition
+    Info: Processing started: Fri Apr 05 15:06:34 2013
+Info: Command: quartus_eda --read_settings_files=off --write_settings_files=off AMS81 -c AMS81
+Critical Warning (138069): Setting INCREMENTAL_COMPILATION to "OFF" is no longer supported. Assignment is ignored. To disable partitions, set the IGNORE_PARTITIONS global assignment to "ON" instead.
+Info (205000): Model for 5 configuration pin(s) is not included in the IBIS output file
+    Info (205001): Pin "~ALTERA_ASDO_DATA1~" has no VCCIO voltage of the configuration pin
+    Info (205001): Pin "~ALTERA_FLASH_nCE_nCSO~" has no VCCIO voltage of the configuration pin
+    Info (205001): Pin "~ALTERA_DCLK~" has no VCCIO voltage of the configuration pin
+    Info (205001): Pin "~ALTERA_DATA0~" has no VCCIO voltage of the configuration pin
+    Info (205001): Pin "~ALTERA_nCEO~" has no VCCIO voltage of the configuration pin
+Info (199050): Generated IBIS Output File H:/Engineering/RD/RD22-MADI/Software/FPGA/vcurrent/board/ibis/AMS81.ibs for board level analysis
+Info: Quartus II 32-bit EDA Netlist Writer was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 456 megabytes
+    Info: Processing ended: Fri Apr 05 15:06:43 2013
+    Info: Elapsed time: 00:00:09
+    Info: Total CPU time (on all processors): 00:00:07
+
+

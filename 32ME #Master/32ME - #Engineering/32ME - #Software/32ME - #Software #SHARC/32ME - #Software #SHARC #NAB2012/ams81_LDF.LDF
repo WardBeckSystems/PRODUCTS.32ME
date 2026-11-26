@@ -1,0 +1,109 @@
+//DA305 
+//DSB Nov 7,2001
+
+ARCHITECTURE(ADSP-21065L)
+
+//
+// ADSP-21065L Memory Map:
+//   ------------------------------------------------
+//   Internal memory  0x0000 0000 to 0x0007 ffff
+//   ------------------------------------------------
+//                    0x0000 0000 to 0x0000 00ff  IOP Regs
+//                    0x0000 0100 to 0x0000 01ff  IOP Regs of Processor ID 001
+//                    0x0000 0200 to 0x0000 02ff  IOP Regs of Processor ID 002
+//                    0x0000 0300 to 0x0000 07ff  Reserved
+//           Block 0  0x0000 8000 to 0x0000 9fff  Normal Word (32/48) Addresses
+//                   (0x0000 8000 to 0x0000 97ff) 48-bit words
+//                   (0x0000 8000 to 0x0000 9fff) 32-bit words
+//					  0x0000 A000 to 0x0000 Bfff  Reserved
+//           Block 1  0x0000 C000 to 0x0000 Dfff  Normal Word (32/48) Addresses
+//                   (0x0000 C000 to 0x0000 Cfff) 48-bit words
+//                   (0x0000 C000 to 0x0000 Dfff) 32-bit words
+//					  0x0000 E000 to 0x0000 ffff  Reserved
+//           Block 0  0x0001 0000 to 0x0001 3fff  Short Word (16) Addresses
+//					  0x0001 4000 to 0x0001 7fff  Reserved
+//           Block 1  0x0001 8000 to 0x0001 Bfff  Short Word (16) Addresses
+//					  0x0001 C000 to 0x0001 ffff  Reserved
+//   ------------------------------------------------
+//   External memory  0x0002 0000 to 0x03ff ffff
+//   ------------------------------------------------
+//   External block 0  0x0002 0000 to 0x00ff ffff
+//   External Bank 1  0x0100 0000 to 0x01ff ffff
+//   External Bank 2  0x0200 0000 to 0x02ff ffff
+//   External Bank 3  0x0300 0000 to 0x03ff ffff
+//
+//			     	 This architecture file allocates:
+//
+//					256 words of run-time header in memory block 0
+//					4K-256 of Program memory in memory block 0
+//					2k of data memory in memory block 0	
+//					4K of Program memory in memory block 1
+//					2k of data memory in memory block 1
+//					1M of data memory in external sdram	
+//
+//
+// ------------------------------------------------------------------------
+//			FLAGS
+//		FLAG0-7	notconnected
+//		FLAG8 LED 3
+//		FLAG9 LED 4
+//		FLAG10 LED 5
+//		FLAG11 LED 6
+
+SEARCH_DIR( $ADI_DSP\21k\lib )
+
+$OBJECTS = $COMMAND_LINE_OBJECTS;
+$LIBRARIES = lib060.dlb;
+
+MEMORY
+{
+	isr_tbl	 { TYPE(PM RAM) START(0x00008000) END(0x000080ff) WIDTH(48) }
+	pmblock0 { TYPE(PM RAM) START(0x00008100) END(0x000097ff) WIDTH(48) }
+//	dmblock0 { TYPE(DM RAM) START(0x00009800) END(0x00009fff) WIDTH(32) }
+//	pmblock1 { TYPE(PM RAM) START(0x0000C000) END(0x0000C7ff) WIDTH(48) }
+	dmblock1 { TYPE(DM RAM) START(0x0000C000) END(0x0000Dfff) WIDTH(32) }
+//	sdram	 { TYPE(DM RAM) START(0x03000000) END(0x030ffeff) WIDTH(32) }
+}
+
+
+
+PROCESSOR p0
+{
+   // LINK_AGAINST( $COMMAND_LINE_LINK_AGAINST)
+   OUTPUT( $COMMAND_LINE_OUTPUT_FILE )
+
+    SECTIONS
+    {
+		// .text output section
+		isr_tbl
+		{
+			INPUT_SECTIONS( $OBJECTS(isr_tbl) $LIBRARIES(isr_tbl))
+		} >isr_tbl
+		
+		pmblock0
+		{
+			INPUT_SECTIONS( $OBJECTS(pmblock0) $LIBRARIES(pmblock0))
+		} >pmblock0
+
+//		dmblock0
+//		{
+//			INPUT_SECTIONS( $OBJECTS(dmblock0) $LIBRARIES(dmblock0))
+//		} >dmblock0
+
+//		pmblock1
+//		{
+//			INPUT_SECTIONS( $OBJECTS(pmblock1) $LIBRARIES(pmblock1))
+//		} > pmblock1
+
+		dmblock1
+		{
+			INPUT_SECTIONS( $OBJECTS(dmblock1) $LIBRARIES(dmblock1))
+		} > dmblock1
+	
+//		sdram
+//		{
+//			INPUT_SECTIONS( $OBJECTS(sdram) $LIBRARIES(sdram))
+//		} > sdram	
+    }
+}
+

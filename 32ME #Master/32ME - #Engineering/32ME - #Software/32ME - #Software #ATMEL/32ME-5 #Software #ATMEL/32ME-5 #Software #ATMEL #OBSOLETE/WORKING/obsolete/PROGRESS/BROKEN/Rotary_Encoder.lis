@@ -1,0 +1,89 @@
+                        .module Rotary_Encoder.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\WBSProducts\ME\32ME\Software\ATMEL\ams8-5\WORKING\Rotary_Encoder.c
+ 0000                   .dbfunc e append_status_bit _append_status_bit fc
+ 0000           ;           data -> R10
+ 0000           ;         status -> R14,R15
+ 0000           ;   bit_location -> R12,R13
+                        .even
+ 0000           _append_status_bit::
+ 0000 0E940000          xcall push_xgset00FC
+ 0004 7901              movw R14,R18
+ 0006 6801              movw R12,R16
+ 0008 AE80              ldd R10,y+6
+ 000A                   .dbline -1
+ 000A                   .dbline 16
+ 000A           ; 
+ 000A           ; unsigned char append_status_bit(int bit_position, unsigned int status, unsigned char data); 
+ 000A           ; 
+ 000A           ; 
+ 000A           ; 
+ 000A           ; /***********************************************************************/       
+ 000A           ; /* Desc: Function sets the specified bit location as 1 or zero                   */
+ 000A           ; /* Vars:  int bit_location : specified bit position 0 - 7                        */
+ 000A           ; /*              int status: value 0 or 1                                                                         */
+ 000A           ; /*              unsigned char data : the byte of data to be set and returned */
+ 000A           ; /*                                                                                                                                       */
+ 000A           ; /*                                                                                                                                       */
+ 000A           ; /***********************************************************************/
+ 000A           ; 
+ 000A           ; unsigned char append_status_bit(int bit_location, unsigned int status, unsigned char data)
+ 000A           ; {
+ 000A                   .dbline 17
+ 000A           ;        if (status == 0)
+ 000A EE20              tst R14
+ 000C 81F4              brne L2
+ 000E FF20              tst R15
+ 0010 71F4              brne L2
+ 0012           X0:
+ 0012                   .dbline 18
+ 0012           ;        {
+ 0012                   .dbline 19
+ 0012           ;               data &= ~(1<<bit_location);  // append 1 to bit_location
+ 0012 01E0              ldi R16,1
+ 0014 10E0              ldi R17,0
+ 0016 9601              movw R18,R12
+ 0018 0E940000          xcall lsl16
+ 001C 1801              movw R2,R16
+ 001E 2094              com R2
+ 0020 3094              com R3
+ 0022 4A2C              mov R4,R10
+ 0024 5524              clr R5
+ 0026 4220              and R4,R2
+ 0028 5320              and R5,R3
+ 002A A42C              mov R10,R4
+ 002C                   .dbline 20
+ 002C           ;        }
+ 002C 0AC0              xjmp L3
+ 002E           L2:
+ 002E                   .dbline 22
+ 002E           ;        else
+ 002E           ;        {
+ 002E                   .dbline 23
+ 002E           ;            data |= (1<<bit_location); // append 0 to bit location "bit_location"
+ 002E 01E0              ldi R16,1
+ 0030 10E0              ldi R17,0
+ 0032 9601              movw R18,R12
+ 0034 0E940000          xcall lsl16
+ 0038 2A2C              mov R2,R10
+ 003A 3324              clr R3
+ 003C 202A              or R2,R16
+ 003E 312A              or R3,R17
+ 0040 A22C              mov R10,R2
+ 0042                   .dbline 25
+ 0042           ;        
+ 0042           ;        }
+ 0042           L3:
+ 0042                   .dbline 26
+ 0042           ;        return data;
+ 0042 0A2D              mov R16,R10
+ 0044                   .dbline -2
+ 0044           L1:
+ 0044                   .dbline 0 ; func end
+ 0044 0C940000          xjmp pop_xgset00FC
+ 0048                   .dbsym r data 10 c
+ 0048                   .dbsym r status 14 i
+ 0048                   .dbsym r bit_location 12 I
+ 0048                   .dbend
+ 0048           ; }
+ 0048           ; 

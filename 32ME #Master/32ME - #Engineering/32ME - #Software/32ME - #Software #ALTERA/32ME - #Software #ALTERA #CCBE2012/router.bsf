@@ -1,0 +1,364 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 1991-2004 Altera Corporation
+Any  megafunction  design,  and related netlist (encrypted  or  decrypted),
+support information,  device programming or simulation file,  and any other
+associated  documentation or information  provided by  Altera  or a partner
+under  Altera's   Megafunction   Partnership   Program  may  be  used  only
+to program  PLD  devices (but not masked  PLD  devices) from  Altera.   Any
+other  use  of such  megafunction  design,  netlist,  support  information,
+device programming or simulation file,  or any other  related documentation
+or information  is prohibited  for  any  other purpose,  including, but not
+limited to  modification,  reverse engineering,  de-compiling, or use  with
+any other  silicon devices,  unless such use is  explicitly  licensed under
+a separate agreement with  Altera  or a megafunction partner.  Title to the
+intellectual property,  including patents,  copyrights,  trademarks,  trade
+secrets,  or maskworks,  embodied in any such megafunction design, netlist,
+support  information,  device programming or simulation file,  or any other
+related documentation or information provided by  Altera  or a megafunction
+partner, remains with Altera, the megafunction partner, or their respective
+licensors. No other licenses, including any licenses needed under any third
+party's intellectual property, are provided herein.
+*/
+(header "symbol" (version "1.1"))
+(symbol
+	(rect 16 16 192 464)
+	(text "router" (rect 5 0 39 14)(font "Arial" (font_size 8)))
+	(text "inst" (rect 8 432 25 444)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "PCM1" (rect 0 0 31 14)(font "Arial" (font_size 8)))
+		(text "PCM1" (rect 21 27 52 41)(font "Arial" (font_size 8)))
+		(line (pt 0 32)(pt 16 32)(line_width 1))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "PCM2" (rect 0 0 31 14)(font "Arial" (font_size 8)))
+		(text "PCM2" (rect 21 43 52 57)(font "Arial" (font_size 8)))
+		(line (pt 0 48)(pt 16 48)(line_width 1))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "PCM3" (rect 0 0 31 14)(font "Arial" (font_size 8)))
+		(text "PCM3" (rect 21 59 52 73)(font "Arial" (font_size 8)))
+		(line (pt 0 64)(pt 16 64)(line_width 1))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "PCM4" (rect 0 0 31 14)(font "Arial" (font_size 8)))
+		(text "PCM4" (rect 21 75 52 89)(font "Arial" (font_size 8)))
+		(line (pt 0 80)(pt 16 80)(line_width 1))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "PCM5" (rect 0 0 31 14)(font "Arial" (font_size 8)))
+		(text "PCM5" (rect 21 91 52 105)(font "Arial" (font_size 8)))
+		(line (pt 0 96)(pt 16 96)(line_width 1))
+	)
+	(port
+		(pt 0 112)
+		(input)
+		(text "DD1" (rect 0 0 23 14)(font "Arial" (font_size 8)))
+		(text "DD1" (rect 21 107 44 121)(font "Arial" (font_size 8)))
+		(line (pt 0 112)(pt 16 112)(line_width 1))
+	)
+	(port
+		(pt 0 128)
+		(input)
+		(text "DD2" (rect 0 0 23 14)(font "Arial" (font_size 8)))
+		(text "DD2" (rect 21 123 44 137)(font "Arial" (font_size 8)))
+		(line (pt 0 128)(pt 16 128)(line_width 1))
+	)
+	(port
+		(pt 0 144)
+		(input)
+		(text "DD3" (rect 0 0 23 14)(font "Arial" (font_size 8)))
+		(text "DD3" (rect 21 139 44 153)(font "Arial" (font_size 8)))
+		(line (pt 0 144)(pt 16 144)(line_width 1))
+	)
+	(port
+		(pt 0 160)
+		(input)
+		(text "DD4" (rect 0 0 23 14)(font "Arial" (font_size 8)))
+		(text "DD4" (rect 21 155 44 169)(font "Arial" (font_size 8)))
+		(line (pt 0 160)(pt 16 160)(line_width 1))
+	)
+	(port
+		(pt 0 176)
+		(input)
+		(text "DD_AUX" (rect 0 0 49 14)(font "Arial" (font_size 8)))
+		(text "DD_AUX" (rect 21 171 70 185)(font "Arial" (font_size 8)))
+		(line (pt 0 176)(pt 16 176)(line_width 1))
+	)
+	(port
+		(pt 0 192)
+		(input)
+		(text "RMCK1" (rect 0 0 41 14)(font "Arial" (font_size 8)))
+		(text "RMCK1" (rect 21 187 62 201)(font "Arial" (font_size 8)))
+		(line (pt 0 192)(pt 16 192)(line_width 1))
+	)
+	(port
+		(pt 0 208)
+		(input)
+		(text "RMCK2" (rect 0 0 41 14)(font "Arial" (font_size 8)))
+		(text "RMCK2" (rect 21 203 62 217)(font "Arial" (font_size 8)))
+		(line (pt 0 208)(pt 16 208)(line_width 1))
+	)
+	(port
+		(pt 0 224)
+		(input)
+		(text "RMCK3" (rect 0 0 41 14)(font "Arial" (font_size 8)))
+		(text "RMCK3" (rect 21 219 62 233)(font "Arial" (font_size 8)))
+		(line (pt 0 224)(pt 16 224)(line_width 1))
+	)
+	(port
+		(pt 0 240)
+		(input)
+		(text "RMCK4" (rect 0 0 41 14)(font "Arial" (font_size 8)))
+		(text "RMCK4" (rect 21 235 62 249)(font "Arial" (font_size 8)))
+		(line (pt 0 240)(pt 16 240)(line_width 1))
+	)
+	(port
+		(pt 0 256)
+		(input)
+		(text "CAT1" (rect 0 0 31 14)(font "Arial" (font_size 8)))
+		(text "CAT1" (rect 21 251 52 265)(font "Arial" (font_size 8)))
+		(line (pt 0 256)(pt 16 256)(line_width 1))
+	)
+	(port
+		(pt 0 272)
+		(input)
+		(text "CAT2" (rect 0 0 31 14)(font "Arial" (font_size 8)))
+		(text "CAT2" (rect 21 267 52 281)(font "Arial" (font_size 8)))
+		(line (pt 0 272)(pt 16 272)(line_width 1))
+	)
+	(port
+		(pt 0 288)
+		(input)
+		(text "CAT3" (rect 0 0 31 14)(font "Arial" (font_size 8)))
+		(text "CAT3" (rect 21 283 52 297)(font "Arial" (font_size 8)))
+		(line (pt 0 288)(pt 16 288)(line_width 1))
+	)
+	(port
+		(pt 0 304)
+		(input)
+		(text "CAT4" (rect 0 0 31 14)(font "Arial" (font_size 8)))
+		(text "CAT4" (rect 21 299 52 313)(font "Arial" (font_size 8)))
+		(line (pt 0 304)(pt 16 304)(line_width 1))
+	)
+	(port
+		(pt 0 320)
+		(input)
+		(text "reset" (rect 0 0 29 14)(font "Arial" (font_size 8)))
+		(text "reset" (rect 21 315 50 329)(font "Arial" (font_size 8)))
+		(line (pt 0 320)(pt 16 320)(line_width 1))
+	)
+	(port
+		(pt 0 336)
+		(input)
+		(text "RMCK5" (rect 0 0 41 14)(font "Arial" (font_size 8)))
+		(text "RMCK5" (rect 21 331 62 345)(font "Arial" (font_size 8)))
+		(line (pt 0 336)(pt 16 336)(line_width 1))
+	)
+	(port
+		(pt 0 352)
+		(input)
+		(text "Internal_REF" (rect 0 0 70 14)(font "Arial" (font_size 8)))
+		(text "Internal_REF" (rect 21 347 91 361)(font "Arial" (font_size 8)))
+		(line (pt 0 352)(pt 16 352)(line_width 1))
+	)
+	(port
+		(pt 0 368)
+		(input)
+		(text "ref_sel0" (rect 0 0 47 14)(font "Arial" (font_size 8)))
+		(text "ref_sel0" (rect 21 363 68 377)(font "Arial" (font_size 8)))
+		(line (pt 0 368)(pt 16 368)(line_width 1))
+	)
+	(port
+		(pt 0 384)
+		(input)
+		(text "ref_sel1" (rect 0 0 47 14)(font "Arial" (font_size 8)))
+		(text "ref_sel1" (rect 21 379 68 393)(font "Arial" (font_size 8)))
+		(line (pt 0 384)(pt 16 384)(line_width 1))
+	)
+	(port
+		(pt 0 400)
+		(input)
+		(text "ref_sel2" (rect 0 0 47 14)(font "Arial" (font_size 8)))
+		(text "ref_sel2" (rect 21 395 68 409)(font "Arial" (font_size 8)))
+		(line (pt 0 400)(pt 16 400)(line_width 1))
+	)
+	(port
+		(pt 0 416)
+		(input)
+		(text "swap" (rect 0 0 33 14)(font "Arial" (font_size 8)))
+		(text "swap" (rect 21 411 54 425)(font "Arial" (font_size 8)))
+		(line (pt 0 416)(pt 16 416)(line_width 1))
+	)
+	(port
+		(pt 176 32)
+		(output)
+		(text "output1" (rect 0 0 42 14)(font "Arial" (font_size 8)))
+		(text "output1" (rect 113 27 155 41)(font "Arial" (font_size 8)))
+		(line (pt 176 32)(pt 160 32)(line_width 1))
+	)
+	(port
+		(pt 176 48)
+		(output)
+		(text "output2" (rect 0 0 42 14)(font "Arial" (font_size 8)))
+		(text "output2" (rect 113 43 155 57)(font "Arial" (font_size 8)))
+		(line (pt 176 48)(pt 160 48)(line_width 1))
+	)
+	(port
+		(pt 176 64)
+		(output)
+		(text "output3" (rect 0 0 42 14)(font "Arial" (font_size 8)))
+		(text "output3" (rect 113 59 155 73)(font "Arial" (font_size 8)))
+		(line (pt 176 64)(pt 160 64)(line_width 1))
+	)
+	(port
+		(pt 176 80)
+		(output)
+		(text "output4" (rect 0 0 42 14)(font "Arial" (font_size 8)))
+		(text "output4" (rect 113 75 155 89)(font "Arial" (font_size 8)))
+		(line (pt 176 80)(pt 160 80)(line_width 1))
+	)
+	(port
+		(pt 176 96)
+		(output)
+		(text "output5" (rect 0 0 42 14)(font "Arial" (font_size 8)))
+		(text "output5" (rect 113 91 155 105)(font "Arial" (font_size 8)))
+		(line (pt 176 96)(pt 160 96)(line_width 1))
+	)
+	(port
+		(pt 176 112)
+		(output)
+		(text "lrck_main" (rect 0 0 53 14)(font "Arial" (font_size 8)))
+		(text "lrck_main" (rect 102 107 155 121)(font "Arial" (font_size 8)))
+		(line (pt 176 112)(pt 160 112)(line_width 1))
+	)
+	(port
+		(pt 176 128)
+		(output)
+		(text "sclk_main" (rect 0 0 55 14)(font "Arial" (font_size 8)))
+		(text "sclk_main" (rect 100 123 155 137)(font "Arial" (font_size 8)))
+		(line (pt 176 128)(pt 160 128)(line_width 1))
+	)
+	(port
+		(pt 176 144)
+		(output)
+		(text "LRCLK1" (rect 0 0 46 14)(font "Arial" (font_size 8)))
+		(text "LRCLK1" (rect 109 139 155 153)(font "Arial" (font_size 8)))
+		(line (pt 176 144)(pt 160 144)(line_width 1))
+	)
+	(port
+		(pt 176 160)
+		(output)
+		(text "SCLK1" (rect 0 0 38 14)(font "Arial" (font_size 8)))
+		(text "SCLK1" (rect 117 155 155 169)(font "Arial" (font_size 8)))
+		(line (pt 176 160)(pt 160 160)(line_width 1))
+	)
+	(port
+		(pt 176 176)
+		(output)
+		(text "LRCLK2" (rect 0 0 46 14)(font "Arial" (font_size 8)))
+		(text "LRCLK2" (rect 109 171 155 185)(font "Arial" (font_size 8)))
+		(line (pt 176 176)(pt 160 176)(line_width 1))
+	)
+	(port
+		(pt 176 192)
+		(output)
+		(text "SCLK2" (rect 0 0 38 14)(font "Arial" (font_size 8)))
+		(text "SCLK2" (rect 117 187 155 201)(font "Arial" (font_size 8)))
+		(line (pt 176 192)(pt 160 192)(line_width 1))
+	)
+	(port
+		(pt 176 208)
+		(output)
+		(text "LRCLK3" (rect 0 0 46 14)(font "Arial" (font_size 8)))
+		(text "LRCLK3" (rect 109 203 155 217)(font "Arial" (font_size 8)))
+		(line (pt 176 208)(pt 160 208)(line_width 1))
+	)
+	(port
+		(pt 176 224)
+		(output)
+		(text "SCLK3" (rect 0 0 38 14)(font "Arial" (font_size 8)))
+		(text "SCLK3" (rect 117 219 155 233)(font "Arial" (font_size 8)))
+		(line (pt 176 224)(pt 160 224)(line_width 1))
+	)
+	(port
+		(pt 176 240)
+		(output)
+		(text "LRCLK4" (rect 0 0 46 14)(font "Arial" (font_size 8)))
+		(text "LRCLK4" (rect 109 235 155 249)(font "Arial" (font_size 8)))
+		(line (pt 176 240)(pt 160 240)(line_width 1))
+	)
+	(port
+		(pt 176 256)
+		(output)
+		(text "SCLK4" (rect 0 0 38 14)(font "Arial" (font_size 8)))
+		(text "SCLK4" (rect 117 251 155 265)(font "Arial" (font_size 8)))
+		(line (pt 176 256)(pt 160 256)(line_width 1))
+	)
+	(port
+		(pt 176 272)
+		(output)
+		(text "EAFS" (rect 0 0 31 14)(font "Arial" (font_size 8)))
+		(text "EAFS" (rect 124 267 155 281)(font "Arial" (font_size 8)))
+		(line (pt 176 272)(pt 160 272)(line_width 1))
+	)
+	(port
+		(pt 176 288)
+		(output)
+		(text "EABC" (rect 0 0 33 14)(font "Arial" (font_size 8)))
+		(text "EABC" (rect 122 283 155 297)(font "Arial" (font_size 8)))
+		(line (pt 176 288)(pt 160 288)(line_width 1))
+	)
+	(port
+		(pt 176 304)
+		(output)
+		(text "EAD" (rect 0 0 24 14)(font "Arial" (font_size 8)))
+		(text "EAD" (rect 131 299 155 313)(font "Arial" (font_size 8)))
+		(line (pt 176 304)(pt 160 304)(line_width 1))
+	)
+	(port
+		(pt 176 320)
+		(output)
+		(text "src_mclk" (rect 0 0 50 14)(font "Arial" (font_size 8)))
+		(text "src_mclk" (rect 105 315 155 329)(font "Arial" (font_size 8)))
+		(line (pt 176 320)(pt 160 320)(line_width 1))
+	)
+	(port
+		(pt 176 336)
+		(output)
+		(text "test1" (rect 0 0 28 14)(font "Arial" (font_size 8)))
+		(text "test1" (rect 127 331 155 345)(font "Arial" (font_size 8)))
+		(line (pt 176 336)(pt 160 336)(line_width 1))
+	)
+	(port
+		(pt 176 352)
+		(output)
+		(text "test2" (rect 0 0 28 14)(font "Arial" (font_size 8)))
+		(text "test2" (rect 127 347 155 361)(font "Arial" (font_size 8)))
+		(line (pt 176 352)(pt 160 352)(line_width 1))
+	)
+	(port
+		(pt 176 368)
+		(output)
+		(text "test3" (rect 0 0 28 14)(font "Arial" (font_size 8)))
+		(text "test3" (rect 127 363 155 377)(font "Arial" (font_size 8)))
+		(line (pt 176 368)(pt 160 368)(line_width 1))
+	)
+	(drawing
+		(rectangle (rect 16 16 160 432)(line_width 1))
+	)
+)

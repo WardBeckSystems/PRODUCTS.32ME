@@ -1,0 +1,151 @@
+//------------------------------------------------------------------------------ 
+// Copyright (c) 2006 Xilinx, Inc. 
+// All Rights Reserved 
+//------------------------------------------------------------------------------ 
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /   Vendor: Xilinx 
+// \   \   \/    Author: John F. Snow, Advanced Product Division, Xilinx, Inc.
+//  \   \        Filename: $RCSfile: aes_tx_clkdiv.v,rcs $
+//  /   /        Date Last Modified:  $Date: 2006-05-22 15:33:23-06 $
+// /___/   /\    Date Created: Mar 29, 2006 
+// \   \  /  \ 
+//  \___\/\___\ 
+// 
+//
+// Revision History: 
+// $Log: aes_tx_clkdiv.v,rcs $
+// Revision 1.0  2006-05-22 15:33:23-06  jsnow
+// Initial version.
+//
+//------------------------------------------------------------------------------ 
+//
+//     XILINX IS PROVIDING THIS DESIGN, CODE, OR INFORMATION "AS IS"
+//     SOLELY FOR USE IN DEVELOPING PROGRAMS AND SOLUTIONS FOR
+//     XILINX DEVICES.  BY PROVIDING THIS DESIGN, CODE, OR INFORMATION
+//     AS ONE POSSIBLE IMPLEMENTATION OF THIS FEATURE, APPLICATION
+//     OR STANDARD, XILINX IS MAKING NO REPRESENTATION THAT THIS
+//     IMPLEMENTATION IS FREE FROM ANY CLAIMS OF INFRINGEMENT,
+//     AND YOU ARE RESPONSIBLE FOR OBTAINING ANY RIGHTS YOU MAY REQUIRE
+//     FOR YOUR IMPLEMENTATION.  XILINX EXPRESSLY DISCLAIMS ANY
+//     WARRANTY WHATSOEVER WITH RESPECT TO THE ADEQUACY OF THE
+//     IMPLEMENTATION, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OR
+//     REPRESENTATIONS THAT THIS IMPLEMENTATION IS FREE FROM CLAIMS OF
+//     INFRINGEMENT, IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+//     FOR A PARTICULAR PURPOSE.
+//
+//------------------------------------------------------------------------------ 
+/*
+This module is an example of a clock divider to generate the three clock
+enables required by the AES3 Tx module. When provided with a 24.576 MHz clock
+input, this module can produce clock enables for sample rates based around
+48 kHz, up to 192 kHz. When provided with a 22.5792 MHz clock, this module 
+can produce clock enables for sample rates based around the 44.1 kHz, up to
+ 176.4 kHz.
+
+The divisor input sets the audio sample rate. The input clock is divided by
+the divisor+1 to produce the bi-phase symbol rate clock enable. The bit rate 
+clock enable is half the frequency of the bi-phase symbol clock enable. The
+sample rate (word) clock enable is equal to the bit rate clock enable divided
+by 64.
+
+With a 24.576 MHz clock input, the following audio sample rates are generated
+by the divisor values shown below:
+
+divisor     Sample Rate
+   0          192 kHz
+   1           96 kHz
+   3           48 kHz
+   5           32 kHz
+  11           16 kHz
+  
+With a 22.5792 MHz clock input, the following audio sample rates are generated
+by the divisor values shown below:
+
+divisor     Sample Rate
+   0         176.4 kHz
+   1          88.2 kHz
+   3          44.1 kHz
+   7          22.05kHz
+
+The divisor inputs should only be changed synchronously with clk. To prevent 
+runt intervals, the divisor inputs should only change when ce_word is asserted.
+*/
+//------------------------------------------------------------------------------
+
+`timescale 1 ps / 1ps
+
+module aes_tx_clkdiv (
+    input  wire             clk,        // input clock
+    input  wire [3:0]       divisor,    // first stage divisor
+    output wire             ce_bp,      // bi-phase symbol rate ce
+    output wire             ce_bit,     // bit rate ce
+    output wire             ce_word);   // sample rate word ce
+
+//
+// Signal definitions
+//
+reg  [3:0]      vardiv = 4'd0;          // variable divider (1-16) for Tx clock enables
+reg             div2 = 1'b0;            // divide by 2 for bit rate clk enable
+wire            div64a;                 // first stage of /64 for sample rate clk enable
+wire            div64b;                 // second stage of /64 for sample rate clk enable
+
+//
+// First stage divider
+//
+// This stage divides by 1 through 16 depending on the divisor input. The output
+// of this stage is the bi-phase symbol rate clock enable.
+//
+always @ (posedge clk)
+    if (ce_bp)
+        vardiv <= 0;
+    else
+        vardiv <= vardiv + 1;
+
+assign ce_bp = vardiv == divisor;
+
+//
+// Second stage divider
+//
+// This stage always divides by 2 to generate the bit rate clock enable.
+//
+always @ (posedge clk)
+    if (ce_bp)
+        div2 <= ~div2;
+
+assign ce_bit = div2 & ce_bp;
+
+//
+// Third stage divider
+//
+// This stage always divides by 64 to get the sample (word) rate clock enable.
+// This stage consists of two SRL16E primitives. The first divides by 16 and
+// the second divides by 4 to get a total division of 64.
+//
+SRL16E #(
+    .INIT   (16'h0001))
+DIV64A (
+    .CLK    (clk),
+    .CE     (ce_bit),
+    .D      (div64a),
+    .A0     (1'b1),
+    .A1     (1'b1),
+    .A2     (1'b1),
+    .A3     (1'b1),
+    .Q      (div64a));
+
+SRL16E #(
+    .INIT   (16'h0001))
+DIV64B (
+    .CLK    (clk),
+    .CE     (ce_bit & div64a),
+    .D      (div64b),
+    .A0     (1'b1),
+    .A1     (1'b1),
+    .A2     (1'b0),
+    .A3     (1'b0),
+    .Q      (div64b));
+
+assign ce_word = div64b & div64a & ce_bp & div2;
+
+endmodule

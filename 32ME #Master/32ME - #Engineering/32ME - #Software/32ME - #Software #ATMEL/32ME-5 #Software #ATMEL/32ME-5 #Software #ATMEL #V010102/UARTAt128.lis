@@ -1,0 +1,4226 @@
+                        .module UARTAt128.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\UARTAt128.c
+                        .area data(ram, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\UARTAt128.c
+ 0000           _uart_rx_index0::
+ 0000                   .blkb 1
+                        .area idata
+ 0000 40                .byte 64
+                        .area data(ram, con, rel)
+ 0001                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\UARTAt128.c
+ 0001                   .dbsym e uart_rx_index0 _uart_rx_index0 c
+ 0001           _uart_tx_index0::
+ 0001                   .blkb 1
+                        .area idata
+ 0001 00                .byte 0
+                        .area data(ram, con, rel)
+ 0002                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\UARTAt128.c
+ 0002                   .dbsym e uart_tx_index0 _uart_tx_index0 c
+ 0002           _uart_received0::
+ 0002                   .blkb 1
+                        .area idata
+ 0002 00                .byte 0
+                        .area data(ram, con, rel)
+ 0003                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\UARTAt128.c
+ 0003                   .dbsym e uart_received0 _uart_received0 c
+ 0003           _rx_index_temp0::
+ 0003                   .blkb 1
+                        .area idata
+ 0003 00                .byte 0
+                        .area data(ram, con, rel)
+ 0004                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\UARTAt128.c
+ 0004                   .dbsym e rx_index_temp0 _rx_index_temp0 c
+ 0004           _uart_sort_data0::
+ 0004                   .blkb 1
+                        .area idata
+ 0004 00                .byte 0
+                        .area data(ram, con, rel)
+ 0005                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\UARTAt128.c
+ 0005                   .dbsym e uart_sort_data0 _uart_sort_data0 c
+ 0005           _uart_new_data_sorted0::
+ 0005                   .blkb 1
+                        .area idata
+ 0005 00                .byte 0
+                        .area data(ram, con, rel)
+ 0006                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\UARTAt128.c
+ 0006                   .dbsym e uart_new_data_sorted0 _uart_new_data_sorted0 c
+ 0006           _data_available0::
+ 0006                   .blkb 1
+                        .area idata
+ 0006 01                .byte 1
+                        .area data(ram, con, rel)
+ 0007                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\UARTAt128.c
+ 0007                   .dbsym e data_available0 _data_available0 c
+ 0007           _uart_byte0::
+ 0007                   .blkb 1
+                        .area idata
+ 0007 05                .byte 5
+                        .area data(ram, con, rel)
+ 0008                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\UARTAt128.c
+ 0008                   .dbsym e uart_byte0 _uart_byte0 c
+ 0008           _uart_byte0_next::
+ 0008                   .blkb 1
+                        .area idata
+ 0008 05                .byte 5
+                        .area data(ram, con, rel)
+ 0009                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\UARTAt128.c
+ 0009                   .dbsym e uart_byte0_next _uart_byte0_next c
+ 0009           _uart_received_dollar::
+ 0009                   .blkb 1
+                        .area idata
+ 0009 01                .byte 1
+                        .area data(ram, con, rel)
+ 000A                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\UARTAt128.c
+ 000A                   .dbsym e uart_received_dollar _uart_received_dollar c
+ 000A           _debugPairSelect::
+ 000A                   .blkb 1
+                        .area idata
+ 000A 00                .byte 0
+                        .area data(ram, con, rel)
+ 000B                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\UARTAt128.c
+ 000B                   .dbsym e debugPairSelect _debugPairSelect c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\UARTAt128.c
+ 0000                   .dbfunc e uart0_init _uart0_init fV
+                        .even
+ 0000           _uart0_init::
+ 0000                   .dbline -1
+ 0000                   .dbline 12
+ 0000           ; #include "UARTAt128.h"
+ 0000           ; 
+ 0000           ; unsigned char uart_rx_buffer0[UART_RECEIVE_BUFFER_SIZE];
+ 0000           ; unsigned char uart_rx_index0 = UART_RECEIVE_BUFFER, uart_tx_index0 = 0, uart_received0 = 0;
+ 0000           ; unsigned char uart_tx_data0, uart_rx_data0, rx_index_temp0 = 0;
+ 0000           ; unsigned char uart_sort_data0 = 0, uart_new_data_sorted0 = 0;
+ 0000           ; unsigned char data_available0 = YES, uart_byte0 = SETUP_COM, uart_byte0_next = SETUP_COM, uart_received_dollar = YES;
+ 0000           ; unsigned char debugPairSelect = 0;
+ 0000           ; extern unsigned char thirtyTwoMEAudioStatus;
+ 0000           ; 
+ 0000           ; void uart0_init(void)
+ 0000           ; {
+ 0000                   .dbline 13
+ 0000           ;  UCSR0B = 0x00; //disable while setting baud rate
+ 0000 2224              clr R2
+ 0002 2AB8              out 0xa,R2
+ 0004                   .dbline 14
+ 0004           ;  UCSR0A = 0x00;
+ 0004 2BB8              out 0xb,R2
+ 0006                   .dbline 15
+ 0006           ;  UCSR0C = 0x06;
+ 0006 86E0              ldi R24,6
+ 0008 80939500          sts 149,R24
+ 000C                   .dbline 16
+ 000C           ;  UBRR0L = 0x1F; //set baud rate lo
+ 000C 8FE1              ldi R24,31
+ 000E 89B9              out 0x9,R24
+ 0010                   .dbline 17
+ 0010           ;  UBRR0H = 0x00; //set baud rate hi
+ 0010 20929000          sts 144,R2
+ 0014                   .dbline 19
+ 0014           ;  //UCSR0B = 0x18;
+ 0014           ;  UCSR0B = 0x98;
+ 0014 88E9              ldi R24,152
+ 0016 8AB9              out 0xa,R24
+ 0018                   .dbline 21
+ 0018           ; 
+ 0018           ;  PORTF |= 0x08; //set U15 to be TX
+ 0018 80916200          lds R24,98
+ 001C 8860              ori R24,8
+ 001E 80936200          sts 98,R24
+ 0022                   .dbline 22
+ 0022           ;  PORTF &= ~0x04; //set U16 to be RX
+ 0022 80916200          lds R24,98
+ 0026 8B7F              andi R24,251
+ 0028 80936200          sts 98,R24
+ 002C                   .dbline -2
+ 002C           L1:
+ 002C                   .dbline 0 ; func end
+ 002C 0895              ret
+ 002E                   .dbend
+ 002E                   .dbfunc e UART0_disable _UART0_disable fV
+                        .even
+ 002E           _UART0_disable::
+ 002E                   .dbline -1
+ 002E                   .dbline 45
+ 002E           ;  
+ 002E           ; }
+ 002E           ; /* nov 20 plo
+ 002E           ; #pragma interrupt_handler uart0_rx_isr:19
+ 002E           ; void uart0_rx_isr(void)
+ 002E           ; {
+ 002E           ;   uart_rx_data0 = UDR0;
+ 002E           ;   WDR();
+ 002E           ;   
+ 002E           ;   uart_new_data_sorted0++;
+ 002E           ;   if (uart_rx_index0 == UART_RECEIVE_BUFFER){
+ 002E           ;          uart_rx_index0 = 0;
+ 002E           ;          uart_rx_buffer0[uart_rx_index0] = uart_rx_data0;
+ 002E           ;          }
+ 002E           ;       else{
+ 002E           ;          uart_rx_index0++;
+ 002E           ;          uart_rx_buffer0[uart_rx_index0] = uart_rx_data0;
+ 002E           ;          }
+ 002E           ; 
+ 002E           ; }*/
+ 002E           ; 
+ 002E           ; void UART0_disable(void)
+ 002E           ; {
+ 002E                   .dbline 46
+ 002E           ;  UCSR0B &= ~0x80;
+ 002E 5798              cbi 0xa,7
+ 0030                   .dbline -2
+ 0030           L2:
+ 0030                   .dbline 0 ; func end
+ 0030 0895              ret
+ 0032                   .dbend
+ 0032                   .dbfunc e UART0_enable _UART0_enable fV
+                        .even
+ 0032           _UART0_enable::
+ 0032                   .dbline -1
+ 0032                   .dbline 50
+ 0032           ; }
+ 0032           ; 
+ 0032           ; void UART0_enable(void)
+ 0032           ; {
+ 0032                   .dbline 51
+ 0032           ;  UCSR0B |= 0x80;
+ 0032 579A              sbi 0xa,7
+ 0034                   .dbline -2
+ 0034           L3:
+ 0034                   .dbline 0 ; func end
+ 0034 0895              ret
+ 0036                   .dbend
+ 0036                   .dbfunc e uart1_init _uart1_init fV
+                        .even
+ 0036           _uart1_init::
+ 0036                   .dbline -1
+ 0036                   .dbline 61
+ 0036           ; }
+ 0036           ; /**************************************************************/
+ 0036           ; //UART1 initialisation
+ 0036           ; // desired baud rate:9600
+ 0036           ; // actual baud rate:9600 (0.0%)
+ 0036           ; // char size: 8 bit
+ 0036           ; // parity: Disabled
+ 0036           ; 
+ 0036           ; void uart1_init(void)
+ 0036           ; {
+ 0036                   .dbline 62
+ 0036           ;  UCSR1B = 0x00; //disable while setting baud rate
+ 0036 2224              clr R2
+ 0038 20929A00          sts 154,R2
+ 003C                   .dbline 63
+ 003C           ;  UCSR1A = 0x00;
+ 003C 20929B00          sts 155,R2
+ 0040                   .dbline 64
+ 0040           ;  UCSR1C = 0x06;
+ 0040 86E0              ldi R24,6
+ 0042 80939D00          sts 157,R24
+ 0046                   .dbline 65
+ 0046           ;  UBRR1L = 0x1F; //set baud rate lo
+ 0046 8FE1              ldi R24,31
+ 0048 80939900          sts 153,R24
+ 004C                   .dbline 66
+ 004C           ;  UBRR1H = 0x00; //set baud rate hi
+ 004C 20929800          sts 152,R2
+ 0050                   .dbline 67
+ 0050           ;  UCSR1B = 0x18;
+ 0050 88E1              ldi R24,24
+ 0052 80939A00          sts 154,R24
+ 0056                   .dbline -2
+ 0056           L4:
+ 0056                   .dbline 0 ; func end
+ 0056 0895              ret
+ 0058                   .dbend
+ 0058                   .dbfunc e UART0_setup _UART0_setup fV
+                        .even
+ 0058           _UART0_setup::
+ 0058                   .dbline -1
+ 0058                   .dbline 78
+ 0058           ;  
+ 0058           ;  //PORTF |= 0x20; //set U22 to be TX
+ 0058           ;  //PORTF &= ~0x10; //set U23 to be RX
+ 0058           ;  
+ 0058           ; }
+ 0058           ; 
+ 0058           ; /*************************************************************/
+ 0058           ; /*                    This section is for the UART                                     */
+ 0058           ; /*************************************************************/
+ 0058           ; void UART0_setup(void)
+ 0058           ; {
+ 0058                   .dbline 79
+ 0058           ;    if (communication_refresh == YES)
+ 0058 80910000          lds R24,_communication_refresh
+ 005C 8130              cpi R24,1
+ 005E 09F0              breq X12
+ 0060 6AC0              xjmp L6
+ 0062           X12:
+ 0062           X0:
+ 0062                   .dbline 80
+ 0062           ;    {
+ 0062                   .dbline 81
+ 0062           ;       communication_refresh = NO;
+ 0062 2224              clr R2
+ 0064 20920000          sts _communication_refresh,R2
+ 0068                   .dbline 82
+ 0068           ;         data_available0 = YES;                        // transmit data with UART when buffer is empty
+ 0068 81E0              ldi R24,1
+ 006A 80930600          sts _data_available0,R24
+ 006E                   .dbline 83
+ 006E           ;         if (communication_mode == VOLUME_SCREEN)
+ 006E 80910000          lds R24,_communication_mode
+ 0072 8A30              cpi R24,10
+ 0074 21F4              brne L8
+ 0076           X1:
+ 0076                   .dbline 84
+ 0076           ;         {
+ 0076                   .dbline 85
+ 0076           ;            uart_byte0_next = VOLUME_COM;         
+ 0076 81E0              ldi R24,1
+ 0078 80930800          sts _uart_byte0_next,R24
+ 007C                   .dbline 86
+ 007C           ;         }        
+ 007C 5CC0              xjmp L9
+ 007E           L8:
+ 007E                   .dbline 87
+ 007E           ;         else if (communication_mode == INFORMATION_SCREEN)
+ 007E 20900000          lds R2,_communication_mode
+ 0082 2220              tst R2
+ 0084 69F5              brne L10
+ 0086           X2:
+ 0086                   .dbline 88
+ 0086           ;         {
+ 0086                   .dbline 89
+ 0086           ;            switch (display)
+ 0086 00910000          lds R16,_display
+ 008A 1127              clr R17
+ 008C 0030              cpi R16,0
+ 008E 0107              cpc R16,R17
+ 0090 69F0              breq L15
+ 0092           X3:
+ 0092 0130              cpi R16,1
+ 0094 E0E0              ldi R30,0
+ 0096 1E07              cpc R17,R30
+ 0098 69F0              breq L16
+ 009A           X4:
+ 009A 0030              cpi R16,0
+ 009C E0E0              ldi R30,0
+ 009E 1E07              cpc R17,R30
+ 00A0 DCF0              brlt L12
+ 00A2           X5:
+ 00A2           L18:
+ 00A2 0B30              cpi R16,11
+ 00A4 E0E0              ldi R30,0
+ 00A6 1E07              cpc R17,R30
+ 00A8 71F0              breq L17
+ 00AA           X6:
+ 00AA 16C0              xjmp L12
+ 00AC           L15:
+ 00AC                   .dbline 92
+ 00AC           ;                {
+ 00AC           ;             case CONFIGURATION:
+ 00AC           ;                      uart_byte0_next = GENERAL_COM;   
+ 00AC 2224              clr R2
+ 00AE 20920800          sts _uart_byte0_next,R2
+ 00B2                   .dbline 93
+ 00B2           ;                   break;
+ 00B2 41C0              xjmp L11
+ 00B4           L16:
+ 00B4                   .dbline 95
+ 00B4           ;                   case DIALNORM:
+ 00B4           ;                      command3 = 0x30 + dialnorm_pgm;  
+ 00B4 80910000          lds R24,_dialnorm_pgm
+ 00B8 805D              subi R24,208    ; addi 48
+ 00BA 80930000          sts _command3,R24
+ 00BE                   .dbline 96
+ 00BE           ;                      uart_byte0_next = GENERAL_COM;   
+ 00BE 2224              clr R2
+ 00C0 20920800          sts _uart_byte0_next,R2
+ 00C4                   .dbline 97
+ 00C4           ;                   break;              
+ 00C4 38C0              xjmp L11
+ 00C6           L17:
+ 00C6                   .dbline 99
+ 00C6           ;                   case MIXLEVEL:
+ 00C6           ;                      command3 = 0x30 + mixlevel_pgm;  
+ 00C6 80910000          lds R24,_mixlevel_pgm
+ 00CA 805D              subi R24,208    ; addi 48
+ 00CC 80930000          sts _command3,R24
+ 00D0                   .dbline 100
+ 00D0           ;                      uart_byte0_next = GENERAL_COM;   
+ 00D0 2224              clr R2
+ 00D2 20920800          sts _uart_byte0_next,R2
+ 00D6                   .dbline 101
+ 00D6           ;                   break; 
+ 00D6 2FC0              xjmp L11
+ 00D8           L12:
+ 00D8                   .dbline 103
+ 00D8           ;                   default:       
+ 00D8           ;                      uart_byte0_next = GENERAL_COM;   
+ 00D8 2224              clr R2
+ 00DA 20920800          sts _uart_byte0_next,R2
+ 00DE                   .dbline 104
+ 00DE           ;                }
+ 00DE                   .dbline 105
+ 00DE           ;         }
+ 00DE 2BC0              xjmp L11
+ 00E0           L10:
+ 00E0                   .dbline 106
+ 00E0           ;         else if (communication_mode == SOURCE_SCREEN)
+ 00E0 80910000          lds R24,_communication_mode
+ 00E4 8130              cpi R24,1
+ 00E6 21F4              brne L19
+ 00E8           X7:
+ 00E8                   .dbline 107
+ 00E8           ;         {
+ 00E8                   .dbline 108
+ 00E8           ;            uart_byte0_next = GENERAL_COM;
+ 00E8 2224              clr R2
+ 00EA 20920800          sts _uart_byte0_next,R2
+ 00EE                   .dbline 109
+ 00EE           ;       }
+ 00EE 23C0              xjmp L20
+ 00F0           L19:
+ 00F0                   .dbline 110
+ 00F0           ;         else if (communication_mode == FAVOURITE_SCREEN)
+ 00F0 80910000          lds R24,_communication_mode
+ 00F4 8F3F              cpi R24,255
+ 00F6 21F4              brne L21
+ 00F8           X8:
+ 00F8                   .dbline 111
+ 00F8           ;         {
+ 00F8                   .dbline 112
+ 00F8           ;            uart_byte0_next = FAVOURITE_COM;
+ 00F8 82E0              ldi R24,2
+ 00FA 80930800          sts _uart_byte0_next,R24
+ 00FE                   .dbline 113
+ 00FE           ;         }
+ 00FE 1BC0              xjmp L22
+ 0100           L21:
+ 0100                   .dbline 114
+ 0100           ;         else if (communication_mode == LEFT_MIX_SCREEN)
+ 0100 80910000          lds R24,_communication_mode
+ 0104 8B30              cpi R24,11
+ 0106 21F4              brne L23
+ 0108           X9:
+ 0108                   .dbline 115
+ 0108           ;         {
+ 0108                   .dbline 116
+ 0108           ;                uart_byte0_next = LEFT_MIX_COM;
+ 0108 83E0              ldi R24,3
+ 010A 80930800          sts _uart_byte0_next,R24
+ 010E                   .dbline 117
+ 010E           ;         }
+ 010E 13C0              xjmp L24
+ 0110           L23:
+ 0110                   .dbline 118
+ 0110           ;         else if (communication_mode == RIGHT_MIX_SCREEN)
+ 0110 80910000          lds R24,_communication_mode
+ 0114 8C30              cpi R24,12
+ 0116 21F4              brne L25
+ 0118           X10:
+ 0118                   .dbline 119
+ 0118           ;         {
+ 0118                   .dbline 120
+ 0118           ;                uart_byte0_next = RIGHT_MIX_COM;
+ 0118 84E0              ldi R24,4
+ 011A 80930800          sts _uart_byte0_next,R24
+ 011E                   .dbline 121
+ 011E           ;         }
+ 011E 0BC0              xjmp L26
+ 0120           L25:
+ 0120                   .dbline 122
+ 0120           ;         else if (communication_mode == SETUP_SCREEN)
+ 0120 80910000          lds R24,_communication_mode
+ 0124 8536              cpi R24,101
+ 0126 21F4              brne L27
+ 0128           X11:
+ 0128                   .dbline 123
+ 0128           ;         {
+ 0128                   .dbline 124
+ 0128           ;                uart_byte0_next = SETUP_COM;
+ 0128 85E0              ldi R24,5
+ 012A 80930800          sts _uart_byte0_next,R24
+ 012E                   .dbline 125
+ 012E           ;         }
+ 012E 03C0              xjmp L28
+ 0130           L27:
+ 0130                   .dbline 127
+ 0130           ;         else
+ 0130           ;         {
+ 0130                   .dbline 128
+ 0130           ;                uart_byte0_next = GENERAL_COM;
+ 0130 2224              clr R2
+ 0132 20920800          sts _uart_byte0_next,R2
+ 0136                   .dbline 129
+ 0136           ;         }
+ 0136           L28:
+ 0136           L26:
+ 0136           L24:
+ 0136           L22:
+ 0136           L20:
+ 0136           L11:
+ 0136           L9:
+ 0136                   .dbline 130
+ 0136           ;    }
+ 0136           L6:
+ 0136                   .dbline -2
+ 0136           L5:
+ 0136                   .dbline 0 ; func end
+ 0136 0895              ret
+ 0138                   .dbend
+ 0138                   .dbfunc e UART0_transmit_counter _UART0_transmit_counter fV
+ 0138           ;           temp -> R20
+                        .even
+ 0138           _UART0_transmit_counter::
+ 0138 0E940000          xcall push_xgsetF000
+ 013C 2197              sbiw R28,1
+ 013E                   .dbline -1
+ 013E                   .dbline 134
+ 013E           ; }
+ 013E           ; /***************************************************************/
+ 013E           ; void UART0_transmit_counter(void)
+ 013E           ; {
+ 013E                   .dbline 135
+ 013E           ;    unsigned char temp =0;
+ 013E 4427              clr R20
+ 0140                   .dbline 137
+ 0140           ;  
+ 0140           ;    if (data_available0 == YES)
+ 0140 80910600          lds R24,_data_available0
+ 0144 8130              cpi R24,1
+ 0146 09F0              breq X94
+ 0148 72C2              xjmp L30
+ 014A           X94:
+ 014A           X13:
+ 014A                   .dbline 138
+ 014A           ;    {
+ 014A                   .dbline 139
+ 014A           ;       if (transmit_counter0 != Transmit_Counter)
+ 014A 80910000          lds R24,_transmit_counter0
+ 014E 90910100          lds R25,_transmit_counter0+1
+ 0152 8931              cpi R24,25
+ 0154 E0E0              ldi R30,0
+ 0156 9E07              cpc R25,R30
+ 0158 31F0              breq L32
+ 015A           X14:
+ 015A                   .dbline 140
+ 015A           ;            transmit_counter0++;
+ 015A 0196              adiw R24,1
+ 015C 90930100          sts _transmit_counter0+1,R25
+ 0160 80930000          sts _transmit_counter0,R24
+ 0164 64C2              xjmp L33
+ 0166           L32:
+ 0166                   .dbline 142
+ 0166           ;         else
+ 0166           ;         {
+ 0166                   .dbline 143
+ 0166           ;            transmit_counter0 = 0;        //start the transmit counter
+ 0166 2224              clr R2
+ 0168 3324              clr R3
+ 016A 30920100          sts _transmit_counter0+1,R3
+ 016E 20920000          sts _transmit_counter0,R2
+ 0172                   .dbline 145
+ 0172           ;            //uart_received0 = 0;                 //reset uart received flag
+ 0172           ;            switch(uart_byte0)
+ 0172 60910700          lds R22,_uart_byte0
+ 0176 7727              clr R23
+ 0178 6130              cpi R22,1
+ 017A E0E0              ldi R30,0
+ 017C 7E07              cpc R23,R30
+ 017E 59F0              breq L37
+ 0180           X15:
+ 0180 6130              cpi R22,1
+ 0182 E0E0              ldi R30,0
+ 0184 7E07              cpc R23,R30
+ 0186 0CF4              brge X95
+ 0188 54C1              xjmp L34
+ 018A           X95:
+ 018A           X16:
+ 018A           L171:
+ 018A 6530              cpi R22,5
+ 018C E0E0              ldi R30,0
+ 018E 7E07              cpc R23,R30
+ 0190 09F4              brne X96
+ 0192 91C0              xjmp L64
+ 0194           X96:
+ 0194           X17:
+ 0194 4EC1              xjmp L34
+ 0196           L37:
+ 0196                   .dbline 148
+ 0196           ;                {
+ 0196           ;                   case VOLUME_COM:                    // F command transmission
+ 0196           ;                          if (uart_tx_data0 == 0)
+ 0196 20900100          lds R2,_uart_tx_data0
+ 019A 2220              tst R2
+ 019C 79F4              brne L38
+ 019E           X18:
+ 019E                   .dbline 149
+ 019E           ;                          {
+ 019E                   .dbline 150
+ 019E           ;                             volume_ones1 = volume_ones;
+ 019E 20900000          lds R2,_volume_ones
+ 01A2 20920000          sts _volume_ones1,R2
+ 01A6                   .dbline 151
+ 01A6           ;                                 volume_tens1 = volume_tens;
+ 01A6 20900000          lds R2,_volume_tens
+ 01AA 20920000          sts _volume_tens1,R2
+ 01AE                   .dbline 152
+ 01AE           ;                                 volume_hundreds1 = volume_hundreds;
+ 01AE 20900000          lds R2,_volume_hundreds
+ 01B2 20920000          sts _volume_hundreds1,R2
+ 01B6                   .dbline 153
+ 01B6           ;                                 UART0_transmit(POUND);
+ 01B6 03E2              ldi R16,35
+ 01B8 51D2              xcall _UART0_transmit
+ 01BA                   .dbline 154
+ 01BA           ;                          }
+ 01BA 39C2              xjmp L35
+ 01BC           L38:
+ 01BC                   .dbline 155
+ 01BC           ;                          else if (uart_tx_data0 == 1)
+ 01BC 80910100          lds R24,_uart_tx_data0
+ 01C0 8130              cpi R24,1
+ 01C2 19F4              brne L40
+ 01C4           X19:
+ 01C4                   .dbline 156
+ 01C4           ;                          {
+ 01C4                   .dbline 157
+ 01C4           ;                                 UART0_transmit(chF);
+ 01C4 06E4              ldi R16,70
+ 01C6 4AD2              xcall _UART0_transmit
+ 01C8                   .dbline 158
+ 01C8           ;                          }
+ 01C8 32C2              xjmp L35
+ 01CA           L40:
+ 01CA                   .dbline 159
+ 01CA           ;                          else if (uart_tx_data0 == 2)
+ 01CA 80910100          lds R24,_uart_tx_data0
+ 01CE 8230              cpi R24,2
+ 01D0 91F4              brne L42
+ 01D2           X20:
+ 01D2                   .dbline 160
+ 01D2           ;                          {
+ 01D2                   .dbline 169
+ 01D2           ; /* Ali-Rem Start
+ 01D2           ;                             if ((ramp_volume_level == YES) || (mute == YES) || ((format > PCM) && (mode == NORMAL_OPERATION))) 
+ 01D2           ;                                    UART0_transmit(chF);
+ 01D2           ;                                 else
+ 01D2           ;                                    UART0_transmit(volume_hundreds1);
+ 01D2           ; //Ali-Rem End */
+ 01D2           ; //Ali-Add Start
+ 01D2           ;                                 
+ 01D2           ;                                 pairSelect = RENCAppendStatusBit(7, thirtyTwoSelect, pairSelect);
+ 01D2 20900000          lds R2,_pairSelect
+ 01D6 2882              std y+0,R2
+ 01D8 20910000          lds R18,_thirtyTwoSelect
+ 01DC 30910100          lds R19,_thirtyTwoSelect+1
+ 01E0 07E0              ldi R16,7
+ 01E2 10E0              ldi R17,0
+ 01E4 0E940000          xcall _RENCAppendStatusBit
+ 01E8 00930000          sts _pairSelect,R16
+ 01EC                   .dbline 170
+ 01EC           ;                             debugPairSelect = pairSelect; // plo plo plo debug purposes
+ 01EC 202E              mov R2,R16
+ 01EE 20920A00          sts _debugPairSelect,R2
+ 01F2                   .dbline 171
+ 01F2           ;                                 UART0_transmit(pairSelect);
+ 01F2 34D2              xcall _UART0_transmit
+ 01F4                   .dbline 173
+ 01F4           ; //Ali-Add End
+ 01F4           ;                          }
+ 01F4 1CC2              xjmp L35
+ 01F6           L42:
+ 01F6                   .dbline 174
+ 01F6           ;                          else if (uart_tx_data0 == 3)
+ 01F6 80910100          lds R24,_uart_tx_data0
+ 01FA 8330              cpi R24,3
+ 01FC C1F4              brne L44
+ 01FE           X21:
+ 01FE                   .dbline 175
+ 01FE           ;                          {
+ 01FE                   .dbline 176
+ 01FE           ;                             if ((ramp_volume_level == YES) || (mute == YES) || ((format > PCM) && (mode == NORMAL_OPERATION))) 
+ 01FE 80910000          lds R24,_ramp_volume_level
+ 0202 8130              cpi R24,1
+ 0204 69F0              breq L49
+ 0206           X22:
+ 0206 80910000          lds R24,_mute
+ 020A 8130              cpi R24,1
+ 020C 49F0              breq L49
+ 020E           X23:
+ 020E 81E0              ldi R24,1
+ 0210 20900000          lds R2,_format
+ 0214 8215              cp R24,R2
+ 0216 38F4              brsh L46
+ 0218           X24:
+ 0218 80910000          lds R24,_mode
+ 021C 8230              cpi R24,2
+ 021E 19F4              brne L46
+ 0220           X25:
+ 0220           L49:
+ 0220                   .dbline 177
+ 0220           ;                                    UART0_transmit(chF);
+ 0220 06E4              ldi R16,70
+ 0222 1CD2              xcall _UART0_transmit
+ 0224 04C2              xjmp L35
+ 0226           L46:
+ 0226                   .dbline 179
+ 0226           ;                                 else
+ 0226           ;                                        UART0_transmit(volume_tens1);
+ 0226 00910000          lds R16,_volume_tens1
+ 022A 18D2              xcall _UART0_transmit
+ 022C                   .dbline 180
+ 022C           ;                          }
+ 022C 00C2              xjmp L35
+ 022E           L44:
+ 022E                   .dbline 181
+ 022E           ;                          else if (uart_tx_data0 == 4)
+ 022E 80910100          lds R24,_uart_tx_data0
+ 0232 8430              cpi R24,4
+ 0234 C1F4              brne L50
+ 0236           X26:
+ 0236                   .dbline 182
+ 0236           ;                          {
+ 0236                   .dbline 183
+ 0236           ;                                 if ((ramp_volume_level == YES) || (mute == YES) || ((format > PCM) && (mode == NORMAL_OPERATION))) 
+ 0236 80910000          lds R24,_ramp_volume_level
+ 023A 8130              cpi R24,1
+ 023C 69F0              breq L55
+ 023E           X27:
+ 023E 80910000          lds R24,_mute
+ 0242 8130              cpi R24,1
+ 0244 49F0              breq L55
+ 0246           X28:
+ 0246 81E0              ldi R24,1
+ 0248 20900000          lds R2,_format
+ 024C 8215              cp R24,R2
+ 024E 38F4              brsh L52
+ 0250           X29:
+ 0250 80910000          lds R24,_mode
+ 0254 8230              cpi R24,2
+ 0256 19F4              brne L52
+ 0258           X30:
+ 0258           L55:
+ 0258                   .dbline 184
+ 0258           ;                                        UART0_transmit(chF);
+ 0258 06E4              ldi R16,70
+ 025A 00D2              xcall _UART0_transmit
+ 025C E8C1              xjmp L35
+ 025E           L52:
+ 025E                   .dbline 186
+ 025E           ;                                 else
+ 025E           ;                                         UART0_transmit(volume_ones1);
+ 025E 00910000          lds R16,_volume_ones1
+ 0262 FCD1              xcall _UART0_transmit
+ 0264                   .dbline 187
+ 0264           ;                          }
+ 0264 E4C1              xjmp L35
+ 0266           L50:
+ 0266                   .dbline 188
+ 0266           ;                          else if (uart_tx_data0 == 5)
+ 0266 80910100          lds R24,_uart_tx_data0
+ 026A 8530              cpi R24,5
+ 026C 19F4              brne L56
+ 026E           X31:
+ 026E                   .dbline 189
+ 026E           ;                          {
+ 026E                   .dbline 190
+ 026E           ;                             UART0_transmit(chE);
+ 026E 05E4              ldi R16,69
+ 0270 F5D1              xcall _UART0_transmit
+ 0272                   .dbline 191
+ 0272           ;                          }
+ 0272 DDC1              xjmp L35
+ 0274           L56:
+ 0274                   .dbline 192
+ 0274           ;                          else if (uart_tx_data0 == 6)
+ 0274 80910100          lds R24,_uart_tx_data0
+ 0278 8630              cpi R24,6
+ 027A 31F4              brne L58
+ 027C           X32:
+ 027C                   .dbline 193
+ 027C           ;                          {
+ 027C                   .dbline 198
+ 027C           ; //Ali-Rem               UART0_transmit(source);
+ 027C           ;                             
+ 027C           ; // PLO REM              UART0_transmit(SDI12); //Ali-Add
+ 027C           ;                                 
+ 027C           ;                                 thirtyTwoMEAudioStatus = 0x05; // testing purposes.
+ 027C 85E0              ldi R24,5
+ 027E 80930000          sts _thirtyTwoMEAudioStatus,R24
+ 0282                   .dbline 199
+ 0282           ;                                 UART0_transmit(thirtyTwoMEAudioStatus);
+ 0282 082F              mov R16,R24
+ 0284 EBD1              xcall _UART0_transmit
+ 0286                   .dbline 201
+ 0286           ;                       
+ 0286           ;                          }
+ 0286 D3C1              xjmp L35
+ 0288           L58:
+ 0288                   .dbline 202
+ 0288           ;                          else if (uart_tx_data0 == 7)
+ 0288 80910100          lds R24,_uart_tx_data0
+ 028C 8730              cpi R24,7
+ 028E 21F4              brne L60
+ 0290           X33:
+ 0290                   .dbline 203
+ 0290           ;                          {
+ 0290                   .dbline 204
+ 0290           ;                             UART0_transmit(input_number);
+ 0290 00910000          lds R16,_input_number
+ 0294 E3D1              xcall _UART0_transmit
+ 0296                   .dbline 205
+ 0296           ;                          }
+ 0296 CBC1              xjmp L35
+ 0298           L60:
+ 0298                   .dbline 206
+ 0298           ;                          else if (uart_tx_data0 == 8)
+ 0298 80910100          lds R24,_uart_tx_data0
+ 029C 8830              cpi R24,8
+ 029E 19F4              brne L62
+ 02A0           X34:
+ 02A0                   .dbline 207
+ 02A0           ;                          {
+ 02A0                   .dbline 208
+ 02A0           ;                             UART0_transmit(DOLLAR);
+ 02A0 04E2              ldi R16,36
+ 02A2 DCD1              xcall _UART0_transmit
+ 02A4                   .dbline 209
+ 02A4           ;                          }
+ 02A4 C4C1              xjmp L35
+ 02A6           L62:
+ 02A6                   .dbline 211
+ 02A6           ;                          else
+ 02A6           ;                          {
+ 02A6                   .dbline 212
+ 02A6           ;                             uart_tx_data0 = 0;
+ 02A6 2224              clr R2
+ 02A8 20920100          sts _uart_tx_data0,R2
+ 02AC                   .dbline 213
+ 02AC           ;                                 uart_byte0 = uart_byte0_next;
+ 02AC 20900800          lds R2,_uart_byte0_next
+ 02B0 20920700          sts _uart_byte0,R2
+ 02B4                   .dbline 214
+ 02B4           ;                          }
+ 02B4                   .dbline 215
+ 02B4           ;                       break;
+ 02B4 BCC1              xjmp L35
+ 02B6           L64:
+ 02B6                   .dbline 217
+ 02B6           ;                   case SETUP_COM:                        // setup command transmission
+ 02B6           ;                          if (uart_tx_data0 == 0)
+ 02B6 20900100          lds R2,_uart_tx_data0
+ 02BA 2220              tst R2
+ 02BC 19F4              brne L65
+ 02BE           X35:
+ 02BE                   .dbline 218
+ 02BE           ;                          {
+ 02BE                   .dbline 219
+ 02BE           ;                             UART0_transmit(POUND);
+ 02BE 03E2              ldi R16,35
+ 02C0 CDD1              xcall _UART0_transmit
+ 02C2                   .dbline 220
+ 02C2           ;                          }
+ 02C2 B5C1              xjmp L35
+ 02C4           L65:
+ 02C4                   .dbline 221
+ 02C4           ;                          else if (uart_tx_data0 == 1)
+ 02C4 80910100          lds R24,_uart_tx_data0
+ 02C8 8130              cpi R24,1
+ 02CA 19F4              brne L67
+ 02CC           X36:
+ 02CC                   .dbline 222
+ 02CC           ;                          {
+ 02CC                   .dbline 223
+ 02CC           ;                                 UART0_transmit(chL);
+ 02CC 0CE4              ldi R16,76
+ 02CE C6D1              xcall _UART0_transmit
+ 02D0                   .dbline 224
+ 02D0           ;                          }
+ 02D0 AEC1              xjmp L35
+ 02D2           L67:
+ 02D2                   .dbline 225
+ 02D2           ;                          else if (uart_tx_data0 == 2)
+ 02D2 80910100          lds R24,_uart_tx_data0
+ 02D6 8230              cpi R24,2
+ 02D8 21F4              brne L69
+ 02DA           X37:
+ 02DA                   .dbline 226
+ 02DA           ;                          {
+ 02DA                   .dbline 227
+ 02DA           ;                                 UART0_transmit(dim_hundreds);
+ 02DA 00910000          lds R16,_dim_hundreds
+ 02DE BED1              xcall _UART0_transmit
+ 02E0                   .dbline 228
+ 02E0           ;                          }
+ 02E0 A6C1              xjmp L35
+ 02E2           L69:
+ 02E2                   .dbline 229
+ 02E2           ;                          else if (uart_tx_data0 == 3)
+ 02E2 80910100          lds R24,_uart_tx_data0
+ 02E6 8330              cpi R24,3
+ 02E8 21F4              brne L71
+ 02EA           X38:
+ 02EA                   .dbline 230
+ 02EA           ;                          {
+ 02EA                   .dbline 231
+ 02EA           ;                                 UART0_transmit(dim_tens);
+ 02EA 00910000          lds R16,_dim_tens
+ 02EE B6D1              xcall _UART0_transmit
+ 02F0                   .dbline 232
+ 02F0           ;                          }
+ 02F0 9EC1              xjmp L35
+ 02F2           L71:
+ 02F2                   .dbline 233
+ 02F2           ;                          else if (uart_tx_data0 == 4)
+ 02F2 80910100          lds R24,_uart_tx_data0
+ 02F6 8430              cpi R24,4
+ 02F8 21F4              brne L73
+ 02FA           X39:
+ 02FA                   .dbline 234
+ 02FA           ;                          {
+ 02FA                   .dbline 235
+ 02FA           ;                                 UART0_transmit(dim_ones);
+ 02FA 00910000          lds R16,_dim_ones
+ 02FE AED1              xcall _UART0_transmit
+ 0300                   .dbline 236
+ 0300           ;                          }
+ 0300 96C1              xjmp L35
+ 0302           L73:
+ 0302                   .dbline 237
+ 0302           ;                          else if (uart_tx_data0 == 5)
+ 0302 80910100          lds R24,_uart_tx_data0
+ 0306 8530              cpi R24,5
+ 0308 19F4              brne L75
+ 030A           X40:
+ 030A                   .dbline 238
+ 030A           ;                          {
+ 030A                   .dbline 239
+ 030A           ;                                 UART0_transmit(chM);
+ 030A 0DE4              ldi R16,77
+ 030C A7D1              xcall _UART0_transmit
+ 030E                   .dbline 240
+ 030E           ;                          }
+ 030E 8FC1              xjmp L35
+ 0310           L75:
+ 0310                   .dbline 241
+ 0310           ;                          else if (uart_tx_data0 == 6)
+ 0310 80910100          lds R24,_uart_tx_data0
+ 0314 8630              cpi R24,6
+ 0316 21F4              brne L77
+ 0318           X41:
+ 0318                   .dbline 242
+ 0318           ;                          {
+ 0318                   .dbline 243
+ 0318           ;                                 UART0_transmit(setup_screen_mode);
+ 0318 00910000          lds R16,_setup_screen_mode
+ 031C 9FD1              xcall _UART0_transmit
+ 031E                   .dbline 244
+ 031E           ;                          }
+ 031E 87C1              xjmp L35
+ 0320           L77:
+ 0320                   .dbline 245
+ 0320           ;                          else if (uart_tx_data0 == 7)
+ 0320 80910100          lds R24,_uart_tx_data0
+ 0324 8730              cpi R24,7
+ 0326 19F4              brne L79
+ 0328           X42:
+ 0328                   .dbline 246
+ 0328           ;                          {
+ 0328                   .dbline 247
+ 0328           ;                                 UART0_transmit(chO);
+ 0328 0FE4              ldi R16,79
+ 032A 98D1              xcall _UART0_transmit
+ 032C                   .dbline 248
+ 032C           ;                          }
+ 032C 80C1              xjmp L35
+ 032E           L79:
+ 032E                   .dbline 249
+ 032E           ;                          else if (uart_tx_data0 == 8)
+ 032E 80910100          lds R24,_uart_tx_data0
+ 0332 8830              cpi R24,8
+ 0334 21F4              brne L81
+ 0336           X43:
+ 0336                   .dbline 250
+ 0336           ;                          {
+ 0336                   .dbline 251
+ 0336           ;                                 UART0_transmit(output);
+ 0336 00910000          lds R16,_output
+ 033A 90D1              xcall _UART0_transmit
+ 033C                   .dbline 252
+ 033C           ;                          }
+ 033C 78C1              xjmp L35
+ 033E           L81:
+ 033E                   .dbline 253
+ 033E           ;                          else if (uart_tx_data0 == 9)
+ 033E 80910100          lds R24,_uart_tx_data0
+ 0342 8930              cpi R24,9
+ 0344 19F4              brne L83
+ 0346           X44:
+ 0346                   .dbline 254
+ 0346           ;                          {
+ 0346                   .dbline 255
+ 0346           ;                                 UART0_transmit(chI);
+ 0346 09E4              ldi R16,73
+ 0348 89D1              xcall _UART0_transmit
+ 034A                   .dbline 256
+ 034A           ;                          }
+ 034A 71C1              xjmp L35
+ 034C           L83:
+ 034C                   .dbline 257
+ 034C           ;                          else if (uart_tx_data0 == 10)
+ 034C 80910100          lds R24,_uart_tx_data0
+ 0350 8A30              cpi R24,10
+ 0352 29F4              brne L85
+ 0354           X45:
+ 0354                   .dbline 258
+ 0354           ;                          {
+ 0354                   .dbline 259
+ 0354           ;                                 UART0_transmit(reference + 0x30);
+ 0354 00910000          lds R16,_reference
+ 0358 005D              subi R16,208    ; addi 48
+ 035A 80D1              xcall _UART0_transmit
+ 035C                   .dbline 260
+ 035C           ;                          }
+ 035C 68C1              xjmp L35
+ 035E           L85:
+ 035E                   .dbline 261
+ 035E           ;                          else if (uart_tx_data0 == 11)
+ 035E 80910100          lds R24,_uart_tx_data0
+ 0362 8B30              cpi R24,11
+ 0364 19F4              brne L87
+ 0366           X46:
+ 0366                   .dbline 262
+ 0366           ;                          {
+ 0366                   .dbline 263
+ 0366           ;                                 UART0_transmit(chS);
+ 0366 03E5              ldi R16,83
+ 0368 79D1              xcall _UART0_transmit
+ 036A                   .dbline 264
+ 036A           ;                          }
+ 036A 61C1              xjmp L35
+ 036C           L87:
+ 036C                   .dbline 265
+ 036C           ;                          else if (uart_tx_data0 == 12)
+ 036C 80910100          lds R24,_uart_tx_data0
+ 0370 8C30              cpi R24,12
+ 0372 21F4              brne L89
+ 0374           X47:
+ 0374                   .dbline 266
+ 0374           ;                          {
+ 0374                   .dbline 267
+ 0374           ;                                 UART0_transmit(speaker);
+ 0374 00910000          lds R16,_speaker
+ 0378 71D1              xcall _UART0_transmit
+ 037A                   .dbline 268
+ 037A           ;                          }
+ 037A 59C1              xjmp L35
+ 037C           L89:
+ 037C                   .dbline 269
+ 037C           ;                          else if (uart_tx_data0 == 13)
+ 037C 80910100          lds R24,_uart_tx_data0
+ 0380 8D30              cpi R24,13
+ 0382 19F4              brne L91
+ 0384           X48:
+ 0384                   .dbline 270
+ 0384           ;                          {
+ 0384                   .dbline 271
+ 0384           ;                                 UART0_transmit(chN);
+ 0384 0EE4              ldi R16,78
+ 0386 6AD1              xcall _UART0_transmit
+ 0388                   .dbline 272
+ 0388           ;                          }
+ 0388 52C1              xjmp L35
+ 038A           L91:
+ 038A                   .dbline 273
+ 038A           ;                          else if (uart_tx_data0 == 14)
+ 038A 80910100          lds R24,_uart_tx_data0
+ 038E 8E30              cpi R24,14
+ 0390 21F4              brne L93
+ 0392           X49:
+ 0392                   .dbline 274
+ 0392           ;                          {
+ 0392                   .dbline 275
+ 0392           ;                                 UART0_transmit(monitor_output);
+ 0392 00910000          lds R16,_monitor_output
+ 0396 62D1              xcall _UART0_transmit
+ 0398                   .dbline 276
+ 0398           ;                          }
+ 0398 4AC1              xjmp L35
+ 039A           L93:
+ 039A                   .dbline 277
+ 039A           ;                          else if (uart_tx_data0 == 15)
+ 039A 80910100          lds R24,_uart_tx_data0
+ 039E 8F30              cpi R24,15
+ 03A0 19F4              brne L95
+ 03A2           X50:
+ 03A2                   .dbline 278
+ 03A2           ;                          {
+ 03A2                   .dbline 279
+ 03A2           ;                                 UART0_transmit(chY);
+ 03A2 09E5              ldi R16,89
+ 03A4 5BD1              xcall _UART0_transmit
+ 03A6                   .dbline 280
+ 03A6           ;                          }
+ 03A6 43C1              xjmp L35
+ 03A8           L95:
+ 03A8                   .dbline 281
+ 03A8           ;                          else if (uart_tx_data0 == 16)
+ 03A8 80910100          lds R24,_uart_tx_data0
+ 03AC 8031              cpi R24,16
+ 03AE 21F4              brne L97
+ 03B0           X51:
+ 03B0                   .dbline 282
+ 03B0           ;                          {
+ 03B0                   .dbline 283
+ 03B0           ;                                 UART0_transmit(cal_tens);
+ 03B0 00910000          lds R16,_cal_tens
+ 03B4 53D1              xcall _UART0_transmit
+ 03B6                   .dbline 284
+ 03B6           ;                          }
+ 03B6 3BC1              xjmp L35
+ 03B8           L97:
+ 03B8                   .dbline 285
+ 03B8           ;                          else if (uart_tx_data0 == 17)
+ 03B8 80910100          lds R24,_uart_tx_data0
+ 03BC 8131              cpi R24,17
+ 03BE 21F4              brne L99
+ 03C0           X52:
+ 03C0                   .dbline 286
+ 03C0           ;                          {
+ 03C0                   .dbline 287
+ 03C0           ;                                 UART0_transmit(cal_ones);
+ 03C0 00910000          lds R16,_cal_ones
+ 03C4 4BD1              xcall _UART0_transmit
+ 03C6                   .dbline 288
+ 03C6           ;                          }
+ 03C6 33C1              xjmp L35
+ 03C8           L99:
+ 03C8                   .dbline 289
+ 03C8           ;                          else if (uart_tx_data0 == 18)
+ 03C8 80910100          lds R24,_uart_tx_data0
+ 03CC 8231              cpi R24,18
+ 03CE 19F4              brne L101
+ 03D0           X53:
+ 03D0                   .dbline 290
+ 03D0           ;                          {
+ 03D0                   .dbline 291
+ 03D0           ;                                 UART0_transmit(chQ);
+ 03D0 01E5              ldi R16,81
+ 03D2 44D1              xcall _UART0_transmit
+ 03D4                   .dbline 292
+ 03D4           ;                          }
+ 03D4 2CC1              xjmp L35
+ 03D6           L101:
+ 03D6                   .dbline 293
+ 03D6           ;                          else if (uart_tx_data0 == 19)
+ 03D6 80910100          lds R24,_uart_tx_data0
+ 03DA 8331              cpi R24,19
+ 03DC 21F4              brne L103
+ 03DE           X54:
+ 03DE                   .dbline 294
+ 03DE           ;                          {
+ 03DE                   .dbline 295
+ 03DE           ;                                 UART0_transmit(dialnorm_settings);
+ 03DE 00910000          lds R16,_dialnorm_settings
+ 03E2 3CD1              xcall _UART0_transmit
+ 03E4                   .dbline 296
+ 03E4           ;                          }
+ 03E4 24C1              xjmp L35
+ 03E6           L103:
+ 03E6                   .dbline 297
+ 03E6           ;                          else if (uart_tx_data0 == 20)
+ 03E6 80910100          lds R24,_uart_tx_data0
+ 03EA 8431              cpi R24,20
+ 03EC 19F4              brne L105
+ 03EE           X55:
+ 03EE                   .dbline 298
+ 03EE           ;                          {
+ 03EE                   .dbline 299
+ 03EE           ;                             UART0_transmit(chZ);
+ 03EE 0AE5              ldi R16,90
+ 03F0 35D1              xcall _UART0_transmit
+ 03F2                   .dbline 300
+ 03F2           ;                          }
+ 03F2 1DC1              xjmp L35
+ 03F4           L105:
+ 03F4                   .dbline 301
+ 03F4           ;                          else if (uart_tx_data0 == 21)
+ 03F4 80910100          lds R24,_uart_tx_data0
+ 03F8 8531              cpi R24,21
+ 03FA 21F4              brne L107
+ 03FC           X56:
+ 03FC                   .dbline 302
+ 03FC           ;                          {
+ 03FC                   .dbline 303
+ 03FC           ;                             UART0_transmit(output4_settings);
+ 03FC 00910000          lds R16,_output4_settings
+ 0400 2DD1              xcall _UART0_transmit
+ 0402                   .dbline 304
+ 0402           ;                          }
+ 0402 15C1              xjmp L35
+ 0404           L107:
+ 0404                   .dbline 305
+ 0404           ;                          else if (uart_tx_data0 == 22)
+ 0404 80910100          lds R24,_uart_tx_data0
+ 0408 8631              cpi R24,22
+ 040A 21F4              brne L109
+ 040C           X57:
+ 040C                   .dbline 306
+ 040C           ;                          {
+ 040C                   .dbline 307
+ 040C           ;                                 UART0_transmit(monitor_mode_output);
+ 040C 00910000          lds R16,_monitor_mode_output
+ 0410 25D1              xcall _UART0_transmit
+ 0412                   .dbline 308
+ 0412           ;                          }
+ 0412 0DC1              xjmp L35
+ 0414           L109:
+ 0414                   .dbline 309
+ 0414           ;                          else if (uart_tx_data0 == 23)
+ 0414 80910100          lds R24,_uart_tx_data0
+ 0418 8731              cpi R24,23
+ 041A 19F4              brne L111
+ 041C           X58:
+ 041C                   .dbline 310
+ 041C           ;                          {
+ 041C                   .dbline 311
+ 041C           ;                                 UART0_transmit(DOLLAR);
+ 041C 04E2              ldi R16,36
+ 041E 1ED1              xcall _UART0_transmit
+ 0420                   .dbline 312
+ 0420           ;                          }
+ 0420 06C1              xjmp L35
+ 0422           L111:
+ 0422                   .dbline 314
+ 0422           ;                          else
+ 0422           ;                          {
+ 0422                   .dbline 315
+ 0422           ;                                 uart_tx_data0 = 0;
+ 0422 2224              clr R2
+ 0424 20920100          sts _uart_tx_data0,R2
+ 0428                   .dbline 316
+ 0428           ;                                 uart_byte0 = uart_byte0_next;
+ 0428 20900800          lds R2,_uart_byte0_next
+ 042C 20920700          sts _uart_byte0,R2
+ 0430                   .dbline 317
+ 0430           ;                          }
+ 0430                   .dbline 318
+ 0430           ;                       break;
+ 0430 FEC0              xjmp L35
+ 0432           L34:
+ 0432                   .dbline 321
+ 0432           ;                   default:                     // GENERAL COM
+ 0432           ;                          // A, B, E and then F command transmissions
+ 0432           ;                          if (uart_tx_data0 == 0)
+ 0432 20900100          lds R2,_uart_tx_data0
+ 0436 2220              tst R2
+ 0438 79F4              brne L113
+ 043A           X59:
+ 043A                   .dbline 322
+ 043A           ;                          {
+ 043A                   .dbline 323
+ 043A           ;                                 volume_ones1 = volume_ones;
+ 043A 20900000          lds R2,_volume_ones
+ 043E 20920000          sts _volume_ones1,R2
+ 0442                   .dbline 324
+ 0442           ;                                 volume_tens1 = volume_tens;
+ 0442 20900000          lds R2,_volume_tens
+ 0446 20920000          sts _volume_tens1,R2
+ 044A                   .dbline 325
+ 044A           ;                                 volume_hundreds1 = volume_hundreds;
+ 044A 20900000          lds R2,_volume_hundreds
+ 044E 20920000          sts _volume_hundreds1,R2
+ 0452                   .dbline 326
+ 0452           ;                                 UART0_transmit(POUND);
+ 0452 03E2              ldi R16,35
+ 0454 03D1              xcall _UART0_transmit
+ 0456                   .dbline 327
+ 0456           ;                          }
+ 0456 EBC0              xjmp L114
+ 0458           L113:
+ 0458                   .dbline 328
+ 0458           ;                          else if (uart_tx_data0 == 1)
+ 0458 80910100          lds R24,_uart_tx_data0
+ 045C 8130              cpi R24,1
+ 045E 19F4              brne L115
+ 0460           X60:
+ 0460                   .dbline 329
+ 0460           ;                          {
+ 0460                   .dbline 330
+ 0460           ;                                 UART0_transmit(chA);
+ 0460 01E4              ldi R16,65
+ 0462 FCD0              xcall _UART0_transmit
+ 0464                   .dbline 331
+ 0464           ;                          }
+ 0464 E4C0              xjmp L116
+ 0466           L115:
+ 0466                   .dbline 332
+ 0466           ;                          else if (uart_tx_data0 == 2)
+ 0466 80910100          lds R24,_uart_tx_data0
+ 046A 8230              cpi R24,2
+ 046C 19F4              brne L117
+ 046E           X61:
+ 046E                   .dbline 333
+ 046E           ;                          {
+ 046E                   .dbline 334
+ 046E           ;                                 UART0_transmit(chB);
+ 046E 02E4              ldi R16,66
+ 0470 F5D0              xcall _UART0_transmit
+ 0472                   .dbline 335
+ 0472           ;                          }
+ 0472 DDC0              xjmp L118
+ 0474           L117:
+ 0474                   .dbline 336
+ 0474           ;                          else if (uart_tx_data0 == 3)
+ 0474 80910100          lds R24,_uart_tx_data0
+ 0478 8330              cpi R24,3
+ 047A 19F4              brne L119
+ 047C           X62:
+ 047C                   .dbline 337
+ 047C           ;                          {
+ 047C                   .dbline 338
+ 047C           ;                                 UART0_transmit(chC);
+ 047C 03E4              ldi R16,67
+ 047E EED0              xcall _UART0_transmit
+ 0480                   .dbline 339
+ 0480           ;                          }
+ 0480 D6C0              xjmp L120
+ 0482           L119:
+ 0482                   .dbline 340
+ 0482           ;                          else if (uart_tx_data0 == 4)
+ 0482 80910100          lds R24,_uart_tx_data0
+ 0486 8430              cpi R24,4
+ 0488 21F4              brne L121
+ 048A           X63:
+ 048A                   .dbline 341
+ 048A           ;                          {
+ 048A                   .dbline 342
+ 048A           ;                                 UART0_transmit(command3);       // program number
+ 048A 00910000          lds R16,_command3
+ 048E E6D0              xcall _UART0_transmit
+ 0490                   .dbline 343
+ 0490           ;                          }
+ 0490 CEC0              xjmp L122
+ 0492           L121:
+ 0492                   .dbline 344
+ 0492           ;                          else if (uart_tx_data0 == 5)
+ 0492 80910100          lds R24,_uart_tx_data0
+ 0496 8530              cpi R24,5
+ 0498 19F4              brne L123
+ 049A           X64:
+ 049A                   .dbline 345
+ 049A           ;                          {
+ 049A                   .dbline 346
+ 049A           ;                                 UART0_transmit(chE);
+ 049A 05E4              ldi R16,69
+ 049C DFD0              xcall _UART0_transmit
+ 049E                   .dbline 347
+ 049E           ;                          }
+ 049E C7C0              xjmp L124
+ 04A0           L123:
+ 04A0                   .dbline 348
+ 04A0           ;                          else if (uart_tx_data0 == 6)
+ 04A0 80910100          lds R24,_uart_tx_data0
+ 04A4 8630              cpi R24,6
+ 04A6 19F4              brne L125
+ 04A8           X65:
+ 04A8                   .dbline 349
+ 04A8           ;                          {
+ 04A8                   .dbline 351
+ 04A8           ; //Ali-Rem                               UART0_transmit(source);
+ 04A8           ;                                 UART0_transmit(SDI12); //Ali-Add
+ 04A8 04E0              ldi R16,4
+ 04AA D8D0              xcall _UART0_transmit
+ 04AC                   .dbline 352
+ 04AC           ;                          }
+ 04AC C0C0              xjmp L126
+ 04AE           L125:
+ 04AE                   .dbline 353
+ 04AE           ;                          else if (uart_tx_data0 == 7)
+ 04AE 80910100          lds R24,_uart_tx_data0
+ 04B2 8730              cpi R24,7
+ 04B4 21F4              brne L127
+ 04B6           X66:
+ 04B6                   .dbline 354
+ 04B6           ;                          {
+ 04B6                   .dbline 355
+ 04B6           ;                                 UART0_transmit(input_number);
+ 04B6 00910000          lds R16,_input_number
+ 04BA D0D0              xcall _UART0_transmit
+ 04BC                   .dbline 356
+ 04BC           ;                          }
+ 04BC B8C0              xjmp L128
+ 04BE           L127:
+ 04BE                   .dbline 357
+ 04BE           ;                          else if (uart_tx_data0 == 8)
+ 04BE 80910100          lds R24,_uart_tx_data0
+ 04C2 8830              cpi R24,8
+ 04C4 19F4              brne L129
+ 04C6           X67:
+ 04C6                   .dbline 358
+ 04C6           ;                          {
+ 04C6                   .dbline 359
+ 04C6           ;                                 UART0_transmit(chF);
+ 04C6 06E4              ldi R16,70
+ 04C8 C9D0              xcall _UART0_transmit
+ 04CA                   .dbline 360
+ 04CA           ;                          }
+ 04CA B1C0              xjmp L130
+ 04CC           L129:
+ 04CC                   .dbline 361
+ 04CC           ;                          else if (uart_tx_data0 == 9)
+ 04CC 80910100          lds R24,_uart_tx_data0
+ 04D0 8930              cpi R24,9
+ 04D2 C1F4              brne L131
+ 04D4           X68:
+ 04D4                   .dbline 362
+ 04D4           ;                          {
+ 04D4                   .dbline 363
+ 04D4           ;                             if ((ramp_volume_level == YES) || (mute == YES) || ((format > PCM) && (mode == NORMAL_OPERATION))) 
+ 04D4 80910000          lds R24,_ramp_volume_level
+ 04D8 8130              cpi R24,1
+ 04DA 69F0              breq L136
+ 04DC           X69:
+ 04DC 80910000          lds R24,_mute
+ 04E0 8130              cpi R24,1
+ 04E2 49F0              breq L136
+ 04E4           X70:
+ 04E4 81E0              ldi R24,1
+ 04E6 20900000          lds R2,_format
+ 04EA 8215              cp R24,R2
+ 04EC 38F4              brsh L133
+ 04EE           X71:
+ 04EE 80910000          lds R24,_mode
+ 04F2 8230              cpi R24,2
+ 04F4 19F4              brne L133
+ 04F6           X72:
+ 04F6           L136:
+ 04F6                   .dbline 364
+ 04F6           ;                                        UART0_transmit(chF);
+ 04F6 06E4              ldi R16,70
+ 04F8 B1D0              xcall _UART0_transmit
+ 04FA 99C0              xjmp L132
+ 04FC           L133:
+ 04FC                   .dbline 366
+ 04FC           ;                                 else
+ 04FC           ;                                        UART0_transmit(volume_hundreds1);
+ 04FC 00910000          lds R16,_volume_hundreds1
+ 0500 ADD0              xcall _UART0_transmit
+ 0502                   .dbline 367
+ 0502           ;                          }
+ 0502 95C0              xjmp L132
+ 0504           L131:
+ 0504                   .dbline 368
+ 0504           ;                          else if (uart_tx_data0 == 10)
+ 0504 80910100          lds R24,_uart_tx_data0
+ 0508 8A30              cpi R24,10
+ 050A C1F4              brne L137
+ 050C           X73:
+ 050C                   .dbline 369
+ 050C           ;                          {
+ 050C                   .dbline 370
+ 050C           ;                                 if ((ramp_volume_level == YES) || (mute == YES) || ((format > PCM) && (mode == NORMAL_OPERATION))) 
+ 050C 80910000          lds R24,_ramp_volume_level
+ 0510 8130              cpi R24,1
+ 0512 69F0              breq L142
+ 0514           X74:
+ 0514 80910000          lds R24,_mute
+ 0518 8130              cpi R24,1
+ 051A 49F0              breq L142
+ 051C           X75:
+ 051C 81E0              ldi R24,1
+ 051E 20900000          lds R2,_format
+ 0522 8215              cp R24,R2
+ 0524 38F4              brsh L139
+ 0526           X76:
+ 0526 80910000          lds R24,_mode
+ 052A 8230              cpi R24,2
+ 052C 19F4              brne L139
+ 052E           X77:
+ 052E           L142:
+ 052E                   .dbline 371
+ 052E           ;                                    UART0_transmit(chF);
+ 052E 06E4              ldi R16,70
+ 0530 95D0              xcall _UART0_transmit
+ 0532 7DC0              xjmp L138
+ 0534           L139:
+ 0534                   .dbline 373
+ 0534           ;                                 else
+ 0534           ;                                        UART0_transmit(volume_tens1);
+ 0534 00910000          lds R16,_volume_tens1
+ 0538 91D0              xcall _UART0_transmit
+ 053A                   .dbline 374
+ 053A           ;                          }
+ 053A 79C0              xjmp L138
+ 053C           L137:
+ 053C                   .dbline 375
+ 053C           ;                          else if (uart_tx_data0 == 11)
+ 053C 80910100          lds R24,_uart_tx_data0
+ 0540 8B30              cpi R24,11
+ 0542 C1F4              brne L143
+ 0544           X78:
+ 0544                   .dbline 376
+ 0544           ;                          {
+ 0544                   .dbline 377
+ 0544           ;                             if ((ramp_volume_level == YES) || (mute == YES) || ((format > PCM) && (mode == NORMAL_OPERATION))) 
+ 0544 80910000          lds R24,_ramp_volume_level
+ 0548 8130              cpi R24,1
+ 054A 69F0              breq L148
+ 054C           X79:
+ 054C 80910000          lds R24,_mute
+ 0550 8130              cpi R24,1
+ 0552 49F0              breq L148
+ 0554           X80:
+ 0554 81E0              ldi R24,1
+ 0556 20900000          lds R2,_format
+ 055A 8215              cp R24,R2
+ 055C 38F4              brsh L145
+ 055E           X81:
+ 055E 80910000          lds R24,_mode
+ 0562 8230              cpi R24,2
+ 0564 19F4              brne L145
+ 0566           X82:
+ 0566           L148:
+ 0566                   .dbline 378
+ 0566           ;                                    UART0_transmit(chF);
+ 0566 06E4              ldi R16,70
+ 0568 79D0              xcall _UART0_transmit
+ 056A 61C0              xjmp L144
+ 056C           L145:
+ 056C                   .dbline 380
+ 056C           ;                                 else
+ 056C           ;                                    UART0_transmit(volume_ones1);
+ 056C 00910000          lds R16,_volume_ones1
+ 0570 75D0              xcall _UART0_transmit
+ 0572                   .dbline 381
+ 0572           ;                          }
+ 0572 5DC0              xjmp L144
+ 0574           L143:
+ 0574                   .dbline 382
+ 0574           ;                          else if (uart_tx_data0 == 12)
+ 0574 80910100          lds R24,_uart_tx_data0
+ 0578 8C30              cpi R24,12
+ 057A 19F4              brne L149
+ 057C           X83:
+ 057C                   .dbline 383
+ 057C           ;                          {
+ 057C                   .dbline 384
+ 057C           ;                                 UART0_transmit(chG);
+ 057C 07E4              ldi R16,71
+ 057E 6ED0              xcall _UART0_transmit
+ 0580                   .dbline 385
+ 0580           ;                          }
+ 0580 56C0              xjmp L150
+ 0582           L149:
+ 0582                   .dbline 386
+ 0582           ;                          else if (uart_tx_data0 == 13)
+ 0582 80910100          lds R24,_uart_tx_data0
+ 0586 8D30              cpi R24,13
+ 0588 21F4              brne L151
+ 058A           X84:
+ 058A                   .dbline 387
+ 058A           ;                          {
+ 058A                   .dbline 388
+ 058A           ;                                 UART0_transmit(preset);
+ 058A 00910000          lds R16,_preset
+ 058E 66D0              xcall _UART0_transmit
+ 0590                   .dbline 389
+ 0590           ;                          }
+ 0590 4EC0              xjmp L152
+ 0592           L151:
+ 0592                   .dbline 390
+ 0592           ;                          else if (uart_tx_data0 == 14)
+ 0592 80910100          lds R24,_uart_tx_data0
+ 0596 8E30              cpi R24,14
+ 0598 21F4              brne L153
+ 059A           X85:
+ 059A                   .dbline 391
+ 059A           ;                          {
+ 059A                   .dbline 392
+ 059A           ;                                 UART0_transmit(preset_selector);
+ 059A 00910000          lds R16,_preset_selector
+ 059E 5ED0              xcall _UART0_transmit
+ 05A0                   .dbline 393
+ 05A0           ;                          }
+ 05A0 46C0              xjmp L154
+ 05A2           L153:
+ 05A2                   .dbline 394
+ 05A2           ;                          else if (uart_tx_data0 == 15)
+ 05A2 80910100          lds R24,_uart_tx_data0
+ 05A6 8F30              cpi R24,15
+ 05A8 19F4              brne L155
+ 05AA           X86:
+ 05AA                   .dbline 395
+ 05AA           ;                          {
+ 05AA                   .dbline 396
+ 05AA           ;                                 UART0_transmit(chP);
+ 05AA 00E5              ldi R16,80
+ 05AC 57D0              xcall _UART0_transmit
+ 05AE                   .dbline 397
+ 05AE           ;                          }
+ 05AE 3FC0              xjmp L156
+ 05B0           L155:
+ 05B0                   .dbline 398
+ 05B0           ;                          else if (uart_tx_data0 == 16)
+ 05B0 80910100          lds R24,_uart_tx_data0
+ 05B4 8031              cpi R24,16
+ 05B6 79F4              brne L157
+ 05B8           X87:
+ 05B8                   .dbline 399
+ 05B8           ;                          {
+ 05B8                   .dbline 400
+ 05B8           ;                                 if (mode == DOLBY_MODE)
+ 05B8 80910000          lds R24,_mode
+ 05BC 8130              cpi R24,1
+ 05BE 39F4              brne L159
+ 05C0           X88:
+ 05C0                   .dbline 401
+ 05C0           ;                                 {
+ 05C0                   .dbline 402
+ 05C0           ;                                    temp = multi & BIT7;
+ 05C0 40910000          lds R20,_multi
+ 05C4 4078              andi R20,128
+ 05C6                   .dbline 403
+ 05C6           ;                                        temp = temp | NO1;
+ 05C6 4163              ori R20,49
+ 05C8                   .dbline 404
+ 05C8           ;                                        UART0_transmit(temp);
+ 05C8 042F              mov R16,R20
+ 05CA 48D0              xcall _UART0_transmit
+ 05CC                   .dbline 405
+ 05CC           ;                                 }
+ 05CC 30C0              xjmp L158
+ 05CE           L159:
+ 05CE                   .dbline 407
+ 05CE           ;                                 else
+ 05CE           ;                                    UART0_transmit(multi);       // prologic is only used in PCM audio inputs
+ 05CE 00910000          lds R16,_multi
+ 05D2 44D0              xcall _UART0_transmit
+ 05D4                   .dbline 408
+ 05D4           ;                                 }
+ 05D4 2CC0              xjmp L158
+ 05D6           L157:
+ 05D6                   .dbline 409
+ 05D6           ;                          else if (uart_tx_data0 == 17)
+ 05D6 80910100          lds R24,_uart_tx_data0
+ 05DA 8131              cpi R24,17
+ 05DC 19F4              brne L161
+ 05DE           X89:
+ 05DE                   .dbline 410
+ 05DE           ;                          {
+ 05DE                   .dbline 411
+ 05DE           ;                                 UART0_transmit(chM);
+ 05DE 0DE4              ldi R16,77
+ 05E0 3DD0              xcall _UART0_transmit
+ 05E2                   .dbline 412
+ 05E2           ;                          }
+ 05E2 25C0              xjmp L162
+ 05E4           L161:
+ 05E4                   .dbline 413
+ 05E4           ;                          else if (uart_tx_data0 == 18)
+ 05E4 80910100          lds R24,_uart_tx_data0
+ 05E8 8231              cpi R24,18
+ 05EA 21F4              brne L163
+ 05EC           X90:
+ 05EC                   .dbline 414
+ 05EC           ;                          {
+ 05EC                   .dbline 415
+ 05EC           ;                                 UART0_transmit(mode_select);  
+ 05EC 00910000          lds R16,_mode_select
+ 05F0 35D0              xcall _UART0_transmit
+ 05F2                   .dbline 416
+ 05F2           ;                          }
+ 05F2 1DC0              xjmp L164
+ 05F4           L163:
+ 05F4                   .dbline 417
+ 05F4           ;                          else if (uart_tx_data0 == 19)
+ 05F4 80910100          lds R24,_uart_tx_data0
+ 05F8 8331              cpi R24,19
+ 05FA 19F4              brne L165
+ 05FC           X91:
+ 05FC                   .dbline 418
+ 05FC           ;                          {
+ 05FC                   .dbline 419
+ 05FC           ;                                 UART0_transmit(chX);
+ 05FC 08E5              ldi R16,88
+ 05FE 2ED0              xcall _UART0_transmit
+ 0600                   .dbline 420
+ 0600           ;                          }
+ 0600 16C0              xjmp L166
+ 0602           L165:
+ 0602                   .dbline 421
+ 0602           ;                          else if (uart_tx_data0 == 20)
+ 0602 80910100          lds R24,_uart_tx_data0
+ 0606 8431              cpi R24,20
+ 0608 21F4              brne L167
+ 060A           X92:
+ 060A                   .dbline 422
+ 060A           ;                          {
+ 060A                   .dbline 423
+ 060A           ;                                 UART0_transmit(extended_bitstream_request);
+ 060A 00910000          lds R16,_extended_bitstream_request
+ 060E 26D0              xcall _UART0_transmit
+ 0610                   .dbline 424
+ 0610           ;                          }
+ 0610 0EC0              xjmp L168
+ 0612           L167:
+ 0612                   .dbline 425
+ 0612           ;                          else if (uart_tx_data0 == 21)
+ 0612 80910100          lds R24,_uart_tx_data0
+ 0616 8531              cpi R24,21
+ 0618 19F4              brne L169
+ 061A           X93:
+ 061A                   .dbline 426
+ 061A           ;                          {
+ 061A                   .dbline 427
+ 061A           ;                                 UART0_transmit(DOLLAR);
+ 061A 04E2              ldi R16,36
+ 061C 1FD0              xcall _UART0_transmit
+ 061E                   .dbline 428
+ 061E           ;                          }
+ 061E 07C0              xjmp L170
+ 0620           L169:
+ 0620                   .dbline 430
+ 0620           ;                          else
+ 0620           ;                          {
+ 0620                   .dbline 431
+ 0620           ;                                 uart_tx_data0 = 0;
+ 0620 2224              clr R2
+ 0622 20920100          sts _uart_tx_data0,R2
+ 0626                   .dbline 432
+ 0626           ;                                 uart_byte0 = uart_byte0_next;
+ 0626 20900800          lds R2,_uart_byte0_next
+ 062A 20920700          sts _uart_byte0,R2
+ 062E                   .dbline 433
+ 062E           ;                          }
+ 062E           L170:
+ 062E           L168:
+ 062E           L166:
+ 062E           L164:
+ 062E           L162:
+ 062E           L158:
+ 062E           L156:
+ 062E           L154:
+ 062E           L152:
+ 062E           L150:
+ 062E           L144:
+ 062E           L138:
+ 062E           L132:
+ 062E           L130:
+ 062E           L128:
+ 062E           L126:
+ 062E           L124:
+ 062E           L122:
+ 062E           L120:
+ 062E           L118:
+ 062E           L116:
+ 062E           L114:
+ 062E                   .dbline 434
+ 062E           ;                }
+ 062E           L35:
+ 062E                   .dbline 435
+ 062E           ;         }
+ 062E           L33:
+ 062E                   .dbline 436
+ 062E           ;    }
+ 062E           L30:
+ 062E                   .dbline -2
+ 062E           L29:
+ 062E                   .dbline 0 ; func end
+ 062E 2196              adiw R28,1
+ 0630 0C940000          xjmp pop_xgsetF000
+ 0634                   .dbsym r temp 20 c
+ 0634                   .dbend
+ 0634                   .dbfunc e UART0_receive _UART0_receive fc
+ 0634           ;          dummy -> R12
+ 0634           ;              i -> R10
+                        .even
+ 0634           _UART0_receive::
+ 0634 AA92              st -y,R10
+ 0636 CA92              st -y,R12
+ 0638                   .dbline -1
+ 0638                   .dbline 440
+ 0638           ; }
+ 0638           ; /****************************************************************/
+ 0638           ; unsigned char UART0_receive(void)
+ 0638           ; {
+ 0638                   .dbline 445
+ 0638           ;  unsigned char i;
+ 0638           ;  unsigned char dummy;
+ 0638           ;  
+ 0638           ;       /* wait for data to be recieved */
+ 0638           ;       if ((UCSR0A & 0x80) != 0){      //RXC0 is bit 7
+ 0638 5F9B              sbis 0xb,7
+ 063A 0CC0              rjmp L173
+ 063C           X97:
+ 063C                   .dbline 445
+ 063C                   .dbline 447
+ 063C           ;               /* get and return received data from buffer */
+ 063C           ;               if ((UCSR0A & 0x1C) == 0){ //Checking for Parity, Framing and Buffer Errors
+ 063C 8BB1              in R24,0xb
+ 063E 8C71              andi R24,28
+ 0640 39F4              brne L175
+ 0642           X98:
+ 0642                   .dbline 447
+ 0642                   .dbline 448
+ 0642           ;                  i = UDR0;
+ 0642 ACB0              in R10,0xc
+ 0644                   .dbline 449
+ 0644           ;                  uart_received0++;
+ 0644 80910200          lds R24,_uart_received0
+ 0648 8F5F              subi R24,255    ; addi 1
+ 064A 80930200          sts _uart_received0,R24
+ 064E                   .dbline 450
+ 064E           ;                  }
+ 064E 02C0              xjmp L176
+ 0650           L175:
+ 0650                   .dbline 451
+ 0650           ;               else{
+ 0650                   .dbline 452
+ 0650           ;                       dummy = UDR0;
+ 0650 CCB0              in R12,0xc
+ 0652                   .dbline 454
+ 0652           ;                       //SIEMENS8_lcd_display(error);
+ 0652           ;                       UART0_RX_RESET();                       //restart UART0 receiver
+ 0652 0DD0              xcall _UART0_RX_RESET
+ 0654                   .dbline 455
+ 0654           ;                       }
+ 0654           L176:
+ 0654                   .dbline 456
+ 0654           ;       }
+ 0654           L173:
+ 0654                   .dbline 457
+ 0654           ;  return i;
+ 0654 0A2D              mov R16,R10
+ 0656                   .dbline -2
+ 0656           L172:
+ 0656                   .dbline 0 ; func end
+ 0656 C990              ld R12,y+
+ 0658 A990              ld R10,y+
+ 065A 0895              ret
+ 065C                   .dbsym r dummy 12 c
+ 065C                   .dbsym r i 10 c
+ 065C                   .dbend
+ 065C                   .dbfunc e UART0_transmit _UART0_transmit fV
+ 065C           ;           data -> R16
+                        .even
+ 065C           _UART0_transmit::
+ 065C                   .dbline -1
+ 065C                   .dbline 461
+ 065C           ; }
+ 065C           ; /****************************************************************/
+ 065C           ; void UART0_transmit(unsigned char data)
+ 065C           ; {
+ 065C                   .dbline 462
+ 065C           ;  if ((UCSR0A & 0x20) != 0){     // UDRE0 is bit 5, buffer is empty?
+ 065C 5D9B              sbis 0xb,5
+ 065E 06C0              rjmp L178
+ 0660           X99:
+ 0660                   .dbline 462
+ 0660                   .dbline 463
+ 0660           ;       UDR0 = data;
+ 0660 0CB9              out 0xc,R16
+ 0662                   .dbline 464
+ 0662           ;       uart_tx_data0++;
+ 0662 80910100          lds R24,_uart_tx_data0
+ 0666 8F5F              subi R24,255    ; addi 1
+ 0668 80930100          sts _uart_tx_data0,R24
+ 066C                   .dbline 466
+ 066C           ;       //com_counter0 = 0;
+ 066C           ;       }
+ 066C           L178:
+ 066C                   .dbline -2
+ 066C           L177:
+ 066C                   .dbline 0 ; func end
+ 066C 0895              ret
+ 066E                   .dbsym r data 16 c
+ 066E                   .dbend
+ 066E                   .dbfunc e UART0_RX_RESET _UART0_RX_RESET fV
+                        .even
+ 066E           _UART0_RX_RESET::
+ 066E                   .dbline -1
+ 066E                   .dbline 470
+ 066E           ; }
+ 066E           ; /****************************************************************/
+ 066E           ; void UART0_RX_RESET(void)
+ 066E           ; {
+ 066E                   .dbline 471
+ 066E           ;  UCSR0B &= ~0x10;                     //disable RXEN
+ 066E 5498              cbi 0xa,4
+ 0670                   .dbline 472
+ 0670           ;  wait_ms(500);
+ 0670 04EF              ldi R16,500
+ 0672 11E0              ldi R17,1
+ 0674 0E940000          xcall _wait_ms
+ 0678                   .dbline 473
+ 0678           ;  UCSR0B |= 0x10;                      //enable RXEN
+ 0678 549A              sbi 0xa,4
+ 067A                   .dbline -2
+ 067A           L180:
+ 067A                   .dbline 0 ; func end
+ 067A 0895              ret
+ 067C                   .dbend
+ 067C                   .dbfunc e UART0_receive_buffer _UART0_receive_buffer fV
+ 067C           ;           data -> R16
+                        .even
+ 067C           _UART0_receive_buffer::
+ 067C                   .dbline -1
+ 067C                   .dbline 477
+ 067C           ; }             
+ 067C           ; /*************************************************************/
+ 067C           ; void UART0_receive_buffer(unsigned char data)
+ 067C           ; {
+ 067C                   .dbline 478
+ 067C           ;  if (uart_received0 != 0){
+ 067C 20900200          lds R2,_uart_received0
+ 0680 2220              tst R2
+ 0682 29F1              breq L182
+ 0684           X100:
+ 0684                   .dbline 478
+ 0684                   .dbline 479
+ 0684           ;       uart_received0--;
+ 0684 822D              mov R24,R2
+ 0686 8150              subi R24,1
+ 0688 80930200          sts _uart_received0,R24
+ 068C                   .dbline 480
+ 068C           ;       uart_new_data_sorted0++;
+ 068C 80910500          lds R24,_uart_new_data_sorted0
+ 0690 8F5F              subi R24,255    ; addi 1
+ 0692 80930500          sts _uart_new_data_sorted0,R24
+ 0696                   .dbline 481
+ 0696           ;       if (uart_rx_index0 == UART_RECEIVE_BUFFER){
+ 0696 80910000          lds R24,_uart_rx_index0
+ 069A 8034              cpi R24,64
+ 069C 59F4              brne L184
+ 069E           X101:
+ 069E                   .dbline 481
+ 069E                   .dbline 482
+ 069E           ;          uart_rx_index0 = 0;
+ 069E 2224              clr R2
+ 06A0 20920000          sts _uart_rx_index0,R2
+ 06A4                   .dbline 483
+ 06A4           ;          uart_rx_buffer0[uart_rx_index0] = data;
+ 06A4 80E0              ldi R24,<_uart_rx_buffer0
+ 06A6 90E0              ldi R25,>_uart_rx_buffer0
+ 06A8 E22D              mov R30,R2
+ 06AA FF27              clr R31
+ 06AC E80F              add R30,R24
+ 06AE F91F              adc R31,R25
+ 06B0 0083              std z+0,R16
+ 06B2                   .dbline 484
+ 06B2           ;          }
+ 06B2 0DC0              xjmp L185
+ 06B4           L184:
+ 06B4                   .dbline 485
+ 06B4           ;       else{
+ 06B4                   .dbline 486
+ 06B4           ;          uart_rx_index0++;
+ 06B4 80910000          lds R24,_uart_rx_index0
+ 06B8 8F5F              subi R24,255    ; addi 1
+ 06BA 80930000          sts _uart_rx_index0,R24
+ 06BE                   .dbline 487
+ 06BE           ;          uart_rx_buffer0[uart_rx_index0] = data;
+ 06BE 80E0              ldi R24,<_uart_rx_buffer0
+ 06C0 90E0              ldi R25,>_uart_rx_buffer0
+ 06C2 E0910000          lds R30,_uart_rx_index0
+ 06C6 FF27              clr R31
+ 06C8 E80F              add R30,R24
+ 06CA F91F              adc R31,R25
+ 06CC 0083              std z+0,R16
+ 06CE                   .dbline 488
+ 06CE           ;          }
+ 06CE           L185:
+ 06CE                   .dbline 489
+ 06CE           ;       }
+ 06CE           L182:
+ 06CE                   .dbline -2
+ 06CE           L181:
+ 06CE                   .dbline 0 ; func end
+ 06CE 0895              ret
+ 06D0                   .dbsym r data 16 c
+ 06D0                   .dbend
+ 06D0                   .dbfunc e UART0_translate _UART0_translate fV
+ 06D0           ;         index2 -> R10
+ 06D0           ;              i -> R20
+ 06D0           ;    data_buffer -> R16,R17
+                        .even
+ 06D0           _UART0_translate::
+ 06D0 AA92              st -y,R10
+ 06D2 4A93              st -y,R20
+ 06D4                   .dbline -1
+ 06D4                   .dbline 494
+ 06D4           ; }
+ 06D4           ; 
+ 06D4           ; /*************************************************************/
+ 06D4           ; void UART0_translate(unsigned char *data_buffer)
+ 06D4           ; {
+ 06D4                   .dbline 495
+ 06D4           ;    unsigned char index2=0;
+ 06D4 AA24              clr R10
+ 06D6                   .dbline 496
+ 06D6           ;    unsigned char i = 0;
+ 06D6 4427              clr R20
+ 06D8                   .dbline 499
+ 06D8           ;    
+ 06D8           ;  
+ 06D8           ;    if ((uart_new_data_sorted0 != 0) && (uart_sort_data0 == NO))
+ 06D8 20900500          lds R2,_uart_new_data_sorted0
+ 06DC 2220              tst R2
+ 06DE 09F4              brne X176
+ 06E0 83C0              xjmp L187
+ 06E2           X176:
+ 06E2           X102:
+ 06E2 20900400          lds R2,_uart_sort_data0
+ 06E6 2220              tst R2
+ 06E8 09F0              breq X177
+ 06EA 7EC0              xjmp L187
+ 06EC           X177:
+ 06EC           X103:
+ 06EC                   .dbline 500
+ 06EC           ;    {
+ 06EC                   .dbline 501
+ 06EC           ;       com_counter0 = 0;
+ 06EC 2224              clr R2
+ 06EE 3324              clr R3
+ 06F0 30920100          sts _com_counter0+1,R3
+ 06F4 20920000          sts _com_counter0,R2
+ 06F8                   .dbline 502
+ 06F8           ;         uart_new_data_sorted0--;
+ 06F8 80910500          lds R24,_uart_new_data_sorted0
+ 06FC 8150              subi R24,1
+ 06FE 80930500          sts _uart_new_data_sorted0,R24
+ 0702                   .dbline 503
+ 0702           ;         if ((uart_received_POUND0 == NO) && (*(data_buffer + translate_index0) == POUND))
+ 0702 20900000          lds R2,_uart_received_POUND0
+ 0706 2220              tst R2
+ 0708 D9F4              brne L189
+ 070A           X104:
+ 070A E0910000          lds R30,_translate_index0
+ 070E FF27              clr R31
+ 0710 E00F              add R30,R16
+ 0712 F11F              adc R31,R17
+ 0714 8081              ldd R24,z+0
+ 0716 8332              cpi R24,35
+ 0718 99F4              brne L189
+ 071A           X105:
+ 071A                   .dbline 504
+ 071A           ;         {
+ 071A                   .dbline 506
+ 071A           ;            //POUND_index = data_buffer + translate_index0;       // hold index for sorting purposes
+ 071A           ;                uart_received_POUND0 = YES;
+ 071A 81E0              ldi R24,1
+ 071C 80930000          sts _uart_received_POUND0,R24
+ 0720                   .dbline 507
+ 0720           ;                rx_index_temp0 = 0;
+ 0720 2224              clr R2
+ 0722 20920300          sts _rx_index_temp0,R2
+ 0726                   .dbline 508
+ 0726           ;                if (translate_index0 == UART_RECEIVE_BUFFER)
+ 0726 80910000          lds R24,_translate_index0
+ 072A 8034              cpi R24,64
+ 072C 19F4              brne L191
+ 072E           X106:
+ 072E                   .dbline 509
+ 072E           ;                  translate_index0 = 0;
+ 072E 20920000          sts _translate_index0,R2
+ 0732 CBC2              xjmp L188
+ 0734           L191:
+ 0734                   .dbline 511
+ 0734           ;                else
+ 0734           ;                  translate_index0++;
+ 0734 80910000          lds R24,_translate_index0
+ 0738 8F5F              subi R24,255    ; addi 1
+ 073A 80930000          sts _translate_index0,R24
+ 073E                   .dbline 512
+ 073E           ;         }
+ 073E C5C2              xjmp L188
+ 0740           L189:
+ 0740                   .dbline 513
+ 0740           ;         else if ((uart_received_DOLLAR0 == NO) && (uart_received_POUND0 == YES))
+ 0740 20900000          lds R2,_uart_received_DOLLAR0
+ 0744 2220              tst R2
+ 0746 09F0              breq X178
+ 0748 41C0              xjmp L193
+ 074A           X178:
+ 074A           X107:
+ 074A 80910000          lds R24,_uart_received_POUND0
+ 074E 8130              cpi R24,1
+ 0750 09F0              breq X179
+ 0752 3CC0              xjmp L193
+ 0754           X179:
+ 0754           X108:
+ 0754                   .dbline 514
+ 0754           ;         {
+ 0754                   .dbline 515
+ 0754           ;            if (*(data_buffer + translate_index0) == DOLLAR)
+ 0754 E0910000          lds R30,_translate_index0
+ 0758 FF27              clr R31
+ 075A E00F              add R30,R16
+ 075C F11F              adc R31,R17
+ 075E 8081              ldd R24,z+0
+ 0760 8432              cpi R24,36
+ 0762 99F4              brne L195
+ 0764           X109:
+ 0764                   .dbline 516
+ 0764           ;                {
+ 0764                   .dbline 518
+ 0764           ;                       //DOLLAR_index = data_buffer + translate_index0;           // hold index for sorting purposes
+ 0764           ;                       uart_received_DOLLAR0 = YES;
+ 0764 81E0              ldi R24,1
+ 0766 80930000          sts _uart_received_DOLLAR0,R24
+ 076A                   .dbline 519
+ 076A           ;                       uart_sort_data0 = YES;                                                     // dollar has been received sort data
+ 076A 80930400          sts _uart_sort_data0,R24
+ 076E                   .dbline 520
+ 076E           ;                       if (translate_index0 == UART_RECEIVE_BUFFER)
+ 076E 80910000          lds R24,_translate_index0
+ 0772 8034              cpi R24,64
+ 0774 21F4              brne L197
+ 0776           X110:
+ 0776                   .dbline 521
+ 0776           ;                          translate_index0 = 0;
+ 0776 2224              clr R2
+ 0778 20920000          sts _translate_index0,R2
+ 077C A6C2              xjmp L188
+ 077E           L197:
+ 077E                   .dbline 523
+ 077E           ;                       else
+ 077E           ;                          translate_index0++;
+ 077E 80910000          lds R24,_translate_index0
+ 0782 8F5F              subi R24,255    ; addi 1
+ 0784 80930000          sts _translate_index0,R24
+ 0788                   .dbline 524
+ 0788           ;                }
+ 0788 A0C2              xjmp L188
+ 078A           L195:
+ 078A                   .dbline 526
+ 078A           ;                else
+ 078A           ;                {
+ 078A                   .dbline 527
+ 078A           ;                   rx_buffer[rx_index_temp0] = *(data_buffer + translate_index0);
+ 078A E0910000          lds R30,_translate_index0
+ 078E FF27              clr R31
+ 0790 E00F              add R30,R16
+ 0792 F11F              adc R31,R17
+ 0794 2080              ldd R2,z+0
+ 0796 80E0              ldi R24,<_rx_buffer
+ 0798 90E0              ldi R25,>_rx_buffer
+ 079A E0910300          lds R30,_rx_index_temp0
+ 079E FF27              clr R31
+ 07A0 E80F              add R30,R24
+ 07A2 F91F              adc R31,R25
+ 07A4 2082              std z+0,R2
+ 07A6                   .dbline 528
+ 07A6           ;                       rx_index_temp0++;
+ 07A6 80910300          lds R24,_rx_index_temp0
+ 07AA 8F5F              subi R24,255    ; addi 1
+ 07AC 80930300          sts _rx_index_temp0,R24
+ 07B0                   .dbline 529
+ 07B0           ;                       if (translate_index0 == UART_RECEIVE_BUFFER)
+ 07B0 80910000          lds R24,_translate_index0
+ 07B4 8034              cpi R24,64
+ 07B6 21F4              brne L199
+ 07B8           X111:
+ 07B8                   .dbline 530
+ 07B8           ;                          translate_index0 = 0;
+ 07B8 2224              clr R2
+ 07BA 20920000          sts _translate_index0,R2
+ 07BE 85C2              xjmp L188
+ 07C0           L199:
+ 07C0                   .dbline 532
+ 07C0           ;                       else
+ 07C0           ;                          translate_index0++;
+ 07C0 80910000          lds R24,_translate_index0
+ 07C4 8F5F              subi R24,255    ; addi 1
+ 07C6 80930000          sts _translate_index0,R24
+ 07CA                   .dbline 533
+ 07CA           ;                }
+ 07CA                   .dbline 534
+ 07CA           ;       }
+ 07CA 7FC2              xjmp L188
+ 07CC           L193:
+ 07CC                   .dbline 537
+ 07CC           ;       
+ 07CC           ;         else
+ 07CC           ;         {
+ 07CC                   .dbline 538
+ 07CC           ;                if (translate_index0 == UART_RECEIVE_BUFFER)
+ 07CC 80910000          lds R24,_translate_index0
+ 07D0 8034              cpi R24,64
+ 07D2 21F4              brne L201
+ 07D4           X112:
+ 07D4                   .dbline 539
+ 07D4           ;                   translate_index0 = 0;
+ 07D4 2224              clr R2
+ 07D6 20920000          sts _translate_index0,R2
+ 07DA 77C2              xjmp L188
+ 07DC           L201:
+ 07DC                   .dbline 541
+ 07DC           ;                else
+ 07DC           ;                       translate_index0++;
+ 07DC 80910000          lds R24,_translate_index0
+ 07E0 8F5F              subi R24,255    ; addi 1
+ 07E2 80930000          sts _translate_index0,R24
+ 07E6                   .dbline 542
+ 07E6           ;         }
+ 07E6                   .dbline 543
+ 07E6           ;    }
+ 07E6 71C2              xjmp L188
+ 07E8           L187:
+ 07E8                   .dbline 545
+ 07E8           ;    else
+ 07E8           ;    {
+ 07E8                   .dbline 546
+ 07E8           ;       if ((uart_received_POUND0 == YES) && (uart_received_DOLLAR0 == YES))
+ 07E8 80910000          lds R24,_uart_received_POUND0
+ 07EC 8130              cpi R24,1
+ 07EE 09F0              breq X180
+ 07F0 5FC2              xjmp L203
+ 07F2           X180:
+ 07F2           X113:
+ 07F2 80910000          lds R24,_uart_received_DOLLAR0
+ 07F6 8130              cpi R24,1
+ 07F8 09F0              breq X181
+ 07FA 5AC2              xjmp L203
+ 07FC           X181:
+ 07FC           X114:
+ 07FC                   .dbline 547
+ 07FC           ;         {
+ 07FC                   .dbline 548
+ 07FC           ;            uart_received_POUND0 = NO;
+ 07FC 2224              clr R2
+ 07FE 20920000          sts _uart_received_POUND0,R2
+ 0802                   .dbline 549
+ 0802           ;                uart_received_DOLLAR0 = NO;
+ 0802 20920000          sts _uart_received_DOLLAR0,R2
+ 0806                   .dbline 550
+ 0806           ;                uart_sort_data0 = NO;
+ 0806 20920400          sts _uart_sort_data0,R2
+ 080A                   .dbline 551
+ 080A           ;                if ((rx_buffer[0] == chA) && (rx_buffer[2] == chB) && (rx_buffer[4] == chC) && (rx_buffer[7] == chD) && (rx_buffer[9] == chR) && (rx_buffer[11] == chT))
+ 080A 80910000          lds R24,_rx_buffer
+ 080E 8134              cpi R24,65
+ 0810 09F0              breq X182
+ 0812 F9C1              xjmp L205
+ 0814           X182:
+ 0814           X115:
+ 0814 80910200          lds R24,_rx_buffer+2
+ 0818 8234              cpi R24,66
+ 081A 09F0              breq X183
+ 081C F4C1              xjmp L205
+ 081E           X183:
+ 081E           X116:
+ 081E 80910400          lds R24,_rx_buffer+4
+ 0822 8334              cpi R24,67
+ 0824 09F0              breq X184
+ 0826 EFC1              xjmp L205
+ 0828           X184:
+ 0828           X117:
+ 0828 80910700          lds R24,_rx_buffer+7
+ 082C 8434              cpi R24,68
+ 082E 09F0              breq X185
+ 0830 EAC1              xjmp L205
+ 0832           X185:
+ 0832           X118:
+ 0832 80910900          lds R24,_rx_buffer+9
+ 0836 8235              cpi R24,82
+ 0838 09F0              breq X186
+ 083A E5C1              xjmp L205
+ 083C           X186:
+ 083C           X119:
+ 083C 80910B00          lds R24,_rx_buffer+11
+ 0840 8435              cpi R24,84
+ 0842 09F0              breq X187
+ 0844 E0C1              xjmp L205
+ 0846           X187:
+ 0846           X120:
+ 0846                   .dbline 552
+ 0846           ;                {  
+ 0846                   .dbline 553
+ 0846           ;                   format1 = rx_buffer[1];
+ 0846 20900100          lds R2,_rx_buffer+1
+ 084A 20920000          sts _format1,R2
+ 084E                   .dbline 554
+ 084E           ;                       configuration1 = rx_buffer[3];
+ 084E 20900300          lds R2,_rx_buffer+3
+ 0852 20920000          sts _configuration1,R2
+ 0856                   .dbline 555
+ 0856           ;                       dialnorm1 = rx_buffer[6];
+ 0856 20900600          lds R2,_rx_buffer+6
+ 085A 20920000          sts _dialnorm1,R2
+ 085E                   .dbline 556
+ 085E           ;                       mixlevel1 = rx_buffer[8];
+ 085E 20900800          lds R2,_rx_buffer+8
+ 0862 20920000          sts _mixlevel1,R2
+ 0866                   .dbline 557
+ 0866           ;                       frame_rate1 = rx_buffer[10];
+ 0866 20900A00          lds R2,_rx_buffer+10
+ 086A 20920000          sts _frame_rate1,R2
+ 086E                   .dbline 558
+ 086E           ;                       data_rate1 = rx_buffer[12];
+ 086E 20900C00          lds R2,_rx_buffer+12
+ 0872 20920000          sts _data_rate1,R2
+ 0876                   .dbline 559
+ 0876           ;                       mode_select1 = rx_buffer[17];
+ 0876 20901100          lds R2,_rx_buffer+17
+ 087A 20920000          sts _mode_select1,R2
+ 087E                   .dbline 560
+ 087E           ;                       if (rx_buffer[13] == chX)
+ 087E 80910D00          lds R24,_rx_buffer+13
+ 0882 8835              cpi R24,88
+ 0884 09F0              breq X188
+ 0886 CBC0              xjmp L219
+ 0888           X188:
+ 0888           X121:
+ 0888                   .dbline 561
+ 0888           ;                       {
+ 0888                   .dbline 562
+ 0888           ;                          extended_bitstream_request_rec = rx_buffer[14];
+ 0888 20900E00          lds R2,_rx_buffer+14
+ 088C 20920000          sts _extended_bitstream_request_rec,R2
+ 0890                   .dbline 563
+ 0890           ;                          if (extended_bitstream_request_rec == chA)
+ 0890 822D              mov R24,R2
+ 0892 8134              cpi R24,65
+ 0894 21F4              brne L223
+ 0896           X122:
+ 0896                   .dbline 564
+ 0896           ;                             dolbybitstream1 = rx_buffer[15];
+ 0896 20900F00          lds R2,_rx_buffer+15
+ 089A 20920000          sts _dolbybitstream1,R2
+ 089E           L223:
+ 089E                   .dbline 565
+ 089E           ;                          if (extended_bitstream_request_rec == chB)
+ 089E 80910000          lds R24,_extended_bitstream_request_rec
+ 08A2 8234              cpi R24,66
+ 08A4 21F4              brne L226
+ 08A6           X123:
+ 08A6                   .dbline 566
+ 08A6           ;                             dolbysurround1 = rx_buffer[15];
+ 08A6 20900F00          lds R2,_rx_buffer+15
+ 08AA 20920000          sts _dolbysurround1,R2
+ 08AE           L226:
+ 08AE                   .dbline 567
+ 08AE           ;                if (extended_bitstream_request_rec == chC)
+ 08AE 80910000          lds R24,_extended_bitstream_request_rec
+ 08B2 8334              cpi R24,67
+ 08B4 21F4              brne L229
+ 08B6           X124:
+ 08B6                   .dbline 568
+ 08B6           ;                                 centermix1 = rx_buffer[15];
+ 08B6 20900F00          lds R2,_rx_buffer+15
+ 08BA 20920000          sts _centermix1,R2
+ 08BE           L229:
+ 08BE                   .dbline 569
+ 08BE           ;                          if (extended_bitstream_request_rec == chD)
+ 08BE 80910000          lds R24,_extended_bitstream_request_rec
+ 08C2 8434              cpi R24,68
+ 08C4 21F4              brne L232
+ 08C6           X125:
+ 08C6                   .dbline 570
+ 08C6           ;                                 surroundmix1 = rx_buffer[15];
+ 08C6 20900F00          lds R2,_rx_buffer+15
+ 08CA 20920000          sts _surroundmix1,R2
+ 08CE           L232:
+ 08CE                   .dbline 571
+ 08CE           ;                          if (extended_bitstream_request_rec == chE)
+ 08CE 80910000          lds R24,_extended_bitstream_request_rec
+ 08D2 8534              cpi R24,69
+ 08D4 21F4              brne L235
+ 08D6           X126:
+ 08D6                   .dbline 572
+ 08D6           ;                                 rfovermodulation1 = rx_buffer[15];
+ 08D6 20900F00          lds R2,_rx_buffer+15
+ 08DA 20920000          sts _rfovermodulation1,R2
+ 08DE           L235:
+ 08DE                   .dbline 577
+ 08DE           ;                          //if (extended_bitstream_request_rec == chF)
+ 08DE           ;                          //   begingain1 = rx_buffer[15];
+ 08DE           ;                          //if (extended_bitstream_request_rec == chG)
+ 08DE           ;                          //   endgain1 = rx_buffer[15];
+ 08DE           ;                          if (extended_bitstream_request_rec == chH)
+ 08DE 80910000          lds R24,_extended_bitstream_request_rec
+ 08E2 8834              cpi R24,72
+ 08E4 21F4              brne L238
+ 08E6           X127:
+ 08E6                   .dbline 578
+ 08E6           ;                             roomtype1 = rx_buffer[15];
+ 08E6 20900F00          lds R2,_rx_buffer+15
+ 08EA 20920000          sts _roomtype1,R2
+ 08EE           L238:
+ 08EE                   .dbline 579
+ 08EE           ;                          if (extended_bitstream_request_rec == chI)
+ 08EE 80910000          lds R24,_extended_bitstream_request_rec
+ 08F2 8934              cpi R24,73
+ 08F4 21F4              brne L241
+ 08F6           X128:
+ 08F6                   .dbline 580
+ 08F6           ;                             samplerate1 = rx_buffer[15];
+ 08F6 20900F00          lds R2,_rx_buffer+15
+ 08FA 20920000          sts _samplerate1,R2
+ 08FE           L241:
+ 08FE                   .dbline 581
+ 08FE           ;                          if (extended_bitstream_request_rec == chJ)
+ 08FE 80910000          lds R24,_extended_bitstream_request_rec
+ 0902 8A34              cpi R24,74
+ 0904 21F4              brne L244
+ 0906           X129:
+ 0906                   .dbline 582
+ 0906           ;                                 bitdepth1 = rx_buffer[15];
+ 0906 20900F00          lds R2,_rx_buffer+15
+ 090A 20920000          sts _bitdepth1,R2
+ 090E           L244:
+ 090E                   .dbline 583
+ 090E           ;                          if (extended_bitstream_request_rec == chK)
+ 090E 80910000          lds R24,_extended_bitstream_request_rec
+ 0912 8B34              cpi R24,75
+ 0914 21F4              brne L247
+ 0916           X130:
+ 0916                   .dbline 584
+ 0916           ;                                 ltrtsurround1 = rx_buffer[15];
+ 0916 20900F00          lds R2,_rx_buffer+15
+ 091A 20920000          sts _ltrtsurround1,R2
+ 091E           L247:
+ 091E                   .dbline 585
+ 091E           ;                if (extended_bitstream_request_rec == chL)
+ 091E 80910000          lds R24,_extended_bitstream_request_rec
+ 0922 8C34              cpi R24,76
+ 0924 21F4              brne L250
+ 0926           X131:
+ 0926                   .dbline 586
+ 0926           ;                             ltrtcenter1 = rx_buffer[15];
+ 0926 20900F00          lds R2,_rx_buffer+15
+ 092A 20920000          sts _ltrtcenter1,R2
+ 092E           L250:
+ 092E                   .dbline 587
+ 092E           ;                          if (extended_bitstream_request_rec == chM)
+ 092E 80910000          lds R24,_extended_bitstream_request_rec
+ 0932 8D34              cpi R24,77
+ 0934 21F4              brne L253
+ 0936           X132:
+ 0936                   .dbline 588
+ 0936           ;                                 stereodownmix1 = rx_buffer[15];
+ 0936 20900F00          lds R2,_rx_buffer+15
+ 093A 20920000          sts _stereodownmix1,R2
+ 093E           L253:
+ 093E                   .dbline 589
+ 093E           ;                          if (extended_bitstream_request_rec == chN)
+ 093E 80910000          lds R24,_extended_bitstream_request_rec
+ 0942 8E34              cpi R24,78
+ 0944 21F4              brne L256
+ 0946           X133:
+ 0946                   .dbline 590
+ 0946           ;                                 lorocenter1 = rx_buffer[15];
+ 0946 20900F00          lds R2,_rx_buffer+15
+ 094A 20920000          sts _lorocenter1,R2
+ 094E           L256:
+ 094E                   .dbline 591
+ 094E           ;                          if (extended_bitstream_request_rec == chO)
+ 094E 80910000          lds R24,_extended_bitstream_request_rec
+ 0952 8F34              cpi R24,79
+ 0954 21F4              brne L259
+ 0956           X134:
+ 0956                   .dbline 592
+ 0956           ;                                 lorosurround1 = rx_buffer[15];
+ 0956 20900F00          lds R2,_rx_buffer+15
+ 095A 20920000          sts _lorosurround1,R2
+ 095E           L259:
+ 095E                   .dbline 593
+ 095E           ;                          if (extended_bitstream_request_rec == chP)
+ 095E 80910000          lds R24,_extended_bitstream_request_rec
+ 0962 8035              cpi R24,80
+ 0964 21F4              brne L262
+ 0966           X135:
+ 0966                   .dbline 594
+ 0966           ;                                 dolbysurroundex1 = rx_buffer[15];
+ 0966 20900F00          lds R2,_rx_buffer+15
+ 096A 20920000          sts _dolbysurroundex1,R2
+ 096E           L262:
+ 096E                   .dbline 595
+ 096E           ;                          if (extended_bitstream_request_rec == chQ)
+ 096E 80910000          lds R24,_extended_bitstream_request_rec
+ 0972 8135              cpi R24,81
+ 0974 21F4              brne L265
+ 0976           X136:
+ 0976                   .dbline 596
+ 0976           ;                                 dolbyheadphone1 = rx_buffer[15];
+ 0976 20900F00          lds R2,_rx_buffer+15
+ 097A 20920000          sts _dolbyheadphone1,R2
+ 097E           L265:
+ 097E                   .dbline 597
+ 097E           ;                          if (extended_bitstream_request_rec == chR)
+ 097E 80910000          lds R24,_extended_bitstream_request_rec
+ 0982 8235              cpi R24,82
+ 0984 21F4              brne L268
+ 0986           X137:
+ 0986                   .dbline 598
+ 0986           ;                                 adconverter1 = rx_buffer[15];
+ 0986 20900F00          lds R2,_rx_buffer+15
+ 098A 20920000          sts _adconverter1,R2
+ 098E           L268:
+ 098E                   .dbline 599
+ 098E           ;                          if (extended_bitstream_request_rec == chS)
+ 098E 80910000          lds R24,_extended_bitstream_request_rec
+ 0992 8335              cpi R24,83
+ 0994 21F4              brne L271
+ 0996           X138:
+ 0996                   .dbline 600
+ 0996           ;                                 dynamicrange1 = rx_buffer[15];
+ 0996 20900F00          lds R2,_rx_buffer+15
+ 099A 20920000          sts _dynamicrange1,R2
+ 099E           L271:
+ 099E                   .dbline 601
+ 099E           ;                          if (extended_bitstream_request_rec == chT)
+ 099E 80910000          lds R24,_extended_bitstream_request_rec
+ 09A2 8435              cpi R24,84
+ 09A4 21F4              brne L274
+ 09A6           X139:
+ 09A6                   .dbline 602
+ 09A6           ;                                 compression1 = rx_buffer[15];
+ 09A6 20900F00          lds R2,_rx_buffer+15
+ 09AA 20920000          sts _compression1,R2
+ 09AE           L274:
+ 09AE                   .dbline 603
+ 09AE           ;                          if (extended_bitstream_request_rec == chU)
+ 09AE 80910000          lds R24,_extended_bitstream_request_rec
+ 09B2 8535              cpi R24,85
+ 09B4 21F4              brne L277
+ 09B6           X140:
+ 09B6                   .dbline 604
+ 09B6           ;                                 originalbitstream1 = rx_buffer[15];
+ 09B6 20900F00          lds R2,_rx_buffer+15
+ 09BA 20920000          sts _originalbitstream1,R2
+ 09BE           L277:
+ 09BE                   .dbline 605
+ 09BE           ;                if (extended_bitstream_request_rec == chV)
+ 09BE 80910000          lds R24,_extended_bitstream_request_rec
+ 09C2 8635              cpi R24,86
+ 09C4 21F4              brne L280
+ 09C6           X141:
+ 09C6                   .dbline 606
+ 09C6           ;                                 copyright1 = rx_buffer[15];
+ 09C6 20900F00          lds R2,_rx_buffer+15
+ 09CA 20920000          sts _copyright1,R2
+ 09CE           L280:
+ 09CE                   .dbline 607
+ 09CE           ;                          if (extended_bitstream_request_rec == chW)
+ 09CE 80910000          lds R24,_extended_bitstream_request_rec
+ 09D2 8735              cpi R24,87
+ 09D4 21F4              brne L283
+ 09D6           X142:
+ 09D6                   .dbline 608
+ 09D6           ;                                 dchighpass1 = rx_buffer[15];
+ 09D6 20900F00          lds R2,_rx_buffer+15
+ 09DA 20920000          sts _dchighpass1,R2
+ 09DE           L283:
+ 09DE                   .dbline 609
+ 09DE           ;                          if (extended_bitstream_request_rec == chX)
+ 09DE 80910000          lds R24,_extended_bitstream_request_rec
+ 09E2 8835              cpi R24,88
+ 09E4 21F4              brne L286
+ 09E6           X143:
+ 09E6                   .dbline 610
+ 09E6           ;                                 bandwidthlowpass1 = rx_buffer[15];
+ 09E6 20900F00          lds R2,_rx_buffer+15
+ 09EA 20920000          sts _bandwidthlowpass1,R2
+ 09EE           L286:
+ 09EE                   .dbline 611
+ 09EE           ;                          if (extended_bitstream_request_rec == chY)
+ 09EE 80910000          lds R24,_extended_bitstream_request_rec
+ 09F2 8935              cpi R24,89
+ 09F4 21F4              brne L289
+ 09F6           X144:
+ 09F6                   .dbline 612
+ 09F6           ;                                 lfelowpass1 = rx_buffer[15];
+ 09F6 20900F00          lds R2,_rx_buffer+15
+ 09FA 20920000          sts _lfelowpass1,R2
+ 09FE           L289:
+ 09FE                   .dbline 613
+ 09FE           ;                          if (extended_bitstream_request_rec == chZ)
+ 09FE 80910000          lds R24,_extended_bitstream_request_rec
+ 0A02 8A35              cpi R24,90
+ 0A04 21F4              brne L292
+ 0A06           X145:
+ 0A06                   .dbline 614
+ 0A06           ;                                 surround3dbattn1 = rx_buffer[15];
+ 0A06 20900F00          lds R2,_rx_buffer+15
+ 0A0A 20920000          sts _surround3dbattn1,R2
+ 0A0E           L292:
+ 0A0E                   .dbline 615
+ 0A0E           ;                          if (extended_bitstream_request_rec == chF)
+ 0A0E 80910000          lds R24,_extended_bitstream_request_rec
+ 0A12 8634              cpi R24,70
+ 0A14 21F4              brne L295
+ 0A16           X146:
+ 0A16                   .dbline 616
+ 0A16           ;                                 surround90phase1 = rx_buffer[15];
+ 0A16 20900F00          lds R2,_rx_buffer+15
+ 0A1A 20920000          sts _surround90phase1,R2
+ 0A1E           L295:
+ 0A1E                   .dbline 619
+ 0A1E           ;                                                       
+ 0A1E           ;             //refresh = YES;
+ 0A1E           ;                       }
+ 0A1E           L219:
+ 0A1E                   .dbline 620
+ 0A1E           ;                       if (mode_select1 != mode)
+ 0A1E 20900000          lds R2,_mode
+ 0A22 30900000          lds R3,_mode_select1
+ 0A26 3214              cp R3,R2
+ 0A28 19F0              breq L298
+ 0A2A           X147:
+ 0A2A                   .dbline 621
+ 0A2A           ;                       {
+ 0A2A                   .dbline 622
+ 0A2A           ;                          uart_byte0 = SETUP_COM;
+ 0A2A 85E0              ldi R24,5
+ 0A2C 80930700          sts _uart_byte0,R24
+ 0A30                   .dbline 623
+ 0A30           ;                       }
+ 0A30           L298:
+ 0A30                   .dbline 624
+ 0A30           ;                       if (format1 != format)
+ 0A30 20900000          lds R2,_format
+ 0A34 30900000          lds R3,_format1
+ 0A38 3214              cp R3,R2
+ 0A3A 31F0              breq L300
+ 0A3C           X148:
+ 0A3C                   .dbline 625
+ 0A3C           ;                       {
+ 0A3C                   .dbline 626
+ 0A3C           ;                          format = format1;
+ 0A3C 232C              mov R2,R3
+ 0A3E 20920000          sts _format,R2
+ 0A42                   .dbline 627
+ 0A42           ;                          refresh = YES;
+ 0A42 81E0              ldi R24,1
+ 0A44 80930000          sts _refresh,R24
+ 0A48                   .dbline 628
+ 0A48           ;                   }
+ 0A48           L300:
+ 0A48                   .dbline 629
+ 0A48           ;                       if ((command3 == rx_buffer[5]) && (dialnorm1 != dialnorm))
+ 0A48 20900500          lds R2,_rx_buffer+5
+ 0A4C 30900000          lds R3,_command3
+ 0A50 3214              cp R3,R2
+ 0A52 61F4              brne L302
+ 0A54           X149:
+ 0A54 20900000          lds R2,_dialnorm
+ 0A58 30900000          lds R3,_dialnorm1
+ 0A5C 3214              cp R3,R2
+ 0A5E 31F0              breq L302
+ 0A60           X150:
+ 0A60                   .dbline 630
+ 0A60           ;                       { // command3 is the program number
+ 0A60                   .dbline 631
+ 0A60           ;                          dialnorm = dialnorm1;
+ 0A60 232C              mov R2,R3
+ 0A62 20920000          sts _dialnorm,R2
+ 0A66                   .dbline 632
+ 0A66           ;                          refresh = YES;
+ 0A66 81E0              ldi R24,1
+ 0A68 80930000          sts _refresh,R24
+ 0A6C                   .dbline 633
+ 0A6C           ;                       }
+ 0A6C           L302:
+ 0A6C                   .dbline 634
+ 0A6C           ;                       if (configuration1 != configuration)
+ 0A6C 20900000          lds R2,_configuration
+ 0A70 30900000          lds R3,_configuration1
+ 0A74 3214              cp R3,R2
+ 0A76 31F0              breq L305
+ 0A78           X151:
+ 0A78                   .dbline 635
+ 0A78           ;                       {
+ 0A78                   .dbline 636
+ 0A78           ;                          configuration = configuration1;
+ 0A78 232C              mov R2,R3
+ 0A7A 20920000          sts _configuration,R2
+ 0A7E                   .dbline 637
+ 0A7E           ;                          refresh = YES;
+ 0A7E 81E0              ldi R24,1
+ 0A80 80930000          sts _refresh,R24
+ 0A84                   .dbline 638
+ 0A84           ;                       }
+ 0A84           L305:
+ 0A84                   .dbline 639
+ 0A84           ;                       if (mixlevel1 != mixlevel)
+ 0A84 20900000          lds R2,_mixlevel
+ 0A88 30900000          lds R3,_mixlevel1
+ 0A8C 3214              cp R3,R2
+ 0A8E 31F0              breq L307
+ 0A90           X152:
+ 0A90                   .dbline 640
+ 0A90           ;                       {
+ 0A90                   .dbline 641
+ 0A90           ;                          mixlevel = mixlevel1;
+ 0A90 232C              mov R2,R3
+ 0A92 20920000          sts _mixlevel,R2
+ 0A96                   .dbline 642
+ 0A96           ;                          refresh = YES;
+ 0A96 81E0              ldi R24,1
+ 0A98 80930000          sts _refresh,R24
+ 0A9C                   .dbline 643
+ 0A9C           ;                       }
+ 0A9C           L307:
+ 0A9C                   .dbline 644
+ 0A9C           ;                       if (frame_rate1 != frame_rate)
+ 0A9C 20900000          lds R2,_frame_rate
+ 0AA0 30900000          lds R3,_frame_rate1
+ 0AA4 3214              cp R3,R2
+ 0AA6 31F0              breq L309
+ 0AA8           X153:
+ 0AA8                   .dbline 645
+ 0AA8           ;                       {
+ 0AA8                   .dbline 646
+ 0AA8           ;                          frame_rate = frame_rate1;
+ 0AA8 232C              mov R2,R3
+ 0AAA 20920000          sts _frame_rate,R2
+ 0AAE                   .dbline 647
+ 0AAE           ;                          refresh = YES;
+ 0AAE 81E0              ldi R24,1
+ 0AB0 80930000          sts _refresh,R24
+ 0AB4                   .dbline 648
+ 0AB4           ;                       }
+ 0AB4           L309:
+ 0AB4                   .dbline 649
+ 0AB4           ;                       if (data_rate1 != data_rate)
+ 0AB4 20900000          lds R2,_data_rate
+ 0AB8 30900000          lds R3,_data_rate1
+ 0ABC 3214              cp R3,R2
+ 0ABE 31F0              breq L311
+ 0AC0           X154:
+ 0AC0                   .dbline 650
+ 0AC0           ;                       {
+ 0AC0                   .dbline 651
+ 0AC0           ;                          data_rate = data_rate1;
+ 0AC0 232C              mov R2,R3
+ 0AC2 20920000          sts _data_rate,R2
+ 0AC6                   .dbline 652
+ 0AC6           ;                          refresh = YES;
+ 0AC6 81E0              ldi R24,1
+ 0AC8 80930000          sts _refresh,R24
+ 0ACC                   .dbline 653
+ 0ACC           ;                       }
+ 0ACC           L311:
+ 0ACC                   .dbline 654
+ 0ACC           ;                       if (dolbybitstream1 != dolbybitstream)
+ 0ACC 20900000          lds R2,_dolbybitstream
+ 0AD0 30900000          lds R3,_dolbybitstream1
+ 0AD4 3214              cp R3,R2
+ 0AD6 31F0              breq L313
+ 0AD8           X155:
+ 0AD8                   .dbline 655
+ 0AD8           ;                       {
+ 0AD8                   .dbline 656
+ 0AD8           ;                          dolbybitstream = dolbybitstream1;
+ 0AD8 232C              mov R2,R3
+ 0ADA 20920000          sts _dolbybitstream,R2
+ 0ADE                   .dbline 657
+ 0ADE           ;                          refresh = YES;
+ 0ADE 81E0              ldi R24,1
+ 0AE0 80930000          sts _refresh,R24
+ 0AE4                   .dbline 658
+ 0AE4           ;                       }
+ 0AE4           L313:
+ 0AE4                   .dbline 659
+ 0AE4           ;                   if (dolbysurround1 != dolbysurround)
+ 0AE4 20900000          lds R2,_dolbysurround
+ 0AE8 30900000          lds R3,_dolbysurround1
+ 0AEC 3214              cp R3,R2
+ 0AEE 31F0              breq L315
+ 0AF0           X156:
+ 0AF0                   .dbline 660
+ 0AF0           ;                       {
+ 0AF0                   .dbline 661
+ 0AF0           ;                          dolbysurround = dolbysurround1;
+ 0AF0 232C              mov R2,R3
+ 0AF2 20920000          sts _dolbysurround,R2
+ 0AF6                   .dbline 662
+ 0AF6           ;                          refresh = YES;
+ 0AF6 81E0              ldi R24,1
+ 0AF8 80930000          sts _refresh,R24
+ 0AFC                   .dbline 663
+ 0AFC           ;                       }
+ 0AFC           L315:
+ 0AFC                   .dbline 664
+ 0AFC           ;                       if (centermix1 != centermix)
+ 0AFC 20900000          lds R2,_centermix
+ 0B00 30900000          lds R3,_centermix1
+ 0B04 3214              cp R3,R2
+ 0B06 31F0              breq L317
+ 0B08           X157:
+ 0B08                   .dbline 665
+ 0B08           ;                       {
+ 0B08                   .dbline 666
+ 0B08           ;                          centermix = centermix1;
+ 0B08 232C              mov R2,R3
+ 0B0A 20920000          sts _centermix,R2
+ 0B0E                   .dbline 667
+ 0B0E           ;                          refresh = YES;
+ 0B0E 81E0              ldi R24,1
+ 0B10 80930000          sts _refresh,R24
+ 0B14                   .dbline 668
+ 0B14           ;                       }
+ 0B14           L317:
+ 0B14                   .dbline 669
+ 0B14           ;                       if (surroundmix1 != surroundmix)
+ 0B14 20900000          lds R2,_surroundmix
+ 0B18 30900000          lds R3,_surroundmix1
+ 0B1C 3214              cp R3,R2
+ 0B1E 31F0              breq L319
+ 0B20           X158:
+ 0B20                   .dbline 670
+ 0B20           ;                       {
+ 0B20                   .dbline 671
+ 0B20           ;                          surroundmix = surroundmix1;
+ 0B20 232C              mov R2,R3
+ 0B22 20920000          sts _surroundmix,R2
+ 0B26                   .dbline 672
+ 0B26           ;                          refresh = YES;
+ 0B26 81E0              ldi R24,1
+ 0B28 80930000          sts _refresh,R24
+ 0B2C                   .dbline 673
+ 0B2C           ;                   }
+ 0B2C           L319:
+ 0B2C                   .dbline 674
+ 0B2C           ;                       if (rfovermodulation1 != rfovermodulation)
+ 0B2C 20900000          lds R2,_rfovermodulation
+ 0B30 30900000          lds R3,_rfovermodulation1
+ 0B34 3214              cp R3,R2
+ 0B36 31F0              breq L321
+ 0B38           X159:
+ 0B38                   .dbline 675
+ 0B38           ;                       {
+ 0B38                   .dbline 676
+ 0B38           ;                          rfovermodulation = rfovermodulation1;
+ 0B38 232C              mov R2,R3
+ 0B3A 20920000          sts _rfovermodulation,R2
+ 0B3E                   .dbline 677
+ 0B3E           ;                          refresh = YES;
+ 0B3E 81E0              ldi R24,1
+ 0B40 80930000          sts _refresh,R24
+ 0B44                   .dbline 678
+ 0B44           ;                       }
+ 0B44           L321:
+ 0B44                   .dbline 679
+ 0B44           ;                       if (begingain1 != begingain)
+ 0B44 20900000          lds R2,_begingain
+ 0B48 30900000          lds R3,_begingain1
+ 0B4C 3214              cp R3,R2
+ 0B4E 31F0              breq L323
+ 0B50           X160:
+ 0B50                   .dbline 680
+ 0B50           ;                       {
+ 0B50                   .dbline 681
+ 0B50           ;                          begingain = begingain1;
+ 0B50 232C              mov R2,R3
+ 0B52 20920000          sts _begingain,R2
+ 0B56                   .dbline 682
+ 0B56           ;                          refresh = YES;
+ 0B56 81E0              ldi R24,1
+ 0B58 80930000          sts _refresh,R24
+ 0B5C                   .dbline 683
+ 0B5C           ;                   }
+ 0B5C           L323:
+ 0B5C                   .dbline 684
+ 0B5C           ;                       if (endgain1 != endgain)
+ 0B5C 20900000          lds R2,_endgain
+ 0B60 30900000          lds R3,_endgain1
+ 0B64 3214              cp R3,R2
+ 0B66 31F0              breq L325
+ 0B68           X161:
+ 0B68                   .dbline 685
+ 0B68           ;                       {
+ 0B68                   .dbline 686
+ 0B68           ;                          endgain = endgain1;
+ 0B68 232C              mov R2,R3
+ 0B6A 20920000          sts _endgain,R2
+ 0B6E                   .dbline 687
+ 0B6E           ;                          refresh = YES;
+ 0B6E 81E0              ldi R24,1
+ 0B70 80930000          sts _refresh,R24
+ 0B74                   .dbline 688
+ 0B74           ;                       }
+ 0B74           L325:
+ 0B74                   .dbline 689
+ 0B74           ;                       if (roomtype1 != roomtype)
+ 0B74 20900000          lds R2,_roomtype
+ 0B78 30900000          lds R3,_roomtype1
+ 0B7C 3214              cp R3,R2
+ 0B7E 31F0              breq L327
+ 0B80           X162:
+ 0B80                   .dbline 690
+ 0B80           ;                       {
+ 0B80                   .dbline 691
+ 0B80           ;                          roomtype = roomtype1;
+ 0B80 232C              mov R2,R3
+ 0B82 20920000          sts _roomtype,R2
+ 0B86                   .dbline 692
+ 0B86           ;                          refresh = YES;
+ 0B86 81E0              ldi R24,1
+ 0B88 80930000          sts _refresh,R24
+ 0B8C                   .dbline 693
+ 0B8C           ;                       }
+ 0B8C           L327:
+ 0B8C                   .dbline 694
+ 0B8C           ;             if (samplerate1 != samplerate)
+ 0B8C 20900000          lds R2,_samplerate
+ 0B90 30900000          lds R3,_samplerate1
+ 0B94 3214              cp R3,R2
+ 0B96 31F0              breq L329
+ 0B98           X163:
+ 0B98                   .dbline 695
+ 0B98           ;                       {
+ 0B98                   .dbline 696
+ 0B98           ;                          samplerate = samplerate1;
+ 0B98 232C              mov R2,R3
+ 0B9A 20920000          sts _samplerate,R2
+ 0B9E                   .dbline 697
+ 0B9E           ;                          refresh = YES;
+ 0B9E 81E0              ldi R24,1
+ 0BA0 80930000          sts _refresh,R24
+ 0BA4                   .dbline 698
+ 0BA4           ;                       }
+ 0BA4           L329:
+ 0BA4                   .dbline 700
+ 0BA4           ;                         
+ 0BA4           ;                       if (bitdepth1 != bitdepth)
+ 0BA4 20900000          lds R2,_bitdepth
+ 0BA8 30900000          lds R3,_bitdepth1
+ 0BAC 3214              cp R3,R2
+ 0BAE 31F0              breq L331
+ 0BB0           X164:
+ 0BB0                   .dbline 701
+ 0BB0           ;                       {
+ 0BB0                   .dbline 702
+ 0BB0           ;                          bitdepth = bitdepth1;
+ 0BB0 232C              mov R2,R3
+ 0BB2 20920000          sts _bitdepth,R2
+ 0BB6                   .dbline 703
+ 0BB6           ;                          refresh = YES;
+ 0BB6 81E0              ldi R24,1
+ 0BB8 80930000          sts _refresh,R24
+ 0BBC                   .dbline 704
+ 0BBC           ;                       }               
+ 0BBC           L331:
+ 0BBC                   .dbline 706
+ 0BBC           ;                         
+ 0BBC           ;                       if (copyright1 != copyright)
+ 0BBC 20900000          lds R2,_copyright
+ 0BC0 30900000          lds R3,_copyright1
+ 0BC4 3214              cp R3,R2
+ 0BC6 31F0              breq L333
+ 0BC8           X165:
+ 0BC8                   .dbline 707
+ 0BC8           ;                       {
+ 0BC8                   .dbline 708
+ 0BC8           ;                          copyright = copyright1;
+ 0BC8 232C              mov R2,R3
+ 0BCA 20920000          sts _copyright,R2
+ 0BCE                   .dbline 709
+ 0BCE           ;                          refresh = YES;
+ 0BCE 81E0              ldi R24,1
+ 0BD0 80930000          sts _refresh,R24
+ 0BD4                   .dbline 710
+ 0BD4           ;                       }
+ 0BD4           L333:
+ 0BD4                   .dbline 712
+ 0BD4           ;                               
+ 0BD4           ;                       if (originalbitstream1 != originalbitstream)
+ 0BD4 20900000          lds R2,_originalbitstream
+ 0BD8 30900000          lds R3,_originalbitstream1
+ 0BDC 3214              cp R3,R2
+ 0BDE 81F0              breq L338
+ 0BE0           X166:
+ 0BE0                   .dbline 713
+ 0BE0           ;                       {
+ 0BE0                   .dbline 714
+ 0BE0           ;                          originalbitstream = originalbitstream1;
+ 0BE0 232C              mov R2,R3
+ 0BE2 20920000          sts _originalbitstream,R2
+ 0BE6                   .dbline 715
+ 0BE6           ;                          refresh = YES;
+ 0BE6 81E0              ldi R24,1
+ 0BE8 80930000          sts _refresh,R24
+ 0BEC                   .dbline 716
+ 0BEC           ;                       }
+ 0BEC 09C0              xjmp L338
+ 0BEE           L337:
+ 0BEE                   .dbline 719
+ 0BEE           ;                                                                
+ 0BEE           ;                       while (i < RX_BUFFER)
+ 0BEE           ;                       {
+ 0BEE                   .dbline 720
+ 0BEE           ;                          rx_buffer[i] = 0;
+ 0BEE 80E0              ldi R24,<_rx_buffer
+ 0BF0 90E0              ldi R25,>_rx_buffer
+ 0BF2 E42F              mov R30,R20
+ 0BF4 FF27              clr R31
+ 0BF6 E80F              add R30,R24
+ 0BF8 F91F              adc R31,R25
+ 0BFA 2224              clr R2
+ 0BFC 2082              std z+0,R2
+ 0BFE                   .dbline 721
+ 0BFE           ;                          i++;
+ 0BFE 4395              inc R20
+ 0C00                   .dbline 722
+ 0C00           ;                   }
+ 0C00           L338:
+ 0C00                   .dbline 718
+ 0C00 4331              cpi R20,19
+ 0C02 A8F3              brlo L337
+ 0C04           X167:
+ 0C04                   .dbline 723
+ 0C04           ;                }
+ 0C04 62C0              xjmp L204
+ 0C06           L205:
+ 0C06                   .dbline 725
+ 0C06           ;          
+ 0C06           ;            else if ((rx_buffer[0] == chA) && (rx_buffer[2] == chB) && (rx_buffer[4] == chI))
+ 0C06 80910000          lds R24,_rx_buffer
+ 0C0A 8134              cpi R24,65
+ 0C0C 09F0              breq X189
+ 0C0E 3AC0              xjmp L340
+ 0C10           X189:
+ 0C10           X168:
+ 0C10 80910200          lds R24,_rx_buffer+2
+ 0C14 8234              cpi R24,66
+ 0C16 B1F5              brne L340
+ 0C18           X169:
+ 0C18 80910400          lds R24,_rx_buffer+4
+ 0C1C 8934              cpi R24,73
+ 0C1E 91F5              brne L340
+ 0C20           X170:
+ 0C20                   .dbline 726
+ 0C20           ;                {  
+ 0C20                   .dbline 727
+ 0C20           ;                   format1 = rx_buffer[1];
+ 0C20 20900100          lds R2,_rx_buffer+1
+ 0C24 20920000          sts _format1,R2
+ 0C28                   .dbline 728
+ 0C28           ;                       configuration1 = rx_buffer[3];
+ 0C28 20900300          lds R2,_rx_buffer+3
+ 0C2C 20920000          sts _configuration1,R2
+ 0C30                   .dbline 729
+ 0C30           ;                       reference_lock = rx_buffer[5] - 0x30;
+ 0C30 80910500          lds R24,_rx_buffer+5
+ 0C34 8053              subi R24,48
+ 0C36 80930000          sts _reference_lock,R24
+ 0C3A                   .dbline 730
+ 0C3A           ;                       if (format1 != format)
+ 0C3A 20900000          lds R2,_format
+ 0C3E 30900000          lds R3,_format1
+ 0C42 3214              cp R3,R2
+ 0C44 31F0              breq L347
+ 0C46           X171:
+ 0C46                   .dbline 731
+ 0C46           ;                       {
+ 0C46                   .dbline 732
+ 0C46           ;                          format = format1;
+ 0C46 232C              mov R2,R3
+ 0C48 20920000          sts _format,R2
+ 0C4C                   .dbline 733
+ 0C4C           ;                          refresh = YES;
+ 0C4C 81E0              ldi R24,1
+ 0C4E 80930000          sts _refresh,R24
+ 0C52                   .dbline 734
+ 0C52           ;                       }
+ 0C52           L347:
+ 0C52                   .dbline 735
+ 0C52           ;                       if (configuration1 != configuration)
+ 0C52 20900000          lds R2,_configuration
+ 0C56 30900000          lds R3,_configuration1
+ 0C5A 3214              cp R3,R2
+ 0C5C 81F0              breq L352
+ 0C5E           X172:
+ 0C5E                   .dbline 736
+ 0C5E           ;                       {
+ 0C5E                   .dbline 737
+ 0C5E           ;                          configuration = configuration1;
+ 0C5E 232C              mov R2,R3
+ 0C60 20920000          sts _configuration,R2
+ 0C64                   .dbline 738
+ 0C64           ;                          refresh = YES;
+ 0C64 81E0              ldi R24,1
+ 0C66 80930000          sts _refresh,R24
+ 0C6A                   .dbline 739
+ 0C6A           ;                       }
+ 0C6A 09C0              xjmp L352
+ 0C6C           L351:
+ 0C6C                   .dbline 742
+ 0C6C           ;                         
+ 0C6C           ;                       while (i < RX_BUFFER)
+ 0C6C           ;                       {
+ 0C6C                   .dbline 743
+ 0C6C           ;                          rx_buffer[i] = 0;
+ 0C6C 80E0              ldi R24,<_rx_buffer
+ 0C6E 90E0              ldi R25,>_rx_buffer
+ 0C70 E42F              mov R30,R20
+ 0C72 FF27              clr R31
+ 0C74 E80F              add R30,R24
+ 0C76 F91F              adc R31,R25
+ 0C78 2224              clr R2
+ 0C7A 2082              std z+0,R2
+ 0C7C                   .dbline 744
+ 0C7C           ;                          i++;
+ 0C7C 4395              inc R20
+ 0C7E                   .dbline 745
+ 0C7E           ;                   }
+ 0C7E           L352:
+ 0C7E                   .dbline 741
+ 0C7E 4331              cpi R20,19
+ 0C80 A8F3              brlo L351
+ 0C82           X173:
+ 0C82                   .dbline 746
+ 0C82           ;                }
+ 0C82 23C0              xjmp L204
+ 0C84           L340:
+ 0C84                   .dbline 767
+ 0C84           ;                         
+ 0C84           ;          /*else if ((rx_buffer[0] == chA) && (rx_buffer[2] == chB) && (rx_buffer[4] == chC)){  
+ 0C84           ;                         format1 = rx_buffer[1];
+ 0C84           ;                         configuration1 = rx_buffer[3];
+ 0C84           ;                         dialnorm1 = rx_buffer[6];
+ 0C84           ;                         if (format1 != format){
+ 0C84           ;                                format = format1;
+ 0C84           ;                                refresh = YES;
+ 0C84           ;                                }
+ 0C84           ;                         if ((command3 == rx_buffer[5]) && (dialnorm1 != dialnorm)){ // command3 is the program number
+ 0C84           ;                                dialnorm = dialnorm1;
+ 0C84           ;                                refresh = YES;
+ 0C84           ;                                }
+ 0C84           ;                         if (configuration1 != configuration){
+ 0C84           ;                                configuration = configuration1;
+ 0C84           ;                                refresh = YES;
+ 0C84           ;                                }
+ 0C84           ;                         }*/
+ 0C84           ;           
+ 0C84           ;          else
+ 0C84           ;                {
+ 0C84                   .dbline 768
+ 0C84           ;                   uart_received_POUND0 = NO;
+ 0C84 2224              clr R2
+ 0C86 20920000          sts _uart_received_POUND0,R2
+ 0C8A                   .dbline 769
+ 0C8A           ;                       uart_received_DOLLAR0 = NO;
+ 0C8A 20920000          sts _uart_received_DOLLAR0,R2
+ 0C8E                   .dbline 770
+ 0C8E           ;                       uart_sort_data0 = NO;
+ 0C8E 20920400          sts _uart_sort_data0,R2
+ 0C92                   .dbline 771
+ 0C92           ;                       rx_index_temp0 = 0;
+ 0C92 20920300          sts _rx_index_temp0,R2
+ 0C96 09C0              xjmp L355
+ 0C98           L354:
+ 0C98                   .dbline 773
+ 0C98           ;               while (i < RX_BUFFER)
+ 0C98           ;                       {
+ 0C98                   .dbline 774
+ 0C98           ;                          rx_buffer[i] = 0;
+ 0C98 80E0              ldi R24,<_rx_buffer
+ 0C9A 90E0              ldi R25,>_rx_buffer
+ 0C9C E42F              mov R30,R20
+ 0C9E FF27              clr R31
+ 0CA0 E80F              add R30,R24
+ 0CA2 F91F              adc R31,R25
+ 0CA4 2224              clr R2
+ 0CA6 2082              std z+0,R2
+ 0CA8                   .dbline 775
+ 0CA8           ;                          i++;
+ 0CA8 4395              inc R20
+ 0CAA                   .dbline 776
+ 0CAA           ;                       }
+ 0CAA           L355:
+ 0CAA                   .dbline 772
+ 0CAA 4331              cpi R20,19
+ 0CAC A8F3              brlo L354
+ 0CAE           X174:
+ 0CAE                   .dbline 777
+ 0CAE           ;                }
+ 0CAE                   .dbline 778
+ 0CAE           ;         }
+ 0CAE 0DC0              xjmp L204
+ 0CB0           L203:
+ 0CB0                   .dbline 780
+ 0CB0           ;               
+ 0CB0           ;         else if (uart_received_POUND0 != YES)
+ 0CB0 80910000          lds R24,_uart_received_POUND0
+ 0CB4 8130              cpi R24,1
+ 0CB6 49F0              breq L357
+ 0CB8           X175:
+ 0CB8                   .dbline 781
+ 0CB8           ;         {
+ 0CB8                   .dbline 782
+ 0CB8           ;            uart_received_POUND0 = NO;
+ 0CB8 2224              clr R2
+ 0CBA 20920000          sts _uart_received_POUND0,R2
+ 0CBE                   .dbline 783
+ 0CBE           ;            uart_received_DOLLAR0 = NO;
+ 0CBE 20920000          sts _uart_received_DOLLAR0,R2
+ 0CC2                   .dbline 784
+ 0CC2           ;            uart_sort_data0 = NO;
+ 0CC2 20920400          sts _uart_sort_data0,R2
+ 0CC6                   .dbline 785
+ 0CC6           ;            rx_index_temp0 = 0;
+ 0CC6 20920300          sts _rx_index_temp0,R2
+ 0CCA                   .dbline 786
+ 0CCA           ;         }
+ 0CCA           L357:
+ 0CCA           L204:
+ 0CCA                   .dbline 787
+ 0CCA           ;    }
+ 0CCA           L188:
+ 0CCA                   .dbline -2
+ 0CCA           L186:
+ 0CCA                   .dbline 0 ; func end
+ 0CCA 4991              ld R20,y+
+ 0CCC A990              ld R10,y+
+ 0CCE 0895              ret
+ 0CD0                   .dbsym r index2 10 c
+ 0CD0                   .dbsym r i 20 c
+ 0CD0                   .dbsym r data_buffer 16 pc
+ 0CD0                   .dbend
+ 0CD0                   .dbfunc e UART0_com_check _UART0_com_check fV
+                        .even
+ 0CD0           _UART0_com_check::
+ 0CD0                   .dbline -1
+ 0CD0                   .dbline 791
+ 0CD0           ; }
+ 0CD0           ; /***************************************************************/
+ 0CD0           ; void UART0_com_check(void)
+ 0CD0           ; {
+ 0CD0                   .dbline 792
+ 0CD0           ;       if (com_counter0 != Communication_Counter)
+ 0CD0 80910000          lds R24,_com_counter0
+ 0CD4 90910100          lds R25,_com_counter0+1
+ 0CD8 8037              cpi R24,112
+ 0CDA E7E1              ldi R30,23
+ 0CDC 9E07              cpc R25,R30
+ 0CDE 31F0              breq L360
+ 0CE0           X190:
+ 0CE0                   .dbline 793
+ 0CE0           ;          com_counter0++;
+ 0CE0 0196              adiw R24,1
+ 0CE2 90930100          sts _com_counter0+1,R25
+ 0CE6 80930000          sts _com_counter0,R24
+ 0CEA 0DC0              xjmp L361
+ 0CEC           L360:
+ 0CEC                   .dbline 794
+ 0CEC           ;       else{
+ 0CEC                   .dbline 795
+ 0CEC           ;          com_counter0 = 0;       //start the com counter
+ 0CEC 2224              clr R2
+ 0CEE 3324              clr R3
+ 0CF0 30920100          sts _com_counter0+1,R3
+ 0CF4 20920000          sts _com_counter0,R2
+ 0CF8                   .dbline 796
+ 0CF8           ;          information_refresh = YES;
+ 0CF8 81E0              ldi R24,1
+ 0CFA 80930000          sts _information_refresh,R24
+ 0CFE                   .dbline 799
+ 0CFE           ;          //uart_tx_data0 = 0;
+ 0CFE           ;          //uart_received_DOLLAR0 = YES;
+ 0CFE           ;          SIEMENS8_lcd_display(no_com0);
+ 0CFE 00E0              ldi R16,<_no_com0
+ 0D00 10E0              ldi R17,>_no_com0
+ 0D02 0E940000          xcall _SIEMENS8_lcd_display
+ 0D06                   .dbline 800
+ 0D06           ;          }
+ 0D06           L361:
+ 0D06                   .dbline -2
+ 0D06           L359:
+ 0D06                   .dbline 0 ; func end
+ 0D06 0895              ret
+ 0D08                   .dbend
+ 0D08                   .dbfunc e UART1_transmit_counter _UART1_transmit_counter fV
+                        .even
+ 0D08           _UART1_transmit_counter::
+ 0D08                   .dbline -1
+ 0D08                   .dbline 805
+ 0D08           ; } 
+ 0D08           ; 
+ 0D08           ; /***************************************************************/
+ 0D08           ; void UART1_transmit_counter(void)
+ 0D08           ; {
+ 0D08                   .dbline 806
+ 0D08           ;    if (data_available1 == YES)
+ 0D08 80910000          lds R24,_data_available1
+ 0D0C 8130              cpi R24,1
+ 0D0E 09F0              breq X201
+ 0D10 69C0              xjmp L363
+ 0D12           X201:
+ 0D12           X191:
+ 0D12                   .dbline 807
+ 0D12           ;    {
+ 0D12                   .dbline 808
+ 0D12           ;       if (transmit_counter1 != Transmit_Counter)
+ 0D12 80910000          lds R24,_transmit_counter1
+ 0D16 90910100          lds R25,_transmit_counter1+1
+ 0D1A 8931              cpi R24,25
+ 0D1C E0E0              ldi R30,0
+ 0D1E 9E07              cpc R25,R30
+ 0D20 31F0              breq L365
+ 0D22           X192:
+ 0D22                   .dbline 809
+ 0D22           ;            transmit_counter1++;
+ 0D22 0196              adiw R24,1
+ 0D24 90930100          sts _transmit_counter1+1,R25
+ 0D28 80930000          sts _transmit_counter1,R24
+ 0D2C 5BC0              xjmp L366
+ 0D2E           L365:
+ 0D2E                   .dbline 811
+ 0D2E           ;         else
+ 0D2E           ;         {
+ 0D2E                   .dbline 812
+ 0D2E           ;            transmit_counter1 = 0;        //start the transmit counter
+ 0D2E 2224              clr R2
+ 0D30 3324              clr R3
+ 0D32 30920100          sts _transmit_counter1+1,R3
+ 0D36 20920000          sts _transmit_counter1,R2
+ 0D3A                   .dbline 813
+ 0D3A           ;            com_counter1 = 0;
+ 0D3A 30920100          sts _com_counter1+1,R3
+ 0D3E 20920000          sts _com_counter1,R2
+ 0D42                   .dbline 814
+ 0D42           ;            if (uart_byte1 == 0)
+ 0D42 20900000          lds R2,_uart_byte1
+ 0D46 2220              tst R2
+ 0D48 39F4              brne L367
+ 0D4A           X193:
+ 0D4A                   .dbline 815
+ 0D4A           ;                {
+ 0D4A                   .dbline 817
+ 0D4A           ;                   //PORTD |= 0x10;               // turn on transmit mode
+ 0D4A           ;                   UART1_transmit(sdi_data_out1);
+ 0D4A 00910000          lds R16,_sdi_data_out1
+ 0D4E 6AD0              xcall _UART1_transmit
+ 0D50                   .dbline 818
+ 0D50           ;                   uart_byte1 = 1;
+ 0D50 81E0              ldi R24,1
+ 0D52 80930000          sts _uart_byte1,R24
+ 0D56                   .dbline 819
+ 0D56           ;                }
+ 0D56 46C0              xjmp L368
+ 0D58           L367:
+ 0D58                   .dbline 821
+ 0D58           ;          
+ 0D58           ;            else if (uart_byte1 == 1)
+ 0D58 80910000          lds R24,_uart_byte1
+ 0D5C 8130              cpi R24,1
+ 0D5E 09F0              breq X202
+ 0D60 41C0              xjmp L369
+ 0D62           X202:
+ 0D62           X194:
+ 0D62                   .dbline 822
+ 0D62           ;                {
+ 0D62                   .dbline 823
+ 0D62           ;                   if (sdi_check == 0)
+ 0D62 20900000          lds R2,_sdi_check
+ 0D66 2220              tst R2
+ 0D68 19F4              brne L371
+ 0D6A           X195:
+ 0D6A                   .dbline 824
+ 0D6A           ;                          UART1_transmit(SDI_BOARD_AVAILABLE);
+ 0D6A 08E0              ldi R16,8
+ 0D6C 5BD0              xcall _UART1_transmit
+ 0D6E 03C0              xjmp L372
+ 0D70           L371:
+ 0D70                   .dbline 826
+ 0D70           ;                   else
+ 0D70           ;                          UART1_transmit(sdi_data_out2);
+ 0D70 00910000          lds R16,_sdi_data_out2
+ 0D74 57D0              xcall _UART1_transmit
+ 0D76           L372:
+ 0D76                   .dbline 833
+ 0D76           ;                 
+ 0D76           ;                   //while ((UCSR1A & 0x20) == 0)        // UDRE0 is bit 5, buffer is empty?
+ 0D76           ;                   //          ;
+ 0D76           ;                 
+ 0D76           ;                   //wait_ms(15);
+ 0D76           ;                   //PORTD &= ~0x10;              // turn off transmit mode
+ 0D76           ;               uart_byte1 = 0;
+ 0D76 2224              clr R2
+ 0D78 20920000          sts _uart_byte1,R2
+ 0D7C                   .dbline 834
+ 0D7C           ;                   data_available1 = NO;
+ 0D7C 20920000          sts _data_available1,R2
+ 0D80                   .dbline 836
+ 0D80           ;                 
+ 0D80           ;                   if (sdi_check == 0)
+ 0D80 20900000          lds R2,_sdi_check
+ 0D84 2220              tst R2
+ 0D86 71F5              brne L373
+ 0D88           X196:
+ 0D88                   .dbline 837
+ 0D88           ;                       {
+ 0D88                   .dbline 838
+ 0D88           ;                          sdi_check_counter++;
+ 0D88 80910000          lds R24,_sdi_check_counter
+ 0D8C 8F5F              subi R24,255    ; addi 1
+ 0D8E 80930000          sts _sdi_check_counter,R24
+ 0D92                   .dbline 839
+ 0D92           ;                          if (sdi_check_counter == 10)
+ 0D92 8A30              cpi R24,10
+ 0D94 39F5              brne L375
+ 0D96           X197:
+ 0D96                   .dbline 840
+ 0D96           ;                          {
+ 0D96                   .dbline 841
+ 0D96           ;                             sdi_check = 1;
+ 0D96 81E0              ldi R24,1
+ 0D98 80930000          sts _sdi_check,R24
+ 0D9C                   .dbline 842
+ 0D9C           ;                                 if (analog_available == YES)
+ 0D9C 80910000          lds R24,_analog_available
+ 0DA0 8130              cpi R24,1
+ 0DA2 21F4              brne L377
+ 0DA4           X198:
+ 0DA4                   .dbline 843
+ 0DA4           ;                                    audio_source_max = ANALOG;
+ 0DA4 83E0              ldi R24,3
+ 0DA6 80930000          sts _audio_source_max,R24
+ 0DAA 0BC0              xjmp L378
+ 0DAC           L377:
+ 0DAC                   .dbline 845
+ 0DAC           ;                                 else
+ 0DAC           ;                                 {
+ 0DAC                   .dbline 846
+ 0DAC           ;                                    if (aes75_enabled)
+ 0DAC 20900000          lds R2,_aes75_enabled
+ 0DB0 2220              tst R2
+ 0DB2 21F0              breq L379
+ 0DB4           X199:
+ 0DB4                   .dbline 847
+ 0DB4           ;                                           audio_source_max = AES75;
+ 0DB4 81E0              ldi R24,1
+ 0DB6 80930000          sts _audio_source_max,R24
+ 0DBA 03C0              xjmp L380
+ 0DBC           L379:
+ 0DBC                   .dbline 849
+ 0DBC           ;                                        else
+ 0DBC           ;                                               audio_source_max = AES110;
+ 0DBC 82E0              ldi R24,2
+ 0DBE 80930000          sts _audio_source_max,R24
+ 0DC2           L380:
+ 0DC2                   .dbline 850
+ 0DC2           ;                                 }
+ 0DC2           L378:
+ 0DC2                   .dbline 851
+ 0DC2           ;                                 uart_byte1 = 3;
+ 0DC2 83E0              ldi R24,3
+ 0DC4 80930000          sts _uart_byte1,R24
+ 0DC8                   .dbline 852
+ 0DC8           ;                                 sdi_available = NO;
+ 0DC8 2224              clr R2
+ 0DCA 20920000          sts _sdi_available,R2
+ 0DCE                   .dbline 853
+ 0DCE           ;                                 if (source > audio_source_max)
+ 0DCE 20900000          lds R2,_audio_source_max
+ 0DD2 3324              clr R3
+ 0DD4 40900000          lds R4,_source
+ 0DD8 5524              clr R5
+ 0DDA 2414              cp R2,R4
+ 0DDC 3504              cpc R3,R5
+ 0DDE 14F4              brge L381
+ 0DE0           X200:
+ 0DE0                   .dbline 854
+ 0DE0           ;                                    source = audio_source_max;
+ 0DE0 20920000          sts _source,R2
+ 0DE4           L381:
+ 0DE4                   .dbline 855
+ 0DE4           ;                          }    
+ 0DE4           L375:
+ 0DE4                   .dbline 856
+ 0DE4           ;                       }
+ 0DE4           L373:
+ 0DE4                   .dbline 857
+ 0DE4           ;                }
+ 0DE4           L369:
+ 0DE4           L368:
+ 0DE4                   .dbline 858
+ 0DE4           ;         }
+ 0DE4           L366:
+ 0DE4                   .dbline 859
+ 0DE4           ;    }
+ 0DE4           L363:
+ 0DE4                   .dbline -2
+ 0DE4           L362:
+ 0DE4                   .dbline 0 ; func end
+ 0DE4 0895              ret
+ 0DE6                   .dbend
+ 0DE6                   .dbfunc e UART1_receive _UART1_receive fc
+ 0DE6           ;          dummy -> R12
+ 0DE6           ;              i -> R10
+                        .even
+ 0DE6           _UART1_receive::
+ 0DE6 AA92              st -y,R10
+ 0DE8 CA92              st -y,R12
+ 0DEA                   .dbline -1
+ 0DEA                   .dbline 863
+ 0DEA           ; }
+ 0DEA           ; /****************************************************************/
+ 0DEA           ; unsigned char UART1_receive(void)
+ 0DEA           ; {
+ 0DEA                   .dbline 868
+ 0DEA           ;    unsigned char i;
+ 0DEA           ;    unsigned char dummy;
+ 0DEA           ;  
+ 0DEA           ;    /* wait for data to be recieved */
+ 0DEA           ;    if ((UCSR1A & 0x80) != 0)  //RXC0 is bit 7
+ 0DEA 20909B00          lds R2,155
+ 0DEE 27FE              sbrs R2,7
+ 0DF0 15C0              rjmp L384
+ 0DF2           X203:
+ 0DF2                   .dbline 869
+ 0DF2           ;    {
+ 0DF2                   .dbline 871
+ 0DF2           ;       /* get and return received data from buffer */
+ 0DF2           ;         if ((UCSR1A & 0x1C) == 0)  //Checking for Parity, Framing and Buffer Errors
+ 0DF2 80919B00          lds R24,155
+ 0DF6 8C71              andi R24,28
+ 0DF8 71F4              brne L386
+ 0DFA           X204:
+ 0DFA                   .dbline 872
+ 0DFA           ;         {
+ 0DFA                   .dbline 873
+ 0DFA           ;            i = UDR1;
+ 0DFA A0909C00          lds R10,156
+ 0DFE                   .dbline 874
+ 0DFE           ;                uart_received1++;
+ 0DFE 80910000          lds R24,_uart_received1
+ 0E02 8F5F              subi R24,255    ; addi 1
+ 0E04 80930000          sts _uart_received1,R24
+ 0E08                   .dbline 876
+ 0E08           ;                //SIEMENS8_lcd_display(com_good);
+ 0E08           ;                com_counter1 = 0;
+ 0E08 2224              clr R2
+ 0E0A 3324              clr R3
+ 0E0C 30920100          sts _com_counter1+1,R3
+ 0E10 20920000          sts _com_counter1,R2
+ 0E14                   .dbline 877
+ 0E14           ;         }
+ 0E14 03C0              xjmp L387
+ 0E16           L386:
+ 0E16                   .dbline 879
+ 0E16           ;         else
+ 0E16           ;         {
+ 0E16                   .dbline 880
+ 0E16           ;            dummy = UDR1;
+ 0E16 C0909C00          lds R12,156
+ 0E1A                   .dbline 882
+ 0E1A           ;                //SIEMENS8_lcd_display(error);
+ 0E1A           ;                UART1_RX_RESET();                      //restart UART0 receiver
+ 0E1A 0BD0              xcall _UART1_RX_RESET
+ 0E1C                   .dbline 883
+ 0E1C           ;         }
+ 0E1C           L387:
+ 0E1C                   .dbline 884
+ 0E1C           ;    }
+ 0E1C           L384:
+ 0E1C                   .dbline 885
+ 0E1C           ;       return i;
+ 0E1C 0A2D              mov R16,R10
+ 0E1E                   .dbline -2
+ 0E1E           L383:
+ 0E1E                   .dbline 0 ; func end
+ 0E1E C990              ld R12,y+
+ 0E20 A990              ld R10,y+
+ 0E22 0895              ret
+ 0E24                   .dbsym r dummy 12 c
+ 0E24                   .dbsym r i 10 c
+ 0E24                   .dbend
+ 0E24                   .dbfunc e UART1_transmit _UART1_transmit fV
+ 0E24           ;           data -> R16
+                        .even
+ 0E24           _UART1_transmit::
+ 0E24                   .dbline -1
+ 0E24                   .dbline 889
+ 0E24           ; }
+ 0E24           ; /****************************************************************/
+ 0E24           ; void UART1_transmit(unsigned char data)
+ 0E24           ; {
+ 0E24                   .dbline 890
+ 0E24           ;  if ((UCSR1A & 0x20) != 0){     // UDRE0 is bit 5, buffer is empty?
+ 0E24 20909B00          lds R2,155
+ 0E28 25FE              sbrs R2,5
+ 0E2A 02C0              rjmp L389
+ 0E2C           X205:
+ 0E2C                   .dbline 890
+ 0E2C                   .dbline 891
+ 0E2C           ;       UDR1 = data;
+ 0E2C 00939C00          sts 156,R16
+ 0E30                   .dbline 893
+ 0E30           ;       //uart_tx_data1++;
+ 0E30           ;       }
+ 0E30           L389:
+ 0E30                   .dbline -2
+ 0E30           L388:
+ 0E30                   .dbline 0 ; func end
+ 0E30 0895              ret
+ 0E32                   .dbsym r data 16 c
+ 0E32                   .dbend
+ 0E32                   .dbfunc e UART1_RX_RESET _UART1_RX_RESET fV
+                        .even
+ 0E32           _UART1_RX_RESET::
+ 0E32                   .dbline -1
+ 0E32                   .dbline 897
+ 0E32           ; }
+ 0E32           ; /****************************************************************/
+ 0E32           ; void UART1_RX_RESET(void)
+ 0E32           ; {
+ 0E32                   .dbline 898
+ 0E32           ;  UCSR1B &= ~0x10;                     //disable RXEN
+ 0E32 80919A00          lds R24,154
+ 0E36 8F7E              andi R24,239
+ 0E38 80939A00          sts 154,R24
+ 0E3C                   .dbline 899
+ 0E3C           ;  wait_ms(500);
+ 0E3C 04EF              ldi R16,500
+ 0E3E 11E0              ldi R17,1
+ 0E40 0E940000          xcall _wait_ms
+ 0E44                   .dbline 900
+ 0E44           ;  UCSR1B |= 0x10;                      //enable RXEN
+ 0E44 80919A00          lds R24,154
+ 0E48 8061              ori R24,16
+ 0E4A 80939A00          sts 154,R24
+ 0E4E                   .dbline -2
+ 0E4E           L391:
+ 0E4E                   .dbline 0 ; func end
+ 0E4E 0895              ret
+ 0E50                   .dbend
+ 0E50                   .dbfunc e UART1_translate _UART1_translate fV
+ 0E50           ;          data1 -> R16
+                        .even
+ 0E50           _UART1_translate::
+ 0E50                   .dbline -1
+ 0E50                   .dbline 904
+ 0E50           ; }             
+ 0E50           ; /*************************************************************/
+ 0E50           ; void UART1_translate(unsigned char data1)
+ 0E50           ; {
+ 0E50                   .dbline 905
+ 0E50           ;    if ((data_available1 == NO) && (sdi_check == 0))
+ 0E50 20900000          lds R2,_data_available1
+ 0E54 2220              tst R2
+ 0E56 E9F4              brne L393
+ 0E58           X206:
+ 0E58 20900000          lds R2,_sdi_check
+ 0E5C 2220              tst R2
+ 0E5E C9F4              brne L393
+ 0E60           X207:
+ 0E60                   .dbline 906
+ 0E60           ;    {
+ 0E60                   .dbline 907
+ 0E60           ;       if (uart_received1 != 0)
+ 0E60 20900000          lds R2,_uart_received1
+ 0E64 2220              tst R2
+ 0E66 09F4              brne X255
+ 0E68 3CC1              xjmp L394
+ 0E6A           X255:
+ 0E6A           X208:
+ 0E6A                   .dbline 908
+ 0E6A           ;         {
+ 0E6A                   .dbline 909
+ 0E6A           ;            data_available1 = YES;
+ 0E6A 81E0              ldi R24,1
+ 0E6C 80930000          sts _data_available1,R24
+ 0E70                   .dbline 910
+ 0E70           ;            uart_received1 = 0;
+ 0E70 2224              clr R2
+ 0E72 20920000          sts _uart_received1,R2
+ 0E76                   .dbline 912
+ 0E76           ; 
+ 0E76           ;            if ((data1 & 0xE0) != 0)
+ 0E76 802F              mov R24,R16
+ 0E78 807E              andi R24,224
+ 0E7A 09F4              brne X256
+ 0E7C 32C1              xjmp L394
+ 0E7E           X256:
+ 0E7E           X209:
+ 0E7E                   .dbline 913
+ 0E7E           ;                {
+ 0E7E                   .dbline 914
+ 0E7E           ;                   sdi_check = 1;       // sdi board is available
+ 0E7E 81E0              ldi R24,1
+ 0E80 80930000          sts _sdi_check,R24
+ 0E84                   .dbline 915
+ 0E84           ;                   audio_source_max = SDI34;
+ 0E84 85E0              ldi R24,5
+ 0E86 80930000          sts _audio_source_max,R24
+ 0E8A                   .dbline 916
+ 0E8A           ;                   sdi_available = YES;
+ 0E8A 81E0              ldi R24,1
+ 0E8C 80930000          sts _sdi_available,R24
+ 0E90                   .dbline 917
+ 0E90           ;                }
+ 0E90                   .dbline 918
+ 0E90           ;         }
+ 0E90                   .dbline 919
+ 0E90           ;    }
+ 0E90 28C1              xjmp L394
+ 0E92           L393:
+ 0E92                   .dbline 921
+ 0E92           ;  
+ 0E92           ;    else if (uart_received1 != 0)
+ 0E92 20900000          lds R2,_uart_received1
+ 0E96 2220              tst R2
+ 0E98 09F4              brne X257
+ 0E9A 4CC0              xjmp L399
+ 0E9C           X257:
+ 0E9C           X210:
+ 0E9C                   .dbline 922
+ 0E9C           ;    {
+ 0E9C                   .dbline 923
+ 0E9C           ;       data_available1 = YES;
+ 0E9C 81E0              ldi R24,1
+ 0E9E 80930000          sts _data_available1,R24
+ 0EA2                   .dbline 924
+ 0EA2           ;         uart_received1 = 0;
+ 0EA2 2224              clr R2
+ 0EA4 20920000          sts _uart_received1,R2
+ 0EA8                   .dbline 926
+ 0EA8           ;         
+ 0EA8           ;         if ((data1 & BIT6) == 0)
+ 0EA8 06FD              sbrc R16,6
+ 0EAA 0BC0              rjmp L401
+ 0EAC           X211:
+ 0EAC                   .dbline 927
+ 0EAC           ;         {
+ 0EAC                   .dbline 928
+ 0EAC           ;            if (HD_SD == SD)
+ 0EAC 80910000          lds R24,_HD_SD
+ 0EB0 8130              cpi R24,1
+ 0EB2 19F4              brne L403
+ 0EB4           X212:
+ 0EB4                   .dbline 929
+ 0EB4           ;                   refresh = YES;
+ 0EB4 81E0              ldi R24,1
+ 0EB6 80930000          sts _refresh,R24
+ 0EBA           L403:
+ 0EBA                   .dbline 930
+ 0EBA           ;                HD_SD = HD;
+ 0EBA 2224              clr R2
+ 0EBC 20920000          sts _HD_SD,R2
+ 0EC0                   .dbline 931
+ 0EC0           ;         }
+ 0EC0 0AC0              xjmp L402
+ 0EC2           L401:
+ 0EC2                   .dbline 933
+ 0EC2           ;         else
+ 0EC2           ;         {
+ 0EC2                   .dbline 934
+ 0EC2           ;                if (HD_SD == HD)
+ 0EC2 20900000          lds R2,_HD_SD
+ 0EC6 2220              tst R2
+ 0EC8 19F4              brne L405
+ 0ECA           X213:
+ 0ECA                   .dbline 935
+ 0ECA           ;                       refresh = YES;
+ 0ECA 81E0              ldi R24,1
+ 0ECC 80930000          sts _refresh,R24
+ 0ED0           L405:
+ 0ED0                   .dbline 936
+ 0ED0           ;                HD_SD = SD;
+ 0ED0 81E0              ldi R24,1
+ 0ED2 80930000          sts _HD_SD,R24
+ 0ED6                   .dbline 937
+ 0ED6           ;         }
+ 0ED6           L402:
+ 0ED6                   .dbline 939
+ 0ED6           ;          
+ 0ED6           ;         if ((data1 & SDI_CARRIER_MASK) == 0)
+ 0ED6 01FD              sbrc R16,1
+ 0ED8 0BC0              rjmp L407
+ 0EDA           X214:
+ 0EDA                   .dbline 940
+ 0EDA           ;         {
+ 0EDA                   .dbline 941
+ 0EDA           ;                if (sdi_carrier_lock == NO)
+ 0EDA 20900000          lds R2,_sdi_carrier_lock
+ 0EDE 2220              tst R2
+ 0EE0 19F4              brne L409
+ 0EE2           X215:
+ 0EE2                   .dbline 942
+ 0EE2           ;                       refresh = YES;
+ 0EE2 81E0              ldi R24,1
+ 0EE4 80930000          sts _refresh,R24
+ 0EE8           L409:
+ 0EE8                   .dbline 943
+ 0EE8           ;                sdi_carrier_lock = YES;
+ 0EE8 81E0              ldi R24,1
+ 0EEA 80930000          sts _sdi_carrier_lock,R24
+ 0EEE                   .dbline 944
+ 0EEE           ;         }
+ 0EEE 0AC0              xjmp L408
+ 0EF0           L407:
+ 0EF0                   .dbline 946
+ 0EF0           ;         else
+ 0EF0           ;         {
+ 0EF0                   .dbline 947
+ 0EF0           ;            if (sdi_carrier_lock == YES)
+ 0EF0 80910000          lds R24,_sdi_carrier_lock
+ 0EF4 8130              cpi R24,1
+ 0EF6 19F4              brne L411
+ 0EF8           X216:
+ 0EF8                   .dbline 948
+ 0EF8           ;                   refresh = YES;
+ 0EF8 81E0              ldi R24,1
+ 0EFA 80930000          sts _refresh,R24
+ 0EFE           L411:
+ 0EFE                   .dbline 949
+ 0EFE           ;                sdi_carrier_lock = NO;
+ 0EFE 2224              clr R2
+ 0F00 20920000          sts _sdi_carrier_lock,R2
+ 0F04                   .dbline 950
+ 0F04           ;         }
+ 0F04           L408:
+ 0F04                   .dbline 952
+ 0F04           ;          
+ 0F04           ;         if ((data1 & SDI_AUDIO_MASK) == 0)
+ 0F04 00FD              sbrc R16,0
+ 0F06 0BC0              rjmp L413
+ 0F08           X217:
+ 0F08                   .dbline 953
+ 0F08           ;         {
+ 0F08                   .dbline 954
+ 0F08           ;                if (sdi_audio_lock == NO)
+ 0F08 20900000          lds R2,_sdi_audio_lock
+ 0F0C 2220              tst R2
+ 0F0E 19F4              brne L415
+ 0F10           X218:
+ 0F10                   .dbline 955
+ 0F10           ;                       refresh = YES;
+ 0F10 81E0              ldi R24,1
+ 0F12 80930000          sts _refresh,R24
+ 0F16           L415:
+ 0F16                   .dbline 956
+ 0F16           ;                sdi_audio_lock = YES;
+ 0F16 81E0              ldi R24,1
+ 0F18 80930000          sts _sdi_audio_lock,R24
+ 0F1C                   .dbline 957
+ 0F1C           ;         }
+ 0F1C E2C0              xjmp L400
+ 0F1E           L413:
+ 0F1E                   .dbline 959
+ 0F1E           ;         else
+ 0F1E           ;         {
+ 0F1E                   .dbline 960
+ 0F1E           ;                if (sdi_audio_lock == YES)
+ 0F1E 80910000          lds R24,_sdi_audio_lock
+ 0F22 8130              cpi R24,1
+ 0F24 19F4              brne L417
+ 0F26           X219:
+ 0F26                   .dbline 961
+ 0F26           ;                       refresh = YES;
+ 0F26 81E0              ldi R24,1
+ 0F28 80930000          sts _refresh,R24
+ 0F2C           L417:
+ 0F2C                   .dbline 962
+ 0F2C           ;                sdi_audio_lock = NO;
+ 0F2C 2224              clr R2
+ 0F2E 20920000          sts _sdi_audio_lock,R2
+ 0F32                   .dbline 963
+ 0F32           ;         }
+ 0F32                   .dbline 964
+ 0F32           ;    }
+ 0F32 D7C0              xjmp L400
+ 0F34           L399:
+ 0F34                   .dbline 967
+ 0F34           ; 
+ 0F34           ;    else
+ 0F34           ;    {
+ 0F34                   .dbline 968
+ 0F34           ;       sdi_data_out2 = 0x70; 
+ 0F34 80E7              ldi R24,112
+ 0F36 80930000          sts _sdi_data_out2,R24
+ 0F3A                   .dbline 969
+ 0F3A           ;         if (sdi_check != 0)
+ 0F3A 20900000          lds R2,_sdi_check
+ 0F3E 2220              tst R2
+ 0F40 09F4              brne X258
+ 0F42 CCC0              xjmp L419
+ 0F44           X258:
+ 0F44           X220:
+ 0F44                   .dbline 970
+ 0F44           ;         {
+ 0F44                   .dbline 972
+ 0F44           ;         
+ 0F44           ;            if ((mode == DOLBY_MODE) && (source == ASSIGNS))
+ 0F44 80910000          lds R24,_mode
+ 0F48 8130              cpi R24,1
+ 0F4A 09F0              breq X259
+ 0F4C 67C0              xjmp L421
+ 0F4E           X259:
+ 0F4E           X221:
+ 0F4E 20900000          lds R2,_source
+ 0F52 2220              tst R2
+ 0F54 09F0              breq X260
+ 0F56 62C0              xjmp L421
+ 0F58           X260:
+ 0F58           X222:
+ 0F58                   .dbline 973
+ 0F58           ;                {
+ 0F58                   .dbline 974
+ 0F58           ;                   if ((assign_source == SDI12) && (assign_input == NO1))
+ 0F58 80910000          lds R24,_assign_source
+ 0F5C 8430              cpi R24,4
+ 0F5E 41F4              brne L423
+ 0F60           X223:
+ 0F60 80910000          lds R24,_assign_input
+ 0F64 8133              cpi R24,49
+ 0F66 21F4              brne L423
+ 0F68           X224:
+ 0F68                   .dbline 975
+ 0F68           ;                          sdi_data_out1 = 0xF0 | SDI_SOURCE1;
+ 0F68 80EF              ldi R24,240
+ 0F6A 80930000          sts _sdi_data_out1,R24
+ 0F6E B9C0              xjmp L420
+ 0F70           L423:
+ 0F70                   .dbline 976
+ 0F70           ;               else if ((assign_source == SDI12) && (assign_input == NO2))
+ 0F70 80910000          lds R24,_assign_source
+ 0F74 8430              cpi R24,4
+ 0F76 41F4              brne L425
+ 0F78           X225:
+ 0F78 80910000          lds R24,_assign_input
+ 0F7C 8233              cpi R24,50
+ 0F7E 21F4              brne L425
+ 0F80           X226:
+ 0F80                   .dbline 977
+ 0F80           ;                          sdi_data_out1 = 0xF0 | SDI_SOURCE1;
+ 0F80 80EF              ldi R24,240
+ 0F82 80930000          sts _sdi_data_out1,R24
+ 0F86 ADC0              xjmp L420
+ 0F88           L425:
+ 0F88                   .dbline 978
+ 0F88           ;                   else if ((assign_source == SDI12) && (assign_input == NO3))
+ 0F88 80910000          lds R24,_assign_source
+ 0F8C 8430              cpi R24,4
+ 0F8E 41F4              brne L427
+ 0F90           X227:
+ 0F90 80910000          lds R24,_assign_input
+ 0F94 8333              cpi R24,51
+ 0F96 21F4              brne L427
+ 0F98           X228:
+ 0F98                   .dbline 979
+ 0F98           ;                          sdi_data_out1 = 0xF0 | SDI_SOURCE1;
+ 0F98 80EF              ldi R24,240
+ 0F9A 80930000          sts _sdi_data_out1,R24
+ 0F9E A1C0              xjmp L420
+ 0FA0           L427:
+ 0FA0                   .dbline 980
+ 0FA0           ;                   else if ((assign_source == SDI12) && (assign_input == NO4))
+ 0FA0 80910000          lds R24,_assign_source
+ 0FA4 8430              cpi R24,4
+ 0FA6 41F4              brne L429
+ 0FA8           X229:
+ 0FA8 80910000          lds R24,_assign_input
+ 0FAC 8433              cpi R24,52
+ 0FAE 21F4              brne L429
+ 0FB0           X230:
+ 0FB0                   .dbline 981
+ 0FB0           ;                          sdi_data_out1 = 0xF0 | SDI_SOURCE1;
+ 0FB0 80EF              ldi R24,240
+ 0FB2 80930000          sts _sdi_data_out1,R24
+ 0FB6 95C0              xjmp L420
+ 0FB8           L429:
+ 0FB8                   .dbline 983
+ 0FB8           ;          
+ 0FB8           ;                   else if ((assign_source == SDI34) && (assign_input == NO1))
+ 0FB8 80910000          lds R24,_assign_source
+ 0FBC 8530              cpi R24,5
+ 0FBE 41F4              brne L431
+ 0FC0           X231:
+ 0FC0 80910000          lds R24,_assign_input
+ 0FC4 8133              cpi R24,49
+ 0FC6 21F4              brne L431
+ 0FC8           X232:
+ 0FC8                   .dbline 984
+ 0FC8           ;                      sdi_data_out1 = 0xF0 | SDI_SOURCE5;
+ 0FC8 84EF              ldi R24,244
+ 0FCA 80930000          sts _sdi_data_out1,R24
+ 0FCE 89C0              xjmp L420
+ 0FD0           L431:
+ 0FD0                   .dbline 985
+ 0FD0           ;                   else if ((assign_source == SDI34) && (assign_input == NO2))
+ 0FD0 80910000          lds R24,_assign_source
+ 0FD4 8530              cpi R24,5
+ 0FD6 41F4              brne L433
+ 0FD8           X233:
+ 0FD8 80910000          lds R24,_assign_input
+ 0FDC 8233              cpi R24,50
+ 0FDE 21F4              brne L433
+ 0FE0           X234:
+ 0FE0                   .dbline 986
+ 0FE0           ;                          sdi_data_out1 = 0xF0 | SDI_SOURCE5;
+ 0FE0 84EF              ldi R24,244
+ 0FE2 80930000          sts _sdi_data_out1,R24
+ 0FE6 7DC0              xjmp L420
+ 0FE8           L433:
+ 0FE8                   .dbline 987
+ 0FE8           ;                   else if ((assign_source == SDI34) && (assign_input == NO3))
+ 0FE8 80910000          lds R24,_assign_source
+ 0FEC 8530              cpi R24,5
+ 0FEE 41F4              brne L435
+ 0FF0           X235:
+ 0FF0 80910000          lds R24,_assign_input
+ 0FF4 8333              cpi R24,51
+ 0FF6 21F4              brne L435
+ 0FF8           X236:
+ 0FF8                   .dbline 988
+ 0FF8           ;                          sdi_data_out1 = 0xF0 | SDI_SOURCE5;
+ 0FF8 84EF              ldi R24,244
+ 0FFA 80930000          sts _sdi_data_out1,R24
+ 0FFE 71C0              xjmp L420
+ 1000           L435:
+ 1000                   .dbline 989
+ 1000           ;                   else if ((assign_source == SDI34) && (assign_input == NO4))
+ 1000 80910000          lds R24,_assign_source
+ 1004 8530              cpi R24,5
+ 1006 09F0              breq X261
+ 1008 6CC0              xjmp L420
+ 100A           X261:
+ 100A           X237:
+ 100A 80910000          lds R24,_assign_input
+ 100E 8433              cpi R24,52
+ 1010 09F0              breq X262
+ 1012 67C0              xjmp L420
+ 1014           X262:
+ 1014           X238:
+ 1014                   .dbline 990
+ 1014           ;                          sdi_data_out1 = 0xF0 | SDI_SOURCE5;
+ 1014 84EF              ldi R24,244
+ 1016 80930000          sts _sdi_data_out1,R24
+ 101A                   .dbline 991
+ 101A           ;                }
+ 101A 63C0              xjmp L420
+ 101C           L421:
+ 101C                   .dbline 994
+ 101C           ;                 
+ 101C           ;            else
+ 101C           ;                {
+ 101C                   .dbline 995
+ 101C           ;                   if ((source == SDI12) && (input_number == NO1))
+ 101C 80910000          lds R24,_source
+ 1020 8430              cpi R24,4
+ 1022 41F4              brne L439
+ 1024           X239:
+ 1024 80910000          lds R24,_input_number
+ 1028 8133              cpi R24,49
+ 102A 21F4              brne L439
+ 102C           X240:
+ 102C                   .dbline 996
+ 102C           ;                          sdi_data_out1 = 0xF0 | SDI_SOURCE1;
+ 102C 80EF              ldi R24,240
+ 102E 80930000          sts _sdi_data_out1,R24
+ 1032 57C0              xjmp L420
+ 1034           L439:
+ 1034                   .dbline 997
+ 1034           ;               else if ((source == SDI12) && (input_number == NO2))
+ 1034 80910000          lds R24,_source
+ 1038 8430              cpi R24,4
+ 103A 41F4              brne L441
+ 103C           X241:
+ 103C 80910000          lds R24,_input_number
+ 1040 8233              cpi R24,50
+ 1042 21F4              brne L441
+ 1044           X242:
+ 1044                   .dbline 999
+ 1044           ;                          //sdi_data_out1 = 0xF0 | SDI_SOURCE2;
+ 1044           ;                          sdi_data_out1 = 0xF0 | SDI_SOURCE1;
+ 1044 80EF              ldi R24,240
+ 1046 80930000          sts _sdi_data_out1,R24
+ 104A 4BC0              xjmp L420
+ 104C           L441:
+ 104C                   .dbline 1000
+ 104C           ;                   else if ((source == SDI12) && (input_number == NO3))
+ 104C 80910000          lds R24,_source
+ 1050 8430              cpi R24,4
+ 1052 41F4              brne L443
+ 1054           X243:
+ 1054 80910000          lds R24,_input_number
+ 1058 8333              cpi R24,51
+ 105A 21F4              brne L443
+ 105C           X244:
+ 105C                   .dbline 1002
+ 105C           ;                          //sdi_data_out1 = 0xF0 | SDI_SOURCE3;
+ 105C           ;                          sdi_data_out1 = 0xF0 | SDI_SOURCE1;
+ 105C 80EF              ldi R24,240
+ 105E 80930000          sts _sdi_data_out1,R24
+ 1062 3FC0              xjmp L420
+ 1064           L443:
+ 1064                   .dbline 1003
+ 1064           ;                   else if ((source == SDI12) && (input_number == NO4))
+ 1064 80910000          lds R24,_source
+ 1068 8430              cpi R24,4
+ 106A 41F4              brne L445
+ 106C           X245:
+ 106C 80910000          lds R24,_input_number
+ 1070 8433              cpi R24,52
+ 1072 21F4              brne L445
+ 1074           X246:
+ 1074                   .dbline 1005
+ 1074           ;                      //sdi_data_out1 = 0xF0 | SDI_SOURCE4;
+ 1074           ;                          sdi_data_out1 = 0xF0 | SDI_SOURCE1;
+ 1074 80EF              ldi R24,240
+ 1076 80930000          sts _sdi_data_out1,R24
+ 107A 33C0              xjmp L420
+ 107C           L445:
+ 107C                   .dbline 1007
+ 107C           ;          
+ 107C           ;                   else if ((source == SDI34) && (input_number == NO1))
+ 107C 80910000          lds R24,_source
+ 1080 8530              cpi R24,5
+ 1082 41F4              brne L447
+ 1084           X247:
+ 1084 80910000          lds R24,_input_number
+ 1088 8133              cpi R24,49
+ 108A 21F4              brne L447
+ 108C           X248:
+ 108C                   .dbline 1008
+ 108C           ;                      sdi_data_out1 = 0xF0 | SDI_SOURCE5;
+ 108C 84EF              ldi R24,244
+ 108E 80930000          sts _sdi_data_out1,R24
+ 1092 27C0              xjmp L420
+ 1094           L447:
+ 1094                   .dbline 1009
+ 1094           ;                   else if ((source == SDI34) && (input_number == NO2))
+ 1094 80910000          lds R24,_source
+ 1098 8530              cpi R24,5
+ 109A 41F4              brne L449
+ 109C           X249:
+ 109C 80910000          lds R24,_input_number
+ 10A0 8233              cpi R24,50
+ 10A2 21F4              brne L449
+ 10A4           X250:
+ 10A4                   .dbline 1011
+ 10A4           ;                      //sdi_data_out1 = 0xF0 | SDI_SOURCE6;
+ 10A4           ;                          sdi_data_out1 = 0xF0 | SDI_SOURCE5;
+ 10A4 84EF              ldi R24,244
+ 10A6 80930000          sts _sdi_data_out1,R24
+ 10AA 1BC0              xjmp L420
+ 10AC           L449:
+ 10AC                   .dbline 1012
+ 10AC           ;                   else if ((source == SDI34) && (input_number == NO3))
+ 10AC 80910000          lds R24,_source
+ 10B0 8530              cpi R24,5
+ 10B2 41F4              brne L451
+ 10B4           X251:
+ 10B4 80910000          lds R24,_input_number
+ 10B8 8333              cpi R24,51
+ 10BA 21F4              brne L451
+ 10BC           X252:
+ 10BC                   .dbline 1014
+ 10BC           ;                      //sdi_data_out1 = 0xF0 | SDI_SOURCE7;
+ 10BC           ;                          sdi_data_out1 = 0xF0 | SDI_SOURCE5;
+ 10BC 84EF              ldi R24,244
+ 10BE 80930000          sts _sdi_data_out1,R24
+ 10C2 0FC0              xjmp L420
+ 10C4           L451:
+ 10C4                   .dbline 1015
+ 10C4           ;                   else if ((source == SDI34) && (input_number == NO4))
+ 10C4 80910000          lds R24,_source
+ 10C8 8530              cpi R24,5
+ 10CA 59F4              brne L420
+ 10CC           X253:
+ 10CC 80910000          lds R24,_input_number
+ 10D0 8433              cpi R24,52
+ 10D2 39F4              brne L420
+ 10D4           X254:
+ 10D4                   .dbline 1017
+ 10D4           ;                      //sdi_data_out1 = 0xF0 | SDI_SOURCE8;
+ 10D4           ;                          sdi_data_out1 = 0xF0 | SDI_SOURCE5;
+ 10D4 84EF              ldi R24,244
+ 10D6 80930000          sts _sdi_data_out1,R24
+ 10DA                   .dbline 1018
+ 10DA           ;                }
+ 10DA                   .dbline 1019
+ 10DA           ;         }
+ 10DA 03C0              xjmp L420
+ 10DC           L419:
+ 10DC                   .dbline 1021
+ 10DC           ;         else
+ 10DC           ;            sdi_data_out1 = 0xE0 | SDI_BOARD_AVAILABLE;
+ 10DC 88EE              ldi R24,232
+ 10DE 80930000          sts _sdi_data_out1,R24
+ 10E2           L420:
+ 10E2                   .dbline 1022
+ 10E2           ;    }
+ 10E2           L400:
+ 10E2           L394:
+ 10E2                   .dbline -2
+ 10E2           L392:
+ 10E2                   .dbline 0 ; func end
+ 10E2 0895              ret
+ 10E4                   .dbsym r data1 16 c
+ 10E4                   .dbend
+ 10E4                   .dbfunc e UART1_com_check _UART1_com_check fV
+                        .even
+ 10E4           _UART1_com_check::
+ 10E4                   .dbline -1
+ 10E4                   .dbline 1026
+ 10E4           ; }
+ 10E4           ; /***************************************************************/
+ 10E4           ; void UART1_com_check(void)
+ 10E4           ; {
+ 10E4                   .dbline 1027
+ 10E4           ;    if (com_counter1 != Communication_Counter)
+ 10E4 80910000          lds R24,_com_counter1
+ 10E8 90910100          lds R25,_com_counter1+1
+ 10EC 8037              cpi R24,112
+ 10EE E7E1              ldi R30,23
+ 10F0 9E07              cpc R25,R30
+ 10F2 31F0              breq L456
+ 10F4           X263:
+ 10F4                   .dbline 1028
+ 10F4           ;       com_counter1++;
+ 10F4 0196              adiw R24,1
+ 10F6 90930100          sts _com_counter1+1,R25
+ 10FA 80930000          sts _com_counter1,R24
+ 10FE 09C0              xjmp L457
+ 1100           L456:
+ 1100                   .dbline 1030
+ 1100           ;    else
+ 1100           ;    {
+ 1100                   .dbline 1031
+ 1100           ;       com_counter1 = 0;          //start the com counter
+ 1100 2224              clr R2
+ 1102 3324              clr R3
+ 1104 30920100          sts _com_counter1+1,R3
+ 1108 20920000          sts _com_counter1,R2
+ 110C                   .dbline 1032
+ 110C           ;         data_available1 = YES;
+ 110C 81E0              ldi R24,1
+ 110E 80930000          sts _data_available1,R24
+ 1112                   .dbline 1034
+ 1112           ;         //SIEMENS8_lcd_display(no_com0);
+ 1112           ;    }
+ 1112           L457:
+ 1112                   .dbline -2
+ 1112           L455:
+ 1112                   .dbline 0 ; func end
+ 1112 0895              ret
+ 1114                   .dbend
+                        .area bss(ram, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\UARTAt128.c
+ 0000           _uart_rx_data0::
+ 0000                   .blkb 1
+ 0001                   .dbsym e uart_rx_data0 _uart_rx_data0 c
+ 0001           _uart_tx_data0::
+ 0001                   .blkb 1
+ 0002                   .dbsym e uart_tx_data0 _uart_tx_data0 c
+ 0002           _uart_rx_buffer0::
+ 0002                   .blkb 65
+ 0043                   .dbsym e uart_rx_buffer0 _uart_rx_buffer0 A[65:65]c
+ 0043           _time:
+ 0043                   .blkb 1
+ 0044                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\TimerLib.h
+ 0044                   .dbsym s time _time c
+ 0044           _timerSel:
+ 0044                   .blkb 1
+ 0045                   .dbsym s timerSel _timerSel c
+ 0045           ; } 

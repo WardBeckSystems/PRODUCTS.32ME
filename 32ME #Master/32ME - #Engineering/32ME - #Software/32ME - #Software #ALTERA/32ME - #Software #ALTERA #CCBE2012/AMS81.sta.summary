@@ -1,0 +1,53 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow Model Setup 'PLL_C0'
+Slack : 2.690
+TNS   : 0.000
+
+Type  : Slow Model Setup 'DSPCLK1'
+Slack : 31.388
+TNS   : 0.000
+
+Type  : Slow Model Setup 'MCLK_DIV2'
+Slack : 80.272
+TNS   : 0.000
+
+Type  : Slow Model Hold 'PLL_C0'
+Slack : 0.761
+TNS   : 0.000
+
+Type  : Slow Model Hold 'DSPCLK1'
+Slack : 0.912
+TNS   : 0.000
+
+Type  : Slow Model Hold 'MCLK_DIV2'
+Slack : 1.082
+TNS   : 0.000
+
+Type  : Fast Model Setup 'PLL_C0'
+Slack : 6.827
+TNS   : 0.000
+
+Type  : Fast Model Setup 'DSPCLK1'
+Slack : 36.594
+TNS   : 0.000
+
+Type  : Fast Model Setup 'MCLK_DIV2'
+Slack : 80.888
+TNS   : 0.000
+
+Type  : Fast Model Hold 'PLL_C0'
+Slack : 0.339
+TNS   : 0.000
+
+Type  : Fast Model Hold 'DSPCLK1'
+Slack : 0.420
+TNS   : 0.000
+
+Type  : Fast Model Hold 'MCLK_DIV2'
+Slack : 0.491
+TNS   : 0.000
+
+------------------------------------------------------------

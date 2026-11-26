@@ -1,0 +1,190 @@
+<?xml version="1.0" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="file:///C:/Program Files/Analog Devices/VisualDSP 4.0/System/linker_map_ss1.xsl"?>
+<!DOCTYPE DOCUMENT SYSTEM "file:///C:/Program Files/Analog Devices/VisualDSP 4.0/System/linker_map.dtd">
+<DOCUMENT>
+<LINKPROJECT id='00C04F98' name='p0' orig_file_name='.\Debug\ams81.dxe' architecture='ADSP-21065L' >
+<FILE_NAME><![CDATA[.\Debug\ams81.dxe]]></FILE_NAME>
+<MEMORY id='00BD53F0' name='isr_tbl' start_address='0x8000' end_address='0x80ff' type='PM' qualifier='RAM' width='0x30' words_used='0x80' words_unused='0x80' >
+<OUTPUT_SECTIONS>
+<OUTPUT_SECTION id='00C19640' name='isr_tbl' type='SHT_PROGBITS' start_address='0x8000' word_size='0x80' word_size_unmapped='0x0' >
+<INPUT_SECTIONS>
+<INPUT_SECTION id='00C09600' name='isr_tbl' start_address='0x8000' size='0x80' element_at='0x0' >
+<INPUT_FILE><![CDATA[.\Debug\ams81_ISR_table.doj]]></INPUT_FILE>
+<SYMBOL name='rst_svc' address='0x8005' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='reserved_0x8' address='0x8008' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='sovfi_svc' address='0x800c' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='tmzhi_svc' address='0x8010' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='vrpti_svc' address='0x8014' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='irq2_svc' address='0x8018' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='irq1_svc' address='0x801c' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='irq0_svc' address='0x8020' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='reserved_0x24' address='0x8024' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='spr0_svc' address='0x8028' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='spr1_svc' address='0x802c' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='spt0_svc' address='0x8030' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='spt1_svc' address='0x8034' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='reserved_0x38' address='0x8038' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='reserved_0x3c' address='0x803c' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='ep0_svc' address='0x8040' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='ep1_svc' address='0x8044' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='reserved_0x48' address='0x8048' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='reserved_0x4c' address='0x804c' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='reserved_0x50' address='0x8050' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='cb7_svc' address='0x8054' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='cb15_svc' address='0x8058' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='tmzl_svc' address='0x805c' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='fix_svc' address='0x8060' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='flt0_svc' address='0x8064' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='fltu_svc' address='0x8068' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='flti_svc' address='0x806c' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='sft0_svc' address='0x8070' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='sft1_svc' address='0x8074' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='sft2_svc' address='0x8078' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='sft3_svc' address='0x807c' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+</INPUT_SECTION>
+</INPUT_SECTIONS>
+</OUTPUT_SECTION>
+</OUTPUT_SECTIONS>
+</MEMORY>
+<MEMORY id='00BD62C8' name='pmblock0' start_address='0x8100' end_address='0x97ff' type='PM' qualifier='RAM' width='0x30' words_used='0x37b' words_unused='0x1385' >
+<OUTPUT_SECTIONS>
+<OUTPUT_SECTION id='00C199F8' name='pmblock0' type='SHT_PROGBITS' start_address='0x8100' word_size='0x37b' word_size_unmapped='0x0' >
+<INPUT_SECTIONS>
+<INPUT_SECTION id='00C08860' name='pmblock0' start_address='0x8100' size='0x6f' element_at='0x0' >
+<INPUT_FILE><![CDATA[.\Debug\ams81_INIT.doj]]></INPUT_FILE>
+<SYMBOL name='Init_dsp' address='0x8100' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='init_registers' address='0x8149' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+</INPUT_SECTION>
+<INPUT_SECTION id='00C0E5B8' name='pmblock0' start_address='0x816f' size='0x16b' element_at='0x0' >
+<INPUT_FILE><![CDATA[.\Debug\ams81_main.doj]]></INPUT_FILE>
+<SYMBOL name='main' address='0x816f' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='main_loop' address='0x8176' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='vu_loop' address='0x8193' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='sport0_isr' address='0x819d' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='sport0_loop1' address='0x81a9' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='translate_meter_results' address='0x81c4' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='trans_loop1' address='0x81d1' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='trans_loop2' address='0x81e3' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='shifter' address='0x81ed' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='disp_group_0' address='0x8204' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='shifter00' address='0x820b' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='no_turn_off_0' address='0x8217' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='shifter01' address='0x8224' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='shifter02' address='0x822e' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='disp_group_1' address='0x823b' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='shifter10' address='0x8242' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='no_turn_off_1' address='0x824e' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='shifter11' address='0x825b' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='shifter12' address='0x8265' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='disp_group_2' address='0x8272' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='shifter20' address='0x8279' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='no_turn_off_2' address='0x8285' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='shifter21' address='0x8292' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='shifter22' address='0x829c' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='disp_group_3' address='0x82a5' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='shifter30' address='0x82ac' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='no_turn_off_3' address='0x82b4' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='shifter31' address='0x82c1' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='shifter32' address='0x82cb' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='shifter_end' address='0x82d7' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+</INPUT_SECTION>
+<INPUT_SECTION id='00C12828' name='pmblock0' start_address='0x82da' size='0xfb' element_at='0x0' >
+<INPUT_FILE><![CDATA[.\Debug\math.doj]]></INPUT_FILE>
+<SYMBOL name='_math_tab' address='0x82da' size='0x32' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[math_tab]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_MathTan' address='0x830c' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[MathTan]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='MathTan' address='0x8311' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='n0_compute_modulo' address='0x8314' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='n0_compute_f' address='0x8317' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='n0_compute_P' address='0x831d' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='n0_compute_Q' address='0x8325' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='n0_compute_quot' address='0x832b' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_MathDiv' address='0x832f' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[MathDiv]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='MathDiv' address='0x8334' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_MathSqrt' address='0x833e' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[MathSqrt]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='MathSqrt' address='0x8343' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_MathDBtoLinear' address='0x8353' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[MathDBtoLinear]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='MathDBtoLinear' address='0x8358' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_MathExp' address='0x835b' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[MathExp]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='MathExp' address='0x8360' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='n4__compute_exp_g' address='0x836e' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='n4__compute_exp_R' address='0x8371' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_MathLineartoDB' address='0x837f' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[MathLineartoDB]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='MathLineartoDB' address='0x8384' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_MathLn' address='0x8388' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[MathLn]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='MathLn' address='0x838d' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='n6_adjust_ln_z' address='0x839b' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='n6_compute_ln_r' address='0x839e' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='n6_compute_ln_R' address='0x83a8' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_MathLog2' address='0x83b1' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[MathLog2]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='MathLog2' address='0x83b6' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_MathLog10' address='0x83ba' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[MathLog10]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='MathLog10' address='0x83bf' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_MathExp10' address='0x83c3' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[MathExp10]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='MathExp10' address='0x83c8' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_MathExp2' address='0x83cc' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[MathExp2]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='MathExp2' address='0x83d1' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+</INPUT_SECTION>
+<INPUT_SECTION id='00C15B80' name='pmblock0' start_address='0x83d5' size='0x39' element_at='0x0' >
+<INPUT_FILE><![CDATA[.\Debug\phasemeter.doj]]></INPUT_FILE>
+<SYMBOL name='_PhaseMeterCalc' address='0x83d5' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[PhaseMeterCalc]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='n0_lp' address='0x83ed' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_PhaseMeterGet' address='0x83f8' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[PhaseMeterGet]]></DEMANGLED_NAME></SYMBOL>
+</INPUT_SECTION>
+<INPUT_SECTION id='00C16490' name='pmblock0' start_address='0x840e' size='0x6d' element_at='0x0' >
+<INPUT_FILE><![CDATA[.\Debug\vumeter.doj]]></INPUT_FILE>
+<SYMBOL name='_VUMeterCalc' address='0x840e' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[VUMeterCalc]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='n0_loop' address='0x8428' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_VUMeterGet' address='0x8438' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[VUMeterGet]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='pk_ok' address='0x8451' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_VUMeterEdit' address='0x8455' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[VUMeterEdit]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='n2_done' address='0x845c' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_VUMeterInit' address='0x8460' size='0x0' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[VUMeterInit]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='n3_loop' address='0x846a' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='SetTCONSTS' address='0x8472' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='n4_peak_mode' address='0x8478' size='0x0' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+</INPUT_SECTION>
+</INPUT_SECTIONS>
+</OUTPUT_SECTION>
+</OUTPUT_SECTIONS>
+</MEMORY>
+<MEMORY id='00BD6380' name='dmblock1' start_address='0xc000' end_address='0xdfff' type='DM' qualifier='RAM' width='0x20' words_used='0x50c' words_unused='0x1af4' >
+<OUTPUT_SECTIONS>
+<OUTPUT_SECTION id='00C19F18' name='dmblock1' type='SHT_PROGBITS' start_address='0xc000' word_size='0x50c' word_size_unmapped='0x0' >
+<INPUT_SECTIONS>
+<INPUT_SECTION id='00C07CF0' name='dmblock1' start_address='0xc000' size='0xc8' element_at='0x0' >
+<INPUT_FILE><![CDATA[.\Debug\ams81_INIT.doj]]></INPUT_FILE>
+<SYMBOL name='_stack' address='0xc000' size='0x64' binding='LOCAL'><DEMANGLED_NAME><![CDATA[stack]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='_alt_stack' address='0xc064' size='0x64' binding='LOCAL'><DEMANGLED_NAME><![CDATA[alt_stack]]></DEMANGLED_NAME></SYMBOL>
+</INPUT_SECTION>
+<INPUT_SECTION id='00C0B268' name='dmblock1' start_address='0xc0c8' size='0x444' element_at='0x0' >
+<INPUT_FILE><![CDATA[.\Debug\ams81_main.doj]]></INPUT_FILE>
+<SYMBOL name='TDM_IN_audio' address='0xc0c8' size='0x20' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='TDM_OUT_audio' address='0xc0e8' size='0x20' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='audio_in_float' address='0xc108' size='0x20' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='TDM_IN_ctl' address='0xc128' size='0x14' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='shift_data' address='0xc13c' size='0x20' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='mux_count2' address='0xc15c' size='0x1' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='disp_group' address='0xc15d' size='0x1' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='mux_count' address='0xc15e' size='0x1' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='vu_results' address='0xc15f' size='0x20' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='pk_results' address='0xc17f' size='0x20' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='meter_cal' address='0xc19f' size='0x1' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='output_gain' address='0xc1a0' size='0x1' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='astat_save' address='0xc1a1' size='0x1' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='vu_data' address='0xc1a2' size='0x100' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='pk_data' address='0xc2a2' size='0x100' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='volume' address='0xc3a2' size='0x100' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='tcb0_rx0a' address='0xc4a2' size='0x8' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='tcb4_tx0a' address='0xc4aa' size='0x8' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='tcb2_rx1a' address='0xc4b2' size='0x8' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='tcb6_tx1a' address='0xc4ba' size='0x8' binding='GLOBAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='vumeter_wspace' address='0xc4c2' size='0x45' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='vumeter_parms' address='0xc507' size='0x1' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+<SYMBOL name='vumeter_info' address='0xc508' size='0x4' binding='LOCAL'><DEMANGLED_NAME><![CDATA[]]></DEMANGLED_NAME></SYMBOL>
+</INPUT_SECTION>
+</INPUT_SECTIONS>
+</OUTPUT_SECTION>
+</OUTPUT_SECTIONS>
+</MEMORY>
+</LINKPROJECT>
+</DOCUMENT>

@@ -1,0 +1,246 @@
+*************************************************************
+FileName = 32ME-2-iss1-pnl.GBR
+AutoAperture = True
+*************************************************************
+Generating : Top Layer
+      File : 32ME-2-iss1-pnl.GTL
+
+    Adding Layer      : Top Layer
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D10
+    D11
+    D12
+    D13
+    D14
+    D15
+    D16
+    D17
+    D18
+    D19
+    D20
+    D21
+    D22
+    D23
+    D24
+    D25
+    D26
+    D27
+    D28
+    D29
+    D30
+    D31
+    D32
+    D33
+    D34
+    D35
+    D36
+*************************************************************
+
+*************************************************************
+Generating : Bottom Layer
+      File : 32ME-2-iss1-pnl.GBL
+
+    Adding Layer      : Bottom Layer
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D11
+    D14
+    D15
+    D26
+    D27
+    D28
+    D29
+    D30
+    D31
+    D32
+    D33
+    D34
+    D35
+    D36
+    D37
+    D38
+    D39
+    D40
+    D41
+    D42
+    D43
+*************************************************************
+
+*************************************************************
+Generating : Top Overlay
+      File : 32ME-2-iss1-pnl.GTO
+
+    Adding Layer      : Top Overlay
+
+
+Used DCodes :
+    D11
+    D14
+    D44
+*************************************************************
+
+*************************************************************
+Generating : Top Paste
+      File : 32ME-2-iss1-pnl.GTP
+
+    Adding Layer      : Top Paste
+
+    Adding Layer      : Top Layer
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D10
+    D11
+    D12
+    D13
+    D14
+*************************************************************
+
+*************************************************************
+Generating : Bottom Paste
+      File : 32ME-2-iss1-pnl.GBP
+
+    Adding Layer      : Bottom Paste
+
+    Adding Layer      : Bottom Layer
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+*************************************************************
+
+*************************************************************
+Generating : Top Solder
+      File : 32ME-2-iss1-pnl.GTS
+
+    Adding Layer      : Top Solder
+
+    Adding Layer      : Top Layer
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D11
+    D26
+    D45
+    D46
+    D47
+    D48
+    D49
+    D50
+    D51
+    D52
+    D53
+    D54
+    D55
+    D56
+    D57
+*************************************************************
+
+*************************************************************
+Generating : Bottom Solder
+      File : 32ME-2-iss1-pnl.GBS
+
+    Adding Layer      : Bottom Solder
+
+    Adding Layer      : Bottom Layer
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D11
+    D47
+    D48
+    D49
+    D50
+    D51
+    D52
+    D53
+    D54
+    D55
+    D56
+    D57
+*************************************************************
+
+*************************************************************
+Generating : Board
+      File : 32ME-2-iss1-pnl.GM3
+
+    Adding Layer      : Board
+
+
+Used DCodes :
+    D11
+    D14
+*************************************************************
+
+*************************************************************
+Generating : Panel
+      File : 32ME-2-iss1-pnl.GM4
+
+    Adding Layer      : Panel
+
+
+Used DCodes :
+    D11
+    D14
+    D58
+    D59
+    D60
+*************************************************************
+
+*************************************************************
+Generating : Mech Drawing
+      File : 32ME-2-iss1-pnl.GM6
+
+    Adding Layer      : Mech Drawing
+
+
+Used DCodes :
+    D14
+    D59
+*************************************************************
+
+*************************************************************
+Generating : Drill Drawing
+      File : 32ME-2-iss1-pnl.GD1
+
+    Adding Layer      : Drill Drawing
+
+    Adding Drill Pair : Top Layer-Bottom Layer
+
+
+Used DCodes :
+    D11
+    D14
+    D58
+    D61
+    D62
+    D63
+*************************************************************
+
+*************************************************************
+Generating : Drill Guide
+      File : 32ME-2-iss1-pnl.GG1
+
+    Adding Layer      : Drill Guide
+
+    Adding Drill Pair : Top Layer-Bottom Layer
+
+
+Used DCodes :
+    D58
+*************************************************************
+

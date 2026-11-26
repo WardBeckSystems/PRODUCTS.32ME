@@ -1,0 +1,26 @@
+C  Project Name : 
+C  Board Name : 
+C  Date : 12/11/2012
+C  Time : 8:02:43 PM
+C  
+C  --------------- Layer Stackup --------------------
+C  
+C  Top
+C  GROUND
+C  POWER
+C  Bottom
+C  
+C  --------------------------------------------------
+C  
+P  JOB
+P  UNITS CUST
+P  TITLE Pro5C67.tmp
+P  NUM 1.0
+P  REV A
+P  VER IPC-D-356A
+P  IMAGE PRIMARY
+317                 MH1   -1    D1250UA00X 018000Y 113360X1250          S0
+317                 MH2   -1    D1250UA00X 104050Y 113360X1250          S0
+317                 MH3   -1    D1250UA00X 104050Y 044360X1250          S0
+317                 MH4   -1    D1250UA00X 018000Y 044360X1250          S0
+999

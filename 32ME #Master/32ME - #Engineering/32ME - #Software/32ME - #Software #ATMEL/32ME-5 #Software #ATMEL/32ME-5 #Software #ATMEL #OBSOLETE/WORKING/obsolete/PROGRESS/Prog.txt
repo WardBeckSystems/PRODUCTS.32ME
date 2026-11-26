@@ -1,0 +1,15 @@
+v100 - implemented switch to activate bit on pair select byte.  Still need to get it to work on presss.  curerntly only activates when pair select knob is rotated.
+
+v101 - June 1 2012.  Selector moving quickly because i've left tim's old code in place.  Successfully implmented 1st 32 and 2nd 32 push button selector.  and sending this data as the 7th bit of pair selector.  going higher than 32 and lower than 0 will now loop back when selector is pressed.
+
+v102 - june 18, 2012.  Selector still moving quickly.  I've also modularized the files in the project except for the v200 file.  Next step is to modularize v200.c
+
+v103 june 18, 2012.  Created a Main.h file.  All global variables moved into this Main.h.  Now any newly created modules can reference the main.h to access global variables.  UARTAt128.c and .h files created to separate the UART functions.  These are all successfully working and integrated.  Selector still moving quick.
+
+v104 june 18, 2012.  Separated RotaryEncoder.c even further.  Moved all functions pertaining to encoders to this file.  functioning with quick speed.
+
+v105 june 21, 2012. SElector now toggles and most items moved into modularized files.
+
+vmilestone1 july 20 2012.  smux1 audio mapped correctly 1 - 64.  group 		selector toggles correctly and audio on meters responds 		correctly to toggling.  pair select functioning too.
+
+ccbe 2012 - version made for demo purposes at ccbe.  Group select LED static at 1-32.  Has not implemented LCD display yet.

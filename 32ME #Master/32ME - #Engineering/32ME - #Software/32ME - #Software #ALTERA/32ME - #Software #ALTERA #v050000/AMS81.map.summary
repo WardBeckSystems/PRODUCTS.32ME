@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Fri Apr 05 15:02:25 2013
+Quartus II 32-bit Version : 11.1 Build 173 11/01/2011 SJ Web Edition
+Revision Name : AMS81
+Top-level Entity Name : AMS81
+Family : Cyclone IV E
+Total logic elements : 8,480
+    Total combinational functions : 5,176
+    Dedicated logic registers : 6,684
+Total registers : 6684
+Total pins : 233
+Total virtual pins : 0
+Total memory bits : 1,108
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 1

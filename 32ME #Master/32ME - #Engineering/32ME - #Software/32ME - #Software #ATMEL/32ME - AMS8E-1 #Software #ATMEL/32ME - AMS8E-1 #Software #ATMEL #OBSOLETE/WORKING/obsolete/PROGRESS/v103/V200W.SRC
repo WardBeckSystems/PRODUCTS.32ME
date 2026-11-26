@@ -1,0 +1,16 @@
+[Files]
+v200w.c
+dolby.c
+UARTAt128.c
+SPIAt128.c
+AMS8E1Iss3.c
+cs8416.c
+[Headers]
+AMS8E1Iss3.h
+cs8416.h
+SPIAt128.h
+UARTAt128.h
+common.h
+dolby.h
+Main.h
+[Documents]

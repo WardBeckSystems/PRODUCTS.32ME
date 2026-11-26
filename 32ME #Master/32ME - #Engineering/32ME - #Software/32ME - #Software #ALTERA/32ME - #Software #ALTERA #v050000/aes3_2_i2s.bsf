@@ -1,0 +1,196 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 1991-2011 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+*/
+(header "symbol" (version "1.1"))
+(symbol
+	(rect 16 16 312 400)
+	(text "aes3_2_i2s" (rect 5 0 75 12)(font "Arial" ))
+	(text "inst" (rect 8 368 36 380)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "reset" (rect 0 0 35 12)(font "Arial" ))
+		(text "reset" (rect 21 27 56 39)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32)(line_width 1))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "clk_in" (rect 0 0 42 12)(font "Arial" ))
+		(text "clk_in" (rect 21 43 63 55)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48)(line_width 1))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "aes3_in" (rect 0 0 49 12)(font "Arial" ))
+		(text "aes3_in" (rect 21 59 70 71)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 1))
+	)
+	(port
+		(pt 296 32)
+		(output)
+		(text "aes3_input_detected" (rect 0 0 134 12)(font "Arial" ))
+		(text "aes3_input_detected" (rect 141 27 275 39)(font "Arial" ))
+		(line (pt 296 32)(pt 280 32)(line_width 1))
+	)
+	(port
+		(pt 296 48)
+		(output)
+		(text "aes3_phy_err" (rect 0 0 84 12)(font "Arial" ))
+		(text "aes3_phy_err" (rect 191 43 275 55)(font "Arial" ))
+		(line (pt 296 48)(pt 280 48)(line_width 1))
+	)
+	(port
+		(pt 296 64)
+		(output)
+		(text "aes3_preamble_err" (rect 0 0 120 12)(font "Arial" ))
+		(text "aes3_preamble_err" (rect 155 59 275 71)(font "Arial" ))
+		(line (pt 296 64)(pt 280 64)(line_width 1))
+	)
+	(port
+		(pt 296 80)
+		(output)
+		(text "i2s_sdata" (rect 0 0 63 12)(font "Arial" ))
+		(text "i2s_sdata" (rect 212 75 275 87)(font "Arial" ))
+		(line (pt 296 80)(pt 280 80)(line_width 1))
+	)
+	(port
+		(pt 296 96)
+		(output)
+		(text "i2s_sclk" (rect 0 0 56 12)(font "Arial" ))
+		(text "i2s_sclk" (rect 219 91 275 103)(font "Arial" ))
+		(line (pt 296 96)(pt 280 96)(line_width 1))
+	)
+	(port
+		(pt 296 112)
+		(output)
+		(text "ext_i2s_sclk" (rect 0 0 84 12)(font "Arial" ))
+		(text "ext_i2s_sclk" (rect 191 107 275 119)(font "Arial" ))
+		(line (pt 296 112)(pt 280 112)(line_width 1))
+	)
+	(port
+		(pt 296 128)
+		(output)
+		(text "i2s_ws" (rect 0 0 42 12)(font "Arial" ))
+		(text "i2s_ws" (rect 233 123 275 135)(font "Arial" ))
+		(line (pt 296 128)(pt 280 128)(line_width 1))
+	)
+	(port
+		(pt 296 144)
+		(output)
+		(text "aes3_vbit_left_out" (rect 0 0 127 12)(font "Arial" ))
+		(text "aes3_vbit_left_out" (rect 148 139 275 151)(font "Arial" ))
+		(line (pt 296 144)(pt 280 144)(line_width 1))
+	)
+	(port
+		(pt 296 160)
+		(output)
+		(text "aes3_vbit_right_out" (rect 0 0 134 12)(font "Arial" ))
+		(text "aes3_vbit_right_out" (rect 141 155 275 167)(font "Arial" ))
+		(line (pt 296 160)(pt 280 160)(line_width 1))
+	)
+	(port
+		(pt 296 176)
+		(output)
+		(text "aes3_ubit_left_out" (rect 0 0 127 12)(font "Arial" ))
+		(text "aes3_ubit_left_out" (rect 148 171 275 183)(font "Arial" ))
+		(line (pt 296 176)(pt 280 176)(line_width 1))
+	)
+	(port
+		(pt 296 192)
+		(output)
+		(text "aes3_ubit_right_out" (rect 0 0 134 12)(font "Arial" ))
+		(text "aes3_ubit_right_out" (rect 141 187 275 199)(font "Arial" ))
+		(line (pt 296 192)(pt 280 192)(line_width 1))
+	)
+	(port
+		(pt 296 208)
+		(output)
+		(text "aes3_csbit_left_out" (rect 0 0 134 12)(font "Arial" ))
+		(text "aes3_csbit_left_out" (rect 141 203 275 215)(font "Arial" ))
+		(line (pt 296 208)(pt 280 208)(line_width 1))
+	)
+	(port
+		(pt 296 224)
+		(output)
+		(text "aes3_csbit_right_out" (rect 0 0 141 12)(font "Arial" ))
+		(text "aes3_csbit_right_out" (rect 134 219 275 231)(font "Arial" ))
+		(line (pt 296 224)(pt 280 224)(line_width 1))
+	)
+	(port
+		(pt 296 240)
+		(output)
+		(text "aes3_cs_left_enable_out" (rect 0 0 162 12)(font "Arial" ))
+		(text "aes3_cs_left_enable_out" (rect 113 235 275 247)(font "Arial" ))
+		(line (pt 296 240)(pt 280 240)(line_width 1))
+	)
+	(port
+		(pt 296 256)
+		(output)
+		(text "aes3_cs_right_enable_out" (rect 0 0 169 12)(font "Arial" ))
+		(text "aes3_cs_right_enable_out" (rect 106 251 275 263)(font "Arial" ))
+		(line (pt 296 256)(pt 280 256)(line_width 1))
+	)
+	(port
+		(pt 296 272)
+		(output)
+		(text "aes3_perr_left_out" (rect 0 0 127 12)(font "Arial" ))
+		(text "aes3_perr_left_out" (rect 148 267 275 279)(font "Arial" ))
+		(line (pt 296 272)(pt 280 272)(line_width 1))
+	)
+	(port
+		(pt 296 288)
+		(output)
+		(text "aes3_perr_right_out" (rect 0 0 134 12)(font "Arial" ))
+		(text "aes3_perr_right_out" (rect 141 283 275 295)(font "Arial" ))
+		(line (pt 296 288)(pt 280 288)(line_width 1))
+	)
+	(port
+		(pt 296 304)
+		(output)
+		(text "aes3_start_of_block_rx_out" (rect 0 0 184 12)(font "Arial" ))
+		(text "aes3_start_of_block_rx_out" (rect 91 299 275 311)(font "Arial" ))
+		(line (pt 296 304)(pt 280 304)(line_width 1))
+	)
+	(port
+		(pt 296 320)
+		(output)
+		(text "aes3_audio_left_out[23..0]" (rect 0 0 184 12)(font "Arial" ))
+		(text "aes3_audio_left_out[23..0]" (rect 91 315 275 327)(font "Arial" ))
+		(line (pt 296 320)(pt 280 320)(line_width 3))
+	)
+	(port
+		(pt 296 336)
+		(output)
+		(text "aes3_audio_right_out[23..0]" (rect 0 0 191 12)(font "Arial" ))
+		(text "aes3_audio_right_out[23..0]" (rect 84 331 275 343)(font "Arial" ))
+		(line (pt 296 336)(pt 280 336)(line_width 3))
+	)
+	(parameter
+		"check_aes3_validity_bit"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 280 368)(line_width 1))
+	)
+	(annotation_block (parameter)(rect 312 -64 412 16))
+)

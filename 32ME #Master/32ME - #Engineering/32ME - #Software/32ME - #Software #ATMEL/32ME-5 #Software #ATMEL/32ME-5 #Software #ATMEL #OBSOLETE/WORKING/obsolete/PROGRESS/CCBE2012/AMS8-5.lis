@@ -1,0 +1,371 @@
+                        .module AMS8-5.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\WBSProducts\ME\32ME\Software\ATMEL\ams8-5\WORKING\PROGRESS\CCBE2012\AMS8-5.c
+                        .area data(ram, con, rel)
+ 0000                   .dbfile H:\Engineering\WBSProducts\ME\32ME\Software\ATMEL\ams8-5\WORKING\PROGRESS\CCBE2012\AMS8-5.c
+ 0000           _selectorToggle:
+ 0000                   .blkb 2
+                        .area idata
+ 0000 0000              .word 0
+                        .area data(ram, con, rel)
+ 0002                   .dbfile H:\Engineering\WBSProducts\ME\32ME\Software\ATMEL\ams8-5\WORKING\PROGRESS\CCBE2012\AMS8-5.c
+ 0002                   .dbsym s selectorToggle _selectorToggle i
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\WBSProducts\ME\32ME\Software\ATMEL\ams8-5\WORKING\PROGRESS\CCBE2012\AMS8-5.c
+ 0000                   .dbfunc e SHIFT_OUT _SHIFT_OUT fV
+ 0000           ;              i -> R20
+ 0000           ;       data_out -> R16
+                        .even
+ 0000           _SHIFT_OUT::
+ 0000 4A93              st -y,R20
+ 0002                   .dbline -1
+ 0002                   .dbline 9
+ 0002           ; //AMS8-5 for AMS8-1B
+ 0002           ; #include "AMS8-5.h"
+ 0002           ; //void SHIFT_OUT(unsigned char data_out);
+ 0002           ; 
+ 0002           ; static unsigned int selectorToggle = 0;  // Global variable
+ 0002           ; 
+ 0002           ; /*******************************************************************/
+ 0002           ; void SHIFT_OUT(unsigned char data_out)
+ 0002           ; {
+ 0002                   .dbline 12
+ 0002           ;  unsigned char i;
+ 0002           ;  
+ 0002           ;  SHIFT_STROBE_LOW;
+ 0002 DA98              cbi 0x1b,2
+ 0004                   .dbline 13
+ 0004           ;  SHIFT_CLOCK_LOW;                               // have clock low
+ 0004 D898              cbi 0x1b,0
+ 0006                   .dbline 15
+ 0006           ;  
+ 0006           ;  for (i=0;i<BIT_COUNTER;i++)                            //BIT COUNTER = 8
+ 0006 4427              clr R20
+ 0008 09C0              xjmp L5
+ 000A           L2:
+ 000A                   .dbline 16
+ 000A           ;  {
+ 000A                   .dbline 17
+ 000A           ;   if ((data_out & BIT7) == 0)
+ 000A 07FD              sbrc R16,7
+ 000C 02C0              rjmp L6
+ 000E           X0:
+ 000E                   .dbline 18
+ 000E           ;        SHIFT_DATA_WRITE_LOW;                        // send 0 for data
+ 000E D998              cbi 0x1b,1
+ 0010 01C0              xjmp L7
+ 0012           L6:
+ 0012                   .dbline 20
+ 0012           ;   else
+ 0012           ;        SHIFT_DATA_WRITE_HIGH;                   // send 1 for data
+ 0012 D99A              sbi 0x1b,1
+ 0014           L7:
+ 0014                   .dbline 22
+ 0014           ;   
+ 0014           ;   data_out = data_out << 1;             // left shift 1 place
+ 0014 000F              lsl R16
+ 0016                   .dbline 24
+ 0016           ; 
+ 0016           ;   SHIFT_CLOCK_HIGH;
+ 0016 D89A              sbi 0x1b,0
+ 0018                   .dbline 25
+ 0018           ;   SHIFT_CLOCK_LOW;
+ 0018 D898              cbi 0x1b,0
+ 001A                   .dbline 26
+ 001A           ;   }
+ 001A           L3:
+ 001A                   .dbline 15
+ 001A 4395              inc R20
+ 001C           L5:
+ 001C                   .dbline 15
+ 001C 4830              cpi R20,8
+ 001E A8F3              brlo L2
+ 0020           X1:
+ 0020                   .dbline 28
+ 0020           ;   
+ 0020           ;   SHIFT_STROBE_HIGH;
+ 0020 DA9A              sbi 0x1b,2
+ 0022                   .dbline -2
+ 0022           L1:
+ 0022                   .dbline 0 ; func end
+ 0022 4991              ld R20,y+
+ 0024 0895              ret
+ 0026                   .dbsym r i 20 c
+ 0026                   .dbsym r data_out 16 c
+ 0026                   .dbend
+ 0026                   .dbfunc e AMS8Init32SelectorIO _AMS8Init32SelectorIO fV
+                        .even
+ 0026           _AMS8Init32SelectorIO::
+ 0026 2697              sbiw R28,6
+ 0028                   .dbline -1
+ 0028                   .dbline 39
+ 0028           ; }
+ 0028           ; 
+ 0028           ; /*==================== 33/ 64 SELECTOR RELATED FUNCTIONS ====================**/
+ 0028           ; 
+ 0028           ; /******************************************************************************/
+ 0028           ; /** Desc: Initializes Atega128 IO as output to selector LED's                          **/
+ 0028           ; /**                                                                                                                                                    **/
+ 0028           ; /**                                                                                                                                                    **/
+ 0028           ; /******************************************************************************/
+ 0028           ; void AMS8Init32SelectorIO(void)
+ 0028           ; {
+ 0028                   .dbline 42
+ 0028           ;        // initialize port, pins, data direction on atmel
+ 0028           ;        // 33 - 64 LED indicator
+ 0028           ;        atmelIOPortInit(&SEL64PORT, BIT(SEL64PIN), &SEL64DDR, IOPORTOUT, PULLDOWN);
+ 0028 2224              clr R2
+ 002A 3324              clr R3
+ 002C 3D82              std y+5,R3
+ 002E 2C82              std y+4,R2
+ 0030 81E0              ldi R24,1
+ 0032 90E0              ldi R25,0
+ 0034 9B83              std y+3,R25
+ 0036 8A83              std y+2,R24
+ 0038 84E3              ldi R24,52
+ 003A 9983              std y+1,R25
+ 003C 8883              std y+0,R24
+ 003E 22E0              ldi R18,2
+ 0040 30E0              ldi R19,0
+ 0042 05E3              ldi R16,53
+ 0044 10E0              ldi R17,0
+ 0046 0E940000          xcall _atmelIOPortInit
+ 004A                   .dbline 45
+ 004A           ;        
+ 004A           ;        // 1 - 32 LED indicator
+ 004A           ;        atmelIOPortInit(&SEL32PORT, BIT(SEL32PIN), &SEL32DDR, IOPORTOUT, PULLDOWN);
+ 004A 2224              clr R2
+ 004C 3324              clr R3
+ 004E 3D82              std y+5,R3
+ 0050 2C82              std y+4,R2
+ 0052 81E0              ldi R24,1
+ 0054 90E0              ldi R25,0
+ 0056 9B83              std y+3,R25
+ 0058 8A83              std y+2,R24
+ 005A 84E3              ldi R24,52
+ 005C 9983              std y+1,R25
+ 005E 8883              std y+0,R24
+ 0060 21E0              ldi R18,1
+ 0062 30E0              ldi R19,0
+ 0064 05E3              ldi R16,53
+ 0066 10E0              ldi R17,0
+ 0068 0E940000          xcall _atmelIOPortInit
+ 006C                   .dbline 47
+ 006C           ;        
+ 006C           ;        AMS832SelectorOn(); // turn on 1-32 Selector LED upon intialization
+ 006C 1FD0              xcall _AMS832SelectorOn
+ 006E                   .dbline 48
+ 006E           ;        AMS864SelectorOff();
+ 006E 45D0              xcall _AMS864SelectorOff
+ 0070                   .dbline -2
+ 0070           L8:
+ 0070                   .dbline 0 ; func end
+ 0070 2696              adiw R28,6
+ 0072 0895              ret
+ 0074                   .dbend
+ 0074                   .dbfunc e AMS8ToggleSelector _AMS8ToggleSelector fi
+                        .even
+ 0074           _AMS8ToggleSelector::
+ 0074                   .dbline -1
+ 0074                   .dbline 64
+ 0074           ;        
+ 0074           ; }
+ 0074           ; 
+ 0074           ; /******************************************************************************/
+ 0074           ; /** Desc: Alternates turning on the 1-32 Selector LED or 33 - 64 LED on        **/
+ 0074           ; /**             each time this function is called.  Both selector LED's will never **/
+ 0074           ; /**             be illuminated simultaneously.                                                                         **/
+ 0074           ; /**
+ 0074           ; /** Params: selectorToggle
+ 0074           ; /**                   - a static global variable used to toggle between 1st selector and 
+ 0074           ;                         2nd selector LED.
+ 0074           ; /**
+ 0074           ; /**
+ 0074           ; /******************************************************************************/
+ 0074           ; unsigned int AMS8ToggleSelector(void)
+ 0074           ; {
+ 0074                   .dbline 65
+ 0074           ;         selectorToggle = ~selectorToggle;
+ 0074 20900000          lds R2,_selectorToggle
+ 0078 30900100          lds R3,_selectorToggle+1
+ 007C 2094              com R2
+ 007E 3094              com R3
+ 0080 30920100          sts _selectorToggle+1,R3
+ 0084 20920000          sts _selectorToggle,R2
+ 0088                   .dbline 70
+ 0088           ;       //  AMS864SelectorOff();
+ 0088           ;       //  AMS832SelectorOn();
+ 0088           ;         
+ 0088           ;          
+ 0088           ;         if (selectorToggle == 0)
+ 0088 2220              tst R2
+ 008A 49F4              brne L10
+ 008C 3320              tst R3
+ 008E 39F4              brne L10
+ 0090           X2:
+ 0090                   .dbline 71
+ 0090           ;         {
+ 0090                   .dbline 72
+ 0090           ;                AMS864SelectorOff();
+ 0090 34D0              xcall _AMS864SelectorOff
+ 0092                   .dbline 73
+ 0092           ;                AMS832SelectorOn();
+ 0092 0CD0              xcall _AMS832SelectorOn
+ 0094                   .dbline 75
+ 0094           ;                
+ 0094           ;                return selectorToggle;
+ 0094 00910000          lds R16,_selectorToggle
+ 0098 10910100          lds R17,_selectorToggle+1
+ 009C 06C0              xjmp L9
+ 009E           L10:
+ 009E                   .dbline 78
+ 009E           ;         }
+ 009E           ;         else
+ 009E           ;         {
+ 009E                   .dbline 79
+ 009E           ;                 AMS832SelectorOff();
+ 009E 13D0              xcall _AMS832SelectorOff
+ 00A0                   .dbline 80
+ 00A0           ;                 AMS864SelectorOn();
+ 00A0 1FD0              xcall _AMS864SelectorOn
+ 00A2                   .dbline 82
+ 00A2           ;                 
+ 00A2           ;                 return selectorToggle;
+ 00A2 00910000          lds R16,_selectorToggle
+ 00A6 10910100          lds R17,_selectorToggle+1
+ 00AA                   .dbline -2
+ 00AA           L9:
+ 00AA                   .dbline 0 ; func end
+ 00AA 0895              ret
+ 00AC                   .dbend
+ 00AC                   .dbfunc s AMS832SelectorOn _AMS832SelectorOn fV
+                        .even
+ 00AC           _AMS832SelectorOn:
+ 00AC 2297              sbiw R28,2
+ 00AE                   .dbline -1
+ 00AE                   .dbline 92
+ 00AE           ;         }       
+ 00AE           ; }
+ 00AE           ; 
+ 00AE           ; /******************************************************************************/
+ 00AE           ; /** Desc: Turns on 1-32 Selector LED                                                                   **/
+ 00AE           ; /**                                                                                                                                                    **/
+ 00AE           ; /**                                                                                                                                                    **/
+ 00AE           ; /******************************************************************************/
+ 00AE           ; static void AMS832SelectorOn(void)
+ 00AE           ; {
+ 00AE                   .dbline 93
+ 00AE           ;        atmelWrite( &SEL32PORT, BIT(SEL32PIN), 1 );
+ 00AE 81E0              ldi R24,1
+ 00B0 90E0              ldi R25,0
+ 00B2 9983              std y+1,R25
+ 00B4 8883              std y+0,R24
+ 00B6 21E0              ldi R18,1
+ 00B8 30E0              ldi R19,0
+ 00BA 05E3              ldi R16,53
+ 00BC 10E0              ldi R17,0
+ 00BE 0E940000          xcall _atmelWrite
+ 00C2                   .dbline -2
+ 00C2           L12:
+ 00C2                   .dbline 0 ; func end
+ 00C2 2296              adiw R28,2
+ 00C4 0895              ret
+ 00C6                   .dbend
+ 00C6                   .dbfunc s AMS832SelectorOff _AMS832SelectorOff fV
+                        .even
+ 00C6           _AMS832SelectorOff:
+ 00C6 2297              sbiw R28,2
+ 00C8                   .dbline -1
+ 00C8                   .dbline 102
+ 00C8           ; }
+ 00C8           ; 
+ 00C8           ; /******************************************************************************/
+ 00C8           ; /** Desc: Turns off 1-32 Selector LED                                                                          **/
+ 00C8           ; /**                                                                                                                                                    **/
+ 00C8           ; /**                                                                                                                                                    **/
+ 00C8           ; /******************************************************************************/
+ 00C8           ; static void AMS832SelectorOff(void)
+ 00C8           ; {
+ 00C8                   .dbline 103
+ 00C8           ;        atmelWrite( &SEL32PORT, BIT(SEL32PIN), 0 );
+ 00C8 2224              clr R2
+ 00CA 3324              clr R3
+ 00CC 3982              std y+1,R3
+ 00CE 2882              std y+0,R2
+ 00D0 21E0              ldi R18,1
+ 00D2 30E0              ldi R19,0
+ 00D4 05E3              ldi R16,53
+ 00D6 10E0              ldi R17,0
+ 00D8 0E940000          xcall _atmelWrite
+ 00DC                   .dbline -2
+ 00DC           L13:
+ 00DC                   .dbline 0 ; func end
+ 00DC 2296              adiw R28,2
+ 00DE 0895              ret
+ 00E0                   .dbend
+ 00E0                   .dbfunc s AMS864SelectorOn _AMS864SelectorOn fV
+                        .even
+ 00E0           _AMS864SelectorOn:
+ 00E0 2297              sbiw R28,2
+ 00E2                   .dbline -1
+ 00E2                   .dbline 112
+ 00E2           ; }
+ 00E2           ; 
+ 00E2           ; /******************************************************************************/
+ 00E2           ; /** Desc: Turns on 33-64 Selector LED                                                                  **/
+ 00E2           ; /**                                                                                                                                                    **/
+ 00E2           ; /**                                                                                                                                                    **/
+ 00E2           ; /******************************************************************************/
+ 00E2           ; static void AMS864SelectorOn(void)
+ 00E2           ; {
+ 00E2                   .dbline 113
+ 00E2           ;        atmelWrite( &SEL32PORT, BIT(SEL64PIN), 1 );
+ 00E2 81E0              ldi R24,1
+ 00E4 90E0              ldi R25,0
+ 00E6 9983              std y+1,R25
+ 00E8 8883              std y+0,R24
+ 00EA 22E0              ldi R18,2
+ 00EC 30E0              ldi R19,0
+ 00EE 05E3              ldi R16,53
+ 00F0 10E0              ldi R17,0
+ 00F2 0E940000          xcall _atmelWrite
+ 00F6                   .dbline -2
+ 00F6           L14:
+ 00F6                   .dbline 0 ; func end
+ 00F6 2296              adiw R28,2
+ 00F8 0895              ret
+ 00FA                   .dbend
+ 00FA                   .dbfunc s AMS864SelectorOff _AMS864SelectorOff fV
+                        .even
+ 00FA           _AMS864SelectorOff:
+ 00FA 2297              sbiw R28,2
+ 00FC                   .dbline -1
+ 00FC                   .dbline 117
+ 00FC           ; }
+ 00FC           ; 
+ 00FC           ; static void AMS864SelectorOff(void)
+ 00FC           ; {
+ 00FC                   .dbline 118
+ 00FC           ;        atmelWrite( &SEL32PORT, BIT(SEL64PIN), 0 );
+ 00FC 2224              clr R2
+ 00FE 3324              clr R3
+ 0100 3982              std y+1,R3
+ 0102 2882              std y+0,R2
+ 0104 22E0              ldi R18,2
+ 0106 30E0              ldi R19,0
+ 0108 05E3              ldi R16,53
+ 010A 10E0              ldi R17,0
+ 010C 0E940000          xcall _atmelWrite
+ 0110                   .dbline -2
+ 0110           L15:
+ 0110                   .dbline 0 ; func end
+ 0110 2296              adiw R28,2
+ 0112 0895              ret
+ 0114                   .dbend
+ 0114           ; }
+ 0114           ; 
+ 0114           ; /**======================END OF SELECTOR FUNCTIONS ===========================**/
+ 0114           ; 
+ 0114           ; 
+ 0114           ; 
+ 0114           ; 

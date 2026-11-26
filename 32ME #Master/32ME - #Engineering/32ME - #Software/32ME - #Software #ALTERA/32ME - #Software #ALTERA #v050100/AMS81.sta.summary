@@ -1,0 +1,269 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 100C Model Setup 'PLLOUT_98M304'
+Slack : 3.410
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Setup 'PLLOUT_49M152'
+Slack : 6.101
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Setup 'I2S_SCLK'
+Slack : 8.595
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Setup 'PLLOUT_24M576'
+Slack : 39.343
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Setup 'I2S_LRCLK'
+Slack : 321.309
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Hold 'PLLOUT_98M304'
+Slack : 0.315
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Hold 'I2S_LRCLK'
+Slack : 0.378
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Hold 'PLLOUT_49M152'
+Slack : 0.414
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Hold 'I2S_SCLK'
+Slack : 0.418
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Hold 'PLLOUT_24M576'
+Slack : 0.940
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Recovery 'PLLOUT_49M152'
+Slack : 9.163
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Recovery 'I2S_SCLK'
+Slack : 160.353
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Recovery 'I2S_LRCLK'
+Slack : 324.245
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Removal 'I2S_LRCLK'
+Slack : 0.581
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Removal 'PLLOUT_49M152'
+Slack : 9.531
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Removal 'I2S_SCLK'
+Slack : 164.077
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'PLLOUT_98M304'
+Slack : 4.706
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'PLLOUT_49M152'
+Slack : 9.900
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'PLLOUT_24M576'
+Slack : 20.109
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'dspref_24M576'
+Slack : 20.135
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'I2S_SCLK'
+Slack : 162.489
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'I2S_LRCLK'
+Slack : 10415.834
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Setup 'PLLOUT_98M304'
+Slack : 3.608
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Setup 'PLLOUT_49M152'
+Slack : 6.532
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Setup 'I2S_SCLK'
+Slack : 8.649
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Setup 'PLLOUT_24M576'
+Slack : 39.502
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Setup 'I2S_LRCLK'
+Slack : 321.662
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Hold 'PLLOUT_98M304'
+Slack : 0.321
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Hold 'PLLOUT_49M152'
+Slack : 0.343
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Hold 'I2S_SCLK'
+Slack : 0.358
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Hold 'I2S_LRCLK'
+Slack : 0.417
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Hold 'PLLOUT_24M576'
+Slack : 0.813
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Recovery 'PLLOUT_49M152'
+Slack : 9.256
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Recovery 'I2S_SCLK'
+Slack : 160.680
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Recovery 'I2S_LRCLK'
+Slack : 324.285
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Removal 'I2S_LRCLK'
+Slack : 0.541
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Removal 'PLLOUT_49M152'
+Slack : 9.649
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Removal 'I2S_SCLK'
+Slack : 163.985
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'PLLOUT_98M304'
+Slack : 4.730
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'PLLOUT_49M152'
+Slack : 9.880
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'dspref_24M576'
+Slack : 20.135
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'PLLOUT_24M576'
+Slack : 20.141
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'I2S_SCLK'
+Slack : 162.403
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'I2S_LRCLK'
+Slack : 10415.822
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Setup 'PLLOUT_98M304'
+Slack : 4.272
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Setup 'PLLOUT_49M152'
+Slack : 8.174
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Setup 'I2S_SCLK'
+Slack : 9.170
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Setup 'PLLOUT_24M576'
+Slack : 40.101
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Setup 'I2S_LRCLK'
+Slack : 323.452
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Hold 'I2S_LRCLK'
+Slack : 0.100
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Hold 'PLLOUT_98M304'
+Slack : 0.115
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Hold 'PLLOUT_49M152'
+Slack : 0.177
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Hold 'I2S_SCLK'
+Slack : 0.178
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Hold 'PLLOUT_24M576'
+Slack : 0.417
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Recovery 'PLLOUT_49M152'
+Slack : 9.734
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Recovery 'I2S_SCLK'
+Slack : 161.622
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Recovery 'I2S_LRCLK'
+Slack : 324.837
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Removal 'I2S_LRCLK'
+Slack : 0.173
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Removal 'PLLOUT_49M152'
+Slack : 9.837
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Removal 'I2S_SCLK'
+Slack : 163.277
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'PLLOUT_98M304'
+Slack : 4.829
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'PLLOUT_49M152'
+Slack : 9.866
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'dspref_24M576'
+Slack : 19.770
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'PLLOUT_24M576'
+Slack : 20.117
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'I2S_SCLK'
+Slack : 162.480
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'I2S_LRCLK'
+Slack : 10415.864
+TNS   : 0.000
+
+------------------------------------------------------------

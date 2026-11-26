@@ -1,0 +1,3134 @@
+                        .module RotaryEncoder.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+                        .area data(ram, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0000           _overflowCounter::
+ 0000                   .blkb 2
+                        .area idata
+ 0000 0000              .word 0
+                        .area data(ram, con, rel)
+ 0002                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0002                   .dbsym e overflowCounter _overflowCounter i
+ 0002           _rotaryEncoder_currentstate::
+ 0002                   .blkb 2
+                        .area idata
+ 0002 0100              .word 1
+                        .area data(ram, con, rel)
+ 0004                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0004                   .dbsym e rotaryEncoder_currentstate _rotaryEncoder_currentstate i
+ 0004           _pushbuttonCounter:
+ 0004                   .blkb 2
+                        .area idata
+ 0004 0000              .word 0
+                        .area data(ram, con, rel)
+ 0006                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0006                   .dbsym s pushbuttonCounter _pushbuttonCounter i
+ 0006           _switchHoldTime:
+ 0006                   .blkb 1
+                        .area idata
+ 0006 00                .byte 0
+                        .area data(ram, con, rel)
+ 0007                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0007                   .dbsym s switchHoldTime _switchHoldTime c
+ 0007           _switchHoldTimer::
+ 0007                   .blkb 2
+                        .area idata
+ 0007 0000              .word 0
+                        .area data(ram, con, rel)
+ 0009                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0009                   .dbsym e switchHoldTimer _switchHoldTimer I
+ 0009           _timerSelect:
+ 0009                   .blkb 1
+                        .area idata
+ 0009 00                .byte 0
+                        .area data(ram, con, rel)
+ 000A                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 000A                   .dbsym s timerSelect _timerSelect c
+ 000A           _debounceTimer:
+ 000A                   .blkb 1
+                        .area idata
+ 000A 00                .byte 0
+                        .area data(ram, con, rel)
+ 000B                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 000B                   .dbsym s debounceTimer _debounceTimer c
+ 000B           _rotationIgnoreTimer:
+ 000B                   .blkb 1
+                        .area idata
+ 000B 00                .byte 0
+                        .area data(ram, con, rel)
+ 000C                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 000C                   .dbsym s rotationIgnoreTimer _rotationIgnoreTimer c
+ 000C           _rotEncCounter:
+ 000C                   .blkb 1
+                        .area idata
+ 000C 00                .byte 0
+                        .area data(ram, con, rel)
+ 000D                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 000D                   .dbsym s rotEncCounter _rotEncCounter c
+ 000D           _rotationIgnoreUpCounter:
+ 000D                   .blkb 1
+                        .area idata
+ 000D 00                .byte 0
+                        .area data(ram, con, rel)
+ 000E                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 000E                   .dbsym s rotationIgnoreUpCounter _rotationIgnoreUpCounter c
+ 000E           _rotationIgnoreDownCounter:
+ 000E                   .blkb 1
+                        .area idata
+ 000E 00                .byte 0
+                        .area data(ram, con, rel)
+ 000F                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 000F                   .dbsym s rotationIgnoreDownCounter _rotationIgnoreDownCounter c
+ 000F           _rotationIgnoreUpFlag:
+ 000F                   .blkb 1
+                        .area idata
+ 000F 00                .byte 0
+                        .area data(ram, con, rel)
+ 0010                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0010                   .dbsym s rotationIgnoreUpFlag _rotationIgnoreUpFlag c
+ 0010           _rotationIgnoreDownFlag:
+ 0010                   .blkb 1
+                        .area idata
+ 0010 00                .byte 0
+                        .area data(ram, con, rel)
+ 0011                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0011                   .dbsym s rotationIgnoreDownFlag _rotationIgnoreDownFlag c
+ 0011           _holdServiceFlag:
+ 0011                   .blkb 1
+                        .area idata
+ 0011 00                .byte 0
+                        .area data(ram, con, rel)
+ 0012                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0012                   .dbsym s holdServiceFlag _holdServiceFlag c
+ 0012           _rotEncRotationDirection:
+ 0012                   .blkb 1
+                        .area idata
+ 0012 00                .byte 0
+                        .area data(ram, con, rel)
+ 0013                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0013                   .dbsym s rotEncRotationDirection _rotEncRotationDirection c
+ 0013           _rotEncRotationPhase1:
+ 0013                   .blkb 1
+                        .area idata
+ 0013 00                .byte 0
+                        .area data(ram, con, rel)
+ 0014                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0014                   .dbsym s rotEncRotationPhase1 _rotEncRotationPhase1 c
+ 0014           _newUpdateFlag:
+ 0014                   .blkb 1
+                        .area idata
+ 0014 00                .byte 0
+                        .area data(ram, con, rel)
+ 0015                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0015                   .dbsym s newUpdateFlag _newUpdateFlag c
+ 0015           _lastAction:
+ 0015                   .blkb 1
+                        .area idata
+ 0015 01                .byte 1
+                        .area data(ram, con, rel)
+ 0016                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0016                   .dbsym s lastAction _lastAction c
+ 0016           _switchPinReading:
+ 0016                   .blkb 1
+                        .area idata
+ 0016 00                .byte 0
+                        .area data(ram, con, rel)
+ 0017                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0017                   .dbsym s switchPinReading _switchPinReading c
+ 0017           _debounceFlag:
+ 0017                   .blkb 1
+                        .area idata
+ 0017 00                .byte 0
+                        .area data(ram, con, rel)
+ 0018                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0018                   .dbsym s debounceFlag _debounceFlag c
+ 0018           _testingdebug:
+ 0018                   .blkb 1
+                        .area idata
+ 0018 00                .byte 0
+                        .area data(ram, con, rel)
+ 0019                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0019                   .dbsym s testingdebug _testingdebug c
+ 0019           _serviceReqFlag:
+ 0019                   .blkb 1
+                        .area idata
+ 0019 00                .byte 0
+                        .area data(ram, con, rel)
+ 001A                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 001A                   .dbsym s serviceReqFlag _serviceReqFlag c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0000                   .dbfunc e rotEncDebug _rotEncDebug fV
+                        .even
+ 0000           _rotEncDebug::
+ 0000                   .dbline -1
+ 0000                   .dbline 108
+ 0000           ; /******************************************************************************/
+ 0000           ; /*
+ 0000           ; /*
+ 0000           ; /*
+ 0000           ; /*Dependants: timerLib.c, TimerLib.h
+ 0000           ; /*
+ 0000           ; /*
+ 0000           ; /* Rev: Feb. 14, 2013 - Modifications to allow firmware version display.  
+ 0000           ; /*            Peter Lo                Also remove group select menu function when in a sample
+ 0000           ; /*                                        rate beyond 50khz.
+ 0000           ; /*            March 21, 2013 a) Modified startup default audio level to -30dBFS
+ 0000           ; /*            Peter Lo           b) Modified code to display "SR Select" title menu when
+ 0000           ; /*                                         SR Select state is entered from ie. Volume state, before
+ 0000           ; /*                                             Volume title menu is displayed after a knob rotation.
+ 0000           ; /*                                       c) When in ie. Volume menu and knob is rotated to display
+ 0000           ; /*                                          current volume level.  If knob is pressed before the
+ 0000           ; /*                                              volume level times out, I see the screen flicker 
+ 0000           ; /*                                              "Volume" before changing to the "Mon Sel" menu.
+ 0000           ; /*
+ 0000           ; /*            March 27, 2013 - When i programmed a new board fresh from production, I
+ 0000           ; /*                                         discovered that the group select value was not changing
+ 0000           ; /*                                             on the display when I select between ch 1-32 or ch 33 - 64.
+ 0000           ; /*                                             This problem was due to incorrect data in the eeprom for
+ 0000           ; /*                                             this information.  From now on, I have to bit mask the unused
+ 0000           ; /*                                             bits when saving and restoring from eeprom.
+ 0000           ; /*
+ 0000           ; /******************************************************************************/
+ 0000           ; 
+ 0000           ; 
+ 0000           ; #include "RotaryEncoder.h"
+ 0000           ; 
+ 0000           ; 
+ 0000           ; unsigned int overflowCounter = 0;
+ 0000           ; 
+ 0000           ; /*
+ 0000           ; char Volume[] = {chV, chO, chL, chU, chM, chE, SPACE, SPACE, NULL};
+ 0000           ; char PairSel[] = {chP, cha, chi, chr, SPACE, chS, che, chl, NULL};
+ 0000           ; char Sel3264[] = {NO3, NO2, SPACE, chO, chR, SPACE, NO6, NO4, NULL};
+ 0000           ; extern char line5[];
+ 0000           ; extern char line6[];
+ 0000           ; extern char line7[];
+ 0000           ; */
+ 0000           ; 
+ 0000           ; /*======================= global variables ====================================*/
+ 0000           ; unsigned int rotaryEncoder_currentstate=1;
+ 0000           ; 
+ 0000           ; 
+ 0000           ; /*================ static local variables used in RotaryEncoder.c ============*/
+ 0000           ; static unsigned char currentPair, currentLevel, currentGroup, currentSampleRate;
+ 0000           ; static unsigned char levelMax, levelMin, levelStartUp;
+ 0000           ; 
+ 0000           ; static volatile unsigned char *upPort, *downPort, *switchPort, *upDDR, *downDDR, *upPin, *downPin, *switchDDR, *switchPin;
+ 0000           ; static int upBit, downBit, switchBit;
+ 0000           ; static unsigned char upPinLevel, downPinLevel;  // variables to store the input level on the rotary encoder
+ 0000           ;                                                                                               // phase1, phase2 inputs for rotation detection.  Used to count
+ 0000           ;                                                                                               // ?? not sure how to use this yet.
+ 0000           ; static unsigned char tempUpPinLevel, tempDownPinLevel;
+ 0000           ;                                                                                               
+ 0000           ; static unsigned int pushbuttonCounter=0;
+ 0000           ; 
+ 0000           ; static unsigned char encoderState;
+ 0000           ; static unsigned char rotEncoderAction;
+ 0000           ; static unsigned char rotEncRunningRotationalCounter; // keeps count of how far the 
+ 0000           ;                                                                                                        // rotary encoder has deviated from position 0
+ 0000           ; static unsigned char switchHoldTime = 0; switchHoldTimer = 0;
+ 0000           ; static unsigned char timerSelect = 0, debounceTimer = 0, rotationIgnoreTimer = 0;
+ 0000           ; static unsigned char rotEncCounter = 0, rotationIgnoreUpCounter = 0, rotationIgnoreDownCounter = 0;
+ 0000           ; static unsigned char rotationIgnoreUpFlag = 0, rotationIgnoreDownFlag = 0;  // flag indicating that the rotary encoder phase 1 or 2 input pins
+ 0000           ;                                                                                                                                                       // have been low too long
+ 0000           ; static unsigned char rotEncSwitchPress;
+ 0000           ; static unsigned char holdServiceFlag = 0;                      // prevents switch press isr from running a second time
+ 0000           ;                                                                                                        // when switch is held down.
+ 0000           ; static unsigned char rotEncRotationDirection = 0, rotEncRotationPhase1 = ROTENCNOROTATION;
+ 0000           ; static unsigned char newUpdateFlag = 0;
+ 0000           ; static unsigned char lastAction = LASTACTIONPUSH; // variable used as a flag indicating to the main software
+ 0000           ;                                                                                                 // when switch push action has been serviced or not.  
+ 0000           ;                                                                                                 // Flag set to LASTACTIONROTATE after push has been serviced.
+ 0000           ;                                                                                                 
+ 0000           ; static unsigned char switchPinReading = 0;     // variable used in switch interrupt service routine to store 
+ 0000           ;                                                                                // reading of switch input pin.                                
+ 0000           ; 
+ 0000           ; static unsigned char debounceFlag = DEBOUNCEFLAGOFF; // status flag used to indicate that switch is in
+ 0000           ;                                                                                                          // debouncing state which ignores switch input during
+ 0000           ;                                                                                                          // this duration of time.
+ 0000           ; static unsigned char debounceDelay0, debounceDelay1;
+ 0000           ; static unsigned char testingdebug = 0;
+ 0000           ; 
+ 0000           ; static unsigned char serviceReqFlag = SERVICEREQFLAGNO;
+ 0000           ;                                                                                                        
+ 0000           ; /*======================= static function prototyping =========================*/
+ 0000           ; static unsigned char rotEncRead(void);
+ 0000           ; static unsigned char rotEncTranslate(unsigned char encoder2);
+ 0000           ; static unsigned char rotEncProcess(unsigned char shaft);
+ 0000           ; static unsigned char retemp, retemp2, tempdebug;
+ 0000           ; static void rotEncTimerReset(unsigned char timerSelectx);
+ 0000           ; static void rotEncFunction (unsigned char rotDirectionx, unsigned char currentStatex);
+ 0000           ; static unsigned char rotEncToggleBit(unsigned char bytex, unsigned char bitx);
+ 0000           ; void rotEncDebounceOverFlow_isr(void);
+ 0000           ; static void rotEncBeginDebounce(void);
+ 0000           ; static void serviceSelectionTimeOut(void);
+ 0000           ; static void enableSelectionTimeOut(void);
+ 0000           ; void rotEncHalfRotationIgnoreTimerOverFlow_isr(void);
+ 0000           ; static void rotationIgnoreTimerReset(void);
+ 0000           ; static void rotationIgnoreTimerOn(void);
+ 0000           ; static void rotationIgnoreTimerOff(void);
+ 0000           ; 
+ 0000           ; void rotEncDebug (void)
+ 0000           ; {
+ 0000                   .dbline 109
+ 0000           ;        DDRC = 0X03;
+ 0000 83E0              ldi R24,3
+ 0002 84BB              out 0x14,R24
+ 0004                   .dbline 110
+ 0004           ;        PORTC = 0X03;
+ 0004 85BB              out 0x15,R24
+ 0006                   .dbline -2
+ 0006           L1:
+ 0006                   .dbline 0 ; func end
+ 0006 0895              ret
+ 0008                   .dbend
+ 0008                   .dbfunc e rotEncUsingInterruptsInit _rotEncUsingInterruptsInit fV
+ 0008           ;     switchDDRx -> y+30
+ 0008           ;     switchPinx -> y+28
+ 0008           ;     switchBitx -> y+26
+ 0008           ;    switchPortx -> y+24
+ 0008           ;       downDDRx -> y+22
+ 0008           ;       downPinx -> y+20
+ 0008           ;       downBitx -> y+18
+ 0008           ;      downPortx -> y+16
+ 0008           ;         upDDRx -> y+14
+ 0008           ;         upPinx -> y+12
+ 0008           ;         upBitx -> y+10
+ 0008           ;        upPortx -> y+8
+ 0008           ; debounceTimerx -> R12
+ 0008           ;   timerSelectx -> R10
+                        .even
+ 0008           _rotEncUsingInterruptsInit::
+ 0008 AA92              st -y,R10
+ 000A CA92              st -y,R12
+ 000C C22E              mov R12,R18
+ 000E A02E              mov R10,R16
+ 0010 2697              sbiw R28,6
+ 0012                   .dbline -1
+ 0012                   .dbline 138
+ 0012           ; }
+ 0012           ; 
+ 0012           ; /*
+ 0012           ; void rotEncInit(volatile unsigned char *upPortx, int upBitx, volatile unsigned char *downPortx, int downBitx, volatile unsigned char *switchPortx, int switchPinx)
+ 0012           ; {
+ 0012           ;        upPort = upPortx;
+ 0012           ;        downPort = downPortx;
+ 0012           ;        switchPort = switchPortx;
+ 0012           ;        
+ 0012           ;        upPin = upPinx;
+ 0012           ;        downPin = downPinx;
+ 0012           ;        switchPin = switchPinx; 
+ 0012           ;        
+ 0012           ;        encoderState = 0;
+ 0012           ;        rotEncoderAction = 0;
+ 0012           ;        
+ 0012           ;        
+ 0012           ; }*/
+ 0012           ; 
+ 0012           ; /******************************************************************************/
+ 0012           ; /* Name: rotEncUsingInterruptsInit
+ 0012           ; /* Desc: initializes rotary encoder with interrupt driven switch, and rotation
+ 0012           ; /*
+ 0012           ; /*
+ 0012           ; /*
+ 0012           ; /******************************************************************************/
+ 0012           ; void rotEncUsingInterruptsInit(unsigned char timerSelectx, unsigned char debounceTimerx, volatile unsigned char *upPortx, int upBitx, volatile unsigned char *upPinx, volatile unsigned char *upDDRx, volatile unsigned char *downPortx, int downBitx, volatile unsigned char *downPinx, volatile unsigned char *downDDRx, volatile unsigned char *switchPortx, int switchBitx, volatile unsigned char *switchPinx, volatile unsigned char *switchDDRx)
+ 0012           ; {
+ 0012                   .dbline 139
+ 0012           ;        upPort = upPortx;                                      // rotary encoder phase 1, and phase 2 pin assignments
+ 0012 0884              ldd R0,y+8
+ 0014 1984              ldd R1,y+9
+ 0016 10922400          sts _upPort+1,R1
+ 001A 00922300          sts _upPort,R0
+ 001E                   .dbline 140
+ 001E           ;        downPort = downPortx;
+ 001E 0888              ldd R0,y+16
+ 0020 1988              ldd R1,y+17
+ 0022 10922200          sts _downPort+1,R1
+ 0026 00922100          sts _downPort,R0
+ 002A                   .dbline 141
+ 002A           ;        switchPort = switchPortx;
+ 002A 088C              ldd R0,y+24
+ 002C 198C              ldd R1,y+25
+ 002E 10922000          sts _switchPort+1,R1
+ 0032 00921F00          sts _switchPort,R0
+ 0036                   .dbline 143
+ 0036           ;        
+ 0036           ;        upBit = upBitx;                                        
+ 0036 0A84              ldd R0,y+10
+ 0038 1B84              ldd R1,y+11
+ 003A 10921200          sts _upBit+1,R1
+ 003E 00921100          sts _upBit,R0
+ 0042                   .dbline 144
+ 0042           ;        downBit = downBitx;
+ 0042 0A88              ldd R0,y+18
+ 0044 1B88              ldd R1,y+19
+ 0046 10921000          sts _downBit+1,R1
+ 004A 00920F00          sts _downBit,R0
+ 004E                   .dbline 145
+ 004E           ;        switchBit = switchBitx; 
+ 004E 0A8C              ldd R0,y+26
+ 0050 1B8C              ldd R1,y+27
+ 0052 10920E00          sts _switchBit+1,R1
+ 0056 00920D00          sts _switchBit,R0
+ 005A                   .dbline 147
+ 005A           ;        
+ 005A           ;        downPin = downPinx;
+ 005A 0C88              ldd R0,y+20
+ 005C 1D88              ldd R1,y+21
+ 005E 10921800          sts _downPin+1,R1
+ 0062 00921700          sts _downPin,R0
+ 0066                   .dbline 148
+ 0066           ;        upPin = upPinx;
+ 0066 0C84              ldd R0,y+12
+ 0068 1D84              ldd R1,y+13
+ 006A 10921A00          sts _upPin+1,R1
+ 006E 00921900          sts _upPin,R0
+ 0072                   .dbline 149
+ 0072           ;        switchPin = switchPinx;
+ 0072 0C8C              ldd R0,y+28
+ 0074 1D8C              ldd R1,y+29
+ 0076 10921400          sts _switchPin+1,R1
+ 007A 00921300          sts _switchPin,R0
+ 007E                   .dbline 151
+ 007E           ;        
+ 007E           ;        upDDR = upDDRx;
+ 007E 0E84              ldd R0,y+14
+ 0080 1F84              ldd R1,y+15
+ 0082 10921E00          sts _upDDR+1,R1
+ 0086 00921D00          sts _upDDR,R0
+ 008A                   .dbline 152
+ 008A           ;        downDDR = downDDRx;
+ 008A 0E88              ldd R0,y+22
+ 008C 1F88              ldd R1,y+23
+ 008E 10921C00          sts _downDDR+1,R1
+ 0092 00921B00          sts _downDDR,R0
+ 0096                   .dbline 153
+ 0096           ;        switchDDR = switchDDRx;
+ 0096 0E8C              ldd R0,y+30
+ 0098 1F8C              ldd R1,y+31
+ 009A 10921600          sts _switchDDR+1,R1
+ 009E 00921500          sts _switchDDR,R0
+ 00A2                   .dbline 155
+ 00A2           ;        
+ 00A2           ;        debounceTimer = debounceTimerx;
+ 00A2 C0920A00          sts _debounceTimer,R12
+ 00A6                   .dbline 157
+ 00A6           ;        
+ 00A6           ;        encoderState = 0;
+ 00A6 2224              clr R2
+ 00A8 20920800          sts _encoderState,R2
+ 00AC                   .dbline 158
+ 00AC           ;        rotEncoderAction = 0;
+ 00AC 20920700          sts _rotEncoderAction,R2
+ 00B0                   .dbline 160
+ 00B0           ;        
+ 00B0           ;        rotEncRunningRotationalCounter = 0;
+ 00B0 20920600          sts _rotEncRunningRotationalCounter,R2
+ 00B4                   .dbline 161
+ 00B4           ;        timerSelect = timerSelectx;
+ 00B4 A0920900          sts _timerSelect,R10
+ 00B8                   .dbline 163
+ 00B8           ;        
+ 00B8           ;        rotaryEncoder_currentstate = ROTARYENCODER_VOLUME_STATE;
+ 00B8 81E0              ldi R24,1
+ 00BA 90E0              ldi R25,0
+ 00BC 90930300          sts _rotaryEncoder_currentstate+1,R25
+ 00C0 80930200          sts _rotaryEncoder_currentstate,R24
+ 00C4                   .dbline 165
+ 00C4           ;        
+ 00C4           ;        timerInit (timerSelect, 0); // intitialize idle timeout timer for menus.  When sample rate menu is idle for n
+ 00C4 2227              clr R18
+ 00C6 0A2D              mov R16,R10
+ 00C8 0E940000          xcall _timerInit
+ 00CC                   .dbline 168
+ 00CC           ;                                                                // seconds it, the system jumps back to default menu "Volume"
+ 00CC           ;                                                                
+ 00CC           ;        timerInit(debounceTimer, DEBOUNCETIME); // Initialize debounce timer used to debounce the push button switch
+ 00CC 2AEF              ldi R18,250
+ 00CE 00910A00          lds R16,_debounceTimer
+ 00D2 0E940000          xcall _timerInit
+ 00D6                   .dbline 171
+ 00D6           ;                                                                                                                          // on rotary encoder
+ 00D6           ;        
+ 00D6           ;        externalInterruptInit(switchPort, switchBit, switchDDR, SWITCHPULL, SWITCHTRIGGER);
+ 00D6 81E0              ldi R24,1
+ 00D8 90E0              ldi R25,0
+ 00DA 9D83              std y+5,R25
+ 00DC 8C83              std y+4,R24
+ 00DE 9B83              std y+3,R25
+ 00E0 8A83              std y+2,R24
+ 00E2 20901500          lds R2,_switchDDR
+ 00E6 30901600          lds R3,_switchDDR+1
+ 00EA 3982              std y+1,R3
+ 00EC 2882              std y+0,R2
+ 00EE 20910D00          lds R18,_switchBit
+ 00F2 30910E00          lds R19,_switchBit+1
+ 00F6 00911F00          lds R16,_switchPort
+ 00FA 10912000          lds R17,_switchPort+1
+ 00FE 0E940000          xcall _externalInterruptInit
+ 0102                   .dbline 173
+ 0102           ;        
+ 0102           ;        externalInterruptInit(upPort, upBit, upDDR, ROTATIONPULL, ROTATIONTRIGGER); // rotary phase1 interrupt. up Interrupt
+ 0102 82E0              ldi R24,2
+ 0104 90E0              ldi R25,0
+ 0106 9D83              std y+5,R25
+ 0108 8C83              std y+4,R24
+ 010A 2224              clr R2
+ 010C 3324              clr R3
+ 010E 3B82              std y+3,R3
+ 0110 2A82              std y+2,R2
+ 0112 20901D00          lds R2,_upDDR
+ 0116 30901E00          lds R3,_upDDR+1
+ 011A 3982              std y+1,R3
+ 011C 2882              std y+0,R2
+ 011E 20911100          lds R18,_upBit
+ 0122 30911200          lds R19,_upBit+1
+ 0126 00912300          lds R16,_upPort
+ 012A 10912400          lds R17,_upPort+1
+ 012E 0E940000          xcall _externalInterruptInit
+ 0132                   .dbline 174
+ 0132           ;        externalInterruptInit(downPort, downBit, downDDR, DOWNROTATIONPULL, DOWNROTATIONTRIGGER); // // added to fix rot enc bug 1.  rotary encoder phase 2 interrupt
+ 0132 81E0              ldi R24,1
+ 0134 90E0              ldi R25,0
+ 0136 9D83              std y+5,R25
+ 0138 8C83              std y+4,R24
+ 013A 2224              clr R2
+ 013C 3324              clr R3
+ 013E 3B82              std y+3,R3
+ 0140 2A82              std y+2,R2
+ 0142 20901B00          lds R2,_downDDR
+ 0146 30901C00          lds R3,_downDDR+1
+ 014A 3982              std y+1,R3
+ 014C 2882              std y+0,R2
+ 014E 20910F00          lds R18,_downBit
+ 0152 30911000          lds R19,_downBit+1
+ 0156 00912100          lds R16,_downPort
+ 015A 10912200          lds R17,_downPort+1
+ 015E 0E940000          xcall _externalInterruptInit
+ 0162                   .dbline 176
+ 0162           ;        
+ 0162           ;        rotEncLevelInit (LEVELMAXDEFAULT, LEVELMINDEFAULT, LEVELSTARTUPDEFAULT);
+ 0162 8EE1              ldi R24,30
+ 0164 8883              std y+0,R24
+ 0166 2227              clr R18
+ 0168 0CE4              ldi R16,76
+ 016A 1CD0              xcall _rotEncLevelInit
+ 016C                   .dbline 178
+ 016C           ;        
+ 016C           ;        lastAction = LASTACTIONROTATE; //LASTACTIONPUSH; //Feb. 14, 2013 modification used to allow firmware version display
+ 016C 2224              clr R2
+ 016E 20921500          sts _lastAction,R2
+ 0172                   .dbline 179
+ 0172           ;        rotEncRotationPhase1 = ROTENCNOROTATION;
+ 0172 20921300          sts _rotEncRotationPhase1,R2
+ 0176                   .dbline 181
+ 0176           ;        
+ 0176           ;        currentLevel = LEVELSTARTUPDEFAULT; // March 21, 2013 - added
+ 0176 8EE1              ldi R24,30
+ 0178 80932A00          sts _currentLevel,R24
+ 017C                   .dbline 182
+ 017C           ;        currentPair = 0;
+ 017C 20922B00          sts _currentPair,R2
+ 0180                   .dbline 183
+ 0180           ;        currentGroup = 0;
+ 0180 20922900          sts _currentGroup,R2
+ 0184                   .dbline 184
+ 0184           ;        currentSampleRate = 0;
+ 0184 20922800          sts _currentSampleRate,R2
+ 0188                   .dbline 185
+ 0188           ;        switchPinReading  = 0;
+ 0188 20921600          sts _switchPinReading,R2
+ 018C                   .dbline 186
+ 018C           ;        debounceFlag = DEBOUNCEFLAGOFF; // debounce flag
+ 018C 20921700          sts _debounceFlag,R2
+ 0190                   .dbline 187
+ 0190           ;        debounceDelay0 = 0;
+ 0190 20920400          sts _debounceDelay0,R2
+ 0194                   .dbline 188
+ 0194           ;        debounceDelay1 = 0;
+ 0194 20920300          sts _debounceDelay1,R2
+ 0198                   .dbline 189
+ 0198           ;        serviceReqFlag = SERVICEREQFLAGNO;
+ 0198 20921900          sts _serviceReqFlag,R2
+ 019C                   .dbline -2
+ 019C           L2:
+ 019C                   .dbline 0 ; func end
+ 019C 2696              adiw R28,6
+ 019E C990              ld R12,y+
+ 01A0 A990              ld R10,y+
+ 01A2 0895              ret
+ 01A4                   .dbsym l switchDDRx 30 pc
+ 01A4                   .dbsym l switchPinx 28 pc
+ 01A4                   .dbsym l switchBitx 26 I
+ 01A4                   .dbsym l switchPortx 24 pc
+ 01A4                   .dbsym l downDDRx 22 pc
+ 01A4                   .dbsym l downPinx 20 pc
+ 01A4                   .dbsym l downBitx 18 I
+ 01A4                   .dbsym l downPortx 16 pc
+ 01A4                   .dbsym l upDDRx 14 pc
+ 01A4                   .dbsym l upPinx 12 pc
+ 01A4                   .dbsym l upBitx 10 I
+ 01A4                   .dbsym l upPortx 8 pc
+ 01A4                   .dbsym r debounceTimerx 12 c
+ 01A4                   .dbsym r timerSelectx 10 c
+ 01A4                   .dbend
+ 01A4                   .dbfunc e rotEncLevelInit _rotEncLevelInit fV
+ 01A4           ;  levelStartUpx -> y+0
+ 01A4           ;      levelMinx -> R18
+ 01A4           ;      levelMaxx -> R16
+                        .even
+ 01A4           _rotEncLevelInit::
+ 01A4                   .dbline -1
+ 01A4                   .dbline 209
+ 01A4           ;        
+ 01A4           ; //     rotationIgnoreTimer = TIMER2;
+ 01A4           ;        // jan 14, 2013 testing of timer2
+ 01A4           ; //     timerInit(rotationIgnoreTimer, 255);  // TIMER2 is an 8 bit timer therefore 255 is max comparator value
+ 01A4           ; //     rotationIgnoreUpCounter = 0;
+ 01A4           ; //     rotationIgnoreDownCounter = 0;
+ 01A4           ; //     rotationIgnoreUpFlag = ROTATIONIGNOREFLAGNO;
+ 01A4           ; //     rotationIgnoreDownFlag = ROTATIONIGNOREFLAGNO;
+ 01A4           ;        
+ 01A4           ; }
+ 01A4           ; 
+ 01A4           ; /******************************************************************************/
+ 01A4           ; /* Name: rotEncLevelInit
+ 01A4           ; /* Desc: Intializes the conditions for the level when rotary encoder is rotated
+ 01A4           ; /*
+ 01A4           ; /*
+ 01A4           ; /*
+ 01A4           ; /******************************************************************************/
+ 01A4           ; void rotEncLevelInit (unsigned char levelMaxx, unsigned char levelMinx, unsigned char levelStartUpx)
+ 01A4           ; {
+ 01A4                   .dbline 210
+ 01A4           ;        levelMax = levelMaxx;
+ 01A4 00932700          sts _levelMax,R16
+ 01A8                   .dbline 211
+ 01A8           ;        levelMin = levelMinx;
+ 01A8 20932600          sts _levelMin,R18
+ 01AC                   .dbline 212
+ 01AC           ;        levelStartUp = levelStartUpx;
+ 01AC 0880              ldd R0,y+0
+ 01AE 00922500          sts _levelStartUp,R0
+ 01B2                   .dbline -2
+ 01B2           L3:
+ 01B2                   .dbline 0 ; func end
+ 01B2 0895              ret
+ 01B4                   .dbsym l levelStartUpx 0 c
+ 01B4                   .dbsym r levelMinx 18 c
+ 01B4                   .dbsym r levelMaxx 16 c
+ 01B4                   .dbend
+                        .area vector(rom, abs)
+                        .org 28
+ 001C 0C94DA00          jmp _rotEncUpExternalInterrupt_isr
+                        .area text(rom, con, rel)
+ 01B4                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 01B4                   .dbfunc e rotEncUpExternalInterrupt_isr _rotEncUpExternalInterrupt_isr fV
+                        .even
+ 01B4           _rotEncUpExternalInterrupt_isr::
+ 01B4 2A92              st -y,R2
+ 01B6 3A92              st -y,R3
+ 01B8 4A92              st -y,R4
+ 01BA 5A92              st -y,R5
+ 01BC 8A93              st -y,R24
+ 01BE EA93              st -y,R30
+ 01C0 FA93              st -y,R31
+ 01C2 2FB6              in R2,0x3f
+ 01C4 2A92              st -y,R2
+ 01C6                   .dbline -1
+ 01C6                   .dbline 230
+ 01C6           ;        
+ 01C6           ; }
+ 01C6           ; 
+ 01C6           ; 
+ 01C6           ; 
+ 01C6           ; /******************************************************************************/
+ 01C6           ; /* Name: rotEncUpExternalInterrupt_isr
+ 01C6           ; /* Desc: Using external interrupts, this interrupt service routine translate
+ 01C6           ; /*             the rotation into information indicating an up or down rotation. Currently
+ 01C6           ; /*             interrupt occurs on a falling edge.
+ 01C6           ; /*
+ 01C6           ; /*             ALSO updates the pair select, volume level, group select and smux values
+ 01C6           ; /*             after a rotation is detected.
+ 01C6           ; /*
+ 01C6           ; /******************************************************************************/
+ 01C6           ; #pragma interrupt_handler rotEncUpExternalInterrupt_isr:iv_EXT_INT6
+ 01C6           ; void rotEncUpExternalInterrupt_isr(void)
+ 01C6           ; {
+ 01C6                   .dbline 237
+ 01C6           ;        
+ 01C6           ;        //retemp = (*downPin & downBit);
+ 01C6           ;        
+ 01C6           ;        //retemp = PINE & BIT6;
+ 01C6           ;        //upPinLevel = *downPin & downBit;
+ 01C6           ;        
+ 01C6           ;        if ((*downPin & downBit) == 0) // counter clock wise
+ 01C6 20900F00          lds R2,_downBit
+ 01CA 30901000          lds R3,_downBit+1
+ 01CE E0911700          lds R30,_downPin
+ 01D2 F0911800          lds R31,_downPin+1
+ 01D6 4080              ldd R4,z+0
+ 01D8 5524              clr R5
+ 01DA 4220              and R4,R2
+ 01DC 5320              and R5,R3
+ 01DE 4420              tst R4
+ 01E0 31F4              brne L5
+ 01E2 5520              tst R5
+ 01E4 21F4              brne L5
+ 01E6           X0:
+ 01E6                   .dbline 238
+ 01E6           ;        {
+ 01E6                   .dbline 243
+ 01E6           ;               // ROT ENC BUG 1: when knob is rotated slightly in the up direction, software is fooled
+ 01E6           ;               // into believing there was a full turn in the right direction.  added bug fix to look at
+ 01E6           ;               // phase 2 input from rotary encoder to ensure there was also a pulse there before assuming
+ 01E6           ;               // that the rotation is in the up direction.
+ 01E6           ;               rotEncRotationPhase1 = ROTENCDOWN; // added to fix rot enc bug 1
+ 01E6 82E0              ldi R24,2
+ 01E8 80931300          sts _rotEncRotationPhase1,R24
+ 01EC                   .dbline 252
+ 01EC           ;               
+ 01EC           ; // jan 16, 2013 rotationIgnoreTimerOn(); // NOT NEEDEd SOLVED ANOTHER WAY turn timer on to count how long the low pulse width is.  If low pulse width
+ 01EC           ;                                                                // is greater than n seconds ie. 300ms then the knob is stuck on a partial pulse 
+ 01EC           ;                                                                // turn.  This can cause problems!  Need to handle this situtation a little
+ 01EC           ;                                                                // differently.
+ 01EC           ;               
+ 01EC           ;               
+ 01EC           ;               
+ 01EC           ;        }
+ 01EC 03C0              xjmp L6
+ 01EE           L5:
+ 01EE                   .dbline 254
+ 01EE           ;        else // clock wise
+ 01EE           ;        {
+ 01EE                   .dbline 255
+ 01EE           ;                rotEncRotationPhase1 = ROTENCUP; // added to fix rot enc bug 1
+ 01EE 81E0              ldi R24,1
+ 01F0 80931300          sts _rotEncRotationPhase1,R24
+ 01F4                   .dbline 258
+ 01F4           ;                //rotEncRotationDirection = ROTENCUP;
+ 01F4           ;                
+ 01F4           ;        }
+ 01F4           L6:
+ 01F4                   .dbline 264
+ 01F4           ;        
+ 01F4           ;        // update variables depending on the current state.  Specific to 32ME
+ 01F4           ;        //rotEncFunction(rotEncRotationDirection, rotEncGetCurrentState());
+ 01F4           ;        
+ 01F4           ; //dec 21, 2012         lastAction = LASTACTIONROTATE;
+ 01F4           ;        NOP();
+ 01F4 0000              nop
+ 01F6                   .dbline -2
+ 01F6           L4:
+ 01F6                   .dbline 0 ; func end
+ 01F6 2990              ld R2,y+
+ 01F8 2FBE              out 0x3f,R2
+ 01FA F991              ld R31,y+
+ 01FC E991              ld R30,y+
+ 01FE 8991              ld R24,y+
+ 0200 5990              ld R5,y+
+ 0202 4990              ld R4,y+
+ 0204 3990              ld R3,y+
+ 0206 2990              ld R2,y+
+ 0208 1895              reti
+ 020A                   .dbend
+ 020A                   .dbfunc s rotationIgnoreTimerOn _rotationIgnoreTimerOn fV
+                        .even
+ 020A           _rotationIgnoreTimerOn:
+ 020A                   .dbline -1
+ 020A                   .dbline 270
+ 020A           ;        //RIGHT_ENCODER_UPDATE();
+ 020A           ;        
+ 020A           ; }
+ 020A           ; 
+ 020A           ; static void rotationIgnoreTimerOn(void)
+ 020A           ; {
+ 020A                   .dbline 271
+ 020A           ;        timerOff(rotationIgnoreTimer);
+ 020A 00910B00          lds R16,_rotationIgnoreTimer
+ 020E 0E940000          xcall _timerOff
+ 0212                   .dbline 273
+ 0212           ;       // rotationIgnoreTimerReset();
+ 0212           ;        timerOn(rotationIgnoreTimer);
+ 0212 00910B00          lds R16,_rotationIgnoreTimer
+ 0216 0E940000          xcall _timerOn
+ 021A                   .dbline -2
+ 021A           L7:
+ 021A                   .dbline 0 ; func end
+ 021A 0895              ret
+ 021C                   .dbend
+ 021C                   .dbfunc s rotationIgnoreTimerOff _rotationIgnoreTimerOff fV
+                        .even
+ 021C           _rotationIgnoreTimerOff:
+ 021C                   .dbline -1
+ 021C                   .dbline 277
+ 021C           ; }
+ 021C           ; 
+ 021C           ; static void rotationIgnoreTimerOff(void)
+ 021C           ; {
+ 021C                   .dbline 278
+ 021C           ;          timerOff(rotationIgnoreTimer);
+ 021C 00910B00          lds R16,_rotationIgnoreTimer
+ 0220 0E940000          xcall _timerOff
+ 0224                   .dbline -2
+ 0224           L8:
+ 0224                   .dbline 0 ; func end
+ 0224 0895              ret
+ 0226                   .dbend
+ 0226                   .dbfunc s rotationIgnoreUpCounterReset _rotationIgnoreUpCounterReset fV
+                        .even
+ 0226           _rotationIgnoreUpCounterReset:
+ 0226                   .dbline -1
+ 0226                   .dbline 282
+ 0226           ; }
+ 0226           ; 
+ 0226           ; static void rotationIgnoreUpCounterReset(void)
+ 0226           ; {
+ 0226                   .dbline 283
+ 0226           ;        rotationIgnoreUpCounter = 0;
+ 0226 2224              clr R2
+ 0228 20920D00          sts _rotationIgnoreUpCounter,R2
+ 022C                   .dbline -2
+ 022C           L9:
+ 022C                   .dbline 0 ; func end
+ 022C 0895              ret
+ 022E                   .dbend
+ 022E                   .dbfunc s rotationIgnoreDownCounterReset _rotationIgnoreDownCounterReset fV
+                        .even
+ 022E           _rotationIgnoreDownCounterReset:
+ 022E                   .dbline -1
+ 022E                   .dbline 287
+ 022E           ; }
+ 022E           ; 
+ 022E           ; static void rotationIgnoreDownCounterReset(void)
+ 022E           ; {
+ 022E                   .dbline 288
+ 022E           ;        rotationIgnoreDownCounter = 0;
+ 022E 2224              clr R2
+ 0230 20920E00          sts _rotationIgnoreDownCounter,R2
+ 0234                   .dbline -2
+ 0234           L10:
+ 0234                   .dbline 0 ; func end
+ 0234 0895              ret
+ 0236                   .dbend
+                        .area vector(rom, abs)
+                        .org 24
+ 0018 0C941B01          jmp _rotEncDownExternalInterrupt_isr
+                        .area text(rom, con, rel)
+ 0236                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0236                   .dbfunc e rotEncDownExternalInterrupt_isr _rotEncDownExternalInterrupt_isr fV
+                        .even
+ 0236           _rotEncDownExternalInterrupt_isr::
+ 0236 0A92              st -y,R0
+ 0238 1A92              st -y,R1
+ 023A 2A92              st -y,R2
+ 023C 3A92              st -y,R3
+ 023E 4A92              st -y,R4
+ 0240 5A92              st -y,R5
+ 0242 6A92              st -y,R6
+ 0244 7A92              st -y,R7
+ 0246 8A92              st -y,R8
+ 0248 9A92              st -y,R9
+ 024A 0A93              st -y,R16
+ 024C 1A93              st -y,R17
+ 024E 2A93              st -y,R18
+ 0250 3A93              st -y,R19
+ 0252 8A93              st -y,R24
+ 0254 9A93              st -y,R25
+ 0256 AA93              st -y,R26
+ 0258 BA93              st -y,R27
+ 025A EA93              st -y,R30
+ 025C FA93              st -y,R31
+ 025E 0FB6              in R0,0x3f
+ 0260 0A92              st -y,R0
+ 0262 AA92              st -y,R10
+ 0264                   .dbline -1
+ 0264                   .dbline 299
+ 0264           ; }
+ 0264           ; 
+ 0264           ; 
+ 0264           ; /*******************************************************************************
+ 0264           ; /* Name: rotEncDownExternalInterrupt_isr
+ 0264           ; /* Desc: function needed to fix "ROT ENC BUG 1"
+ 0264           ; /******************************************************************************/
+ 0264           ; #pragma interrupt_handler rotEncDownExternalInterrupt_isr:iv_EXT_INT5
+ 0264           ; // added to fix rot enc bug 1
+ 0264           ; void rotEncDownExternalInterrupt_isr(void)
+ 0264           ; {
+ 0264                   .dbline 300
+ 0264           ;        upPinLevel = *upPin & upBit;
+ 0264 20901100          lds R2,_upBit
+ 0268 30901200          lds R3,_upBit+1
+ 026C E0911900          lds R30,_upPin
+ 0270 F0911A00          lds R31,_upPin+1
+ 0274 4080              ldd R4,z+0
+ 0276 5524              clr R5
+ 0278 4220              and R4,R2
+ 027A 5320              and R5,R3
+ 027C 40920C00          sts _upPinLevel,R4
+ 0280                   .dbline 301
+ 0280           ;        downPinLevel = *downPin & downBit;
+ 0280 20900F00          lds R2,_downBit
+ 0284 30901000          lds R3,_downBit+1
+ 0288 E0911700          lds R30,_downPin
+ 028C F0911800          lds R31,_downPin+1
+ 0290 4080              ldd R4,z+0
+ 0292 5524              clr R5
+ 0294 4220              and R4,R2
+ 0296 5320              and R5,R3
+ 0298 40920B00          sts _downPinLevel,R4
+ 029C                   .dbline 303
+ 029C           ;        
+ 029C           ;        NOP();
+ 029C 0000              nop
+ 029E                   .dbline 309
+ 029E           ;        
+ 029E           ; // jan 16, reference   rotationIgnoreFlag = ROTATIONIGNOREFLAGYES
+ 029E           ;       
+ 029E           ;   // If statement executes code on a rising edge of this dual edge interrupt.  Added this if statement to improve performance of
+ 029E           ;   // knob.  Previously, this function was created for a rising edge trigger.   
+ 029E           ;   if (downPinLevel != PINLEVELLOW)
+ 029E 4420              tst R4
+ 02A0 09F4              brne X9
+ 02A2 59C0              xjmp L12
+ 02A4           X9:
+ 02A4           X1:
+ 02A4                   .dbline 310
+ 02A4           ;   {
+ 02A4                   .dbline 316
+ 02A4           ;        // The following if statement required to solve problem with rotary encoder rotation input.
+ 02A4           ;        // description of problem: when knob rotated a 1/4 turn, then back to its original position, this should
+ 02A4           ;        // not be detected by the software as a rotation.  This if statement used to help ignore this false rotation.
+ 02A4           ;        // False rotation occurs if on the falling edge and rising edge of the rotary encoder input phase 1, the value
+ 02A4           ;        // of phase 2 is the same.  ie. on falling and rising edge of phase 1, phase 2 = high both times.
+ 02A4           ;        if (tempUpPinLevel == upPinLevel)
+ 02A4 20900C00          lds R2,_upPinLevel
+ 02A8 30900A00          lds R3,_tempUpPinLevel
+ 02AC 3214              cp R3,R2
+ 02AE 11F4              brne L14
+ 02B0           X2:
+ 02B0                   .dbline 317
+ 02B0           ;        {
+ 02B0                   .dbline 318
+ 02B0           ;               NOP();
+ 02B0 0000              nop
+ 02B2                   .dbline 320
+ 02B2           ;               // Do nothing because rotary encoder has encountered an error state.
+ 02B2           ;        }
+ 02B2 4BC0              xjmp L15
+ 02B4           L14:
+ 02B4                   .dbline 322
+ 02B4           ;        
+ 02B4           ;        else if (rotEncRotationPhase1 == ROTENCUP) // rotary encoder rotated in up directoin
+ 02B4 80911300          lds R24,_rotEncRotationPhase1
+ 02B8 8130              cpi R24,1
+ 02BA 01F5              brne L16
+ 02BC           X3:
+ 02BC                   .dbline 323
+ 02BC           ;        {
+ 02BC                   .dbline 324
+ 02BC           ;               rotEncRotationDirection = ROTENCUP;
+ 02BC 81E0              ldi R24,1
+ 02BE 80931200          sts _rotEncRotationDirection,R24
+ 02C2                   .dbline 328
+ 02C2           ;               
+ 02C2           ;               // Do not update selection (ie. current sample rate setting 30-50, or 60-100 etc.) the first time the knob
+ 02C2           ;               // is rotated when display is displaying the title menu (ie. Volume, SR Sel).
+ 02C2           ;               if (lastAction == LASTACTIONROTATE)
+ 02C2 20901500          lds R2,_lastAction
+ 02C6 2220              tst R2
+ 02C8 31F4              brne L18
+ 02CA           X4:
+ 02CA                   .dbline 329
+ 02CA           ;               {
+ 02CA                   .dbline 331
+ 02CA           ;                  // update variables depending on the current state.  Specific to 32ME
+ 02CA           ;              rotEncFunction(rotEncRotationDirection, rotEncGetCurrentState());
+ 02CA 34D3              xcall _rotEncGetCurrentState
+ 02CC 202F              mov R18,R16
+ 02CE 00911200          lds R16,_rotEncRotationDirection
+ 02D2 34D1              xcall _rotEncFunction
+ 02D4                   .dbline 332
+ 02D4           ;               }
+ 02D4 11C0              xjmp L19
+ 02D6           L18:
+ 02D6                   .dbline 335
+ 02D6           ;               
+ 02D6           ;               
+ 02D6           ;               else if (rotaryEncoder_currentstate == ROTARYENCODER_PAIRSELECTOR_STATE)
+ 02D6 80910200          lds R24,_rotaryEncoder_currentstate
+ 02DA 90910300          lds R25,_rotaryEncoder_currentstate+1
+ 02DE 8230              cpi R24,2
+ 02E0 E0E0              ldi R30,0
+ 02E2 9E07              cpc R25,R30
+ 02E4 31F4              brne L20
+ 02E6           X5:
+ 02E6                   .dbline 336
+ 02E6           ;               { // This else if needed due to bug.  unit was ignoring rotation on monitor select after 1 second timeout.
+ 02E6                   .dbline 338
+ 02E6           ;                  // update variables depending on the current state.  Specific to 32ME
+ 02E6           ;              rotEncFunction(rotEncRotationDirection, rotEncGetCurrentState());
+ 02E6 26D3              xcall _rotEncGetCurrentState
+ 02E8 202F              mov R18,R16
+ 02EA 00911200          lds R16,_rotEncRotationDirection
+ 02EE 26D1              xcall _rotEncFunction
+ 02F0                   .dbline 339
+ 02F0           ;               }
+ 02F0 03C0              xjmp L21
+ 02F2           L20:
+ 02F2                   .dbline 342
+ 02F2           ;               // Update display with current setting without changes
+ 02F2           ;               else
+ 02F2           ;               {
+ 02F2                   .dbline 343
+ 02F2           ;                       serviceReqFlag = SERVICEREQFLAGYES;
+ 02F2 81E0              ldi R24,1
+ 02F4 80931900          sts _serviceReqFlag,R24
+ 02F8                   .dbline 344
+ 02F8           ;               }
+ 02F8           L21:
+ 02F8           L19:
+ 02F8                   .dbline 345
+ 02F8           ;               enableSelectionTimeOut(); // after rotation, turn on timer to provide interrupt after n seconds to bring
+ 02F8 4AD0              xcall _enableSelectionTimeOut
+ 02FA                   .dbline 347
+ 02FA           ;                                                                 // LCD display back to the current selection title menu
+ 02FA           ;        }
+ 02FA 27C0              xjmp L17
+ 02FC           L16:
+ 02FC                   .dbline 348
+ 02FC           ;        else if (rotEncRotationPhase1 == ROTENCDOWN) // rotary encoder rotated in down direction
+ 02FC 80911300          lds R24,_rotEncRotationPhase1
+ 0300 8230              cpi R24,2
+ 0302 11F5              brne L22
+ 0304           X6:
+ 0304                   .dbline 349
+ 0304           ;        {
+ 0304                   .dbline 350
+ 0304           ;                rotEncRotationDirection = ROTENCDOWN;
+ 0304 82E0              ldi R24,2
+ 0306 80931200          sts _rotEncRotationDirection,R24
+ 030A                   .dbline 353
+ 030A           ;                
+ 030A           ;                // Do not update selection the first time the knob is rotated within the current Title Menu.
+ 030A           ;                if (lastAction == LASTACTIONROTATE)
+ 030A 20901500          lds R2,_lastAction
+ 030E 2220              tst R2
+ 0310 39F4              brne L24
+ 0312           X7:
+ 0312                   .dbline 354
+ 0312           ;                {
+ 0312                   .dbline 356
+ 0312           ;                       // update variables depending on the current state.  Specific to 32ME
+ 0312           ;               rotEncFunction(rotEncRotationDirection, rotEncGetCurrentState());
+ 0312 10D3              xcall _rotEncGetCurrentState
+ 0314 A02E              mov R10,R16
+ 0316 2A2D              mov R18,R10
+ 0318 00911200          lds R16,_rotEncRotationDirection
+ 031C 0FD1              xcall _rotEncFunction
+ 031E                   .dbline 357
+ 031E           ;                }
+ 031E 12C0              xjmp L25
+ 0320           L24:
+ 0320                   .dbline 358
+ 0320           ;                else if (rotaryEncoder_currentstate == ROTARYENCODER_PAIRSELECTOR_STATE)
+ 0320 80910200          lds R24,_rotaryEncoder_currentstate
+ 0324 90910300          lds R25,_rotaryEncoder_currentstate+1
+ 0328 8230              cpi R24,2
+ 032A E0E0              ldi R30,0
+ 032C 9E07              cpc R25,R30
+ 032E 39F4              brne L26
+ 0330           X8:
+ 0330                   .dbline 359
+ 0330           ;               { // This else if needed due to bug.  unit was ignoring rotation on monitor select after 1 second timeout.
+ 0330                   .dbline 361
+ 0330           ;                  // update variables depending on the current state.  Specific to 32ME
+ 0330           ;              rotEncFunction(rotEncRotationDirection, rotEncGetCurrentState());
+ 0330 01D3              xcall _rotEncGetCurrentState
+ 0332 A02E              mov R10,R16
+ 0334 2A2D              mov R18,R10
+ 0336 00911200          lds R16,_rotEncRotationDirection
+ 033A 00D1              xcall _rotEncFunction
+ 033C                   .dbline 362
+ 033C           ;               }
+ 033C 03C0              xjmp L27
+ 033E           L26:
+ 033E                   .dbline 365
+ 033E           ;                // update display without changing the setting.
+ 033E           ;                else
+ 033E           ;               {
+ 033E                   .dbline 366
+ 033E           ;                       serviceReqFlag = SERVICEREQFLAGYES;
+ 033E 81E0              ldi R24,1
+ 0340 80931900          sts _serviceReqFlag,R24
+ 0344                   .dbline 367
+ 0344           ;               }
+ 0344           L27:
+ 0344           L25:
+ 0344                   .dbline 369
+ 0344           ;                
+ 0344           ;                enableSelectionTimeOut(); // after rotation, turn on timer to provide interrupt after n seconds to bring
+ 0344 24D0              xcall _enableSelectionTimeOut
+ 0346                   .dbline 371
+ 0346           ;                                                                 // LCD display back to the current selection title menu
+ 0346           ;        }
+ 0346 01C0              xjmp L23
+ 0348           L22:
+ 0348                   .dbline 373
+ 0348           ;        else
+ 0348           ;        {
+ 0348                   .dbline 374
+ 0348           ;                NOP(); // DO NOTHING - shoudl not be possible to get into here.
+ 0348 0000              nop
+ 034A                   .dbline 375
+ 034A           ;        }
+ 034A           L23:
+ 034A           L17:
+ 034A           L15:
+ 034A                   .dbline 377
+ 034A           ;        
+ 034A           ;        rotEncRotationPhase1 = ROTENCNOROTATION; // reset rotEncRotationPhase1 flag so if this routine interrupts
+ 034A 2224              clr R2
+ 034C 20921300          sts _rotEncRotationPhase1,R2
+ 0350                   .dbline 378
+ 0350           ;        lastAction = LASTACTIONROTATE; // moved here dec 21, 2012                                                
+ 0350 20921500          sts _lastAction,R2
+ 0354                   .dbline 380
+ 0354           ;  
+ 0354           ;   } // end if (downPinLevel != pinLevellOW)
+ 0354 04C0              xjmp L13
+ 0356           L12:
+ 0356                   .dbline 383
+ 0356           ;        
+ 0356           ;   else // falling edge has occured jan 15, 2013
+ 0356           ;   {
+ 0356                   .dbline 385
+ 0356           ; 
+ 0356           ;         tempUpPinLevel = upPinLevel;  // this temp variable needed to ensure that is a different edge on the Up phase
+ 0356 20900C00          lds R2,_upPinLevel
+ 035A 20920A00          sts _tempUpPinLevel,R2
+ 035E                   .dbline 389
+ 035E           ;                                                                       // if on falling, then rising edge of down phase, the up phase is the same value,
+ 035E           ;                                                                       // then this means a rotation did not happen and code should ignore the rotary
+ 035E           ;                                                                       // encoder input. 
+ 035E           ;   }
+ 035E           L13:
+ 035E                   .dbline -2
+ 035E           L11:
+ 035E                   .dbline 0 ; func end
+ 035E A990              ld R10,y+
+ 0360 0990              ld R0,y+
+ 0362 0FBE              out 0x3f,R0
+ 0364 F991              ld R31,y+
+ 0366 E991              ld R30,y+
+ 0368 B991              ld R27,y+
+ 036A A991              ld R26,y+
+ 036C 9991              ld R25,y+
+ 036E 8991              ld R24,y+
+ 0370 3991              ld R19,y+
+ 0372 2991              ld R18,y+
+ 0374 1991              ld R17,y+
+ 0376 0991              ld R16,y+
+ 0378 9990              ld R9,y+
+ 037A 8990              ld R8,y+
+ 037C 7990              ld R7,y+
+ 037E 6990              ld R6,y+
+ 0380 5990              ld R5,y+
+ 0382 4990              ld R4,y+
+ 0384 3990              ld R3,y+
+ 0386 2990              ld R2,y+
+ 0388 1990              ld R1,y+
+ 038A 0990              ld R0,y+
+ 038C 1895              reti
+ 038E                   .dbend
+ 038E                   .dbfunc s enableSelectionTimeOut _enableSelectionTimeOut fV
+                        .even
+ 038E           _enableSelectionTimeOut:
+ 038E                   .dbline -1
+ 038E                   .dbline 410
+ 038E           ;    
+ 038E           ; }
+ 038E           ; 
+ 038E           ; 
+ 038E           ; 
+ 038E           ; /******************************************************************************/
+ 038E           ; /* Name: enableSelectionTimeout
+ 038E           ; /* Desc: Resets and turns on the timer interrupt.  Timer used to time the current
+ 038E           ; /*             selection menue idle time to indicate to user its time to jump back to 
+ 038E           ; /*             the current settings Title menu.  
+ 038E           ; /*
+ 038E           ; /*
+ 038E           ; /*             ie. within Volume menu, when knob is rotated a value is displayed on 
+ 038E           ;                        character display indicating the current audio level ex 13 dB.  
+ 038E           ;                        After n seconds, instead of showing 13dB, the character display 
+ 038E           ;                        will indicate Volume instead.
+ 038E           ; /*
+ 038E           ; /*
+ 038E           ; /******************************************************************************/
+ 038E           ; static void enableSelectionTimeOut(void)
+ 038E           ; {
+ 038E                   .dbline 411
+ 038E           ;        timerOff(timerSelect);
+ 038E 00910900          lds R16,_timerSelect
+ 0392 0E940000          xcall _timerOff
+ 0396                   .dbline 412
+ 0396           ;        rotEncTimerReset(timerSelect);
+ 0396 00910900          lds R16,_timerSelect
+ 039A C9D0              xcall _rotEncTimerReset
+ 039C                   .dbline 413
+ 039C           ;        timerReset(timerSelect);
+ 039C 00910900          lds R16,_timerSelect
+ 03A0 0E940000          xcall _timerReset
+ 03A4                   .dbline 414
+ 03A4           ;        timerOn(timerSelect);
+ 03A4 00910900          lds R16,_timerSelect
+ 03A8 0E940000          xcall _timerOn
+ 03AC                   .dbline -2
+ 03AC           L28:
+ 03AC                   .dbline 0 ; func end
+ 03AC 0895              ret
+ 03AE                   .dbend
+ 03AE                   .dbfunc s serviceSelectionTimeOut _serviceSelectionTimeOut fV
+                        .even
+ 03AE           _serviceSelectionTimeOut:
+ 03AE                   .dbline -1
+ 03AE                   .dbline 427
+ 03AE           ; 
+ 03AE           ; }
+ 03AE           ; 
+ 03AE           ; 
+ 03AE           ; /******************************************************************************/
+ 03AE           ; /* Name: serviceSelectionTimeOut
+ 03AE           ; /* Desc: Function used to service a rotation selection timeout.
+ 03AE           ; /*
+ 03AE           ; /*
+ 03AE           ; /*
+ 03AE           ; /******************************************************************************/
+ 03AE           ; static void serviceSelectionTimeOut(void)
+ 03AE           ; {
+ 03AE                   .dbline 429
+ 03AE           ; 
+ 03AE           ;        lastAction = LASTACTIONROTATETIMEOUT;
+ 03AE 82E0              ldi R24,2
+ 03B0 80931500          sts _lastAction,R24
+ 03B4                   .dbline 431
+ 03B4           ; 
+ 03B4           ;        if (rotaryEncoder_currentstate == ROTARYENCODER_GROUPSELECTOR_STATE || rotaryEncoder_currentstate == ROTARYENCODER_SAMPLERATESELECTOR_STATE)
+ 03B4 20900200          lds R2,_rotaryEncoder_currentstate
+ 03B8 30900300          lds R3,_rotaryEncoder_currentstate+1
+ 03BC C101              movw R24,R2
+ 03BE 8330              cpi R24,3
+ 03C0 E0E0              ldi R30,0
+ 03C2 9E07              cpc R25,R30
+ 03C4 21F0              breq L32
+ 03C6           X10:
+ 03C6 8430              cpi R24,4
+ 03C8 E0E0              ldi R30,0
+ 03CA 9E07              cpc R25,R30
+ 03CC 81F4              brne L30
+ 03CE           X11:
+ 03CE           L32:
+ 03CE                   .dbline 432
+ 03CE           ;        {
+ 03CE                   .dbline 434
+ 03CE           ;               
+ 03CE           ;               timerOff(timerSelect);
+ 03CE 00910900          lds R16,_timerSelect
+ 03D2 0E940000          xcall _timerOff
+ 03D6                   .dbline 435
+ 03D6           ;               timerReset(timerSelect);
+ 03D6 00910900          lds R16,_timerSelect
+ 03DA 0E940000          xcall _timerReset
+ 03DE                   .dbline 436
+ 03DE           ;               rotEncTimerReset(timerSelect);
+ 03DE 00910900          lds R16,_timerSelect
+ 03E2 A5D0              xcall _rotEncTimerReset
+ 03E4                   .dbline 437
+ 03E4           ;               timerOn(timerSelect);
+ 03E4 00910900          lds R16,_timerSelect
+ 03E8 0E940000          xcall _timerOn
+ 03EC                   .dbline 438
+ 03EC           ;        }
+ 03EC 0BC0              xjmp L31
+ 03EE           L30:
+ 03EE                   .dbline 440
+ 03EE           ;        else
+ 03EE           ;        {
+ 03EE                   .dbline 441
+ 03EE           ;                timerOff(timerSelect);
+ 03EE 00910900          lds R16,_timerSelect
+ 03F2 0E940000          xcall _timerOff
+ 03F6                   .dbline 442
+ 03F6           ;                rotEncTimerReset(timerSelect);
+ 03F6 00910900          lds R16,_timerSelect
+ 03FA 99D0              xcall _rotEncTimerReset
+ 03FC                   .dbline 443
+ 03FC           ;                timerReset(timerSelect);
+ 03FC 00910900          lds R16,_timerSelect
+ 0400 0E940000          xcall _timerReset
+ 0404                   .dbline 444
+ 0404           ;        }
+ 0404           L31:
+ 0404                   .dbline 446
+ 0404           ;        
+ 0404           ;        serviceReqFlag = SERVICEREQFLAGYES;
+ 0404 81E0              ldi R24,1
+ 0406 80931900          sts _serviceReqFlag,R24
+ 040A                   .dbline -2
+ 040A           L29:
+ 040A                   .dbline 0 ; func end
+ 040A 0895              ret
+ 040C                   .dbend
+                        .area vector(rom, abs)
+                        .org 108
+ 006C 0C940602          jmp _rotEncTimerOverFlow_isr
+                        .area text(rom, con, rel)
+ 040C                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 040C                   .dbfunc e rotEncTimerOverFlow_isr _rotEncTimerOverFlow_isr fV
+                        .even
+ 040C           _rotEncTimerOverFlow_isr::
+ 040C 0A92              st -y,R0
+ 040E 1A92              st -y,R1
+ 0410 2A92              st -y,R2
+ 0412 3A92              st -y,R3
+ 0414 4A92              st -y,R4
+ 0416 5A92              st -y,R5
+ 0418 6A92              st -y,R6
+ 041A 7A92              st -y,R7
+ 041C 8A92              st -y,R8
+ 041E 9A92              st -y,R9
+ 0420 0A93              st -y,R16
+ 0422 1A93              st -y,R17
+ 0424 2A93              st -y,R18
+ 0426 3A93              st -y,R19
+ 0428 8A93              st -y,R24
+ 042A 9A93              st -y,R25
+ 042C AA93              st -y,R26
+ 042E BA93              st -y,R27
+ 0430 EA93              st -y,R30
+ 0432 FA93              st -y,R31
+ 0434 0FB6              in R0,0x3f
+ 0436 0A92              st -y,R0
+ 0438                   .dbline -1
+ 0438                   .dbline 531
+ 0438           ;        
+ 0438           ; }
+ 0438           ; 
+ 0438           ; /******************************************************************************/
+ 0438           ; /* Name: rotEncHalfRotationIgnoreTimerOverFlow_isr
+ 0438           ; /* Desc: Timers sole purpose is to fix BUG by counting how long each low pulse is on both phases
+ 0438           ; /*             of rotary encoder input.  If the low level pulse is longer than eg. 300ms
+ 0438           ; /*             then the next input from the rotary encoder should be ignored.  This is needed
+ 0438           ; /*             to fix BUG with rotary encoder hardware.
+ 0438           ; 
+ 0438           ; /*             BUG: when knob is rotated a quarter pulse turn in the counter clockwise direction
+ 0438           ; /*                      then rotated clock wise a quarter pulse turn in the clockwise direction,
+ 0438           ; /*                      the unit will believe that there has been a full pulse rotation in the
+ 0438           ; /*                      counter clockwise direction. (knob has x number of pulses per 360 degree rotation)
+ 0438           ; /*
+ 0438           ; /*
+ 0438           ; /******************************************************************************/
+ 0438           ; 
+ 0438           ; /*#pragma interrupt_handler rotEncHalfRotationIgnoreTimerOverFlow_isr:iv_TIMER2_COMP 
+ 0438           ; void rotEncHalfRotationIgnoreTimerOverFlow_isr(void)
+ 0438           ; {
+ 0438           ;  
+ 0438           ;       upPinLevel = *upPin & upBit;
+ 0438           ;       downPinLevel = *downPin & downBit;
+ 0438           ;       
+ 0438           ;       
+ 0438           ;       rotationIgnoreUpCounter++;
+ 0438           ;       rotationIgnoreDownCounter++;
+ 0438           ;       
+ 0438           ;       
+ 0438           ;       // One of the two phase inputs (phase1, phase2) from the rotary encodery
+ 0438           ;       // has a low pulse width exceeding the allowable maximimum time.  
+ 0438           ;       if ( (rotationIgnoreDownCounter >= HALFROTATIONIGNORETIME) && (upPinLevel | downPinLevel == 0) )
+ 0438           ;       {
+ 0438           ;          
+ 0438           ;          rotationIgnoreTimerOff();
+ 0438           ;          rotationIgnoreDownFlag = ROTATIONIGNOREFLAGYES;
+ 0438           ; 
+ 0438           ;          
+ 0438           ; // jan 15, 2013          testingdebug = mainToggleBit(PORTA, BIT6); // for debugging.  used to toggle port to view delay on scope
+ 0438           ; //       PORTA = testingdebug; 
+ 0438           ; //       rotationIgnoreCounter = 0;
+ 0438           ;       }
+ 0438           ;       else if ( (rotationIgnoreDownCounter >= HALFROTATIONIGNORETIME) && (upPinLevel & downPinLevel == 1) )
+ 0438           ;       {
+ 0438           ;                rotationIgnoreTimerOff();
+ 0438           ;                rotationIgnoreDownFlag = ROTATIONIGNOREFLAGNO; // keep flag low because both phase1 and phase 2
+ 0438           ;                                                                                                               // rotary encoder input pins are high.
+ 0438           ;       }
+ 0438           ;       
+ 0438           ;       else
+ 0438           ;       {       
+ 0438           ;               // do nothign because time has not exceeded HALFROTATIONIGNORETIME
+ 0438           ;               NOP();
+ 0438           ;       }
+ 0438           ;       
+ 0438           ; }*/
+ 0438           ; 
+ 0438           ; 
+ 0438           ; /******************************************************************************/
+ 0438           ; /* Name: rotEncTimerOverFlow_isr
+ 0438           ; /* Desc: Timout used for rotary encoder idle in Sample Rate Select state.
+ 0438           ;          
+ 0438           ;          1. Timer used for some states ie Sample Rate State, when n (ie 30) seconds
+ 0438           ;                 of idle time has occured, the menu jumps back to the default menu state
+ 0438           ;                 (ie Volume state). 
+ 0438           ;                 
+ 0438           ;          2. Timer used to enter Sample Rate Selector state when pushbutton knob is
+ 0438           ;             held down for n seconds.
+ 0438           ;                
+ 0438           ;          3.Timeout used to indicate to user when the rotation selection has timed out
+ 0438           ;                and it is now time for character display to jump back to the current
+ 0438           ;                selections title menu:
+ 0438           ;                
+ 0438           ;                ie. within Volume menu, when knob is rotated a value is displayed on 
+ 0438           ;                        character display indicating the current audio level ex 13 dB.  
+ 0438           ;                        After n seconds, instead of showing 13dB, the character display 
+ 0438           ;                        will indicate Volume instead.
+ 0438           ; /*
+ 0438           ; /*
+ 0438           ; /*
+ 0438           ; /******************************************************************************/
+ 0438           ; #pragma interrupt_handler rotEncTimerOverFlow_isr:iv_TIMER3_COMPB
+ 0438           ; void rotEncTimerOverFlow_isr(void)
+ 0438           ; {
+ 0438                   .dbline 533
+ 0438           ;        // increment counter
+ 0438           ;        rotEncCounter++;
+ 0438 80910C00          lds R24,_rotEncCounter
+ 043C 8F5F              subi R24,255    ; addi 1
+ 043E 80930C00          sts _rotEncCounter,R24
+ 0442                   .dbline 539
+ 0442           ;        // When rotary encoder is left untouched for n seconds then unit will revert
+ 0442           ;        // back to the default state.
+ 0442           ;        
+ 0442           ;        // first if statement used to detect a hold on the switch.  Once hold is detected, the unit enters into 
+ 0442           ;        // Sample Rate select mode
+ 0442           ;        if ((rotEncCounter == ROTENCHOLDTIME) && (rotEncSwitchPress == ROTENCSWITCHPRESSYES))
+ 0442 8230              cpi R24,2
+ 0444 59F4              brne L34
+ 0446           X12:
+ 0446 80910500          lds R24,_rotEncSwitchPress
+ 044A 8130              cpi R24,1
+ 044C 39F4              brne L34
+ 044E           X13:
+ 044E                   .dbline 540
+ 044E           ;        {
+ 044E                   .dbline 541
+ 044E           ;                       holdServiceFlag = HOLDSERVICEFLAGYES; // This flag prevents switch isr from running state machine
+ 044E 81E0              ldi R24,1
+ 0450 80931100          sts _holdServiceFlag,R24
+ 0454                   .dbline 543
+ 0454           ;                                                                                                 // a second time for a hold of switch.
+ 0454           ;                       rotEncSwitchSetState(SWITCHHELDYES, SWITCHTIMEOUTNO);
+ 0454 2227              clr R18
+ 0456 01E0              ldi R16,1
+ 0458 B8D1              xcall _rotEncSwitchSetState
+ 045A                   .dbline 545
+ 045A           ;                       
+ 045A           ;        }
+ 045A 11C0              xjmp L35
+ 045C           L34:
+ 045C                   .dbline 549
+ 045C           ;        // Rotatoin timeout.  When a rotation is made, the unit displays the current value ie (-35dBFS) when the
+ 045C           ;        // knob is left untouched after a rotation, once the n (ie 1 second) second timeout is reached, the unit
+ 045C           ;        // displays the title menu for the current state.
+ 045C           ;        else if (rotEncCounter == ROTENCROTATETIMEOUT && lastAction == LASTACTIONROTATE)
+ 045C 80910C00          lds R24,_rotEncCounter
+ 0460 8630              cpi R24,6
+ 0462 31F4              brne L36
+ 0464           X14:
+ 0464 20901500          lds R2,_lastAction
+ 0468 2220              tst R2
+ 046A 11F4              brne L36
+ 046C           X15:
+ 046C                   .dbline 550
+ 046C           ;        {
+ 046C                   .dbline 551
+ 046C           ;                 serviceSelectionTimeOut();
+ 046C A0DF              xcall _serviceSelectionTimeOut
+ 046E                   .dbline 552
+ 046E           ;        }
+ 046E 07C0              xjmp L37
+ 0470           L36:
+ 0470                   .dbline 554
+ 0470           ;        
+ 0470           ;        else if (rotEncCounter == ROTENCTIMEOUTTIME)  //idle for n time causing timeout to default state
+ 0470 80910C00          lds R24,_rotEncCounter
+ 0474 8431              cpi R24,20
+ 0476 19F4              brne L38
+ 0478           X16:
+ 0478                   .dbline 555
+ 0478           ;        {
+ 0478                   .dbline 556
+ 0478           ;                       rotEncSwitchSetState(SWITCHHELDNO, SWITCHTIMEOUTYES);
+ 0478 21E0              ldi R18,1
+ 047A 0027              clr R16
+ 047C A6D1              xcall _rotEncSwitchSetState
+ 047E                   .dbline 557
+ 047E           ;        }
+ 047E           L38:
+ 047E           L37:
+ 047E           L35:
+ 047E                   .dbline -2
+ 047E           L33:
+ 047E                   .dbline 0 ; func end
+ 047E 0990              ld R0,y+
+ 0480 0FBE              out 0x3f,R0
+ 0482 F991              ld R31,y+
+ 0484 E991              ld R30,y+
+ 0486 B991              ld R27,y+
+ 0488 A991              ld R26,y+
+ 048A 9991              ld R25,y+
+ 048C 8991              ld R24,y+
+ 048E 3991              ld R19,y+
+ 0490 2991              ld R18,y+
+ 0492 1991              ld R17,y+
+ 0494 0991              ld R16,y+
+ 0496 9990              ld R9,y+
+ 0498 8990              ld R8,y+
+ 049A 7990              ld R7,y+
+ 049C 6990              ld R6,y+
+ 049E 5990              ld R5,y+
+ 04A0 4990              ld R4,y+
+ 04A2 3990              ld R3,y+
+ 04A4 2990              ld R2,y+
+ 04A6 1990              ld R1,y+
+ 04A8 0990              ld R0,y+
+ 04AA 1895              reti
+ 04AC                   .dbend
+                        .area vector(rom, abs)
+                        .org 52
+ 0034 0C945602          jmp _rotEncDebounceOverFlow_isr
+                        .area text(rom, con, rel)
+ 04AC                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 04AC                   .dbfunc e rotEncDebounceOverFlow_isr _rotEncDebounceOverFlow_isr fV
+                        .even
+ 04AC           _rotEncDebounceOverFlow_isr::
+ 04AC 0A92              st -y,R0
+ 04AE 1A92              st -y,R1
+ 04B0 2A92              st -y,R2
+ 04B2 3A92              st -y,R3
+ 04B4 4A92              st -y,R4
+ 04B6 5A92              st -y,R5
+ 04B8 6A92              st -y,R6
+ 04BA 7A92              st -y,R7
+ 04BC 8A92              st -y,R8
+ 04BE 9A92              st -y,R9
+ 04C0 0A93              st -y,R16
+ 04C2 1A93              st -y,R17
+ 04C4 2A93              st -y,R18
+ 04C6 3A93              st -y,R19
+ 04C8 8A93              st -y,R24
+ 04CA 9A93              st -y,R25
+ 04CC AA93              st -y,R26
+ 04CE BA93              st -y,R27
+ 04D0 EA93              st -y,R30
+ 04D2 FA93              st -y,R31
+ 04D4 0FB6              in R0,0x3f
+ 04D6 0A92              st -y,R0
+ 04D8                   .dbline -1
+ 04D8                   .dbline 569
+ 04D8           ; }
+ 04D8           ; 
+ 04D8           ; 
+ 04D8           ; /******************************************************************************/
+ 04D8           ; /* Name: rotEncDebounceOverFlow_isr
+ 04D8           ; /* Desc: Timer used to debounce rotary encoder switch
+ 04D8           ; /* 
+ 04D8           ; /*
+ 04D8           ; /******************************************************************************/
+ 04D8           ; #pragma interrupt_handler rotEncDebounceOverFlow_isr:iv_TIMER1_COMPB
+ 04D8           ; void rotEncDebounceOverFlow_isr(void)
+ 04D8           ; {
+ 04D8                   .dbline 572
+ 04D8           ; 
+ 04D8           ;       
+ 04D8           ;        if (debounceDelay0) // needed to fix bug with timer.  When timer compare interrupt starts the first time
+ 04D8 20900400          lds R2,_debounceDelay0
+ 04DC 2220              tst R2
+ 04DE 39F0              breq L41
+ 04E0           X17:
+ 04E0                   .dbline 574
+ 04E0           ;                                                // it hits this interrupt after 20us.  Need to find out why later.  temp fix.
+ 04E0           ;        {
+ 04E0                   .dbline 579
+ 04E0           ;               
+ 04E0           ;               //testingdebug = mainToggleBit(PORTD, BIT4); // for debugging.  used to toggle port to view delay on scope
+ 04E0           ;               //PORTD = testingdebug;
+ 04E0           ;           
+ 04E0           ;               timerOff(debounceTimer);
+ 04E0 00910A00          lds R16,_debounceTimer
+ 04E4 0E940000          xcall _timerOff
+ 04E8                   .dbline 580
+ 04E8           ;               debounceFlag = DEBOUNCEFLAGOFF;
+ 04E8 2224              clr R2
+ 04EA 20921700          sts _debounceFlag,R2
+ 04EE                   .dbline 582
+ 04EE           ;        
+ 04EE           ;        }
+ 04EE           L41:
+ 04EE                   .dbline 586
+ 04EE           ;        
+ 04EE           ;        
+ 04EE           ;        
+ 04EE           ;        debounceDelay0 = mainToggleBit(debounceDelay0, BIT1);
+ 04EE 22E0              ldi R18,2
+ 04F0 30E0              ldi R19,0
+ 04F2 00910400          lds R16,_debounceDelay0
+ 04F6 1127              clr R17
+ 04F8 0E940000          xcall _mainToggleBit
+ 04FC 00930400          sts _debounceDelay0,R16
+ 0500                   .dbline -2
+ 0500           L40:
+ 0500                   .dbline 0 ; func end
+ 0500 0990              ld R0,y+
+ 0502 0FBE              out 0x3f,R0
+ 0504 F991              ld R31,y+
+ 0506 E991              ld R30,y+
+ 0508 B991              ld R27,y+
+ 050A A991              ld R26,y+
+ 050C 9991              ld R25,y+
+ 050E 8991              ld R24,y+
+ 0510 3991              ld R19,y+
+ 0512 2991              ld R18,y+
+ 0514 1991              ld R17,y+
+ 0516 0991              ld R16,y+
+ 0518 9990              ld R9,y+
+ 051A 8990              ld R8,y+
+ 051C 7990              ld R7,y+
+ 051E 6990              ld R6,y+
+ 0520 5990              ld R5,y+
+ 0522 4990              ld R4,y+
+ 0524 3990              ld R3,y+
+ 0526 2990              ld R2,y+
+ 0528 1990              ld R1,y+
+ 052A 0990              ld R0,y+
+ 052C 1895              reti
+ 052E                   .dbend
+ 052E                   .dbfunc s rotEncTimerReset _rotEncTimerReset fV
+ 052E           ;   timerSelectx -> <dead>
+                        .even
+ 052E           _rotEncTimerReset:
+ 052E 1A93              st -y,r17
+ 0530 0A93              st -y,r16
+ 0532                   .dbline -1
+ 0532                   .dbline 591
+ 0532           ; }
+ 0532           ; 
+ 0532           ; 
+ 0532           ; static void rotEncTimerReset(unsigned char timerSelectx)
+ 0532           ; {
+ 0532                   .dbline 592
+ 0532           ;        rotEncCounter = 0;
+ 0532 2224              clr R2
+ 0534 20920C00          sts _rotEncCounter,R2
+ 0538                   .dbline -2
+ 0538           L43:
+ 0538                   .dbline 0 ; func end
+ 0538 2296              adiw R28,2
+ 053A 0895              ret
+ 053C                   .dbsym l timerSelectx 0 c
+ 053C                   .dbend
+ 053C                   .dbfunc s rotEncFunction _rotEncFunction fV
+ 053C           ;  currentStatex -> R10
+ 053C           ;  rotDirectionx -> R20
+                        .even
+ 053C           _rotEncFunction:
+ 053C 0E940000          xcall push_xgsetF00C
+ 0540 A22E              mov R10,R18
+ 0542 402F              mov R20,R16
+ 0544                   .dbline -1
+ 0544                   .dbline 609
+ 0544           ;        //timerReset(timerSelectx);
+ 0544           ; 
+ 0544           ; }
+ 0544           ; 
+ 0544           ; 
+ 0544           ; /******************************************************************************/
+ 0544           ; /* Name: rotEncFunction
+ 0544           ; /* Desc: Dictates which value to update depending on current state.  Specific to
+ 0544           ;                32 ME.
+ 0544           ; /*             i. volume
+ 0544           ; /*             ii. pair select
+ 0544           ; /*             iii. group select
+ 0544           ; /*             iv. audio sample rate
+ 0544           ; /*
+ 0544           ; /******************************************************************************/
+ 0544           ; static void rotEncFunction (unsigned char rotDirectionx, unsigned char currentStatex)
+ 0544           ; {
+ 0544                   .dbline 610
+ 0544           ;         switch (currentStatex)
+ 0544 6A2D              mov R22,R10
+ 0546 7727              clr R23
+ 0548 6130              cpi R22,1
+ 054A E0E0              ldi R30,0
+ 054C 7E07              cpc R23,R30
+ 054E 79F0              breq L48
+ 0550           X18:
+ 0550 6230              cpi R22,2
+ 0552 E0E0              ldi R30,0
+ 0554 7E07              cpc R23,R30
+ 0556 91F1              breq L57
+ 0558           X19:
+ 0558 6330              cpi R22,3
+ 055A E0E0              ldi R30,0
+ 055C 7E07              cpc R23,R30
+ 055E 09F4              brne X34
+ 0560 51C0              xjmp L66
+ 0562           X34:
+ 0562           X20:
+ 0562 6430              cpi R22,4
+ 0564 E0E0              ldi R30,0
+ 0566 7E07              cpc R23,R30
+ 0568 09F4              brne X35
+ 056A 53C0              xjmp L67
+ 056C           X35:
+ 056C           X21:
+ 056C 74C0              xjmp L45
+ 056E           L48:
+ 056E                   .dbline 615
+ 056E           ;         {
+ 056E           ;                        case ROTARYENCODER_VOLUME_STATE:
+ 056E           ;                                 
+ 056E           ;                                 // decrement current level control
+ 056E           ;                                 if (rotDirectionx == ROTENCDOWN)
+ 056E 4230              cpi R20,2
+ 0570 91F4              brne L49
+ 0572           X22:
+ 0572                   .dbline 616
+ 0572           ;                                 {
+ 0572                   .dbline 617
+ 0572           ;                                               if (currentLevel <= levelMin)
+ 0572 20902600          lds R2,_levelMin
+ 0576 3324              clr R3
+ 0578 40902A00          lds R4,_currentLevel
+ 057C 5524              clr R5
+ 057E 2414              cp R2,R4
+ 0580 3504              cpc R3,R5
+ 0582 1CF0              brlt L51
+ 0584           X23:
+ 0584                   .dbline 618
+ 0584           ;                                               {
+ 0584                   .dbline 619
+ 0584           ;                                                  currentLevel = levelMin; 
+ 0584 20922A00          sts _currentLevel,R2
+ 0588                   .dbline 620
+ 0588           ;                                               }
+ 0588 67C0              xjmp L46
+ 058A           L51:
+ 058A                   .dbline 622
+ 058A           ;                                               else
+ 058A           ;                                               {
+ 058A                   .dbline 623
+ 058A           ;                                                       currentLevel--; 
+ 058A 80912A00          lds R24,_currentLevel
+ 058E 8150              subi R24,1
+ 0590 80932A00          sts _currentLevel,R24
+ 0594                   .dbline 624
+ 0594           ;                                           }
+ 0594                   .dbline 625
+ 0594           ;                                 }
+ 0594 61C0              xjmp L46
+ 0596           L49:
+ 0596                   .dbline 627
+ 0596           ;                                 
+ 0596           ;                                 else if (rotDirectionx == ROTENCUP)
+ 0596 4130              cpi R20,1
+ 0598 09F0              breq X36
+ 059A 5EC0              xjmp L46
+ 059C           X36:
+ 059C           X24:
+ 059C                   .dbline 628
+ 059C           ;                                 {
+ 059C                   .dbline 630
+ 059C           ;                                          // increment level control
+ 059C           ;                                          if (currentLevel >= levelMax)
+ 059C 20902700          lds R2,_levelMax
+ 05A0 30902A00          lds R3,_currentLevel
+ 05A4 3214              cp R3,R2
+ 05A6 20F0              brlo L55
+ 05A8           X25:
+ 05A8                   .dbline 631
+ 05A8           ;                                          {
+ 05A8                   .dbline 632
+ 05A8           ;                                                 currentLevel = Volume_Max;    // reset
+ 05A8 8CE4              ldi R24,76
+ 05AA 80932A00          sts _currentLevel,R24
+ 05AE                   .dbline 633
+ 05AE           ;                                          } 
+ 05AE 54C0              xjmp L46
+ 05B0           L55:
+ 05B0                   .dbline 635
+ 05B0           ;                                          else
+ 05B0           ;                                          {
+ 05B0                   .dbline 636
+ 05B0           ;                                                  currentLevel++;      //
+ 05B0 80912A00          lds R24,_currentLevel
+ 05B4 8F5F              subi R24,255    ; addi 1
+ 05B6 80932A00          sts _currentLevel,R24
+ 05BA                   .dbline 637
+ 05BA           ;                                          }
+ 05BA                   .dbline 639
+ 05BA           ;                                 
+ 05BA           ;                                 }
+ 05BA                   .dbline 641
+ 05BA           ;                        
+ 05BA           ;                                 break;
+ 05BA 4EC0              xjmp L46
+ 05BC           L57:
+ 05BC                   .dbline 645
+ 05BC           ;                                 
+ 05BC           ;                        case ROTARYENCODER_PAIRSELECTOR_STATE:
+ 05BC           ;                                 
+ 05BC           ;                                 if (rotDirectionx == ROTENCUP)
+ 05BC 4130              cpi R20,1
+ 05BE 79F4              brne L58
+ 05C0           X26:
+ 05C0                   .dbline 646
+ 05C0           ;                                 { 
+ 05C0                   .dbline 647
+ 05C0           ;                                       if ((0x7F & currentPair) >= CURRENTPAIRMAX)
+ 05C0 80912B00          lds R24,_currentPair
+ 05C4 8F77              andi R24,127
+ 05C6 8E31              cpi R24,30
+ 05C8 20F0              brlo L60
+ 05CA           X27:
+ 05CA                   .dbline 648
+ 05CA           ;                                       {
+ 05CA                   .dbline 649
+ 05CA           ;                                  currentPair = CURRENTPAIRMIN;
+ 05CA 2224              clr R2
+ 05CC 20922B00          sts _currentPair,R2
+ 05D0                   .dbline 650
+ 05D0           ;                                       }
+ 05D0 43C0              xjmp L46
+ 05D2           L60:
+ 05D2                   .dbline 652
+ 05D2           ;                                       else   
+ 05D2           ;                                       {   
+ 05D2                   .dbline 653
+ 05D2           ;                                          currentPair = currentPair + 2;
+ 05D2 80912B00          lds R24,_currentPair
+ 05D6 8E5F              subi R24,254    ; addi 2
+ 05D8 80932B00          sts _currentPair,R24
+ 05DC                   .dbline 654
+ 05DC           ;                                       }
+ 05DC                   .dbline 656
+ 05DC           ;                                  
+ 05DC           ;                                 }  
+ 05DC 3DC0              xjmp L46
+ 05DE           L58:
+ 05DE                   .dbline 658
+ 05DE           ;                                
+ 05DE           ;                                 else if (rotDirectionx == ROTENCDOWN)
+ 05DE 4230              cpi R20,2
+ 05E0 09F0              breq X37
+ 05E2 3AC0              xjmp L46
+ 05E4           X37:
+ 05E4           X28:
+ 05E4                   .dbline 659
+ 05E4           ;                                 {
+ 05E4                   .dbline 660
+ 05E4           ;                                        if ((0x7F & currentPair) <= CURRENTPAIRMIN)
+ 05E4 80E0              ldi R24,0
+ 05E6 90912B00          lds R25,_currentPair
+ 05EA 9F77              andi R25,127
+ 05EC 8917              cp R24,R25
+ 05EE 20F0              brlo L64
+ 05F0           X29:
+ 05F0                   .dbline 661
+ 05F0           ;                                        {
+ 05F0                   .dbline 662
+ 05F0           ;                                       currentPair = CURRENTPAIRMAX;
+ 05F0 8EE1              ldi R24,30
+ 05F2 80932B00          sts _currentPair,R24
+ 05F6                   .dbline 664
+ 05F6           ;                                 
+ 05F6           ;                                        }
+ 05F6 30C0              xjmp L46
+ 05F8           L64:
+ 05F8                   .dbline 666
+ 05F8           ;                                        else
+ 05F8           ;                                        {   
+ 05F8                   .dbline 667
+ 05F8           ;                                        currentPair = currentPair - 2;
+ 05F8 80912B00          lds R24,_currentPair
+ 05FC 8250              subi R24,2
+ 05FE 80932B00          sts _currentPair,R24
+ 0602                   .dbline 668
+ 0602           ;                                }
+ 0602                   .dbline 669
+ 0602           ;                                 }
+ 0602                   .dbline 670
+ 0602           ;                                 break;
+ 0602 2AC0              xjmp L46
+ 0604           L66:
+ 0604                   .dbline 673
+ 0604           ;                       
+ 0604           ;                        case ROTARYENCODER_GROUPSELECTOR_STATE:
+ 0604           ;                                 currentGroup = rotEncToggleBit (currentGroup, BIT0);
+ 0604 21E0              ldi R18,1
+ 0606 00912900          lds R16,_currentGroup
+ 060A 2CD0              xcall _rotEncToggleBit
+ 060C 00932900          sts _currentGroup,R16
+ 0610                   .dbline 675
+ 0610           ;                                 
+ 0610           ;                                 break;
+ 0610 23C0              xjmp L46
+ 0612           L67:
+ 0612                   .dbline 679
+ 0612           ;                       
+ 0612           ;                        case ROTARYENCODER_SAMPLERATESELECTOR_STATE:
+ 0612           ;                                 
+ 0612           ;                                 if (rotDirectionx == ROTENCUP)
+ 0612 4130              cpi R20,1
+ 0614 79F4              brne L68
+ 0616           X30:
+ 0616                   .dbline 680
+ 0616           ;                                 { 
+ 0616                   .dbline 681
+ 0616           ;                                       if ((0x7F & currentSampleRate) >= CURRENTSAMPLERATEMAX)
+ 0616 80912800          lds R24,_currentSampleRate
+ 061A 8F77              andi R24,127
+ 061C 8230              cpi R24,2
+ 061E 20F0              brlo L70
+ 0620           X31:
+ 0620                   .dbline 682
+ 0620           ;                                       {
+ 0620                   .dbline 683
+ 0620           ;                                  currentSampleRate = CURRENTSAMPLERATEMIN;
+ 0620 2224              clr R2
+ 0622 20922800          sts _currentSampleRate,R2
+ 0626                   .dbline 684
+ 0626           ;                                       }
+ 0626 18C0              xjmp L46
+ 0628           L70:
+ 0628                   .dbline 686
+ 0628           ;                                       else   
+ 0628           ;                                       {   
+ 0628                   .dbline 687
+ 0628           ;                                          currentSampleRate = currentSampleRate + 1;
+ 0628 80912800          lds R24,_currentSampleRate
+ 062C 8F5F              subi R24,255    ; addi 1
+ 062E 80932800          sts _currentSampleRate,R24
+ 0632                   .dbline 688
+ 0632           ;                                       }
+ 0632                   .dbline 690
+ 0632           ;                                  
+ 0632           ;                                 }  
+ 0632 12C0              xjmp L46
+ 0634           L68:
+ 0634                   .dbline 692
+ 0634           ;                                
+ 0634           ;                                 else if (rotDirectionx == ROTENCDOWN)
+ 0634 4230              cpi R20,2
+ 0636 81F4              brne L46
+ 0638           X32:
+ 0638                   .dbline 693
+ 0638           ;                                 {
+ 0638                   .dbline 694
+ 0638           ;                                        if ((currentSampleRate) <= CURRENTSAMPLERATEMIN)
+ 0638 80E0              ldi R24,0
+ 063A 20902800          lds R2,_currentSampleRate
+ 063E 8215              cp R24,R2
+ 0640 20F0              brlo L74
+ 0642           X33:
+ 0642                   .dbline 695
+ 0642           ;                                        {
+ 0642                   .dbline 696
+ 0642           ;                                       currentSampleRate = CURRENTSAMPLERATEMAX;
+ 0642 82E0              ldi R24,2
+ 0644 80932800          sts _currentSampleRate,R24
+ 0648                   .dbline 698
+ 0648           ;                                 
+ 0648           ;                                        }
+ 0648 07C0              xjmp L46
+ 064A           L74:
+ 064A                   .dbline 700
+ 064A           ;                                        else
+ 064A           ;                                        {   
+ 064A                   .dbline 701
+ 064A           ;                                        currentSampleRate = currentSampleRate - 1;
+ 064A 80912800          lds R24,_currentSampleRate
+ 064E 8150              subi R24,1
+ 0650 80932800          sts _currentSampleRate,R24
+ 0654                   .dbline 702
+ 0654           ;                                }
+ 0654                   .dbline 703
+ 0654           ;                             }
+ 0654                   .dbline 704
+ 0654           ;                                 break;
+ 0654 01C0              xjmp L46
+ 0656           L45:
+ 0656                   .dbline 707
+ 0656           ;                       
+ 0656           ;                       default:          
+ 0656           ;                                 NOP();
+ 0656 0000              nop
+ 0658                   .dbline 709
+ 0658           ;                                 
+ 0658           ;                 } //switch
+ 0658           L46:
+ 0658                   .dbline 710
+ 0658           ;                 NOP();
+ 0658 0000              nop
+ 065A                   .dbline 711
+ 065A           ;                 serviceReqFlag = SERVICEREQFLAGYES;
+ 065A 81E0              ldi R24,1
+ 065C 80931900          sts _serviceReqFlag,R24
+ 0660                   .dbline -2
+ 0660           L44:
+ 0660                   .dbline 0 ; func end
+ 0660 0C940000          xjmp pop_xgsetF00C
+ 0664                   .dbsym r currentStatex 10 c
+ 0664                   .dbsym r rotDirectionx 20 c
+ 0664                   .dbend
+ 0664                   .dbfunc s rotEncToggleBit _rotEncToggleBit fc
+ 0664           ;       tempByte -> R10
+ 0664           ;           bitx -> R18
+ 0664           ;          bytex -> R16
+                        .even
+ 0664           _rotEncToggleBit:
+ 0664 AA92              st -y,R10
+ 0666                   .dbline -1
+ 0666                   .dbline 715
+ 0666           ; } // end of function
+ 0666           ; 
+ 0666           ; static unsigned char rotEncToggleBit(unsigned char bytex, unsigned char bitx)
+ 0666           ; {
+ 0666                   .dbline 719
+ 0666           ;       unsigned char tempByte;
+ 0666           ;       
+ 0666           ;       // toggle neccessary bits
+ 0666           ;       tempByte = bytex;
+ 0666 A02E              mov R10,R16
+ 0668                   .dbline 720
+ 0668           ;       tempByte = ~tempByte;
+ 0668 A094              com R10
+ 066A                   .dbline 721
+ 066A           ;       tempByte &= (tempByte & bitx);
+ 066A 2A2C              mov R2,R10
+ 066C 2222              and R2,R18
+ 066E A220              and R10,R2
+ 0670                   .dbline 724
+ 0670           ;       
+ 0670           ;       // append to original byte
+ 0670           ;       bytex &= ~bitx;
+ 0670 222E              mov R2,R18
+ 0672 2094              com R2
+ 0674 0221              and R16,R2
+ 0676                   .dbline 725
+ 0676           ;       bytex |= tempByte;
+ 0676 0A29              or R16,R10
+ 0678                   .dbline 727
+ 0678           ;       
+ 0678           ;       return bytex;
+ 0678                   .dbline -2
+ 0678           L76:
+ 0678                   .dbline 0 ; func end
+ 0678 A990              ld R10,y+
+ 067A 0895              ret
+ 067C                   .dbsym r tempByte 10 c
+ 067C                   .dbsym r bitx 18 c
+ 067C                   .dbsym r bytex 16 c
+ 067C                   .dbend
+ 067C                   .dbfunc e rotEncGetRotation _rotEncGetRotation fc
+ 067C           ; rotationDirectionTemp -> R16
+                        .even
+ 067C           _rotEncGetRotation::
+ 067C                   .dbline -1
+ 067C                   .dbline 742
+ 067C           ; }
+ 067C           ; 
+ 067C           ; /*========================  GETS =============================================*/
+ 067C           ; 
+ 067C           ; /******************************************************************************/
+ 067C           ; /* Name: rotEncGetRotation
+ 067C           ; /* Desc: gets the direction of rotation sensed by the rotary encoder and returns
+ 067C           ; /*             it as a value.  This routine also clears the direction rotated once rotation
+ 067C           ;                direction is returned.
+ 067C           ; /*
+ 067C           ; /*
+ 067C           ; /*
+ 067C           ; /******************************************************************************/
+ 067C           ; unsigned char rotEncGetRotation(void)
+ 067C           ; {
+ 067C                   .dbline 745
+ 067C           ;                unsigned char rotationDirectionTemp;
+ 067C           ;                
+ 067C           ;                rotationDirectionTemp = rotEncRotationDirection;
+ 067C 00911200          lds R16,_rotEncRotationDirection
+ 0680                   .dbline 746
+ 0680           ;                rotEncRotationDirection = ROTENCNOROTATION;
+ 0680 2224              clr R2
+ 0682 20921200          sts _rotEncRotationDirection,R2
+ 0686                   .dbline 748
+ 0686           ;                
+ 0686           ;                return rotationDirectionTemp;
+ 0686                   .dbline -2
+ 0686           L77:
+ 0686                   .dbline 0 ; func end
+ 0686 0895              ret
+ 0688                   .dbsym r rotationDirectionTemp 16 c
+ 0688                   .dbend
+ 0688                   .dbfunc e rotEncGetPair _rotEncGetPair fc
+                        .even
+ 0688           _rotEncGetPair::
+ 0688                   .dbline -1
+ 0688                   .dbline 752
+ 0688           ; }
+ 0688           ; 
+ 0688           ; unsigned char rotEncGetPair(void)
+ 0688           ; {
+ 0688                   .dbline 753
+ 0688           ;                return currentPair;
+ 0688 00912B00          lds R16,_currentPair
+ 068C                   .dbline -2
+ 068C           L78:
+ 068C                   .dbline 0 ; func end
+ 068C 0895              ret
+ 068E                   .dbend
+ 068E                   .dbfunc e rotEncGetLevel _rotEncGetLevel fc
+                        .even
+ 068E           _rotEncGetLevel::
+ 068E                   .dbline -1
+ 068E                   .dbline 759
+ 068E           ; 
+ 068E           ; }
+ 068E           ; 
+ 068E           ; 
+ 068E           ; unsigned char rotEncGetLevel(void)
+ 068E           ; {
+ 068E                   .dbline 760
+ 068E           ;                return currentLevel;
+ 068E 00912A00          lds R16,_currentLevel
+ 0692                   .dbline -2
+ 0692           L79:
+ 0692                   .dbline 0 ; func end
+ 0692 0895              ret
+ 0694                   .dbend
+ 0694                   .dbfunc e rotEncGetGroup _rotEncGetGroup fc
+                        .even
+ 0694           _rotEncGetGroup::
+ 0694                   .dbline -1
+ 0694                   .dbline 765
+ 0694           ; 
+ 0694           ; }
+ 0694           ; 
+ 0694           ; unsigned char rotEncGetGroup(void)
+ 0694           ; {
+ 0694                   .dbline 766
+ 0694           ;                return currentGroup;
+ 0694 00912900          lds R16,_currentGroup
+ 0698                   .dbline -2
+ 0698           L80:
+ 0698                   .dbline 0 ; func end
+ 0698 0895              ret
+ 069A                   .dbend
+ 069A                   .dbfunc e rotEncGetSampleRate _rotEncGetSampleRate fc
+                        .even
+ 069A           _rotEncGetSampleRate::
+ 069A                   .dbline -1
+ 069A                   .dbline 771
+ 069A           ; 
+ 069A           ; }
+ 069A           ; 
+ 069A           ; unsigned char rotEncGetSampleRate(void)
+ 069A           ; {
+ 069A                   .dbline 772
+ 069A           ;                return currentSampleRate;
+ 069A 00912800          lds R16,_currentSampleRate
+ 069E                   .dbline -2
+ 069E           L81:
+ 069E                   .dbline 0 ; func end
+ 069E 0895              ret
+ 06A0                   .dbend
+ 06A0                   .dbfunc e rotEncGetLastAction _rotEncGetLastAction fc
+                        .even
+ 06A0           _rotEncGetLastAction::
+ 06A0                   .dbline -1
+ 06A0                   .dbline 777
+ 06A0           ; 
+ 06A0           ; }
+ 06A0           ; 
+ 06A0           ; unsigned char rotEncGetLastAction(void)
+ 06A0           ; {
+ 06A0                   .dbline 778
+ 06A0           ;                return lastAction;
+ 06A0 00911500          lds R16,_lastAction
+ 06A4                   .dbline -2
+ 06A4           L82:
+ 06A4                   .dbline 0 ; func end
+ 06A4 0895              ret
+ 06A6                   .dbend
+ 06A6                   .dbfunc e rotEncGetServiceReqFlag _rotEncGetServiceReqFlag fc
+ 06A6           ; serviceReqFlagx -> R16
+                        .even
+ 06A6           _rotEncGetServiceReqFlag::
+ 06A6                   .dbline -1
+ 06A6                   .dbline 783
+ 06A6           ; 
+ 06A6           ; }
+ 06A6           ; 
+ 06A6           ; unsigned char rotEncGetServiceReqFlag(void)
+ 06A6           ; {
+ 06A6                   .dbline 784
+ 06A6           ;                unsigned char serviceReqFlagx = SERVICEREQFLAGNO;
+ 06A6                   .dbline 786
+ 06A6           ;                
+ 06A6           ;                serviceReqFlagx = serviceReqFlag;
+ 06A6 00911900          lds R16,_serviceReqFlag
+ 06AA                   .dbline 787
+ 06AA           ;                serviceReqFlag = SERVICEREQFLAGNO;
+ 06AA 2224              clr R2
+ 06AC 20921900          sts _serviceReqFlag,R2
+ 06B0                   .dbline 788
+ 06B0           ;                return serviceReqFlagx;
+ 06B0                   .dbline -2
+ 06B0           L83:
+ 06B0                   .dbline 0 ; func end
+ 06B0 0895              ret
+ 06B2                   .dbsym r serviceReqFlagx 16 c
+ 06B2                   .dbend
+ 06B2                   .dbfunc e rotEncSetCurrentSampleRate _rotEncSetCurrentSampleRate fV
+ 06B2           ; currentSampleRatex -> R16
+                        .even
+ 06B2           _rotEncSetCurrentSampleRate::
+ 06B2                   .dbline -1
+ 06B2                   .dbline 795
+ 06B2           ; 
+ 06B2           ; }
+ 06B2           ; 
+ 06B2           ; 
+ 06B2           ; /*=============================== SETS =======================================*/
+ 06B2           ; void rotEncSetCurrentSampleRate(unsigned char currentSampleRatex)
+ 06B2           ; {
+ 06B2                   .dbline 796
+ 06B2           ;        currentSampleRate = (currentSampleRatex & 0x03);
+ 06B2 802F              mov R24,R16
+ 06B4 8370              andi R24,3
+ 06B6 80932800          sts _currentSampleRate,R24
+ 06BA                   .dbline -2
+ 06BA           L84:
+ 06BA                   .dbline 0 ; func end
+ 06BA 0895              ret
+ 06BC                   .dbsym r currentSampleRatex 16 c
+ 06BC                   .dbend
+ 06BC                   .dbfunc e rotEncSetCurrentGroup _rotEncSetCurrentGroup fV
+ 06BC           ;  currentGroupx -> R16
+                        .even
+ 06BC           _rotEncSetCurrentGroup::
+ 06BC                   .dbline -1
+ 06BC                   .dbline 801
+ 06BC           ; 
+ 06BC           ; }
+ 06BC           ; 
+ 06BC           ; void rotEncSetCurrentGroup(unsigned char currentGroupx)
+ 06BC           ; {
+ 06BC                   .dbline 802
+ 06BC           ;        currentGroup = (currentGroupx & BIT0); // March 27, 2013 (& BIT0) added.
+ 06BC 802F              mov R24,R16
+ 06BE 8170              andi R24,1
+ 06C0 80932900          sts _currentGroup,R24
+ 06C4                   .dbline -2
+ 06C4           L85:
+ 06C4                   .dbline 0 ; func end
+ 06C4 0895              ret
+ 06C6                   .dbsym r currentGroupx 16 c
+ 06C6                   .dbend
+                        .area vector(rom, abs)
+                        .org 20
+ 0014 0C946303          jmp _switchExternalInterrupt_isr
+                        .area text(rom, con, rel)
+ 06C6                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 06C6                   .dbfunc e switchExternalInterrupt_isr _switchExternalInterrupt_isr fV
+                        .even
+ 06C6           _switchExternalInterrupt_isr::
+ 06C6 0A92              st -y,R0
+ 06C8 1A92              st -y,R1
+ 06CA 2A92              st -y,R2
+ 06CC 3A92              st -y,R3
+ 06CE 4A92              st -y,R4
+ 06D0 5A92              st -y,R5
+ 06D2 6A92              st -y,R6
+ 06D4 7A92              st -y,R7
+ 06D6 8A92              st -y,R8
+ 06D8 9A92              st -y,R9
+ 06DA 0A93              st -y,R16
+ 06DC 1A93              st -y,R17
+ 06DE 2A93              st -y,R18
+ 06E0 3A93              st -y,R19
+ 06E2 8A93              st -y,R24
+ 06E4 9A93              st -y,R25
+ 06E6 AA93              st -y,R26
+ 06E8 BA93              st -y,R27
+ 06EA EA93              st -y,R30
+ 06EC FA93              st -y,R31
+ 06EE 0FB6              in R0,0x3f
+ 06F0 0A92              st -y,R0
+ 06F2                   .dbline -1
+ 06F2                   .dbline 816
+ 06F2           ; 
+ 06F2           ; }
+ 06F2           ; 
+ 06F2           ; /******************************************************************************/
+ 06F2           ; /* Name: externalInterrupt_isr
+ 06F2           ; /* Desc: external interrupt service routing for rotary encoder switch when
+ 06F2           ; /*             depressed.
+ 06F2           ; 
+ 06F2           ; /******************************************************************************/
+ 06F2           ; 
+ 06F2           ; #pragma interrupt_handler switchExternalInterrupt_isr:iv_EXT_INT4
+ 06F2           ; 
+ 06F2           ; void switchExternalInterrupt_isr(void)
+ 06F2           ; {
+ 06F2                   .dbline 828
+ 06F2           ;       
+ 06F2           ;       // The switch interrupt currently set to "Toggle" therefore, both falling and rising
+ 06F2           ;       // edges will trigger this interrupt.  Turns on and resets timers to start counting 
+ 06F2           ;       // counting will stop once switch is released.  If the count is larger than time n,
+ 06F2           ;       // then system will go into sample rate select mode (smux1, smux2, smux4 select).  If
+ 06F2           ;       // the switch was not held for n seconds, then this is just a normal push, therefore goto next
+ 06F2           ;       // state on the list.
+ 06F2           ;        
+ 06F2           ;        // following "switchPinReading = *switchPin & switchBit;" statement is time critical when reading PINx.  
+ 06F2           ;        // This must be the very first line within the interrupt routine.
+ 06F2           ;        
+ 06F2           ;        switchPinReading = *switchPin & switchBit;
+ 06F2 20900D00          lds R2,_switchBit
+ 06F6 30900E00          lds R3,_switchBit+1
+ 06FA E0911300          lds R30,_switchPin
+ 06FE F0911400          lds R31,_switchPin+1
+ 0702 4080              ldd R4,z+0
+ 0704 5524              clr R5
+ 0706 4220              and R4,R2
+ 0708 5320              and R5,R3
+ 070A 40921600          sts _switchPinReading,R4
+ 070E                   .dbline 831
+ 070E           ;        
+ 070E           ;        // interrupt occured due to the initial depress of pushbutton
+ 070E           ;        if ((switchPinReading==0) && (debounceFlag==DEBOUNCEFLAGOFF)) // rotary encoder switch pushed
+ 070E 4420              tst R4
+ 0710 79F4              brne L87
+ 0712           X38:
+ 0712 20901700          lds R2,_debounceFlag
+ 0716 2220              tst R2
+ 0718 59F4              brne L87
+ 071A           X39:
+ 071A                   .dbline 832
+ 071A           ;        {      
+ 071A                   .dbline 834
+ 071A           ;               
+ 071A           ;               rotEncSwitchPress = ROTENCSWITCHPRESSYES;
+ 071A 81E0              ldi R24,1
+ 071C 80930500          sts _rotEncSwitchPress,R24
+ 0720                   .dbline 836
+ 0720           ; 
+ 0720           ;               timerOn(timerSelect); // begin timer to count if pushbutton is being held down for a duration of n
+ 0720 00910900          lds R16,_timerSelect
+ 0724 0E940000          xcall _timerOn
+ 0728                   .dbline 839
+ 0728           ;                                                         // seconds.  used to get into sample rate state.
+ 0728           ;               
+ 0728           ;               rotEncTimerReset(timerSelect); // resets timer
+ 0728 00910900          lds R16,_timerSelect
+ 072C 00DF              xcall _rotEncTimerReset
+ 072E                   .dbline 841
+ 072E           ;        
+ 072E           ;        }
+ 072E 29C0              xjmp L88
+ 0730           L87:
+ 0730                   .dbline 843
+ 0730           ;        // interrupt occured due to release of pushbutton
+ 0730           ;        else if (debounceFlag == DEBOUNCEFLAGOFF)// goto next state of rotary encoder // rotary encoder switch released
+ 0730 20901700          lds R2,_debounceFlag
+ 0734 2220              tst R2
+ 0736 21F5              brne L89
+ 0738           X40:
+ 0738                   .dbline 844
+ 0738           ;        { 
+ 0738                   .dbline 846
+ 0738           ;                 //lastAction = LASTACTIONPUSH; commented out on March 21, 2013  to fix bug C
+ 0738           ;                 rotEncSwitchPress = ROTENCSWITCHPRESSNO;
+ 0738 2224              clr R2
+ 073A 20920500          sts _rotEncSwitchPress,R2
+ 073E                   .dbline 847
+ 073E           ;                 rotEncBeginDebounce(); // initiate debounce to ignore switch input while debouncing
+ 073E 39D0              xcall _rotEncBeginDebounce
+ 0740                   .dbline 850
+ 0740           ;                 
+ 0740           ;                 
+ 0740           ;                 if ((rotEncCounter <=  ROTENCHOLDTIME) && (holdServiceFlag == HOLDSERVICEFLAGNO))
+ 0740 82E0              ldi R24,2
+ 0742 20900C00          lds R2,_rotEncCounter
+ 0746 8215              cp R24,R2
+ 0748 40F0              brlo L91
+ 074A           X41:
+ 074A 20901100          lds R2,_holdServiceFlag
+ 074E 2220              tst R2
+ 0750 21F4              brne L91
+ 0752           X42:
+ 0752                   .dbline 851
+ 0752           ;                 { // Switch was not held down.  Just cycling through the menu's using the pushbutton.
+ 0752                   .dbline 852
+ 0752           ;                        rotEncSwitchSetState(SWITCHHELDNO, SWITCHTIMEOUTNO);
+ 0752 2227              clr R18
+ 0754 0027              clr R16
+ 0756 39D0              xcall _rotEncSwitchSetState
+ 0758                   .dbline 853
+ 0758           ;                 }
+ 0758 0FC0              xjmp L92
+ 075A           L91:
+ 075A                   .dbline 855
+ 075A           ;                 else
+ 075A           ;                 { // Switch was held down!
+ 075A                   .dbline 857
+ 075A           ;                         //rotEncSwitchSetState(SWITCHHELDYES, SWITCHTIMEOUTNO);
+ 075A           ;                         holdServiceFlag = HOLDSERVICEFLAGNO;
+ 075A 2224              clr R2
+ 075C 20921100          sts _holdServiceFlag,R2
+ 0760                   .dbline 858
+ 0760           ;                         NOP(); // do nothing.  debugging.
+ 0760 0000              nop
+ 0762                   .dbline 860
+ 0762           ;                         
+ 0762           ;                         timerOff(timerSelect);                   // added jan 15, 2013 
+ 0762 00910900          lds R16,_timerSelect
+ 0766 0E940000          xcall _timerOff
+ 076A                   .dbline 861
+ 076A           ;                         rotEncTimerReset(timerSelect);   // added jan 15, 2103
+ 076A 00910900          lds R16,_timerSelect
+ 076E DFDE              xcall _rotEncTimerReset
+ 0770                   .dbline 862
+ 0770           ;                         timerOn(timerSelect);
+ 0770 00910900          lds R16,_timerSelect
+ 0774 0E940000          xcall _timerOn
+ 0778                   .dbline 863
+ 0778           ;                 }
+ 0778           L92:
+ 0778                   .dbline 864
+ 0778           ;                 lastAction = LASTACTIONPUSH; // moved here March 21, 2013 - bug c
+ 0778 81E0              ldi R24,1
+ 077A 80931500          sts _lastAction,R24
+ 077E                   .dbline 868
+ 077E           ;                 
+ 077E           ; /* jan 15, 2013 timerOff(timerSelect); // jan 15, 2013fix for bug jumping into sr menu
+ 077E           ;                 rotEncTimerReset(timerSelect); // jan 15, 2013 fix for bug with firmware jumping into SR menu when cycling through menus*/
+ 077E           ;        }
+ 077E 01C0              xjmp L90
+ 0780           L89:
+ 0780                   .dbline 870
+ 0780           ;        else
+ 0780           ;        {
+ 0780                   .dbline 871
+ 0780           ;                NOP(); //do nothing because in a debounce mode.
+ 0780 0000              nop
+ 0782                   .dbline 873
+ 0782           ;        
+ 0782           ;        }
+ 0782           L90:
+ 0782           L88:
+ 0782                   .dbline 875
+ 0782           ;        
+ 0782           ;        NOP(); // for debugging
+ 0782 0000              nop
+ 0784                   .dbline -2
+ 0784           L86:
+ 0784                   .dbline 0 ; func end
+ 0784 0990              ld R0,y+
+ 0786 0FBE              out 0x3f,R0
+ 0788 F991              ld R31,y+
+ 078A E991              ld R30,y+
+ 078C B991              ld R27,y+
+ 078E A991              ld R26,y+
+ 0790 9991              ld R25,y+
+ 0792 8991              ld R24,y+
+ 0794 3991              ld R19,y+
+ 0796 2991              ld R18,y+
+ 0798 1991              ld R17,y+
+ 079A 0991              ld R16,y+
+ 079C 9990              ld R9,y+
+ 079E 8990              ld R8,y+
+ 07A0 7990              ld R7,y+
+ 07A2 6990              ld R6,y+
+ 07A4 5990              ld R5,y+
+ 07A6 4990              ld R4,y+
+ 07A8 3990              ld R3,y+
+ 07AA 2990              ld R2,y+
+ 07AC 1990              ld R1,y+
+ 07AE 0990              ld R0,y+
+ 07B0 1895              reti
+ 07B2                   .dbend
+ 07B2                   .dbfunc s rotEncBeginDebounce _rotEncBeginDebounce fV
+                        .even
+ 07B2           _rotEncBeginDebounce:
+ 07B2                   .dbline -1
+ 07B2                   .dbline 879
+ 07B2           ; }
+ 07B2           ; 
+ 07B2           ; static void rotEncBeginDebounce(void)
+ 07B2           ; {
+ 07B2                   .dbline 880
+ 07B2           ;        timerOff(debounceTimer);
+ 07B2 00910A00          lds R16,_debounceTimer
+ 07B6 0E940000          xcall _timerOff
+ 07BA                   .dbline 881
+ 07BA           ;        debounceFlag = DEBOUNCEFLAGON; // set flag to indicate switch is in a debounce state which will ignore
+ 07BA 81E0              ldi R24,1
+ 07BC 80931700          sts _debounceFlag,R24
+ 07C0                   .dbline 886
+ 07C0           ;                                                                         // rotary encoder switch input during this time.
+ 07C0           ;        //timerReset(debounceTimer);
+ 07C0           ;        
+ 07C0           ;        //PORTD |= 0X10; // DEBUG REMOVE WHEN COMPLETE
+ 07C0           ;        timerOn(debounceTimer);
+ 07C0 00910A00          lds R16,_debounceTimer
+ 07C4 0E940000          xcall _timerOn
+ 07C8                   .dbline -2
+ 07C8           L93:
+ 07C8                   .dbline 0 ; func end
+ 07C8 0895              ret
+ 07CA                   .dbend
+ 07CA                   .dbfunc e rotEncSwitchSetState _rotEncSwitchSetState fV
+ 07CA           ; switchTimeOutx -> R20
+ 07CA           ; switchHoldTimex -> R22
+                        .even
+ 07CA           _rotEncSwitchSetState::
+ 07CA 4A93              st -y,R20
+ 07CC 6A93              st -y,R22
+ 07CE 422F              mov R20,R18
+ 07D0 602F              mov R22,R16
+ 07D2                   .dbline -1
+ 07D2                   .dbline 901
+ 07D2           ;        
+ 07D2           ;                                                                         
+ 07D2           ; }
+ 07D2           ; 
+ 07D2           ; 
+ 07D2           ; 
+ 07D2           ; /*******************************************************************************
+ 07D2           ; /*  Name rotEncSwitchState
+ 07D2           ; /*  Desc: Function is called by the switch interrupt routine.  This function
+ 07D2           ;                 used to set the current state of the switch pushbutton.  
+ 07D2           ; /*              
+ 07D2           ; /*
+ 07D2           ; /******************************************************************************/
+ 07D2           ; void rotEncSwitchSetState (unsigned char switchHoldTimex, unsigned char switchTimeOutx )
+ 07D2           ; {
+ 07D2                   .dbline 903
+ 07D2           ;         // set state to sample rate selector state when switch is held down
+ 07D2           ;         if (switchHoldTimex == SWITCHHELDYES)
+ 07D2 6130              cpi R22,1
+ 07D4 91F4              brne L95
+ 07D6           X43:
+ 07D6                   .dbline 904
+ 07D6           ;         {
+ 07D6                   .dbline 905
+ 07D6           ;                  rotaryEncoder_currentstate = ROTARYENCODER_SAMPLERATESELECTOR_STATE;
+ 07D6 84E0              ldi R24,4
+ 07D8 90E0              ldi R25,0
+ 07DA 90930300          sts _rotaryEncoder_currentstate+1,R25
+ 07DE 80930200          sts _rotaryEncoder_currentstate,R24
+ 07E2                   .dbline 906
+ 07E2           ;                  switchHoldTimex = SWITCHHELDNO;
+ 07E2 6627              clr R22
+ 07E4                   .dbline 907
+ 07E4           ;                  timerOn(timerSelect);
+ 07E4 00910900          lds R16,_timerSelect
+ 07E8 0E940000          xcall _timerOn
+ 07EC                   .dbline 908
+ 07EC           ;                  rotEncTimerReset(timerSelect);
+ 07EC 00910900          lds R16,_timerSelect
+ 07F0 9EDE              xcall _rotEncTimerReset
+ 07F2                   .dbline 909
+ 07F2           ;                  lastAction = LASTACTIONPUSH; // March 21, 2013 - added to show "SR Select" title screen when
+ 07F2 81E0              ldi R24,1
+ 07F4 80931500          sts _lastAction,R24
+ 07F8                   .dbline 912
+ 07F8           ;                                                                               // entering "SR Sel" state
+ 07F8           ;                  
+ 07F8           ;         }
+ 07F8 96C0              xjmp L96
+ 07FA           L95:
+ 07FA                   .dbline 915
+ 07FA           ;         // set state to initial volume state when the user hasn't actuated the rotary encoder for the
+ 07FA           ;         // specified duration of time.  Timeout happens.
+ 07FA           ;         else if (switchTimeOutx == SWITCHTIMEOUTYES)
+ 07FA 4130              cpi R20,1
+ 07FC 91F4              brne L97
+ 07FE           X44:
+ 07FE                   .dbline 916
+ 07FE           ;         {
+ 07FE                   .dbline 917
+ 07FE           ;                  rotaryEncoder_currentstate = ROTARYENCODER_VOLUME_STATE; // volume screen is the default state.
+ 07FE 81E0              ldi R24,1
+ 0800 90E0              ldi R25,0
+ 0802 90930300          sts _rotaryEncoder_currentstate+1,R25
+ 0806 80930200          sts _rotaryEncoder_currentstate,R24
+ 080A                   .dbline 918
+ 080A           ;                  switchTimeOutx = SWITCHTIMEOUTNO;
+ 080A 4427              clr R20
+ 080C                   .dbline 919
+ 080C           ;                  rotEncTimerReset(timerSelect);
+ 080C 00910900          lds R16,_timerSelect
+ 0810 8EDE              xcall _rotEncTimerReset
+ 0812                   .dbline 920
+ 0812           ;                  timerOff(timerSelect);
+ 0812 00910900          lds R16,_timerSelect
+ 0816 0E940000          xcall _timerOff
+ 081A                   .dbline 921
+ 081A           ;                  lastAction = LASTACTIONPUSH;
+ 081A 81E0              ldi R24,1
+ 081C 80931500          sts _lastAction,R24
+ 0820                   .dbline 922
+ 0820           ;         }
+ 0820 82C0              xjmp L98
+ 0822           L97:
+ 0822                   .dbline 924
+ 0822           ;         else
+ 0822           ;         {
+ 0822                   .dbline 928
+ 0822           ;                 
+ 0822           ;                 // increment state.  If current state is the last state, then reset the
+ 0822           ;                 // state to first state.
+ 0822           ;                 if (rotaryEncoder_currentstate == ROTARYENCODER_SAMPLERATESELECTOR_STATE)
+ 0822 80910200          lds R24,_rotaryEncoder_currentstate
+ 0826 90910300          lds R25,_rotaryEncoder_currentstate+1
+ 082A 8430              cpi R24,4
+ 082C E0E0              ldi R30,0
+ 082E 9E07              cpc R25,R30
+ 0830 39F4              brne L99
+ 0832           X45:
+ 0832                   .dbline 929
+ 0832           ;                 {
+ 0832                   .dbline 930
+ 0832           ;                        rotaryEncoder_currentstate = ROTARYENCODER_VOLUME_STATE;
+ 0832 81E0              ldi R24,1
+ 0834 90E0              ldi R25,0
+ 0836 90930300          sts _rotaryEncoder_currentstate+1,R25
+ 083A 80930200          sts _rotaryEncoder_currentstate,R24
+ 083E                   .dbline 931
+ 083E           ;                 }
+ 083E 2BC0              xjmp L100
+ 0840           L99:
+ 0840                   .dbline 932
+ 0840           ;                 else if (rotaryEncoder_currentstate == ROTARYENCODER_GROUPSELECTOR_STATE)
+ 0840 80910200          lds R24,_rotaryEncoder_currentstate
+ 0844 90910300          lds R25,_rotaryEncoder_currentstate+1
+ 0848 8330              cpi R24,3
+ 084A E0E0              ldi R30,0
+ 084C 9E07              cpc R25,R30
+ 084E 39F4              brne L101
+ 0850           X46:
+ 0850                   .dbline 933
+ 0850           ;                 {
+ 0850                   .dbline 934
+ 0850           ;                          rotaryEncoder_currentstate = ROTARYENCODER_VOLUME_STATE;
+ 0850 81E0              ldi R24,1
+ 0852 90E0              ldi R25,0
+ 0854 90930300          sts _rotaryEncoder_currentstate+1,R25
+ 0858 80930200          sts _rotaryEncoder_currentstate,R24
+ 085C                   .dbline 935
+ 085C           ;                 }
+ 085C 1CC0              xjmp L102
+ 085E           L101:
+ 085E                   .dbline 939
+ 085E           ;                 
+ 085E           ;                 // added Feb. 14, 2013
+ 085E           ;                 // Removes group selector menu when sample rate set to anything above 50Khz
+ 085E           ;                 else if ((rotaryEncoder_currentstate == ROTARYENCODER_PAIRSELECTOR_STATE) && (currentSampleRate !=CURRENTSAMPLERATE30TO50KHZ))
+ 085E 80910200          lds R24,_rotaryEncoder_currentstate
+ 0862 90910300          lds R25,_rotaryEncoder_currentstate+1
+ 0866 8230              cpi R24,2
+ 0868 E0E0              ldi R30,0
+ 086A 9E07              cpc R25,R30
+ 086C 59F4              brne L103
+ 086E           X47:
+ 086E 20902800          lds R2,_currentSampleRate
+ 0872 2220              tst R2
+ 0874 39F0              breq L103
+ 0876           X48:
+ 0876                   .dbline 940
+ 0876           ;                 {
+ 0876                   .dbline 941
+ 0876           ;                          rotaryEncoder_currentstate = ROTARYENCODER_VOLUME_STATE;
+ 0876 81E0              ldi R24,1
+ 0878 90E0              ldi R25,0
+ 087A 90930300          sts _rotaryEncoder_currentstate+1,R25
+ 087E 80930200          sts _rotaryEncoder_currentstate,R24
+ 0882                   .dbline 942
+ 0882           ;                 }
+ 0882 09C0              xjmp L104
+ 0884           L103:
+ 0884                   .dbline 945
+ 0884           ;                 
+ 0884           ;                 else
+ 0884           ;                 {
+ 0884                   .dbline 946
+ 0884           ;                         rotaryEncoder_currentstate++;
+ 0884 80910200          lds R24,_rotaryEncoder_currentstate
+ 0888 90910300          lds R25,_rotaryEncoder_currentstate+1
+ 088C 0196              adiw R24,1
+ 088E 90930300          sts _rotaryEncoder_currentstate+1,R25
+ 0892 80930200          sts _rotaryEncoder_currentstate,R24
+ 0896                   .dbline 947
+ 0896           ;                 }
+ 0896           L104:
+ 0896           L102:
+ 0896           L100:
+ 0896                   .dbline 949
+ 0896           ;                 
+ 0896           ;                 switch (rotaryEncoder_currentstate)
+ 0896 20900200          lds R2,_rotaryEncoder_currentstate
+ 089A 30900300          lds R3,_rotaryEncoder_currentstate+1
+ 089E C101              movw R24,R2
+ 08A0 8130              cpi R24,1
+ 08A2 E0E0              ldi R30,0
+ 08A4 9E07              cpc R25,R30
+ 08A6 69F0              breq L107
+ 08A8           X49:
+ 08A8 8230              cpi R24,2
+ 08AA E0E0              ldi R30,0
+ 08AC 9E07              cpc R25,R30
+ 08AE 89F0              breq L108
+ 08B0           X50:
+ 08B0 8330              cpi R24,3
+ 08B2 E0E0              ldi R30,0
+ 08B4 9E07              cpc R25,R30
+ 08B6 A9F0              breq L109
+ 08B8           X51:
+ 08B8 8430              cpi R24,4
+ 08BA E0E0              ldi R30,0
+ 08BC 9E07              cpc R25,R30
+ 08BE E9F0              breq L110
+ 08C0           X52:
+ 08C0 28C0              xjmp L105
+ 08C2           L107:
+ 08C2                   .dbline 952
+ 08C2           ;                 {
+ 08C2           ;                        case ROTARYENCODER_VOLUME_STATE:
+ 08C2           ;                                 timerOff(timerSelect);
+ 08C2 00910900          lds R16,_timerSelect
+ 08C6 0E940000          xcall _timerOff
+ 08CA                   .dbline 953
+ 08CA           ;                                 rotEncTimerReset(timerSelect);
+ 08CA 00910900          lds R16,_timerSelect
+ 08CE 2FDE              xcall _rotEncTimerReset
+ 08D0                   .dbline 955
+ 08D0           ;                        
+ 08D0           ;                                 break;
+ 08D0 2AC0              xjmp L106
+ 08D2           L108:
+ 08D2                   .dbline 963
+ 08D2           ;                                 
+ 08D2           ;                        case ROTARYENCODER_PAIRSELECTOR_STATE:
+ 08D2           ;                                 
+ 08D2           ;                                 /* uncomment to have display default back to volume after x seconds of inactivity
+ 08D2           ;                                 timerOn(timerSelect); 
+ 08D2           ;                                 rotEncTimerReset(timerSelect);
+ 08D2           ;                                 */
+ 08D2           ;                                 timerOff(timerSelect);
+ 08D2 00910900          lds R16,_timerSelect
+ 08D6 0E940000          xcall _timerOff
+ 08DA                   .dbline 964
+ 08DA           ;                                 rotEncTimerReset(timerSelect);
+ 08DA 00910900          lds R16,_timerSelect
+ 08DE 27DE              xcall _rotEncTimerReset
+ 08E0                   .dbline 966
+ 08E0           ;                                 
+ 08E0           ;                                 break;
+ 08E0 22C0              xjmp L106
+ 08E2           L109:
+ 08E2                   .dbline 972
+ 08E2           ;                       
+ 08E2           ;                        case ROTARYENCODER_GROUPSELECTOR_STATE:
+ 08E2           ;                                 /* uncomment to have display default back to volume state after x seconds of inactivity
+ 08E2           ;                                 rotEncTimerReset(timerSelect);
+ 08E2           ;                                 */
+ 08E2           ;                                 timerOff(timerSelect);                // jan 15, 2013 - begin: added to allow group selector to timeout to 
+ 08E2 00910900          lds R16,_timerSelect
+ 08E6 0E940000          xcall _timerOff
+ 08EA                   .dbline 973
+ 08EA           ;                                 rotEncTimerReset(timerSelect);// default Menu
+ 08EA 00910900          lds R16,_timerSelect
+ 08EE 1FDE              xcall _rotEncTimerReset
+ 08F0                   .dbline 974
+ 08F0           ;                                 timerOn(timerSelect);                 // jand 15, 2013 end:
+ 08F0 00910900          lds R16,_timerSelect
+ 08F4 0E940000          xcall _timerOn
+ 08F8                   .dbline 976
+ 08F8           ;                                 
+ 08F8           ;                                 break;
+ 08F8 16C0              xjmp L106
+ 08FA           L110:
+ 08FA                   .dbline 982
+ 08FA           ;                       
+ 08FA           ;                        case ROTARYENCODER_SAMPLERATESELECTOR_STATE: // code may never get to this case statement could be redundant
+ 08FA           ;                                 
+ 08FA           ;                                 // In sample rate selection state / menu, menu will jump back to volume state once x
+ 08FA           ;                                 // seconds of inactivity (timout) happens.
+ 08FA           ;                                 timerOff(timerSelect);
+ 08FA 00910900          lds R16,_timerSelect
+ 08FE 0E940000          xcall _timerOff
+ 0902                   .dbline 983
+ 0902           ;                                 rotEncTimerReset(timerSelect);
+ 0902 00910900          lds R16,_timerSelect
+ 0906 13DE              xcall _rotEncTimerReset
+ 0908                   .dbline 984
+ 0908           ;                                 timerOn(timerSelect);
+ 0908 00910900          lds R16,_timerSelect
+ 090C 0E940000          xcall _timerOn
+ 0910                   .dbline 988
+ 0910           ;                                 
+ 0910           ;                                 
+ 0910           ;                       
+ 0910           ;                                 break;
+ 0910 0AC0              xjmp L106
+ 0912           L105:
+ 0912                   .dbline 991
+ 0912           ;                       
+ 0912           ;                        default:         
+ 0912           ;                                 rotaryEncoder_currentstate = ROTARYENCODER_VOLUME_STATE;
+ 0912 81E0              ldi R24,1
+ 0914 90E0              ldi R25,0
+ 0916 90930300          sts _rotaryEncoder_currentstate+1,R25
+ 091A 80930200          sts _rotaryEncoder_currentstate,R24
+ 091E                   .dbline 992
+ 091E           ;                                 timerOff(timerSelect);
+ 091E 00910900          lds R16,_timerSelect
+ 0922 0E940000          xcall _timerOff
+ 0926                   .dbline 994
+ 0926           ;                                 //rotEncTimerReset(timerSelect);
+ 0926           ;                 }
+ 0926           L106:
+ 0926                   .dbline 995
+ 0926           ;        }
+ 0926           L98:
+ 0926           L96:
+ 0926                   .dbline 997
+ 0926           ;        // indicate to user that a change has been detected on rotary encoder through the serviceReqFlag!
+ 0926           ;        serviceReqFlag = SERVICEREQFLAGYES;
+ 0926 81E0              ldi R24,1
+ 0928 80931900          sts _serviceReqFlag,R24
+ 092C                   .dbline 998
+ 092C           ;        NOP(); // for debugging
+ 092C 0000              nop
+ 092E                   .dbline -2
+ 092E           L94:
+ 092E                   .dbline 0 ; func end
+ 092E 6991              ld R22,y+
+ 0930 4991              ld R20,y+
+ 0932 0895              ret
+ 0934                   .dbsym r switchTimeOutx 20 c
+ 0934                   .dbsym r switchHoldTimex 22 c
+ 0934                   .dbend
+ 0934                   .dbfunc e rotEncGetCurrentState _rotEncGetCurrentState fc
+                        .even
+ 0934           _rotEncGetCurrentState::
+ 0934                   .dbline -1
+ 0934                   .dbline 1009
+ 0934           ; }
+ 0934           ; 
+ 0934           ; /******************************************************************************/
+ 0934           ; /* Name rotEncGetCurrentState
+ 0934           ; /* Desc: returns the current state of the rotary encoder
+ 0934           ; /*
+ 0934           ; /*
+ 0934           ; /*
+ 0934           ; /******************************************************************************/
+ 0934           ; unsigned char rotEncGetCurrentState (void)
+ 0934           ; {
+ 0934                   .dbline 1010
+ 0934           ;                return rotaryEncoder_currentstate;
+ 0934 00910200          lds R16,_rotaryEncoder_currentstate
+ 0938                   .dbline -2
+ 0938           L111:
+ 0938                   .dbline 0 ; func end
+ 0938 0895              ret
+ 093A                   .dbend
+ 093A                   .dbfunc e rotEncGetRotationPosition _rotEncGetRotationPosition fc
+ 093A           ;      direction -> R16
+                        .even
+ 093A           _rotEncGetRotationPosition::
+ 093A                   .dbline -1
+ 093A                   .dbline 1030
+ 093A           ; }
+ 093A           ; 
+ 093A           ; 
+ 093A           ; 
+ 093A           ; 
+ 093A           ; 
+ 093A           ; 
+ 093A           ; 
+ 093A           ; 
+ 093A           ; /******************************************************************************/
+ 093A           ; /* Name: rotEncGetRotationPosition
+ 093A           ; /* Desc: Keeps track of the position of the rotary encoder and provides a count
+ 093A           ;                of how much deviation in the up or down position from the starting 
+ 093A           ;                point time0.  Time0 is time after the init routine.  
+ 093A           ;                
+ 093A           ;                max rotation of 76, min of 0.  Tim0 
+ 093A           ;                
+ 093A           ; /******************************************************************************/
+ 093A           ; unsigned char rotEncGetRotationPosition(unsigned char direction)
+ 093A           ; {
+ 093A                   .dbline 1031
+ 093A           ;       if ((direction == ROTENCUP) && (rotEncRunningRotationalCounter <= levelMax))
+ 093A 0130              cpi R16,1
+ 093C 71F4              brne L113
+ 093E           X53:
+ 093E 20902700          lds R2,_levelMax
+ 0942 3324              clr R3
+ 0944 40900600          lds R4,_rotEncRunningRotationalCounter
+ 0948 5524              clr R5
+ 094A 2414              cp R2,R4
+ 094C 3504              cpc R3,R5
+ 094E 2CF0              brlt L113
+ 0950           X54:
+ 0950                   .dbline 1032
+ 0950           ;       {
+ 0950                   .dbline 1033
+ 0950           ;               rotEncRunningRotationalCounter++;  
+ 0950 842D              mov R24,R4
+ 0952 8F5F              subi R24,255    ; addi 1
+ 0954 80930600          sts _rotEncRunningRotationalCounter,R24
+ 0958                   .dbline 1034
+ 0958           ;       }
+ 0958 0CC0              xjmp L114
+ 095A           L113:
+ 095A                   .dbline 1035
+ 095A           ;       else if ((direction == ROTENCDOWN) && (rotEncRunningRotationalCounter >= levelMin) )
+ 095A 0230              cpi R16,2
+ 095C 51F4              brne L115
+ 095E           X55:
+ 095E 20902600          lds R2,_levelMin
+ 0962 30900600          lds R3,_rotEncRunningRotationalCounter
+ 0966 3214              cp R3,R2
+ 0968 20F0              brlo L115
+ 096A           X56:
+ 096A                   .dbline 1036
+ 096A           ;       {
+ 096A                   .dbline 1037
+ 096A           ;               rotEncRunningRotationalCounter--;
+ 096A 832D              mov R24,R3
+ 096C 8150              subi R24,1
+ 096E 80930600          sts _rotEncRunningRotationalCounter,R24
+ 0972                   .dbline 1038
+ 0972           ;       }
+ 0972           L115:
+ 0972                   .dbline 1040
+ 0972           ;       else
+ 0972           ;       {
+ 0972                   .dbline 1042
+ 0972           ;               //do nothing because count has reached min or max
+ 0972           ;       }
+ 0972           L116:
+ 0972           L114:
+ 0972                   .dbline 1044
+ 0972           ;       
+ 0972           ;       return rotEncRunningRotationalCounter;
+ 0972 00910600          lds R16,_rotEncRunningRotationalCounter
+ 0976                   .dbline -2
+ 0976           L112:
+ 0976                   .dbline 0 ; func end
+ 0976 0895              ret
+ 0978                   .dbsym r direction 16 c
+ 0978                   .dbend
+ 0978                   .dbfunc e RENCAppendStatusBit _RENCAppendStatusBit fc
+ 0978           ;           data -> R10
+ 0978           ;         status -> R14,R15
+ 0978           ;    bitLocation -> R12,R13
+                        .even
+ 0978           _RENCAppendStatusBit::
+ 0978 0E940000          xcall push_xgset00FC
+ 097C 7901              movw R14,R18
+ 097E 6801              movw R12,R16
+ 0980 AE80              ldd R10,y+6
+ 0982                   .dbline -1
+ 0982                   .dbline 1059
+ 0982           ;       
+ 0982           ; }
+ 0982           ; 
+ 0982           ; 
+ 0982           ; /***********************************************************************/       
+ 0982           ; /* Desc: Function sets the specified bit location as 1 or zero                   */
+ 0982           ; /* Vars:  int bit_location : specified bit position 0 - 7                        */
+ 0982           ; /*              int status: value 0 or 1                                                                         */
+ 0982           ; /*              unsigned char data : the byte of data to be set and returned */
+ 0982           ; /*                                                                                                                                       */
+ 0982           ; /*                                                                                                                                       */
+ 0982           ; /***********************************************************************/
+ 0982           ; 
+ 0982           ; unsigned char RENCAppendStatusBit(int bitLocation, unsigned int status, unsigned char data)
+ 0982           ; {
+ 0982                   .dbline 1060
+ 0982           ;        if (status == 0)
+ 0982 EE20              tst R14
+ 0984 81F4              brne L118
+ 0986 FF20              tst R15
+ 0988 71F4              brne L118
+ 098A           X57:
+ 098A                   .dbline 1061
+ 098A           ;        {
+ 098A                   .dbline 1062
+ 098A           ;               data &= ~(1<<bitLocation);  // append 1 to bit_location
+ 098A 01E0              ldi R16,1
+ 098C 10E0              ldi R17,0
+ 098E 9601              movw R18,R12
+ 0990 0E940000          xcall lsl16
+ 0994 1801              movw R2,R16
+ 0996 2094              com R2
+ 0998 3094              com R3
+ 099A 4A2C              mov R4,R10
+ 099C 5524              clr R5
+ 099E 4220              and R4,R2
+ 09A0 5320              and R5,R3
+ 09A2 A42C              mov R10,R4
+ 09A4                   .dbline 1063
+ 09A4           ;        }
+ 09A4 0AC0              xjmp L119
+ 09A6           L118:
+ 09A6                   .dbline 1065
+ 09A6           ;        else
+ 09A6           ;        {
+ 09A6                   .dbline 1066
+ 09A6           ;            data |= (1<<bitLocation); // append 0 to bit location "bit_location"
+ 09A6 01E0              ldi R16,1
+ 09A8 10E0              ldi R17,0
+ 09AA 9601              movw R18,R12
+ 09AC 0E940000          xcall lsl16
+ 09B0 2A2C              mov R2,R10
+ 09B2 3324              clr R3
+ 09B4 202A              or R2,R16
+ 09B6 312A              or R3,R17
+ 09B8 A22C              mov R10,R2
+ 09BA                   .dbline 1068
+ 09BA           ;        
+ 09BA           ;        }
+ 09BA           L119:
+ 09BA                   .dbline 1069
+ 09BA           ;        return data;
+ 09BA 0A2D              mov R16,R10
+ 09BC                   .dbline -2
+ 09BC           L117:
+ 09BC                   .dbline 0 ; func end
+ 09BC 0C940000          xjmp pop_xgset00FC
+ 09C0                   .dbsym r data 10 c
+ 09C0                   .dbsym r status 14 i
+ 09C0                   .dbsym r bitLocation 12 I
+ 09C0                   .dbend
+                        .area bss(ram, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\RotaryEncoder.c
+ 0000           _tempdebug:
+ 0000                   .blkb 1
+ 0001                   .dbsym s tempdebug _tempdebug c
+ 0001           _retemp2:
+ 0001                   .blkb 1
+ 0002                   .dbsym s retemp2 _retemp2 c
+ 0002           _retemp:
+ 0002                   .blkb 1
+ 0003                   .dbsym s retemp _retemp c
+ 0003           _debounceDelay1:
+ 0003                   .blkb 1
+ 0004                   .dbsym s debounceDelay1 _debounceDelay1 c
+ 0004           _debounceDelay0:
+ 0004                   .blkb 1
+ 0005                   .dbsym s debounceDelay0 _debounceDelay0 c
+ 0005           _rotEncSwitchPress:
+ 0005                   .blkb 1
+ 0006                   .dbsym s rotEncSwitchPress _rotEncSwitchPress c
+ 0006           _rotEncRunningRotationalCounter:
+ 0006                   .blkb 1
+ 0007                   .dbsym s rotEncRunningRotationalCounter _rotEncRunningRotationalCounter c
+ 0007           _rotEncoderAction:
+ 0007                   .blkb 1
+ 0008                   .dbsym s rotEncoderAction _rotEncoderAction c
+ 0008           _encoderState:
+ 0008                   .blkb 1
+ 0009                   .dbsym s encoderState _encoderState c
+ 0009           _tempDownPinLevel:
+ 0009                   .blkb 1
+ 000A                   .dbsym s tempDownPinLevel _tempDownPinLevel c
+ 000A           _tempUpPinLevel:
+ 000A                   .blkb 1
+ 000B                   .dbsym s tempUpPinLevel _tempUpPinLevel c
+ 000B           _downPinLevel:
+ 000B                   .blkb 1
+ 000C                   .dbsym s downPinLevel _downPinLevel c
+ 000C           _upPinLevel:
+ 000C                   .blkb 1
+ 000D                   .dbsym s upPinLevel _upPinLevel c
+ 000D           _switchBit:
+ 000D                   .blkb 2
+ 000F                   .dbsym s switchBit _switchBit I
+ 000F           _downBit:
+ 000F                   .blkb 2
+ 0011                   .dbsym s downBit _downBit I
+ 0011           _upBit:
+ 0011                   .blkb 2
+ 0013                   .dbsym s upBit _upBit I
+ 0013           _switchPin:
+ 0013                   .blkb 2
+ 0015                   .dbsym s switchPin _switchPin pc
+ 0015           _switchDDR:
+ 0015                   .blkb 2
+ 0017                   .dbsym s switchDDR _switchDDR pc
+ 0017           _downPin:
+ 0017                   .blkb 2
+ 0019                   .dbsym s downPin _downPin pc
+ 0019           _upPin:
+ 0019                   .blkb 2
+ 001B                   .dbsym s upPin _upPin pc
+ 001B           _downDDR:
+ 001B                   .blkb 2
+ 001D                   .dbsym s downDDR _downDDR pc
+ 001D           _upDDR:
+ 001D                   .blkb 2
+ 001F                   .dbsym s upDDR _upDDR pc
+ 001F           _switchPort:
+ 001F                   .blkb 2
+ 0021                   .dbsym s switchPort _switchPort pc
+ 0021           _downPort:
+ 0021                   .blkb 2
+ 0023                   .dbsym s downPort _downPort pc
+ 0023           _upPort:
+ 0023                   .blkb 2
+ 0025                   .dbsym s upPort _upPort pc
+ 0025           _levelStartUp:
+ 0025                   .blkb 1
+ 0026                   .dbsym s levelStartUp _levelStartUp c
+ 0026           _levelMin:
+ 0026                   .blkb 1
+ 0027                   .dbsym s levelMin _levelMin c
+ 0027           _levelMax:
+ 0027                   .blkb 1
+ 0028                   .dbsym s levelMax _levelMax c
+ 0028           _currentSampleRate:
+ 0028                   .blkb 1
+ 0029                   .dbsym s currentSampleRate _currentSampleRate c
+ 0029           _currentGroup:
+ 0029                   .blkb 1
+ 002A                   .dbsym s currentGroup _currentGroup c
+ 002A           _currentLevel:
+ 002A                   .blkb 1
+ 002B                   .dbsym s currentLevel _currentLevel c
+ 002B           _currentPair:
+ 002B                   .blkb 1
+ 002C                   .dbsym s currentPair _currentPair c
+ 002C           _time:
+ 002C                   .blkb 1
+ 002D                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\V010001\TimerLib.h
+ 002D                   .dbsym s time _time c
+ 002D           _timerSel:
+ 002D                   .blkb 1
+ 002E                   .dbsym s timerSel _timerSel c
+ 002E           ; }
+ 002E           ; 

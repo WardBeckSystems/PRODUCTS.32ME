@@ -1,0 +1,10 @@
+
+
+C:/Documents and Settings/Ward Beck/Desktop/32ME/CURRENT/altpll0.vhd
+
+Aug 16 03PM:55:36>: Error in CNX file format.
+
+Error messages are listed in file
+C:/Documents and Settings/Ward Beck/Desktop/32ME/CURRENT/altpll0.cnxerr.
+
+Can't create the custom megafunction variation file(s)

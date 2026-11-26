@@ -1,0 +1,28 @@
+
+
+   ---- Transcoding 'C:\DOCUME~1\Ali\LOCALS~1\Temp\32ME-2 ISS1_importZIP\32ME-2-iss1-pnl-NonPlated.TXT' ----   Tue Mar 17 15:03:59 2015
+
+T5   --> T7
+T6   --> T8
+-----------------------------------------------------------------
+
+
+   ---- Transcoding 'C:\DOCUME~1\Ali\LOCALS~1\Temp\32ME-2 ISS1_importZIP\32ME-2-iss1-pnl-NonPlated.TXT' ----   Tue Mar 17 15:22:36 2015
+
+T5   --> T7
+T6   --> T8
+-----------------------------------------------------------------
+
+
+   ---- Transcoding 'C:\DOCUME~1\Ali\LOCALS~1\Temp\32ME-2 ISS1_importZIP\32ME-2-iss1-pnl-NonPlated.TXT' ----   Tue Mar 17 15:53:34 2015
+
+T5   --> T7
+T6   --> T8
+-----------------------------------------------------------------
+
+
+   ---- Transcoding 'C:\DOCUME~1\Ali\LOCALS~1\Temp\32ME-2 ISS1_importZIP\32ME-2-iss1-pnl-NonPlated.TXT' ----   Fri Mar 18 12:16:30 2016
+
+T5   --> T7
+T6   --> T8
+-----------------------------------------------------------------

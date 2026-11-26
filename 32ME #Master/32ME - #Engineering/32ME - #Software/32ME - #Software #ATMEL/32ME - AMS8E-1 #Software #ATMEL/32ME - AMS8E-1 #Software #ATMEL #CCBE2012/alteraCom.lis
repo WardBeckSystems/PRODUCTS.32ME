@@ -1,0 +1,4581 @@
+                        .module alteraCom.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\WBSProducts\ME\32ME\Software\ATMEL\ams8-1\WORKING\CURRENT\alteraCom.c
+ 0000                   .dbfunc e altera_init _altera_init fV
+                        .even
+ 0000           _altera_init::
+ 0000                   .dbline -1
+ 0000                   .dbline 8
+ 0000           ; #include "alteraCom.h"
+ 0000           ; 
+ 0000           ; 
+ 0000           ; /****************************************************************/
+ 0000           ; /*                                            This is for the ALTERA                                  */
+ 0000           ; /****************************************************************/
+ 0000           ; void altera_init(void)
+ 0000           ; {
+ 0000                   .dbline 9
+ 0000           ;  PORTB |= 0x80;                 //ALTERA RESET
+ 0000 C79A              sbi 0x18,7
+ 0002                   .dbline -2
+ 0002           L1:
+ 0002                   .dbline 0 ; func end
+ 0002 0895              ret
+ 0004                   .dbend
+ 0004                   .dbfunc e ALTERA_IN_NORMAL_OPERATION _ALTERA_IN_NORMAL_OPERATION fV
+                        .even
+ 0004           _ALTERA_IN_NORMAL_OPERATION::
+ 0004                   .dbline -1
+ 0004                   .dbline 13
+ 0004           ; }
+ 0004           ; /*********************************************************************/
+ 0004           ; void ALTERA_IN_NORMAL_OPERATION(void)
+ 0004           ; {
+ 0004                   .dbline 14
+ 0004           ;  PORTB &= ~0x80;                //ALTERA NOT IN CONFIG MODE (ALTERA_RESET = 0)
+ 0004 C798              cbi 0x18,7
+ 0006                   .dbline -2
+ 0006           L2:
+ 0006                   .dbline 0 ; func end
+ 0006 0895              ret
+ 0008                   .dbend
+ 0008                   .dbfunc e ALTERA_IN_RESET _ALTERA_IN_RESET fV
+                        .even
+ 0008           _ALTERA_IN_RESET::
+ 0008                   .dbline -1
+ 0008                   .dbline 17
+ 0008           ;  }
+ 0008           ; void ALTERA_IN_RESET(void)
+ 0008           ; {
+ 0008                   .dbline 18
+ 0008           ;  PORTB |= 0x80;                         //ALTERA IN CONFIG MODE (ALTERA_RESET = 1)
+ 0008 C79A              sbi 0x18,7
+ 000A                   .dbline -2
+ 000A           L3:
+ 000A                   .dbline 0 ; func end
+ 000A 0895              ret
+ 000C                   .dbend
+ 000C                   .dbfunc e CD_DETECTED_ALTERA_IN_NORMAL_OPERATION _CD_DETECTED_ALTERA_IN_NORMAL_OPERATION fV
+                        .even
+ 000C           _CD_DETECTED_ALTERA_IN_NORMAL_OPERATION::
+ 000C                   .dbline -1
+ 000C                   .dbline 21
+ 000C           ; }
+ 000C           ; void CD_DETECTED_ALTERA_IN_NORMAL_OPERATION(void)
+ 000C           ; {
+ 000C                   .dbline 22
+ 000C           ;  PORTB |= 0x20;                         //ALTERA10 SWITCH CONTROLLED (ALTERA10 = 1)
+ 000C C59A              sbi 0x18,5
+ 000E                   .dbline -2
+ 000E           L4:
+ 000E                   .dbline 0 ; func end
+ 000E 0895              ret
+ 0010                   .dbend
+ 0010                   .dbfunc e CD_NOT_DETECTED_ALTERA_IN_RESET _CD_NOT_DETECTED_ALTERA_IN_RESET fV
+                        .even
+ 0010           _CD_NOT_DETECTED_ALTERA_IN_RESET::
+ 0010                   .dbline -1
+ 0010                   .dbline 25
+ 0010           ; }
+ 0010           ; void CD_NOT_DETECTED_ALTERA_IN_RESET(void)
+ 0010           ; {
+ 0010                   .dbline 26
+ 0010           ;  PORTB &= ~0x20;                //ALTERA10 SWITCH CONTROLLED (ALTERA10 = 0)
+ 0010 C598              cbi 0x18,5
+ 0012                   .dbline -2
+ 0012           L5:
+ 0012                   .dbline 0 ; func end
+ 0012 0895              ret
+ 0014                   .dbend
+ 0014                   .dbfunc e RESET_VECTOR_init _RESET_VECTOR_init fV
+                        .even
+ 0014           _RESET_VECTOR_init::
+ 0014                   .dbline -1
+ 0014                   .dbline 29
+ 0014           ; }
+ 0014           ; void RESET_VECTOR_init(void)
+ 0014           ; {
+ 0014                   .dbline 30
+ 0014           ;  PORTC = PORTC & RESET_MASK;          // SET RESET VECTORS TO 0
+ 0014 85B3              in R24,0x15
+ 0016 807F              andi R24,240
+ 0018 85BB              out 0x15,R24
+ 001A                   .dbline -2
+ 001A           L6:
+ 001A                   .dbline 0 ; func end
+ 001A 0895              ret
+ 001C                   .dbend
+ 001C                   .dbfunc e CONFIGURE_ALTERA _CONFIGURE_ALTERA fV
+                        .even
+ 001C           _CONFIGURE_ALTERA::
+ 001C                   .dbline -1
+ 001C                   .dbline 60
+ 001C           ; }
+ 001C           ; /********************************************************************
+ 001C           ; void TRANSLATE_RESET_VECTOR(unsigned char error1, unsigned char error2, unsigned char error3, unsigned char error4)
+ 001C           ; {
+ 001C           ;  RESET_VECTOR = 0x0F;                    //assume no errors
+ 001C           ;  
+ 001C           ;  if (error1 == 0)                                //error has occurred if error1=0
+ 001C           ;       RESET_VECTOR &= ~0x01;             //altera0
+ 001C           ;  if (error2 == 0)                                //error has occurred if error2=0
+ 001C           ;       RESET_VECTOR &= ~0x02;             //altera1
+ 001C           ;  if (error3 == 0)                                //error has occurred if error3=0
+ 001C           ;       RESET_VECTOR &= ~0x04;             //altera2
+ 001C           ;  if (error4 == 0)                                //error has occurred if error4=0
+ 001C           ;       RESET_VECTOR &= ~0x08;             //altera3
+ 001C           ; }
+ 001C           ; /********************************************************************
+ 001C           ; //    data1 = the current status of the REGISTER to be modified
+ 001C           ; //  mask = the bits within the register not to be modified
+ 001C           ; //  returns the modified value of the REGISTER with RESET_VECTOR
+ 001C           ; //  e.g. PORTD=PROCESS_RESET_VECTOR(PORTD, MASK1);
+ 001C           ; 
+ 001C           ; unsigned char PROCESS_RESET_VECTOR(unsigned char data1, unsigned char mask)
+ 001C           ; {
+ 001C           ;  data1 = (data1 & mask) | RESET_VECTOR;                       // isolate bits with mask
+ 001C           ;  
+ 001C           ;  return data1;
+ 001C           ; }
+ 001C           ; /*********************************************************************/
+ 001C           ; void CONFIGURE_ALTERA(void)
+ 001C           ; {
+ 001C                   .dbline 61
+ 001C           ;  ALTERA_IN_RESET();
+ 001C F5DF              xcall _ALTERA_IN_RESET
+ 001E                   .dbline 62
+ 001E           ;  CD_NOT_DETECTED_ALTERA_IN_RESET();
+ 001E F8DF              xcall _CD_NOT_DETECTED_ALTERA_IN_RESET
+ 0020                   .dbline 64
+ 0020           ;  //RESET_VECTOR_init();
+ 0020           ;  wait_ms(100);
+ 0020 04E6              ldi R16,100
+ 0022 10E0              ldi R17,0
+ 0024 0E940000          xcall _wait_ms
+ 0028                   .dbline 65
+ 0028           ;  wait_ms(100);
+ 0028 04E6              ldi R16,100
+ 002A 10E0              ldi R17,0
+ 002C 0E940000          xcall _wait_ms
+ 0030                   .dbline 66
+ 0030           ;  ALTERA_IN_NORMAL_OPERATION();
+ 0030 E9DF              xcall _ALTERA_IN_NORMAL_OPERATION
+ 0032                   .dbline -2
+ 0032           L7:
+ 0032                   .dbline 0 ; func end
+ 0032 0895              ret
+ 0034                   .dbend
+ 0034                   .dbfunc e ALIGNMENT_CHECK _ALIGNMENT_CHECK fc
+ 0034           ;              i -> R16
+                        .even
+ 0034           _ALIGNMENT_CHECK::
+ 0034                   .dbline -1
+ 0034                   .dbline 74
+ 0034           ; }
+ 0034           ; /*********************************************************************/
+ 0034           ; // data = the current status of the REGISTER that contains the ALIGNMENT DATA
+ 0034           ; // returns the 1 if data is correct, 0 if incorrect
+ 0034           ; // e.g. ERROR=ALIGNMENT_CHECK();
+ 0034           ; 
+ 0034           ; unsigned char ALIGNMENT_CHECK(void)
+ 0034           ; {
+ 0034                   .dbline 75
+ 0034           ;  unsigned char i = 1;
+ 0034 01E0              ldi R16,1
+ 0036                   .dbline 77
+ 0036           ;  
+ 0036           ;  if ((ALTERA_BUFFER_in[0] == ALIGNED_DATA0) && (ALTERA_BUFFER_in[1] == ALIGNED_DATA1) && (ALTERA_BUFFER_in[2] == ALIGNED_DATA2) && (ALTERA_BUFFER_in[3] == ALIGNED_DATA3)){
+ 0036 80910000          lds R24,_ALTERA_BUFFER_in
+ 003A 8635              cpi R24,86
+ 003C 81F4              brne L9
+ 003E           X0:
+ 003E 80910100          lds R24,_ALTERA_BUFFER_in+1
+ 0042 8233              cpi R24,50
+ 0044 61F4              brne L9
+ 0046           X1:
+ 0046 80910200          lds R24,_ALTERA_BUFFER_in+2
+ 004A 8033              cpi R24,48
+ 004C 41F4              brne L9
+ 004E           X2:
+ 004E 80910300          lds R24,_ALTERA_BUFFER_in+3
+ 0052 8133              cpi R24,49
+ 0054 21F4              brne L9
+ 0056           X3:
+ 0056                   .dbline 77
+ 0056                   .dbline 78
+ 0056           ;       i = 1;
+ 0056                   .dbline 79
+ 0056           ;       error_checker = 0;
+ 0056 2224              clr R2
+ 0058 20920000          sts _error_checker,R2
+ 005C                   .dbline 80
+ 005C           ;       }                                        
+ 005C 09C0              xjmp L10
+ 005E           L9:
+ 005E                   .dbline 81
+ 005E           ;  else if (error_checker != ERROR_COUNTER)
+ 005E 80910000          lds R24,_error_checker
+ 0062 883C              cpi R24,200
+ 0064 21F0              breq L14
+ 0066           X4:
+ 0066                   .dbline 82
+ 0066           ;       error_checker++;
+ 0066 8F5F              subi R24,255    ; addi 1
+ 0068 80930000          sts _error_checker,R24
+ 006C 01C0              xjmp L15
+ 006E           L14:
+ 006E                   .dbline 84
+ 006E           ;  else
+ 006E           ;       i = 0;                                   // an error has occurred
+ 006E 0027              clr R16
+ 0070           L15:
+ 0070           L10:
+ 0070                   .dbline 86
+ 0070           ;       
+ 0070           ;  return i;
+ 0070                   .dbline -2
+ 0070           L8:
+ 0070                   .dbline 0 ; func end
+ 0070 0895              ret
+ 0072                   .dbsym r i 16 c
+ 0072                   .dbend
+ 0072                   .dbfunc e LOAD_ALTERA _LOAD_ALTERA fV
+ 0072           ;           even -> R18
+ 0072           ;          index -> R16
+                        .even
+ 0072           _LOAD_ALTERA::
+ 0072                   .dbline -1
+ 0072                   .dbline 90
+ 0072           ; }
+ 0072           ; /*****************************************************************/
+ 0072           ; void LOAD_ALTERA(void)
+ 0072           ; {
+ 0072                   .dbline 91
+ 0072           ;  unsigned char index=0;
+ 0072 0027              clr R16
+ 0074                   .dbline 92
+ 0074           ;  unsigned char even=YES;
+ 0074 21E0              ldi R18,1
+ 0076 17C0              xjmp L18
+ 0078           L17:
+ 0078                   .dbline 94
+ 0078           ;  
+ 0078           ;  while (index < ALTERA_BUFFER){
+ 0078                   .dbline 95
+ 0078           ;       if (even == YES){
+ 0078 2130              cpi R18,1
+ 007A 59F4              brne L20
+ 007C           X5:
+ 007C                   .dbline 95
+ 007C                   .dbline 96
+ 007C           ;          ALTERA_BUFFER_out[index] = 0x81;
+ 007C 80E0              ldi R24,<_ALTERA_BUFFER_out
+ 007E 90E0              ldi R25,>_ALTERA_BUFFER_out
+ 0080 E02F              mov R30,R16
+ 0082 FF27              clr R31
+ 0084 E80F              add R30,R24
+ 0086 F91F              adc R31,R25
+ 0088 81E8              ldi R24,129
+ 008A 8083              std z+0,R24
+ 008C                   .dbline 97
+ 008C           ;          even = NO;
+ 008C 2227              clr R18
+ 008E                   .dbline 98
+ 008E           ;          index++;
+ 008E 0395              inc R16
+ 0090                   .dbline 99
+ 0090           ;          }
+ 0090 0AC0              xjmp L21
+ 0092           L20:
+ 0092                   .dbline 100
+ 0092           ;       else{
+ 0092                   .dbline 101
+ 0092           ;          ALTERA_BUFFER_out[index] = 0x7E;
+ 0092 80E0              ldi R24,<_ALTERA_BUFFER_out
+ 0094 90E0              ldi R25,>_ALTERA_BUFFER_out
+ 0096 E02F              mov R30,R16
+ 0098 FF27              clr R31
+ 009A E80F              add R30,R24
+ 009C F91F              adc R31,R25
+ 009E 8EE7              ldi R24,126
+ 00A0 8083              std z+0,R24
+ 00A2                   .dbline 102
+ 00A2           ;          even = YES;
+ 00A2 21E0              ldi R18,1
+ 00A4                   .dbline 103
+ 00A4           ;          index++;
+ 00A4 0395              inc R16
+ 00A6                   .dbline 104
+ 00A6           ;          }
+ 00A6           L21:
+ 00A6                   .dbline 105
+ 00A6           ;        }
+ 00A6           L18:
+ 00A6                   .dbline 94
+ 00A6 0035              cpi R16,80
+ 00A8 38F3              brlo L17
+ 00AA           X6:
+ 00AA                   .dbline -2
+ 00AA           L16:
+ 00AA                   .dbline 0 ; func end
+ 00AA 0895              ret
+ 00AC                   .dbsym r even 18 c
+ 00AC                   .dbsym r index 16 c
+ 00AC                   .dbend
+ 00AC                   .dbfunc e ALTERA_SORT _ALTERA_SORT fV
+                        .even
+ 00AC           _ALTERA_SORT::
+ 00AC                   .dbline -1
+ 00AC                   .dbline 109
+ 00AC           ; }
+ 00AC           ; /*****************************************************************/
+ 00AC           ; void ALTERA_SORT(void)
+ 00AC           ; {
+ 00AC                   .dbline 111
+ 00AC           ;  // 32 BITS (REG 1)                   RESERVED
+ 00AC           ;  ALTERA_BUFFER_out[0] = 0;
+ 00AC 2224              clr R2
+ 00AE 20920000          sts _ALTERA_BUFFER_out,R2
+ 00B2                   .dbline 112
+ 00B2           ;  ALTERA_BUFFER_out[1] = 0;
+ 00B2 20920100          sts _ALTERA_BUFFER_out+1,R2
+ 00B6                   .dbline 113
+ 00B6           ;  ALTERA_BUFFER_out[2] = 0;
+ 00B6 20920200          sts _ALTERA_BUFFER_out+2,R2
+ 00BA                   .dbline 114
+ 00BA           ;  ALTERA_BUFFER_out[3] = mode_select;
+ 00BA 20900000          lds R2,_mode_select
+ 00BE 20920300          sts _ALTERA_BUFFER_out+3,R2
+ 00C2                   .dbline 117
+ 00C2           ;  
+ 00C2           ;  // 32 BITS (REG 2)                   RESERVED
+ 00C2           ;  ALTERA_BUFFER_out[4] = 0;
+ 00C2 2224              clr R2
+ 00C4 20920400          sts _ALTERA_BUFFER_out+4,R2
+ 00C8                   .dbline 118
+ 00C8           ;  ALTERA_BUFFER_out[5] = 0;
+ 00C8 20920500          sts _ALTERA_BUFFER_out+5,R2
+ 00CC                   .dbline 119
+ 00CC           ;  ALTERA_BUFFER_out[6] = 0;
+ 00CC 20920600          sts _ALTERA_BUFFER_out+6,R2
+ 00D0                   .dbline 120
+ 00D0           ;  ALTERA_BUFFER_out[7] = multi_mode_active;
+ 00D0 20900000          lds R2,_multi_mode_active
+ 00D4 20920700          sts _ALTERA_BUFFER_out+7,R2
+ 00D8                   .dbline 123
+ 00D8           ;  
+ 00D8           ;  // 32 BITS (REG 3)                   RESERVED
+ 00D8           ;  ALTERA_BUFFER_out[8] = 0;
+ 00D8 2224              clr R2
+ 00DA 20920800          sts _ALTERA_BUFFER_out+8,R2
+ 00DE                   .dbline 124
+ 00DE           ;  ALTERA_BUFFER_out[9] = 0;
+ 00DE 20920900          sts _ALTERA_BUFFER_out+9,R2
+ 00E2                   .dbline 125
+ 00E2           ;  ALTERA_BUFFER_out[10] = 0;
+ 00E2 20920A00          sts _ALTERA_BUFFER_out+10,R2
+ 00E6                   .dbline 126
+ 00E6           ;  ALTERA_BUFFER_out[11] = multi_mode;
+ 00E6 20900000          lds R2,_multi_mode
+ 00EA 20920B00          sts _ALTERA_BUFFER_out+11,R2
+ 00EE                   .dbline 129
+ 00EE           ;  
+ 00EE           ;  // 32 BITS (REG 4)                   RESERVED
+ 00EE           ;  ALTERA_BUFFER_out[12] = 0;
+ 00EE 2224              clr R2
+ 00F0 20920C00          sts _ALTERA_BUFFER_out+12,R2
+ 00F4                   .dbline 130
+ 00F4           ;  ALTERA_BUFFER_out[13] = 0;
+ 00F4 20920D00          sts _ALTERA_BUFFER_out+13,R2
+ 00F8                   .dbline 131
+ 00F8           ;  ALTERA_BUFFER_out[14] = 0;
+ 00F8 20920E00          sts _ALTERA_BUFFER_out+14,R2
+ 00FC                   .dbline 132
+ 00FC           ;  ALTERA_BUFFER_out[15] = input;
+ 00FC 20900000          lds R2,_input
+ 0100 20920F00          sts _ALTERA_BUFFER_out+15,R2
+ 0104                   .dbline 135
+ 0104           ;  
+ 0104           ;  // 32 BITS (REG 5)                   RESERVED
+ 0104           ;  ALTERA_BUFFER_out[16] = 0;
+ 0104 2224              clr R2
+ 0106 20921000          sts _ALTERA_BUFFER_out+16,R2
+ 010A                   .dbline 136
+ 010A           ;  ALTERA_BUFFER_out[17] = 0;
+ 010A 20921100          sts _ALTERA_BUFFER_out+17,R2
+ 010E                   .dbline 137
+ 010E           ;  ALTERA_BUFFER_out[18] = 0;
+ 010E 20921200          sts _ALTERA_BUFFER_out+18,R2
+ 0112                   .dbline 138
+ 0112           ;  ALTERA_BUFFER_out[19] = preset_selector;
+ 0112 20900000          lds R2,_preset_selector
+ 0116 20921300          sts _ALTERA_BUFFER_out+19,R2
+ 011A                   .dbline 141
+ 011A           ;  
+ 011A           ;  // 32 BITS (REG 6)                   RESERVED
+ 011A           ;  ALTERA_BUFFER_out[20] = 0;
+ 011A 2224              clr R2
+ 011C 20921400          sts _ALTERA_BUFFER_out+20,R2
+ 0120                   .dbline 142
+ 0120           ;  ALTERA_BUFFER_out[21] = 0;
+ 0120 20921500          sts _ALTERA_BUFFER_out+21,R2
+ 0124                   .dbline 143
+ 0124           ;  ALTERA_BUFFER_out[22] = 0;
+ 0124 20921600          sts _ALTERA_BUFFER_out+22,R2
+ 0128                   .dbline 144
+ 0128           ;  ALTERA_BUFFER_out[23] = stereo_mode_monitoring;
+ 0128 20900000          lds R2,_stereo_mode_monitoring
+ 012C 20921700          sts _ALTERA_BUFFER_out+23,R2
+ 0130                   .dbline 147
+ 0130           ;  
+ 0130           ;  // 32 BITS (REG 7)                   RESERVED
+ 0130           ;  ALTERA_BUFFER_out[24] = 0;
+ 0130 2224              clr R2
+ 0132 20921800          sts _ALTERA_BUFFER_out+24,R2
+ 0136                   .dbline 148
+ 0136           ;  ALTERA_BUFFER_out[25] = 0;
+ 0136 20921900          sts _ALTERA_BUFFER_out+25,R2
+ 013A                   .dbline 149
+ 013A           ;  ALTERA_BUFFER_out[26] = 0;
+ 013A 20921A00          sts _ALTERA_BUFFER_out+26,R2
+ 013E                   .dbline 150
+ 013E           ;  ALTERA_BUFFER_out[27] = 0;
+ 013E 20921B00          sts _ALTERA_BUFFER_out+27,R2
+ 0142                   .dbline 153
+ 0142           ;  
+ 0142           ;  // 32 BITS (REG 8)                   RESERVED
+ 0142           ;  ALTERA_BUFFER_out[28] = 0;
+ 0142 20921C00          sts _ALTERA_BUFFER_out+28,R2
+ 0146                   .dbline 154
+ 0146           ;  ALTERA_BUFFER_out[29] = 0;
+ 0146 20921D00          sts _ALTERA_BUFFER_out+29,R2
+ 014A                   .dbline 155
+ 014A           ;  ALTERA_BUFFER_out[30] = 0;
+ 014A 20921E00          sts _ALTERA_BUFFER_out+30,R2
+ 014E                   .dbline 156
+ 014E           ;  ALTERA_BUFFER_out[31] = 0;
+ 014E 20921F00          sts _ALTERA_BUFFER_out+31,R2
+ 0152                   .dbline 159
+ 0152           ;  
+ 0152           ;  // 32 BITS (REG 9)                   RESERVED
+ 0152           ;  ALTERA_BUFFER_out[32] = 0;
+ 0152 20922000          sts _ALTERA_BUFFER_out+32,R2
+ 0156                   .dbline 160
+ 0156           ;  ALTERA_BUFFER_out[33] = 0;
+ 0156 20922100          sts _ALTERA_BUFFER_out+33,R2
+ 015A                   .dbline 161
+ 015A           ;  ALTERA_BUFFER_out[34] = 0;
+ 015A 20922200          sts _ALTERA_BUFFER_out+34,R2
+ 015E                   .dbline 162
+ 015E           ;  ALTERA_BUFFER_out[35] = 0;
+ 015E 20922300          sts _ALTERA_BUFFER_out+35,R2
+ 0162                   .dbline 182
+ 0162           ;  
+ 0162           ; /*Ali-Rem Start
+ 0162           ;  // 32 BITS (REG 10)          RESERVED
+ 0162           ;  ALTERA_BUFFER_out[36] = 0;
+ 0162           ;  ALTERA_BUFFER_out[37] = 0;
+ 0162           ;  ALTERA_BUFFER_out[38] = 0;
+ 0162           ;  ALTERA_BUFFER_out[39] = 0;
+ 0162           ; //Ali-Rem End */
+ 0162           ; //Ali-Add Start 
+ 0162           ;  // 32 BITS (REG 10)          RESERVED
+ 0162           ;  
+ 0162           ;  /* plo added for testing
+ 0162           ;  if (pairSelectP != pairSelect)
+ 0162           ;  {
+ 0162           ;       NOP();
+ 0162           ;  }
+ 0162           ;  pairSelectP = pairSelect;
+ 0162           ;  // end of plo added*/
+ 0162           ;  
+ 0162           ;  ALTERA_BUFFER_out[36] = 0;
+ 0162 20922400          sts _ALTERA_BUFFER_out+36,R2
+ 0166                   .dbline 183
+ 0166           ;  ALTERA_BUFFER_out[37] = 0;
+ 0166 20922500          sts _ALTERA_BUFFER_out+37,R2
+ 016A                   .dbline 184
+ 016A           ;  ALTERA_BUFFER_out[38] = 0;
+ 016A 20922600          sts _ALTERA_BUFFER_out+38,R2
+ 016E                   .dbline 185
+ 016E           ;  ALTERA_BUFFER_out[39] = pairSelect;
+ 016E 20900000          lds R2,_pairSelect
+ 0172 20922700          sts _ALTERA_BUFFER_out+39,R2
+ 0176                   .dbline 196
+ 0176           ; //Ali-Add End 
+ 0176           ; /*Ali-Rem Start
+ 0176           ;  // 32 BITS (REG 11)          OUTPUT MIX
+ 0176           ;  ALTERA_BUFFER_out[40] = output1;     // OUT 1 GAIN
+ 0176           ;  ALTERA_BUFFER_out[41] = output2;     // OUT 2 GAIN
+ 0176           ;  ALTERA_BUFFER_out[42] = output3;     // OUT 3 GAIN
+ 0176           ;  ALTERA_BUFFER_out[43] = output4;     // OUT 4 GAIN
+ 0176           ; //Ali-Rem End */
+ 0176           ; //Ali-Add Start
+ 0176           ;  // 32 BITS (REG 11)          OUTPUT MIX
+ 0176           ;  ALTERA_BUFFER_out[40] = volume_level;        // OUT 1 GAIN
+ 0176 20900000          lds R2,_volume_level
+ 017A 20922800          sts _ALTERA_BUFFER_out+40,R2
+ 017E                   .dbline 197
+ 017E           ;  ALTERA_BUFFER_out[41] = volume_level;        // OUT 2 GAIN
+ 017E 20922900          sts _ALTERA_BUFFER_out+41,R2
+ 0182                   .dbline 198
+ 0182           ;  ALTERA_BUFFER_out[42] = volume_level;        // OUT 3 GAIN
+ 0182 20922A00          sts _ALTERA_BUFFER_out+42,R2
+ 0186                   .dbline 199
+ 0186           ;  ALTERA_BUFFER_out[43] = volume_level;        // OUT 4 GAIN
+ 0186 20922B00          sts _ALTERA_BUFFER_out+43,R2
+ 018A                   .dbline 202
+ 018A           ; //Ali-Add End 
+ 018A           ;  // 32 BITS (REG 12)          LEFT SPEAKER MONITOR OUTPUT
+ 018A           ;  ALTERA_BUFFER_out[44] = volume1L;    // CH 1 MIX GAIN
+ 018A 20900000          lds R2,_volume1L
+ 018E 20922C00          sts _ALTERA_BUFFER_out+44,R2
+ 0192                   .dbline 203
+ 0192           ;  ALTERA_BUFFER_out[45] = volume2L;  // CH 2 MIX GAIN
+ 0192 20900000          lds R2,_volume2L
+ 0196 20922D00          sts _ALTERA_BUFFER_out+45,R2
+ 019A                   .dbline 204
+ 019A           ;  ALTERA_BUFFER_out[46] = volume3L;  // CH 3 MIX GAIN
+ 019A 20900000          lds R2,_volume3L
+ 019E 20922E00          sts _ALTERA_BUFFER_out+46,R2
+ 01A2                   .dbline 205
+ 01A2           ;  ALTERA_BUFFER_out[47] = volume4L;  // CH 4 MIX GAIN
+ 01A2 20900000          lds R2,_volume4L
+ 01A6 20922F00          sts _ALTERA_BUFFER_out+47,R2
+ 01AA                   .dbline 208
+ 01AA           ;  
+ 01AA           ;  // 32 BITS (REG 13)          LEFT SPEAKER MONITOR OUTPUT
+ 01AA           ;  ALTERA_BUFFER_out[48] = volume5L;    // CH 5 MIX GAIN
+ 01AA 20900000          lds R2,_volume5L
+ 01AE 20923000          sts _ALTERA_BUFFER_out+48,R2
+ 01B2                   .dbline 209
+ 01B2           ;  ALTERA_BUFFER_out[49] = volume6L;  // CH 6 MIX GAIN
+ 01B2 20900000          lds R2,_volume6L
+ 01B6 20923100          sts _ALTERA_BUFFER_out+49,R2
+ 01BA                   .dbline 210
+ 01BA           ;  ALTERA_BUFFER_out[50] = volume7L;  // CH 7 MIX GAIN
+ 01BA 20900000          lds R2,_volume7L
+ 01BE 20923200          sts _ALTERA_BUFFER_out+50,R2
+ 01C2                   .dbline 211
+ 01C2           ;  ALTERA_BUFFER_out[51] = volume8L;  // CH 8 MIX GAIN
+ 01C2 20900000          lds R2,_volume8L
+ 01C6 20923300          sts _ALTERA_BUFFER_out+51,R2
+ 01CA                   .dbline 214
+ 01CA           ;  
+ 01CA           ;  // 32 BITS (REG 14)          LEFT SPEAKER MONITOR OUTPUT
+ 01CA           ;  ALTERA_BUFFER_out[52] = volume9L;    // CH 9 MIX GAIN
+ 01CA 20900000          lds R2,_volume9L
+ 01CE 20923400          sts _ALTERA_BUFFER_out+52,R2
+ 01D2                   .dbline 215
+ 01D2           ;  ALTERA_BUFFER_out[53] = volume10L; // CH 10 MIX GAIN
+ 01D2 20900000          lds R2,_volume10L
+ 01D6 20923500          sts _ALTERA_BUFFER_out+53,R2
+ 01DA                   .dbline 216
+ 01DA           ;  ALTERA_BUFFER_out[54] = VoiceoverEnable; // VOICE OVER GAIN
+ 01DA 20900000          lds R2,_VoiceoverEnable
+ 01DE 20923600          sts _ALTERA_BUFFER_out+54,R2
+ 01E2                   .dbline 217
+ 01E2           ;  ALTERA_BUFFER_out[55] = DimEnable; // MAIN PROGRAM DIM GAIN
+ 01E2 20900000          lds R2,_DimEnable
+ 01E6 20923700          sts _ALTERA_BUFFER_out+55,R2
+ 01EA                   .dbline 220
+ 01EA           ;  
+ 01EA           ;  // 32 BITS (REG 15)          RIGHT SPEAKER MONITOR OUTPUT
+ 01EA           ;  ALTERA_BUFFER_out[56] = volume1R;  // CH 1 MIX GAIN
+ 01EA 20900000          lds R2,_volume1R
+ 01EE 20923800          sts _ALTERA_BUFFER_out+56,R2
+ 01F2                   .dbline 221
+ 01F2           ;  ALTERA_BUFFER_out[57] = volume2R;    // CH 2 MIX GAIN
+ 01F2 20900000          lds R2,_volume2R
+ 01F6 20923900          sts _ALTERA_BUFFER_out+57,R2
+ 01FA                   .dbline 222
+ 01FA           ;  ALTERA_BUFFER_out[58] = volume3R;  // CH 3 MIX GAIN
+ 01FA 20900000          lds R2,_volume3R
+ 01FE 20923A00          sts _ALTERA_BUFFER_out+58,R2
+ 0202                   .dbline 223
+ 0202           ;  ALTERA_BUFFER_out[59] = volume4R;  // CH 4 MIX GAIN
+ 0202 20900000          lds R2,_volume4R
+ 0206 20923B00          sts _ALTERA_BUFFER_out+59,R2
+ 020A                   .dbline 226
+ 020A           ;  
+ 020A           ;  // 32 BITS (REG 16)          RIGHT SPEAKER MONITOR OUTPUT
+ 020A           ;  ALTERA_BUFFER_out[60] = volume5R;  // CH 5 MIX GAIN
+ 020A 20900000          lds R2,_volume5R
+ 020E 20923C00          sts _ALTERA_BUFFER_out+60,R2
+ 0212                   .dbline 227
+ 0212           ;  ALTERA_BUFFER_out[61] = volume6R;  // CH 6 MIX GAIN
+ 0212 20900000          lds R2,_volume6R
+ 0216 20923D00          sts _ALTERA_BUFFER_out+61,R2
+ 021A                   .dbline 228
+ 021A           ;  ALTERA_BUFFER_out[62] = volume7R;  // CH 7 MIX GAIN
+ 021A 20900000          lds R2,_volume7R
+ 021E 20923E00          sts _ALTERA_BUFFER_out+62,R2
+ 0222                   .dbline 229
+ 0222           ;  ALTERA_BUFFER_out[63] = volume8R;  // CH 8 MIX GAIN
+ 0222 20900000          lds R2,_volume8R
+ 0226 20923F00          sts _ALTERA_BUFFER_out+63,R2
+ 022A                   .dbline 232
+ 022A           ;   
+ 022A           ;  // 32 BITS (REG 17)          RIGHT SPEAKER MONITOR OUTPUT
+ 022A           ;  ALTERA_BUFFER_out[64] = volume9R;  // CH 9 MIX GAIN
+ 022A 20900000          lds R2,_volume9R
+ 022E 20924000          sts _ALTERA_BUFFER_out+64,R2
+ 0232                   .dbline 233
+ 0232           ;  ALTERA_BUFFER_out[65] = volume10R; // CH 10 MIX GAIN
+ 0232 20900000          lds R2,_volume10R
+ 0236 20924100          sts _ALTERA_BUFFER_out+65,R2
+ 023A                   .dbline 234
+ 023A           ;  ALTERA_BUFFER_out[66] = 0; // CH X MIX GAIN
+ 023A 2224              clr R2
+ 023C 20924200          sts _ALTERA_BUFFER_out+66,R2
+ 0240                   .dbline 235
+ 0240           ;  ALTERA_BUFFER_out[67] = mode2volume; // MODE 2 VOLUME LEVEL
+ 0240 20900000          lds R2,_mode2volume
+ 0244 20924300          sts _ALTERA_BUFFER_out+67,R2
+ 0248                   .dbline 238
+ 0248           ;  
+ 0248           ;  // 32 BITS (REG 18)                  RESERVED
+ 0248           ;  if (input_type == ANALOG)
+ 0248 80910000          lds R24,_input_type
+ 024C 8330              cpi R24,3
+ 024E 21F4              brne L90
+ 0250           X7:
+ 0250                   .dbline 239
+ 0250           ;       ALTERA_BUFFER_out[68] = ANALOG_CALIBRATION; 
+ 0250 87E0              ldi R24,7
+ 0252 80934400          sts _ALTERA_BUFFER_out+68,R24
+ 0256 04C0              xjmp L91
+ 0258           L90:
+ 0258                   .dbline 241
+ 0258           ;  else
+ 0258           ;        ALTERA_BUFFER_out[68] = calibration_data; 
+ 0258 20900000          lds R2,_calibration_data
+ 025C 20924400          sts _ALTERA_BUFFER_out+68,R2
+ 0260           L91:
+ 0260                   .dbline 242
+ 0260           ;  ALTERA_BUFFER_out[69] = 0;   
+ 0260 2224              clr R2
+ 0262 20924500          sts _ALTERA_BUFFER_out+69,R2
+ 0266                   .dbline 243
+ 0266           ;  ALTERA_BUFFER_out[70] = 0; 
+ 0266 20924600          sts _ALTERA_BUFFER_out+70,R2
+ 026A                   .dbline 244
+ 026A           ;  ALTERA_BUFFER_out[71] = output4_settings; 
+ 026A 20900000          lds R2,_output4_settings
+ 026E 20924700          sts _ALTERA_BUFFER_out+71,R2
+ 0272                   .dbline 250
+ 0272           ;  
+ 0272           ;  // 32 BITS (REG 19)                  ROUTING CONTROL 2
+ 0272           ;  // [73] bit 4-2 analog-sdi input to 8416-4, bit 1-0 analog-sdi input to 8416-3 MSB
+ 0272           ;  // [74] bit 7 LSB analog-sdi to 8416-3, bit 6-4 analog-sdi input to 8416-2, bit 3-1 analog-sdi input to 8416-1, bit 0 mode6 aes or analog input flag
+ 0272           ;  // [75] bit 7-5 dialnorm settings (111 disable, 001 enable), bit 4 mute flag, bit 3 mode4 flag, bit 2 non-input 4 flag for mode 4, bit 1-0 solo selection
+ 0272           ;  ALTERA_BUFFER_out[72] = (output4_settings << 7) | ((mode_select & BIT0) << 6); // RESERVED
+ 0272 80910000          lds R24,_mode_select
+ 0276 8170              andi R24,1
+ 0278 880F              lsl R24
+ 027A 880F              lsl R24
+ 027C 880F              lsl R24
+ 027E 880F              lsl R24
+ 0280 880F              lsl R24
+ 0282 880F              lsl R24
+ 0284 220C              lsl R2
+ 0286 220C              lsl R2
+ 0288 220C              lsl R2
+ 028A 220C              lsl R2
+ 028C 220C              lsl R2
+ 028E 220C              lsl R2
+ 0290 220C              lsl R2
+ 0292 282A              or R2,R24
+ 0294 20924800          sts _ALTERA_BUFFER_out+72,R2
+ 0298                   .dbline 251
+ 0298           ;  ALTERA_BUFFER_out[73] = (analog_sdi_4 << 2) | (analog_sdi_3_MSB);
+ 0298 20900000          lds R2,_analog_sdi_3_MSB
+ 029C 30900000          lds R3,_analog_sdi_4
+ 02A0 330C              lsl R3
+ 02A2 330C              lsl R3
+ 02A4 3228              or R3,R2
+ 02A6 30924900          sts _ALTERA_BUFFER_out+73,R3
+ 02AA                   .dbline 252
+ 02AA           ;  ALTERA_BUFFER_out[74] = (analog_sdi_3_LSB << 7) | (analog_sdi_2 << 4) | (analog_sdi_1 << 1) | mode6_aes_or_analog_input_flag; 
+ 02AA 80910000          lds R24,_analog_sdi_2
+ 02AE 8F70              andi R24,#0x0F
+ 02B0 8295              swap R24
+ 02B2 20900000          lds R2,_analog_sdi_3_LSB
+ 02B6 220C              lsl R2
+ 02B8 220C              lsl R2
+ 02BA 220C              lsl R2
+ 02BC 220C              lsl R2
+ 02BE 220C              lsl R2
+ 02C0 220C              lsl R2
+ 02C2 220C              lsl R2
+ 02C4 282A              or R2,R24
+ 02C6 30900000          lds R3,_analog_sdi_1
+ 02CA 330C              lsl R3
+ 02CC 2328              or R2,R3
+ 02CE 30900000          lds R3,_mode6_aes_or_analog_input_flag
+ 02D2 2328              or R2,R3
+ 02D4 20924A00          sts _ALTERA_BUFFER_out+74,R2
+ 02D8                   .dbline 253
+ 02D8           ;  ALTERA_BUFFER_out[75] = dialnorm_settings | mute_speaker_flag | mode4_flag | mode4_non_input4_select | (solo_selection & (BIT1 | BIT0)); 
+ 02D8 20900000          lds R2,_mute_speaker_flag
+ 02DC 30900000          lds R3,_dialnorm_settings
+ 02E0 3228              or R3,R2
+ 02E2 20900000          lds R2,_mode4_flag
+ 02E6 3228              or R3,R2
+ 02E8 20900000          lds R2,_mode4_non_input4_select
+ 02EC 3228              or R3,R2
+ 02EE 80910000          lds R24,_solo_selection
+ 02F2 8370              andi R24,3
+ 02F4 382A              or R3,R24
+ 02F6 30924B00          sts _ALTERA_BUFFER_out+75,R3
+ 02FA                   .dbline 260
+ 02FA           ;  
+ 02FA           ;   // 32 BITS (REG 20)         ROUTING CONTROL 1
+ 02FA           ;  // [76] bit 31 monitor out, bit 30 demux 1/2 select, bit 29 demux select, bit 28 monitoring on/off, bit 27 PLE enable, bits 26-24 Reference
+ 02FA           ;  // [77] bits 23-20 SRC bypass(=1), bits 19-16 CAT552 input(=1 only 1 input can be set)
+ 02FA           ;  // [78] bit 15 Swap (activated by voiceover), 14-12 Ref, 11-9 AES4, 8 MSB AES3)
+ 02FA           ;  // [79] bits 7-6 AES3, 5-3 AES2, 2-0 AES1
+ 02FA           ;  ALTERA_BUFFER_out[76] = monitor_select | demux12select | demuxselect | monitorON | BIT3 | altera_reference_input;            
+ 02FA 20900000          lds R2,_demux12select
+ 02FE 80910000          lds R24,_monitor_select
+ 0302 8229              or R24,R2
+ 0304 20900000          lds R2,_demuxselect
+ 0308 8229              or R24,R2
+ 030A 20900000          lds R2,_monitorON
+ 030E 8229              or R24,R2
+ 0310 8860              ori R24,8
+ 0312 20900000          lds R2,_altera_reference_input
+ 0316 8229              or R24,R2
+ 0318 80934C00          sts _ALTERA_BUFFER_out+76,R24
+ 031C                   .dbline 261
+ 031C           ;  ALTERA_BUFFER_out[77] = bypass4 | bypass3 | bypass2 | bypass1 | altera_audio_input;          
+ 031C 20900000          lds R2,_bypass3
+ 0320 30900000          lds R3,_bypass4
+ 0324 3228              or R3,R2
+ 0326 20900000          lds R2,_bypass2
+ 032A 3228              or R3,R2
+ 032C 20900000          lds R2,_bypass1
+ 0330 3228              or R3,R2
+ 0332 20900000          lds R2,_altera_audio_input
+ 0336 3228              or R3,R2
+ 0338 30924D00          sts _ALTERA_BUFFER_out+77,R3
+ 033C                   .dbline 262
+ 033C           ;  ALTERA_BUFFER_out[78] = swap | 0x40 | altera_aes4_input | altera_aes3_input_MSB;             
+ 033C 20900000          lds R2,_altera_aes4_input
+ 0340 80910000          lds R24,_swap
+ 0344 8064              ori R24,64
+ 0346 8229              or R24,R2
+ 0348 20900000          lds R2,_altera_aes3_input_MSB
+ 034C 8229              or R24,R2
+ 034E 80934E00          sts _ALTERA_BUFFER_out+78,R24
+ 0352                   .dbline 263
+ 0352           ;  ALTERA_BUFFER_out[79] = altera_aes3_input_LSB | altera_aes2_input | altera_aes1_input;               
+ 0352 20900000          lds R2,_altera_aes2_input
+ 0356 30900000          lds R3,_altera_aes3_input_LSB
+ 035A 3228              or R3,R2
+ 035C 20900000          lds R2,_altera_aes1_input
+ 0360 3228              or R3,R2
+ 0362 30924F00          sts _ALTERA_BUFFER_out+79,R3
+ 0366                   .dbline -2
+ 0366           L22:
+ 0366                   .dbline 0 ; func end
+ 0366 0895              ret
+ 0368                   .dbend
+ 0368                   .dbfunc e ALTERA_TRANSLATE_UART0 _ALTERA_TRANSLATE_UART0 fV
+                        .even
+ 0368           _ALTERA_TRANSLATE_UART0::
+ 0368 4A93              st -y,R20
+ 036A                   .dbline -1
+ 036A                   .dbline 268
+ 036A           ; 
+ 036A           ; }
+ 036A           ; /*****************************************************************/
+ 036A           ; void ALTERA_TRANSLATE_UART0(void)
+ 036A           ; {
+ 036A                   .dbline 270
+ 036A           ;  // volume adjustments for monitoring MODE1
+ 036A           ;  mode_select = mode;
+ 036A 20900000          lds R2,_mode
+ 036E 20920000          sts _mode_select,R2
+ 0372                   .dbline 271
+ 0372           ;  if (multi_mode_active)
+ 0372 20900000          lds R2,_multi_mode_active
+ 0376 2220              tst R2
+ 0378 19F0              breq L106
+ 037A           X8:
+ 037A                   .dbline 272
+ 037A           ;       mode_select = MODE2;
+ 037A 82E0              ldi R24,2
+ 037C 80930000          sts _mode_select,R24
+ 0380           L106:
+ 0380                   .dbline 274
+ 0380           ;       
+ 0380           ;  mode4_flag = NO;
+ 0380 2224              clr R2
+ 0382 20920000          sts _mode4_flag,R2
+ 0386                   .dbline 275
+ 0386           ;  mode6_aes_or_analog_input_flag = NO;
+ 0386 20920000          sts _mode6_aes_or_analog_input_flag,R2
+ 038A                   .dbline 276
+ 038A           ;  analog_sdi_4 = 3;
+ 038A 83E0              ldi R24,3
+ 038C 80930000          sts _analog_sdi_4,R24
+ 0390                   .dbline 277
+ 0390           ;  analog_sdi_3_MSB = 1;
+ 0390 81E0              ldi R24,1
+ 0392 80930000          sts _analog_sdi_3_MSB,R24
+ 0396                   .dbline 278
+ 0396           ;  analog_sdi_3_LSB = 0;
+ 0396 20920000          sts _analog_sdi_3_LSB,R2
+ 039A                   .dbline 279
+ 039A           ;  analog_sdi_2 = 1;
+ 039A 80930000          sts _analog_sdi_2,R24
+ 039E                   .dbline 280
+ 039E           ;  analog_sdi_1 = 0;
+ 039E 20920000          sts _analog_sdi_1,R2
+ 03A2                   .dbline 282
+ 03A2           ;  
+ 03A2           ;  if (monitor == OFF){
+ 03A2 20900000          lds R2,_monitor
+ 03A6 2220              tst R2
+ 03A8 31F4              brne L108
+ 03AA           X9:
+ 03AA                   .dbline 282
+ 03AA                   .dbline 283
+ 03AA           ;       monitorON = 0;
+ 03AA 2224              clr R2
+ 03AC 20920000          sts _monitorON,R2
+ 03B0                   .dbline 284
+ 03B0           ;       mode2volume = 0;
+ 03B0 20920000          sts _mode2volume,R2
+ 03B4                   .dbline 285
+ 03B4           ;       }
+ 03B4 07C0              xjmp L109
+ 03B6           L108:
+ 03B6                   .dbline 286
+ 03B6           ;  else{
+ 03B6                   .dbline 287
+ 03B6           ;       monitorON = 0x10;
+ 03B6 80E1              ldi R24,16
+ 03B8 80930000          sts _monitorON,R24
+ 03BC                   .dbline 288
+ 03BC           ;       mode2volume = volume_level;
+ 03BC 20900000          lds R2,_volume_level
+ 03C0 20920000          sts _mode2volume,R2
+ 03C4                   .dbline 289
+ 03C4           ;       }
+ 03C4           L109:
+ 03C4                   .dbline 292
+ 03C4           ;  
+ 03C4           ;  
+ 03C4           ;  if (mode == MODE2){
+ 03C4 80910000          lds R24,_mode
+ 03C8 8230              cpi R24,2
+ 03CA 09F0              breq X120
+ 03CC CEC1              xjmp L110
+ 03CE           X120:
+ 03CE           X10:
+ 03CE                   .dbline 292
+ 03CE                   .dbline 295
+ 03CE           ;       //mode2volume = volume_level;
+ 03CE           ;       
+ 03CE           ;       if (audio_monitor == 0){
+ 03CE 20900000          lds R2,_audio_monitor
+ 03D2 2220              tst R2
+ 03D4 09F0              breq X121
+ 03D6 BDC0              xjmp L112
+ 03D8           X121:
+ 03D8           X11:
+ 03D8                   .dbline 295
+ 03D8                   .dbline 296
+ 03D8           ;         if (input == NO1){
+ 03D8 80910000          lds R24,_input
+ 03DC 8133              cpi R24,49
+ 03DE 59F5              brne L114
+ 03E0           X12:
+ 03E0                   .dbline 296
+ 03E0                   .dbline 297
+ 03E0           ;                volume1L = FIXED_OUTPUT_GAIN;
+ 03E0 8DE3              ldi R24,61
+ 03E2 80930000          sts _volume1L,R24
+ 03E6                   .dbline 298
+ 03E6           ;                volume2L = 0;
+ 03E6 2224              clr R2
+ 03E8 20920000          sts _volume2L,R2
+ 03EC                   .dbline 299
+ 03EC           ;                volume3L = 0;
+ 03EC 20920000          sts _volume3L,R2
+ 03F0                   .dbline 300
+ 03F0           ;                volume4L = 0;
+ 03F0 20920000          sts _volume4L,R2
+ 03F4                   .dbline 301
+ 03F4           ;                volume5L = 0;
+ 03F4 20920000          sts _volume5L,R2
+ 03F8                   .dbline 302
+ 03F8           ;                volume6L = 0;
+ 03F8 20920000          sts _volume6L,R2
+ 03FC                   .dbline 303
+ 03FC           ;                volume7L = 0;
+ 03FC 20920000          sts _volume7L,R2
+ 0400                   .dbline 304
+ 0400           ;                volume8L = 0;
+ 0400 20920000          sts _volume8L,R2
+ 0404                   .dbline 305
+ 0404           ;                volume9L = 0;
+ 0404 20920000          sts _volume9L,R2
+ 0408                   .dbline 306
+ 0408           ;                volume10L = 0;
+ 0408 20920000          sts _volume10L,R2
+ 040C                   .dbline 308
+ 040C           ;       
+ 040C           ;                volume1R = 0;
+ 040C 20920000          sts _volume1R,R2
+ 0410                   .dbline 309
+ 0410           ;                volume2R = FIXED_OUTPUT_GAIN;
+ 0410 80930000          sts _volume2R,R24
+ 0414                   .dbline 310
+ 0414           ;                volume3R = 0;
+ 0414 20920000          sts _volume3R,R2
+ 0418                   .dbline 311
+ 0418           ;                volume4R = 0;
+ 0418 20920000          sts _volume4R,R2
+ 041C                   .dbline 312
+ 041C           ;                volume5R = 0;
+ 041C 20920000          sts _volume5R,R2
+ 0420                   .dbline 313
+ 0420           ;                volume6R = 0;
+ 0420 20920000          sts _volume6R,R2
+ 0424                   .dbline 314
+ 0424           ;                volume7R = 0;
+ 0424 20920000          sts _volume7R,R2
+ 0428                   .dbline 315
+ 0428           ;                volume8R = 0;
+ 0428 20920000          sts _volume8R,R2
+ 042C                   .dbline 316
+ 042C           ;                volume9R = 0;
+ 042C 20920000          sts _volume9R,R2
+ 0430                   .dbline 317
+ 0430           ;                volume10R = 0;
+ 0430 20920000          sts _volume10R,R2
+ 0434                   .dbline 318
+ 0434           ;                }
+ 0434 91C5              xjmp L111
+ 0436           L114:
+ 0436                   .dbline 319
+ 0436           ;          else if (input == NO2){
+ 0436 80910000          lds R24,_input
+ 043A 8233              cpi R24,50
+ 043C 59F5              brne L116
+ 043E           X13:
+ 043E                   .dbline 319
+ 043E                   .dbline 320
+ 043E           ;                volume1L = 0;
+ 043E 2224              clr R2
+ 0440 20920000          sts _volume1L,R2
+ 0444                   .dbline 321
+ 0444           ;                volume2L = 0;
+ 0444 20920000          sts _volume2L,R2
+ 0448                   .dbline 322
+ 0448           ;                volume3L = FIXED_OUTPUT_GAIN;
+ 0448 8DE3              ldi R24,61
+ 044A 80930000          sts _volume3L,R24
+ 044E                   .dbline 323
+ 044E           ;                volume4L = 0;
+ 044E 20920000          sts _volume4L,R2
+ 0452                   .dbline 324
+ 0452           ;                volume5L = 0;
+ 0452 20920000          sts _volume5L,R2
+ 0456                   .dbline 325
+ 0456           ;                volume6L = 0;
+ 0456 20920000          sts _volume6L,R2
+ 045A                   .dbline 326
+ 045A           ;                volume7L = 0;
+ 045A 20920000          sts _volume7L,R2
+ 045E                   .dbline 327
+ 045E           ;                volume8L = 0;
+ 045E 20920000          sts _volume8L,R2
+ 0462                   .dbline 328
+ 0462           ;                volume9L = 0;
+ 0462 20920000          sts _volume9L,R2
+ 0466                   .dbline 329
+ 0466           ;                volume10L = 0;
+ 0466 20920000          sts _volume10L,R2
+ 046A                   .dbline 331
+ 046A           ;       
+ 046A           ;                volume1R = 0;
+ 046A 20920000          sts _volume1R,R2
+ 046E                   .dbline 332
+ 046E           ;                volume2R = 0;
+ 046E 20920000          sts _volume2R,R2
+ 0472                   .dbline 333
+ 0472           ;                volume3R = 0;
+ 0472 20920000          sts _volume3R,R2
+ 0476                   .dbline 334
+ 0476           ;                volume4R = FIXED_OUTPUT_GAIN;
+ 0476 80930000          sts _volume4R,R24
+ 047A                   .dbline 335
+ 047A           ;                volume5R = 0;
+ 047A 20920000          sts _volume5R,R2
+ 047E                   .dbline 336
+ 047E           ;                volume6R = 0;
+ 047E 20920000          sts _volume6R,R2
+ 0482                   .dbline 337
+ 0482           ;                volume7R = 0;
+ 0482 20920000          sts _volume7R,R2
+ 0486                   .dbline 338
+ 0486           ;                volume8R = 0;
+ 0486 20920000          sts _volume8R,R2
+ 048A                   .dbline 339
+ 048A           ;                volume9R = 0;
+ 048A 20920000          sts _volume9R,R2
+ 048E                   .dbline 340
+ 048E           ;                volume10R = 0;
+ 048E 20920000          sts _volume10R,R2
+ 0492                   .dbline 341
+ 0492           ;                }
+ 0492 62C5              xjmp L111
+ 0494           L116:
+ 0494                   .dbline 342
+ 0494           ;         else if (input == NO3){
+ 0494 80910000          lds R24,_input
+ 0498 8333              cpi R24,51
+ 049A 59F5              brne L118
+ 049C           X14:
+ 049C                   .dbline 342
+ 049C                   .dbline 343
+ 049C           ;                volume1L = 0;
+ 049C 2224              clr R2
+ 049E 20920000          sts _volume1L,R2
+ 04A2                   .dbline 344
+ 04A2           ;                volume2L = 0;
+ 04A2 20920000          sts _volume2L,R2
+ 04A6                   .dbline 345
+ 04A6           ;                volume3L = 0;
+ 04A6 20920000          sts _volume3L,R2
+ 04AA                   .dbline 346
+ 04AA           ;                volume4L = 0;
+ 04AA 20920000          sts _volume4L,R2
+ 04AE                   .dbline 347
+ 04AE           ;                volume5L = FIXED_OUTPUT_GAIN;
+ 04AE 8DE3              ldi R24,61
+ 04B0 80930000          sts _volume5L,R24
+ 04B4                   .dbline 348
+ 04B4           ;                volume6L = 0;
+ 04B4 20920000          sts _volume6L,R2
+ 04B8                   .dbline 349
+ 04B8           ;                volume7L = 0;
+ 04B8 20920000          sts _volume7L,R2
+ 04BC                   .dbline 350
+ 04BC           ;                volume8L = 0;
+ 04BC 20920000          sts _volume8L,R2
+ 04C0                   .dbline 351
+ 04C0           ;                volume9L = 0;
+ 04C0 20920000          sts _volume9L,R2
+ 04C4                   .dbline 352
+ 04C4           ;                volume10L = 0;
+ 04C4 20920000          sts _volume10L,R2
+ 04C8                   .dbline 354
+ 04C8           ;       
+ 04C8           ;                volume1R = 0;
+ 04C8 20920000          sts _volume1R,R2
+ 04CC                   .dbline 355
+ 04CC           ;                volume2R = 0;
+ 04CC 20920000          sts _volume2R,R2
+ 04D0                   .dbline 356
+ 04D0           ;                volume3R = 0;
+ 04D0 20920000          sts _volume3R,R2
+ 04D4                   .dbline 357
+ 04D4           ;                volume4R = 0;
+ 04D4 20920000          sts _volume4R,R2
+ 04D8                   .dbline 358
+ 04D8           ;                volume5R = 0;
+ 04D8 20920000          sts _volume5R,R2
+ 04DC                   .dbline 359
+ 04DC           ;                volume6R = FIXED_OUTPUT_GAIN;
+ 04DC 80930000          sts _volume6R,R24
+ 04E0                   .dbline 360
+ 04E0           ;                volume7R = 0;
+ 04E0 20920000          sts _volume7R,R2
+ 04E4                   .dbline 361
+ 04E4           ;                volume8R = 0;
+ 04E4 20920000          sts _volume8R,R2
+ 04E8                   .dbline 362
+ 04E8           ;                volume9R = 0;
+ 04E8 20920000          sts _volume9R,R2
+ 04EC                   .dbline 363
+ 04EC           ;                volume10R = 0;
+ 04EC 20920000          sts _volume10R,R2
+ 04F0                   .dbline 364
+ 04F0           ;                }
+ 04F0 33C5              xjmp L111
+ 04F2           L118:
+ 04F2                   .dbline 365
+ 04F2           ;         else if (input == NO4){
+ 04F2 80910000          lds R24,_input
+ 04F6 8433              cpi R24,52
+ 04F8 09F0              breq X122
+ 04FA 2EC5              xjmp L111
+ 04FC           X122:
+ 04FC           X15:
+ 04FC                   .dbline 365
+ 04FC                   .dbline 366
+ 04FC           ;                volume1L = 0;
+ 04FC 2224              clr R2
+ 04FE 20920000          sts _volume1L,R2
+ 0502                   .dbline 367
+ 0502           ;                volume2L = 0;
+ 0502 20920000          sts _volume2L,R2
+ 0506                   .dbline 368
+ 0506           ;                volume3L = 0;
+ 0506 20920000          sts _volume3L,R2
+ 050A                   .dbline 369
+ 050A           ;                volume4L = 0;
+ 050A 20920000          sts _volume4L,R2
+ 050E                   .dbline 370
+ 050E           ;                volume5L = 0;
+ 050E 20920000          sts _volume5L,R2
+ 0512                   .dbline 371
+ 0512           ;                volume6L = 0;
+ 0512 20920000          sts _volume6L,R2
+ 0516                   .dbline 372
+ 0516           ;                volume7L = FIXED_OUTPUT_GAIN;
+ 0516 8DE3              ldi R24,61
+ 0518 80930000          sts _volume7L,R24
+ 051C                   .dbline 373
+ 051C           ;                volume8L = 0;
+ 051C 20920000          sts _volume8L,R2
+ 0520                   .dbline 374
+ 0520           ;                volume9L = 0;
+ 0520 20920000          sts _volume9L,R2
+ 0524                   .dbline 375
+ 0524           ;                volume10L = 0;
+ 0524 20920000          sts _volume10L,R2
+ 0528                   .dbline 377
+ 0528           ;       
+ 0528           ;                volume1R = 0;
+ 0528 20920000          sts _volume1R,R2
+ 052C                   .dbline 378
+ 052C           ;                volume2R = 0;
+ 052C 20920000          sts _volume2R,R2
+ 0530                   .dbline 379
+ 0530           ;                volume3R = 0;
+ 0530 20920000          sts _volume3R,R2
+ 0534                   .dbline 380
+ 0534           ;                volume4R = 0;
+ 0534 20920000          sts _volume4R,R2
+ 0538                   .dbline 381
+ 0538           ;                volume5R = 0;
+ 0538 20920000          sts _volume5R,R2
+ 053C                   .dbline 382
+ 053C           ;                volume6R = 0;
+ 053C 20920000          sts _volume6R,R2
+ 0540                   .dbline 383
+ 0540           ;                volume7R = 0;
+ 0540 20920000          sts _volume7R,R2
+ 0544                   .dbline 384
+ 0544           ;                volume8R = FIXED_OUTPUT_GAIN;
+ 0544 80930000          sts _volume8R,R24
+ 0548                   .dbline 385
+ 0548           ;                volume9R = 0;
+ 0548 20920000          sts _volume9R,R2
+ 054C                   .dbline 386
+ 054C           ;                volume10R = 0;
+ 054C 20920000          sts _volume10R,R2
+ 0550                   .dbline 387
+ 0550           ;                }
+ 0550                   .dbline 388
+ 0550           ;        }
+ 0550 03C5              xjmp L111
+ 0552           L112:
+ 0552                   .dbline 389
+ 0552           ;       else if (audio_monitor == chA){
+ 0552 80910000          lds R24,_audio_monitor
+ 0556 8134              cpi R24,65
+ 0558 09F0              breq X123
+ 055A 3EC0              xjmp L122
+ 055C           X123:
+ 055C           X16:
+ 055C                   .dbline 389
+ 055C                   .dbline 390
+ 055C           ;          volume1L = 0;
+ 055C 2224              clr R2
+ 055E 20920000          sts _volume1L,R2
+ 0562                   .dbline 391
+ 0562           ;          volume2L = 0;
+ 0562 20920000          sts _volume2L,R2
+ 0566                   .dbline 392
+ 0566           ;          volume3L = 0;
+ 0566 20920000          sts _volume3L,R2
+ 056A                   .dbline 393
+ 056A           ;          volume4L = 0;
+ 056A 20920000          sts _volume4L,R2
+ 056E                   .dbline 394
+ 056E           ;          volume5L = 0;
+ 056E 20920000          sts _volume5L,R2
+ 0572                   .dbline 395
+ 0572           ;          volume6L = 0;
+ 0572 20920000          sts _volume6L,R2
+ 0576                   .dbline 396
+ 0576           ;          volume7L = 0;
+ 0576 20920000          sts _volume7L,R2
+ 057A                   .dbline 397
+ 057A           ;          volume8L = 0;
+ 057A 20920000          sts _volume8L,R2
+ 057E                   .dbline 398
+ 057E           ;          volume9L = 0;
+ 057E 20920000          sts _volume9L,R2
+ 0582                   .dbline 399
+ 0582           ;          volume10L = 0;
+ 0582 20920000          sts _volume10L,R2
+ 0586                   .dbline 401
+ 0586           ;       
+ 0586           ;          volume1R = 0;
+ 0586 20920000          sts _volume1R,R2
+ 058A                   .dbline 402
+ 058A           ;          volume2R = 0;
+ 058A 20920000          sts _volume2R,R2
+ 058E                   .dbline 403
+ 058E           ;          volume3R = 0;
+ 058E 20920000          sts _volume3R,R2
+ 0592                   .dbline 404
+ 0592           ;          volume4R = 0;
+ 0592 20920000          sts _volume4R,R2
+ 0596                   .dbline 405
+ 0596           ;          volume5R = 0;
+ 0596 20920000          sts _volume5R,R2
+ 059A                   .dbline 406
+ 059A           ;          volume6R = 0;
+ 059A 20920000          sts _volume6R,R2
+ 059E                   .dbline 407
+ 059E           ;          volume7R = 0;
+ 059E 20920000          sts _volume7R,R2
+ 05A2                   .dbline 408
+ 05A2           ;          volume8R = 0;
+ 05A2 20920000          sts _volume8R,R2
+ 05A6                   .dbline 409
+ 05A6           ;          volume9R = 0;
+ 05A6 20920000          sts _volume9R,R2
+ 05AA                   .dbline 410
+ 05AA           ;          volume10R = 0;
+ 05AA 20920000          sts _volume10R,R2
+ 05AE                   .dbline 411
+ 05AE           ;          if (preset_selector == LEFT){
+ 05AE 20900000          lds R2,_preset_selector
+ 05B2 2220              tst R2
+ 05B4 31F4              brne L124
+ 05B6           X17:
+ 05B6                   .dbline 411
+ 05B6                   .dbline 412
+ 05B6           ;                       volume1L = FIXED_OUTPUT_GAIN;
+ 05B6 8DE3              ldi R24,61
+ 05B8 80930000          sts _volume1L,R24
+ 05BC                   .dbline 413
+ 05BC           ;                       volume1R = FIXED_OUTPUT_GAIN;
+ 05BC 80930000          sts _volume1R,R24
+ 05C0                   .dbline 414
+ 05C0           ;                       }
+ 05C0 CBC4              xjmp L111
+ 05C2           L124:
+ 05C2                   .dbline 415
+ 05C2           ;          else if (preset_selector == RIGHT){
+ 05C2 80910000          lds R24,_preset_selector
+ 05C6 8130              cpi R24,1
+ 05C8 09F0              breq X124
+ 05CA C6C4              xjmp L111
+ 05CC           X124:
+ 05CC           X18:
+ 05CC                   .dbline 415
+ 05CC                   .dbline 416
+ 05CC           ;                       volume2L = FIXED_OUTPUT_GAIN;
+ 05CC 8DE3              ldi R24,61
+ 05CE 80930000          sts _volume2L,R24
+ 05D2                   .dbline 417
+ 05D2           ;                       volume2R = FIXED_OUTPUT_GAIN;
+ 05D2 80930000          sts _volume2R,R24
+ 05D6                   .dbline 418
+ 05D6           ;                       }
+ 05D6                   .dbline 419
+ 05D6           ;          }
+ 05D6 C0C4              xjmp L111
+ 05D8           L122:
+ 05D8                   .dbline 420
+ 05D8           ;        else if (audio_monitor == chB){
+ 05D8 80910000          lds R24,_audio_monitor
+ 05DC 8234              cpi R24,66
+ 05DE 09F0              breq X125
+ 05E0 3EC0              xjmp L128
+ 05E2           X125:
+ 05E2           X19:
+ 05E2                   .dbline 420
+ 05E2                   .dbline 421
+ 05E2           ;          volume1L = 0;
+ 05E2 2224              clr R2
+ 05E4 20920000          sts _volume1L,R2
+ 05E8                   .dbline 422
+ 05E8           ;          volume2L = 0;
+ 05E8 20920000          sts _volume2L,R2
+ 05EC                   .dbline 423
+ 05EC           ;          volume3L = 0;
+ 05EC 20920000          sts _volume3L,R2
+ 05F0                   .dbline 424
+ 05F0           ;          volume4L = 0;
+ 05F0 20920000          sts _volume4L,R2
+ 05F4                   .dbline 425
+ 05F4           ;          volume5L = 0;
+ 05F4 20920000          sts _volume5L,R2
+ 05F8                   .dbline 426
+ 05F8           ;          volume6L = 0;
+ 05F8 20920000          sts _volume6L,R2
+ 05FC                   .dbline 427
+ 05FC           ;          volume7L = 0;
+ 05FC 20920000          sts _volume7L,R2
+ 0600                   .dbline 428
+ 0600           ;          volume8L = 0;
+ 0600 20920000          sts _volume8L,R2
+ 0604                   .dbline 429
+ 0604           ;          volume9L = 0;
+ 0604 20920000          sts _volume9L,R2
+ 0608                   .dbline 430
+ 0608           ;          volume10L = 0;
+ 0608 20920000          sts _volume10L,R2
+ 060C                   .dbline 432
+ 060C           ;       
+ 060C           ;          volume1R = 0;
+ 060C 20920000          sts _volume1R,R2
+ 0610                   .dbline 433
+ 0610           ;          volume2R = 0;
+ 0610 20920000          sts _volume2R,R2
+ 0614                   .dbline 434
+ 0614           ;          volume3R = 0;
+ 0614 20920000          sts _volume3R,R2
+ 0618                   .dbline 435
+ 0618           ;          volume4R = 0;
+ 0618 20920000          sts _volume4R,R2
+ 061C                   .dbline 436
+ 061C           ;          volume5R = 0;
+ 061C 20920000          sts _volume5R,R2
+ 0620                   .dbline 437
+ 0620           ;          volume6R = 0;
+ 0620 20920000          sts _volume6R,R2
+ 0624                   .dbline 438
+ 0624           ;          volume7R = 0;
+ 0624 20920000          sts _volume7R,R2
+ 0628                   .dbline 439
+ 0628           ;          volume8R = 0;
+ 0628 20920000          sts _volume8R,R2
+ 062C                   .dbline 440
+ 062C           ;          volume9R = 0;
+ 062C 20920000          sts _volume9R,R2
+ 0630                   .dbline 441
+ 0630           ;          volume10R = 0;
+ 0630 20920000          sts _volume10R,R2
+ 0634                   .dbline 442
+ 0634           ;          if (preset_selector == LEFT){
+ 0634 20900000          lds R2,_preset_selector
+ 0638 2220              tst R2
+ 063A 31F4              brne L130
+ 063C           X20:
+ 063C                   .dbline 442
+ 063C                   .dbline 443
+ 063C           ;                       volume3L = FIXED_OUTPUT_GAIN;
+ 063C 8DE3              ldi R24,61
+ 063E 80930000          sts _volume3L,R24
+ 0642                   .dbline 444
+ 0642           ;                       volume3R = FIXED_OUTPUT_GAIN;
+ 0642 80930000          sts _volume3R,R24
+ 0646                   .dbline 445
+ 0646           ;                       }
+ 0646 88C4              xjmp L111
+ 0648           L130:
+ 0648                   .dbline 446
+ 0648           ;          else if (preset_selector == RIGHT){
+ 0648 80910000          lds R24,_preset_selector
+ 064C 8130              cpi R24,1
+ 064E 09F0              breq X126
+ 0650 83C4              xjmp L111
+ 0652           X126:
+ 0652           X21:
+ 0652                   .dbline 446
+ 0652                   .dbline 447
+ 0652           ;                       volume4L = FIXED_OUTPUT_GAIN;
+ 0652 8DE3              ldi R24,61
+ 0654 80930000          sts _volume4L,R24
+ 0658                   .dbline 448
+ 0658           ;                       volume4R = FIXED_OUTPUT_GAIN;
+ 0658 80930000          sts _volume4R,R24
+ 065C                   .dbline 449
+ 065C           ;                       }
+ 065C                   .dbline 450
+ 065C           ;               }
+ 065C 7DC4              xjmp L111
+ 065E           L128:
+ 065E                   .dbline 452
+ 065E           ;           
+ 065E           ;       else if (audio_monitor == chC){
+ 065E 80910000          lds R24,_audio_monitor
+ 0662 8334              cpi R24,67
+ 0664 09F0              breq X127
+ 0666 3EC0              xjmp L134
+ 0668           X127:
+ 0668           X22:
+ 0668                   .dbline 452
+ 0668                   .dbline 453
+ 0668           ;          volume1L = 0;
+ 0668 2224              clr R2
+ 066A 20920000          sts _volume1L,R2
+ 066E                   .dbline 454
+ 066E           ;          volume2L = 0;
+ 066E 20920000          sts _volume2L,R2
+ 0672                   .dbline 455
+ 0672           ;          volume3L = 0;
+ 0672 20920000          sts _volume3L,R2
+ 0676                   .dbline 456
+ 0676           ;          volume4L = 0;
+ 0676 20920000          sts _volume4L,R2
+ 067A                   .dbline 457
+ 067A           ;          volume5L = 0;
+ 067A 20920000          sts _volume5L,R2
+ 067E                   .dbline 458
+ 067E           ;          volume6L = 0;
+ 067E 20920000          sts _volume6L,R2
+ 0682                   .dbline 459
+ 0682           ;          volume7L = 0;
+ 0682 20920000          sts _volume7L,R2
+ 0686                   .dbline 460
+ 0686           ;          volume8L = 0;
+ 0686 20920000          sts _volume8L,R2
+ 068A                   .dbline 461
+ 068A           ;          volume9L = 0;
+ 068A 20920000          sts _volume9L,R2
+ 068E                   .dbline 462
+ 068E           ;          volume10L = 0;
+ 068E 20920000          sts _volume10L,R2
+ 0692                   .dbline 464
+ 0692           ;       
+ 0692           ;          volume1R = 0;
+ 0692 20920000          sts _volume1R,R2
+ 0696                   .dbline 465
+ 0696           ;          volume2R = 0;
+ 0696 20920000          sts _volume2R,R2
+ 069A                   .dbline 466
+ 069A           ;          volume3R = 0;
+ 069A 20920000          sts _volume3R,R2
+ 069E                   .dbline 467
+ 069E           ;          volume4R = 0;
+ 069E 20920000          sts _volume4R,R2
+ 06A2                   .dbline 468
+ 06A2           ;          volume5R = 0;
+ 06A2 20920000          sts _volume5R,R2
+ 06A6                   .dbline 469
+ 06A6           ;          volume6R = 0;
+ 06A6 20920000          sts _volume6R,R2
+ 06AA                   .dbline 470
+ 06AA           ;          volume7R = 0;
+ 06AA 20920000          sts _volume7R,R2
+ 06AE                   .dbline 471
+ 06AE           ;          volume8R = 0;
+ 06AE 20920000          sts _volume8R,R2
+ 06B2                   .dbline 472
+ 06B2           ;          volume9R = 0;
+ 06B2 20920000          sts _volume9R,R2
+ 06B6                   .dbline 473
+ 06B6           ;          volume10R = 0;
+ 06B6 20920000          sts _volume10R,R2
+ 06BA                   .dbline 474
+ 06BA           ;          if (preset_selector == LEFT){
+ 06BA 20900000          lds R2,_preset_selector
+ 06BE 2220              tst R2
+ 06C0 31F4              brne L136
+ 06C2           X23:
+ 06C2                   .dbline 474
+ 06C2                   .dbline 475
+ 06C2           ;                       volume5L = FIXED_OUTPUT_GAIN;
+ 06C2 8DE3              ldi R24,61
+ 06C4 80930000          sts _volume5L,R24
+ 06C8                   .dbline 476
+ 06C8           ;                       volume5R = FIXED_OUTPUT_GAIN;
+ 06C8 80930000          sts _volume5R,R24
+ 06CC                   .dbline 477
+ 06CC           ;                       }
+ 06CC 45C4              xjmp L111
+ 06CE           L136:
+ 06CE                   .dbline 478
+ 06CE           ;          else if (preset_selector == RIGHT){
+ 06CE 80910000          lds R24,_preset_selector
+ 06D2 8130              cpi R24,1
+ 06D4 09F0              breq X128
+ 06D6 40C4              xjmp L111
+ 06D8           X128:
+ 06D8           X24:
+ 06D8                   .dbline 478
+ 06D8                   .dbline 479
+ 06D8           ;                       volume6L = FIXED_OUTPUT_GAIN;
+ 06D8 8DE3              ldi R24,61
+ 06DA 80930000          sts _volume6L,R24
+ 06DE                   .dbline 480
+ 06DE           ;                       volume6R = FIXED_OUTPUT_GAIN;
+ 06DE 80930000          sts _volume6R,R24
+ 06E2                   .dbline 481
+ 06E2           ;                       }
+ 06E2                   .dbline 482
+ 06E2           ;               }
+ 06E2 3AC4              xjmp L111
+ 06E4           L134:
+ 06E4                   .dbline 483
+ 06E4           ;       else if (audio_monitor == chD){
+ 06E4 80910000          lds R24,_audio_monitor
+ 06E8 8434              cpi R24,68
+ 06EA 09F0              breq X129
+ 06EC 35C4              xjmp L111
+ 06EE           X129:
+ 06EE           X25:
+ 06EE                   .dbline 483
+ 06EE                   .dbline 484
+ 06EE           ;          volume1L = 0;
+ 06EE 2224              clr R2
+ 06F0 20920000          sts _volume1L,R2
+ 06F4                   .dbline 485
+ 06F4           ;          volume2L = 0;
+ 06F4 20920000          sts _volume2L,R2
+ 06F8                   .dbline 486
+ 06F8           ;          volume3L = 0;
+ 06F8 20920000          sts _volume3L,R2
+ 06FC                   .dbline 487
+ 06FC           ;          volume4L = 0;
+ 06FC 20920000          sts _volume4L,R2
+ 0700                   .dbline 488
+ 0700           ;          volume5L = 0;
+ 0700 20920000          sts _volume5L,R2
+ 0704                   .dbline 489
+ 0704           ;          volume6L = 0;
+ 0704 20920000          sts _volume6L,R2
+ 0708                   .dbline 490
+ 0708           ;          volume7L = 0;
+ 0708 20920000          sts _volume7L,R2
+ 070C                   .dbline 491
+ 070C           ;          volume8L = 0;
+ 070C 20920000          sts _volume8L,R2
+ 0710                   .dbline 492
+ 0710           ;          volume9L = 0;
+ 0710 20920000          sts _volume9L,R2
+ 0714                   .dbline 493
+ 0714           ;          volume10L = 0;
+ 0714 20920000          sts _volume10L,R2
+ 0718                   .dbline 495
+ 0718           ;       
+ 0718           ;          volume1R = 0;
+ 0718 20920000          sts _volume1R,R2
+ 071C                   .dbline 496
+ 071C           ;          volume2R = 0;
+ 071C 20920000          sts _volume2R,R2
+ 0720                   .dbline 497
+ 0720           ;          volume3R = 0;
+ 0720 20920000          sts _volume3R,R2
+ 0724                   .dbline 498
+ 0724           ;          volume4R = 0;
+ 0724 20920000          sts _volume4R,R2
+ 0728                   .dbline 499
+ 0728           ;          volume5R = 0;
+ 0728 20920000          sts _volume5R,R2
+ 072C                   .dbline 500
+ 072C           ;          volume6R = 0;
+ 072C 20920000          sts _volume6R,R2
+ 0730                   .dbline 501
+ 0730           ;          volume7R = 0;
+ 0730 20920000          sts _volume7R,R2
+ 0734                   .dbline 502
+ 0734           ;          volume8R = 0;
+ 0734 20920000          sts _volume8R,R2
+ 0738                   .dbline 503
+ 0738           ;          volume9R = 0;
+ 0738 20920000          sts _volume9R,R2
+ 073C                   .dbline 504
+ 073C           ;          volume10R = 0;
+ 073C 20920000          sts _volume10R,R2
+ 0740                   .dbline 505
+ 0740           ;          if (preset_selector == LEFT){
+ 0740 20900000          lds R2,_preset_selector
+ 0744 2220              tst R2
+ 0746 31F4              brne L142
+ 0748           X26:
+ 0748                   .dbline 505
+ 0748                   .dbline 506
+ 0748           ;                       volume7L = FIXED_OUTPUT_GAIN;
+ 0748 8DE3              ldi R24,61
+ 074A 80930000          sts _volume7L,R24
+ 074E                   .dbline 507
+ 074E           ;                       volume7R = FIXED_OUTPUT_GAIN;
+ 074E 80930000          sts _volume7R,R24
+ 0752                   .dbline 508
+ 0752           ;                       }
+ 0752 02C4              xjmp L111
+ 0754           L142:
+ 0754                   .dbline 509
+ 0754           ;          else if (preset_selector == RIGHT){
+ 0754 80910000          lds R24,_preset_selector
+ 0758 8130              cpi R24,1
+ 075A 09F0              breq X130
+ 075C FDC3              xjmp L111
+ 075E           X130:
+ 075E           X27:
+ 075E                   .dbline 509
+ 075E                   .dbline 510
+ 075E           ;                       volume8L = FIXED_OUTPUT_GAIN;
+ 075E 8DE3              ldi R24,61
+ 0760 80930000          sts _volume8L,R24
+ 0764                   .dbline 511
+ 0764           ;                       volume8R = FIXED_OUTPUT_GAIN;
+ 0764 80930000          sts _volume8R,R24
+ 0768                   .dbline 512
+ 0768           ;                       }
+ 0768                   .dbline 513
+ 0768           ;           }
+ 0768                   .dbline 514
+ 0768           ;   }
+ 0768 F7C3              xjmp L111
+ 076A           L110:
+ 076A                   .dbline 516
+ 076A           ;    
+ 076A           ;  else{
+ 076A                   .dbline 519
+ 076A           ;    //mode2volume = volume_level;
+ 076A           ;    
+ 076A           ;    if (audio_monitor == 0){            //LoRo
+ 076A 20900000          lds R2,_audio_monitor
+ 076E 2220              tst R2
+ 0770 09F0              breq X131
+ 0772 48C0              xjmp L146
+ 0774           X131:
+ 0774           X28:
+ 0774                   .dbline 519
+ 0774                   .dbline 521
+ 0774           ;         
+ 0774           ;          volume1L = 0;
+ 0774 2224              clr R2
+ 0776 20920000          sts _volume1L,R2
+ 077A                   .dbline 522
+ 077A           ;          volume2L = 0;
+ 077A 20920000          sts _volume2L,R2
+ 077E                   .dbline 523
+ 077E           ;          volume3L = 0;
+ 077E 20920000          sts _volume3L,R2
+ 0782                   .dbline 524
+ 0782           ;          volume4L = 0;
+ 0782 20920000          sts _volume4L,R2
+ 0786                   .dbline 525
+ 0786           ;          volume5L = 0;
+ 0786 20920000          sts _volume5L,R2
+ 078A                   .dbline 526
+ 078A           ;          volume6L = 0;
+ 078A 20920000          sts _volume6L,R2
+ 078E                   .dbline 527
+ 078E           ;          volume7L = 0;
+ 078E 20920000          sts _volume7L,R2
+ 0792                   .dbline 528
+ 0792           ;          volume8L = 0;
+ 0792 20920000          sts _volume8L,R2
+ 0796                   .dbline 529
+ 0796           ;          volume9L = 0;
+ 0796 20920000          sts _volume9L,R2
+ 079A                   .dbline 530
+ 079A           ;          volume10L = 0;
+ 079A 20920000          sts _volume10L,R2
+ 079E                   .dbline 532
+ 079E           ;       
+ 079E           ;          volume1R = 0;
+ 079E 20920000          sts _volume1R,R2
+ 07A2                   .dbline 533
+ 07A2           ;          volume2R = 0;
+ 07A2 20920000          sts _volume2R,R2
+ 07A6                   .dbline 534
+ 07A6           ;          volume3R = 0;
+ 07A6 20920000          sts _volume3R,R2
+ 07AA                   .dbline 535
+ 07AA           ;          volume4R = 0;
+ 07AA 20920000          sts _volume4R,R2
+ 07AE                   .dbline 536
+ 07AE           ;          volume5R = 0;
+ 07AE 20920000          sts _volume5R,R2
+ 07B2                   .dbline 537
+ 07B2           ;          volume6R = 0;
+ 07B2 20920000          sts _volume6R,R2
+ 07B6                   .dbline 538
+ 07B6           ;          volume7R = 0;
+ 07B6 20920000          sts _volume7R,R2
+ 07BA                   .dbline 539
+ 07BA           ;          volume8R = 0;
+ 07BA 20920000          sts _volume8R,R2
+ 07BE                   .dbline 540
+ 07BE           ;          volume9R = 0;
+ 07BE 20920000          sts _volume9R,R2
+ 07C2                   .dbline 541
+ 07C2           ;          volume10R = 0;
+ 07C2 20920000          sts _volume10R,R2
+ 07C6                   .dbline 543
+ 07C6           ;       
+ 07C6           ;          monitor_individual_channels = NO;
+ 07C6 20920000          sts _monitor_individual_channels,R2
+ 07CA                   .dbline 544
+ 07CA           ;          if (preset_selector == LEFT){
+ 07CA 20900000          lds R2,_preset_selector
+ 07CE 2220              tst R2
+ 07D0 39F4              brne L148
+ 07D2           X29:
+ 07D2                   .dbline 544
+ 07D2                   .dbline 547
+ 07D2           ;                 //volume9L = volume_level;
+ 07D2           ;                 //volume9R = volume_level;
+ 07D2           ;                 volume9L = mode2volume;
+ 07D2 20900000          lds R2,_mode2volume
+ 07D6 20920000          sts _volume9L,R2
+ 07DA                   .dbline 548
+ 07DA           ;                 volume9R = mode2volume;
+ 07DA 20920000          sts _volume9R,R2
+ 07DE                   .dbline 549
+ 07DE           ;                 }
+ 07DE BCC3              xjmp L147
+ 07E0           L148:
+ 07E0                   .dbline 550
+ 07E0           ;          else if (preset_selector == RIGHT){
+ 07E0 80910000          lds R24,_preset_selector
+ 07E4 8130              cpi R24,1
+ 07E6 39F4              brne L150
+ 07E8           X30:
+ 07E8                   .dbline 550
+ 07E8                   .dbline 553
+ 07E8           ;                 //volume10L = volume_level;
+ 07E8           ;                 //volume10R = volume_level;
+ 07E8           ;                 volume10L = mode2volume;
+ 07E8 20900000          lds R2,_mode2volume
+ 07EC 20920000          sts _volume10L,R2
+ 07F0                   .dbline 554
+ 07F0           ;                 volume10R = mode2volume;
+ 07F0 20920000          sts _volume10R,R2
+ 07F4                   .dbline 555
+ 07F4           ;                 }
+ 07F4 B1C3              xjmp L147
+ 07F6           L150:
+ 07F6                   .dbline 556
+ 07F6           ;          else{
+ 07F6                   .dbline 559
+ 07F6           ;             //volume9L = volume_level;
+ 07F6           ;             //volume10R = volume_level;
+ 07F6           ;                 volume9L = mode2volume;
+ 07F6 20900000          lds R2,_mode2volume
+ 07FA 20920000          sts _volume9L,R2
+ 07FE                   .dbline 560
+ 07FE           ;                 volume10R = mode2volume;
+ 07FE 20920000          sts _volume10R,R2
+ 0802                   .dbline 561
+ 0802           ;                 }
+ 0802                   .dbline 562
+ 0802           ;       }
+ 0802 AAC3              xjmp L147
+ 0804           L146:
+ 0804                   .dbline 564
+ 0804           ;       
+ 0804           ;   else if (audio_monitor == chA){
+ 0804 80910000          lds R24,_audio_monitor
+ 0808 8134              cpi R24,65
+ 080A 09F0              breq X132
+ 080C E7C0              xjmp L152
+ 080E           X132:
+ 080E           X31:
+ 080E                   .dbline 564
+ 080E                   .dbline 565
+ 080E           ;       if (mode == MODE1)
+ 080E 80910000          lds R24,_mode
+ 0812 8130              cpi R24,1
+ 0814 19F4              brne L154
+ 0816           X32:
+ 0816                   .dbline 566
+ 0816           ;          monitor_individual_channels = YES;  // MONITOR INDIVIDUAL CHANNELS FROM PRESETS 
+ 0816 81E0              ldi R24,1
+ 0818 80930000          sts _monitor_individual_channels,R24
+ 081C           L154:
+ 081C                   .dbline 569
+ 081C           ;                                                                                  // THROUGH MONITOR OUTS. TURN OFF AES OUTS
+ 081C           ;                                                                                  
+ 081C           ;       if (preset_selector == LEFT_AND_RIGHT){
+ 081C 80910000          lds R24,_preset_selector
+ 0820 8230              cpi R24,2
+ 0822 61F5              brne L156
+ 0824           X33:
+ 0824                   .dbline 569
+ 0824                   .dbline 570
+ 0824           ;          volume1L = volume_level;
+ 0824 20900000          lds R2,_volume_level
+ 0828 20920000          sts _volume1L,R2
+ 082C                   .dbline 571
+ 082C           ;          volume2R = volume_level;
+ 082C 20920000          sts _volume2R,R2
+ 0830                   .dbline 573
+ 0830           ; 
+ 0830           ;          volume2L = 0;
+ 0830 2224              clr R2
+ 0832 20920000          sts _volume2L,R2
+ 0836                   .dbline 574
+ 0836           ;          volume3L = 0;
+ 0836 20920000          sts _volume3L,R2
+ 083A                   .dbline 575
+ 083A           ;          volume4L = 0;
+ 083A 20920000          sts _volume4L,R2
+ 083E                   .dbline 576
+ 083E           ;          volume5L = 0;
+ 083E 20920000          sts _volume5L,R2
+ 0842                   .dbline 577
+ 0842           ;          volume6L = 0;
+ 0842 20920000          sts _volume6L,R2
+ 0846                   .dbline 578
+ 0846           ;          volume7L = 0;
+ 0846 20920000          sts _volume7L,R2
+ 084A                   .dbline 579
+ 084A           ;          volume8L = 0;
+ 084A 20920000          sts _volume8L,R2
+ 084E                   .dbline 580
+ 084E           ;          volume9L = 0;
+ 084E 20920000          sts _volume9L,R2
+ 0852                   .dbline 581
+ 0852           ;          volume10L = 0;
+ 0852 20920000          sts _volume10L,R2
+ 0856                   .dbline 583
+ 0856           ;       
+ 0856           ;          volume1R = 0;
+ 0856 20920000          sts _volume1R,R2
+ 085A                   .dbline 584
+ 085A           ;          volume3R = 0;
+ 085A 20920000          sts _volume3R,R2
+ 085E                   .dbline 585
+ 085E           ;          volume4R = 0;
+ 085E 20920000          sts _volume4R,R2
+ 0862                   .dbline 586
+ 0862           ;          volume5R = 0;
+ 0862 20920000          sts _volume5R,R2
+ 0866                   .dbline 587
+ 0866           ;          volume6R = 0;
+ 0866 20920000          sts _volume6R,R2
+ 086A                   .dbline 588
+ 086A           ;          volume7R = 0;
+ 086A 20920000          sts _volume7R,R2
+ 086E                   .dbline 589
+ 086E           ;          volume8R = 0;
+ 086E 20920000          sts _volume8R,R2
+ 0872                   .dbline 590
+ 0872           ;          volume9R = 0;
+ 0872 20920000          sts _volume9R,R2
+ 0876                   .dbline 591
+ 0876           ;          volume10R = 0;
+ 0876 20920000          sts _volume10R,R2
+ 087A                   .dbline 592
+ 087A           ;          }
+ 087A 6EC3              xjmp L153
+ 087C           L156:
+ 087C                   .dbline 594
+ 087C           ;       
+ 087C           ;       else if (preset_selector == LEFT_PLUS_RIGHT){
+ 087C 80910000          lds R24,_preset_selector
+ 0880 8330              cpi R24,3
+ 0882 09F0              breq X133
+ 0884 4AC0              xjmp L158
+ 0886           X133:
+ 0886           X34:
+ 0886                   .dbline 594
+ 0886                   .dbline 595
+ 0886           ;             if (volume_level < 6){
+ 0886 80910000          lds R24,_volume_level
+ 088A 8630              cpi R24,6
+ 088C 30F4              brsh L160
+ 088E           X35:
+ 088E                   .dbline 595
+ 088E                   .dbline 596
+ 088E           ;                        volume1L = volume_level;
+ 088E 282E              mov R2,R24
+ 0890 20920000          sts _volume1L,R2
+ 0894                   .dbline 597
+ 0894           ;                        volume2L = volume_level;
+ 0894 20920000          sts _volume2L,R2
+ 0898                   .dbline 598
+ 0898           ;                        }
+ 0898 0AC0              xjmp L161
+ 089A           L160:
+ 089A                   .dbline 599
+ 089A           ;                 else{
+ 089A                   .dbline 600
+ 089A           ;                        volume1L = volume_level - 6;
+ 089A 80910000          lds R24,_volume_level
+ 089E 8650              subi R24,6
+ 08A0 80930000          sts _volume1L,R24
+ 08A4                   .dbline 601
+ 08A4           ;                        volume2L = volume_level - 6;
+ 08A4 80910000          lds R24,_volume_level
+ 08A8 8650              subi R24,6
+ 08AA 80930000          sts _volume2L,R24
+ 08AE                   .dbline 602
+ 08AE           ;                        }
+ 08AE           L161:
+ 08AE                   .dbline 604
+ 08AE           ;             
+ 08AE           ;                 if (volume_level < 6){
+ 08AE 80910000          lds R24,_volume_level
+ 08B2 8630              cpi R24,6
+ 08B4 30F4              brsh L162
+ 08B6           X36:
+ 08B6                   .dbline 604
+ 08B6                   .dbline 605
+ 08B6           ;                        volume1R = volume_level;
+ 08B6 282E              mov R2,R24
+ 08B8 20920000          sts _volume1R,R2
+ 08BC                   .dbline 606
+ 08BC           ;                        volume2R = volume_level;
+ 08BC 20920000          sts _volume2R,R2
+ 08C0                   .dbline 607
+ 08C0           ;                        }
+ 08C0 0AC0              xjmp L163
+ 08C2           L162:
+ 08C2                   .dbline 609
+ 08C2           ;          
+ 08C2           ;             else{
+ 08C2                   .dbline 610
+ 08C2           ;                        volume1R = volume_level - 6;
+ 08C2 80910000          lds R24,_volume_level
+ 08C6 8650              subi R24,6
+ 08C8 80930000          sts _volume1R,R24
+ 08CC                   .dbline 611
+ 08CC           ;                        volume2R = volume_level - 6;
+ 08CC 80910000          lds R24,_volume_level
+ 08D0 8650              subi R24,6
+ 08D2 80930000          sts _volume2R,R24
+ 08D6                   .dbline 612
+ 08D6           ;                        }
+ 08D6           L163:
+ 08D6                   .dbline 614
+ 08D6           ;                 
+ 08D6           ;          volume3L = 0;
+ 08D6 2224              clr R2
+ 08D8 20920000          sts _volume3L,R2
+ 08DC                   .dbline 615
+ 08DC           ;          volume4L = 0;
+ 08DC 20920000          sts _volume4L,R2
+ 08E0                   .dbline 616
+ 08E0           ;          volume5L = 0;
+ 08E0 20920000          sts _volume5L,R2
+ 08E4                   .dbline 617
+ 08E4           ;          volume6L = 0;
+ 08E4 20920000          sts _volume6L,R2
+ 08E8                   .dbline 618
+ 08E8           ;          volume7L = 0;
+ 08E8 20920000          sts _volume7L,R2
+ 08EC                   .dbline 619
+ 08EC           ;          volume8L = 0;
+ 08EC 20920000          sts _volume8L,R2
+ 08F0                   .dbline 620
+ 08F0           ;          volume9L = 0;
+ 08F0 20920000          sts _volume9L,R2
+ 08F4                   .dbline 621
+ 08F4           ;          volume10L = 0;
+ 08F4 20920000          sts _volume10L,R2
+ 08F8                   .dbline 623
+ 08F8           ;            
+ 08F8           ;          volume3R = 0;
+ 08F8 20920000          sts _volume3R,R2
+ 08FC                   .dbline 624
+ 08FC           ;          volume4R = 0;
+ 08FC 20920000          sts _volume4R,R2
+ 0900                   .dbline 625
+ 0900           ;          volume5R = 0;
+ 0900 20920000          sts _volume5R,R2
+ 0904                   .dbline 626
+ 0904           ;          volume6R = 0;
+ 0904 20920000          sts _volume6R,R2
+ 0908                   .dbline 627
+ 0908           ;          volume7R = 0;
+ 0908 20920000          sts _volume7R,R2
+ 090C                   .dbline 628
+ 090C           ;          volume8R = 0;
+ 090C 20920000          sts _volume8R,R2
+ 0910                   .dbline 629
+ 0910           ;          volume9R = 0;
+ 0910 20920000          sts _volume9R,R2
+ 0914                   .dbline 630
+ 0914           ;          volume10R = 0;
+ 0914 20920000          sts _volume10R,R2
+ 0918                   .dbline 631
+ 0918           ;          }
+ 0918 1FC3              xjmp L153
+ 091A           L158:
+ 091A                   .dbline 633
+ 091A           ;       
+ 091A           ;       else if (preset_selector == LEFT){
+ 091A 20900000          lds R2,_preset_selector
+ 091E 2220              tst R2
+ 0920 61F5              brne L164
+ 0922           X37:
+ 0922                   .dbline 633
+ 0922                   .dbline 634
+ 0922           ;          volume1L = volume_level;
+ 0922 20900000          lds R2,_volume_level
+ 0926 20920000          sts _volume1L,R2
+ 092A                   .dbline 635
+ 092A           ;                volume1R = volume_level;
+ 092A 20920000          sts _volume1R,R2
+ 092E                   .dbline 637
+ 092E           ;                
+ 092E           ;          volume2L = 0;
+ 092E 2224              clr R2
+ 0930 20920000          sts _volume2L,R2
+ 0934                   .dbline 638
+ 0934           ;          volume3L = 0;
+ 0934 20920000          sts _volume3L,R2
+ 0938                   .dbline 639
+ 0938           ;          volume4L = 0;
+ 0938 20920000          sts _volume4L,R2
+ 093C                   .dbline 640
+ 093C           ;          volume5L = 0;
+ 093C 20920000          sts _volume5L,R2
+ 0940                   .dbline 641
+ 0940           ;          volume6L = 0;
+ 0940 20920000          sts _volume6L,R2
+ 0944                   .dbline 642
+ 0944           ;          volume7L = 0;
+ 0944 20920000          sts _volume7L,R2
+ 0948                   .dbline 643
+ 0948           ;          volume8L = 0;
+ 0948 20920000          sts _volume8L,R2
+ 094C                   .dbline 644
+ 094C           ;          volume9L = 0;
+ 094C 20920000          sts _volume9L,R2
+ 0950                   .dbline 645
+ 0950           ;          volume10L = 0;
+ 0950 20920000          sts _volume10L,R2
+ 0954                   .dbline 647
+ 0954           ;       
+ 0954           ;          volume2R = 0;
+ 0954 20920000          sts _volume2R,R2
+ 0958                   .dbline 648
+ 0958           ;          volume3R = 0;
+ 0958 20920000          sts _volume3R,R2
+ 095C                   .dbline 649
+ 095C           ;          volume4R = 0;
+ 095C 20920000          sts _volume4R,R2
+ 0960                   .dbline 650
+ 0960           ;          volume5R = 0;
+ 0960 20920000          sts _volume5R,R2
+ 0964                   .dbline 651
+ 0964           ;          volume6R = 0;
+ 0964 20920000          sts _volume6R,R2
+ 0968                   .dbline 652
+ 0968           ;          volume7R = 0;
+ 0968 20920000          sts _volume7R,R2
+ 096C                   .dbline 653
+ 096C           ;          volume8R = 0;
+ 096C 20920000          sts _volume8R,R2
+ 0970                   .dbline 654
+ 0970           ;          volume9R = 0;
+ 0970 20920000          sts _volume9R,R2
+ 0974                   .dbline 655
+ 0974           ;          volume10R = 0;
+ 0974 20920000          sts _volume10R,R2
+ 0978                   .dbline 656
+ 0978           ;          }
+ 0978 EFC2              xjmp L153
+ 097A           L164:
+ 097A                   .dbline 657
+ 097A           ;       else if (preset_selector == RIGHT){
+ 097A 80910000          lds R24,_preset_selector
+ 097E 8130              cpi R24,1
+ 0980 09F0              breq X134
+ 0982 EAC2              xjmp L153
+ 0984           X134:
+ 0984           X38:
+ 0984                   .dbline 657
+ 0984                   .dbline 658
+ 0984           ;          volume2L = volume_level;
+ 0984 20900000          lds R2,_volume_level
+ 0988 20920000          sts _volume2L,R2
+ 098C                   .dbline 659
+ 098C           ;             volume2R = volume_level;
+ 098C 20920000          sts _volume2R,R2
+ 0990                   .dbline 661
+ 0990           ;          
+ 0990           ;          volume1L = 0;
+ 0990 2224              clr R2
+ 0992 20920000          sts _volume1L,R2
+ 0996                   .dbline 662
+ 0996           ;          volume3L = 0;
+ 0996 20920000          sts _volume3L,R2
+ 099A                   .dbline 663
+ 099A           ;          volume4L = 0;
+ 099A 20920000          sts _volume4L,R2
+ 099E                   .dbline 664
+ 099E           ;          volume5L = 0;
+ 099E 20920000          sts _volume5L,R2
+ 09A2                   .dbline 665
+ 09A2           ;          volume6L = 0;
+ 09A2 20920000          sts _volume6L,R2
+ 09A6                   .dbline 666
+ 09A6           ;          volume7L = 0;
+ 09A6 20920000          sts _volume7L,R2
+ 09AA                   .dbline 667
+ 09AA           ;          volume8L = 0;
+ 09AA 20920000          sts _volume8L,R2
+ 09AE                   .dbline 668
+ 09AE           ;          volume9L = 0;
+ 09AE 20920000          sts _volume9L,R2
+ 09B2                   .dbline 669
+ 09B2           ;          volume10L = 0;
+ 09B2 20920000          sts _volume10L,R2
+ 09B6                   .dbline 671
+ 09B6           ;       
+ 09B6           ;          volume1R = 0;
+ 09B6 20920000          sts _volume1R,R2
+ 09BA                   .dbline 672
+ 09BA           ;          volume3R = 0;
+ 09BA 20920000          sts _volume3R,R2
+ 09BE                   .dbline 673
+ 09BE           ;          volume4R = 0;
+ 09BE 20920000          sts _volume4R,R2
+ 09C2                   .dbline 674
+ 09C2           ;          volume5R = 0;
+ 09C2 20920000          sts _volume5R,R2
+ 09C6                   .dbline 675
+ 09C6           ;          volume6R = 0;
+ 09C6 20920000          sts _volume6R,R2
+ 09CA                   .dbline 676
+ 09CA           ;          volume7R = 0;
+ 09CA 20920000          sts _volume7R,R2
+ 09CE                   .dbline 677
+ 09CE           ;          volume8R = 0;
+ 09CE 20920000          sts _volume8R,R2
+ 09D2                   .dbline 678
+ 09D2           ;          volume9R = 0;
+ 09D2 20920000          sts _volume9R,R2
+ 09D6                   .dbline 679
+ 09D6           ;          volume10R = 0;
+ 09D6 20920000          sts _volume10R,R2
+ 09DA                   .dbline 680
+ 09DA           ;          }
+ 09DA                   .dbline 681
+ 09DA           ;        }
+ 09DA BEC2              xjmp L153
+ 09DC           L152:
+ 09DC                   .dbline 683
+ 09DC           ;       
+ 09DC           ;   else if (audio_monitor == chB){
+ 09DC 80910000          lds R24,_audio_monitor
+ 09E0 8234              cpi R24,66
+ 09E2 09F0              breq X135
+ 09E4 E7C0              xjmp L168
+ 09E6           X135:
+ 09E6           X39:
+ 09E6                   .dbline 683
+ 09E6                   .dbline 684
+ 09E6           ;       if (mode == MODE1)
+ 09E6 80910000          lds R24,_mode
+ 09EA 8130              cpi R24,1
+ 09EC 19F4              brne L170
+ 09EE           X40:
+ 09EE                   .dbline 685
+ 09EE           ;          monitor_individual_channels = YES;  // MONITOR INDIVIDUAL CHANNELS FROM PRESETS 
+ 09EE 81E0              ldi R24,1
+ 09F0 80930000          sts _monitor_individual_channels,R24
+ 09F4           L170:
+ 09F4                   .dbline 688
+ 09F4           ;                                                                                  // THROUGH MONITOR OUTS. TURN OFF AES OUTS
+ 09F4           ;       
+ 09F4           ;       if (preset_selector == LEFT_AND_RIGHT){
+ 09F4 80910000          lds R24,_preset_selector
+ 09F8 8230              cpi R24,2
+ 09FA 61F5              brne L172
+ 09FC           X41:
+ 09FC                   .dbline 688
+ 09FC                   .dbline 689
+ 09FC           ;            volume3L = volume_level;
+ 09FC 20900000          lds R2,_volume_level
+ 0A00 20920000          sts _volume3L,R2
+ 0A04                   .dbline 690
+ 0A04           ;            volume4R = volume_level;
+ 0A04 20920000          sts _volume4R,R2
+ 0A08                   .dbline 692
+ 0A08           ;           
+ 0A08           ;          volume1L = 0;
+ 0A08 2224              clr R2
+ 0A0A 20920000          sts _volume1L,R2
+ 0A0E                   .dbline 693
+ 0A0E           ;          volume2L = 0;
+ 0A0E 20920000          sts _volume2L,R2
+ 0A12                   .dbline 694
+ 0A12           ;          volume4L = 0;
+ 0A12 20920000          sts _volume4L,R2
+ 0A16                   .dbline 695
+ 0A16           ;          volume5L = 0;
+ 0A16 20920000          sts _volume5L,R2
+ 0A1A                   .dbline 696
+ 0A1A           ;          volume6L = 0;
+ 0A1A 20920000          sts _volume6L,R2
+ 0A1E                   .dbline 697
+ 0A1E           ;          volume7L = 0;
+ 0A1E 20920000          sts _volume7L,R2
+ 0A22                   .dbline 698
+ 0A22           ;          volume8L = 0;
+ 0A22 20920000          sts _volume8L,R2
+ 0A26                   .dbline 699
+ 0A26           ;          volume9L = 0;
+ 0A26 20920000          sts _volume9L,R2
+ 0A2A                   .dbline 700
+ 0A2A           ;          volume10L = 0;
+ 0A2A 20920000          sts _volume10L,R2
+ 0A2E                   .dbline 702
+ 0A2E           ;       
+ 0A2E           ;          volume1R = 0;
+ 0A2E 20920000          sts _volume1R,R2
+ 0A32                   .dbline 703
+ 0A32           ;          volume2R = 0;
+ 0A32 20920000          sts _volume2R,R2
+ 0A36                   .dbline 704
+ 0A36           ;          volume3R = 0;
+ 0A36 20920000          sts _volume3R,R2
+ 0A3A                   .dbline 705
+ 0A3A           ;          volume5R = 0;
+ 0A3A 20920000          sts _volume5R,R2
+ 0A3E                   .dbline 706
+ 0A3E           ;          volume6R = 0;
+ 0A3E 20920000          sts _volume6R,R2
+ 0A42                   .dbline 707
+ 0A42           ;          volume7R = 0;
+ 0A42 20920000          sts _volume7R,R2
+ 0A46                   .dbline 708
+ 0A46           ;          volume8R = 0;
+ 0A46 20920000          sts _volume8R,R2
+ 0A4A                   .dbline 709
+ 0A4A           ;          volume9R = 0;
+ 0A4A 20920000          sts _volume9R,R2
+ 0A4E                   .dbline 710
+ 0A4E           ;          volume10R = 0;
+ 0A4E 20920000          sts _volume10R,R2
+ 0A52                   .dbline 711
+ 0A52           ;          }
+ 0A52 82C2              xjmp L169
+ 0A54           L172:
+ 0A54                   .dbline 712
+ 0A54           ;       else if (preset_selector == LEFT_PLUS_RIGHT){
+ 0A54 80910000          lds R24,_preset_selector
+ 0A58 8330              cpi R24,3
+ 0A5A 09F0              breq X136
+ 0A5C 4AC0              xjmp L174
+ 0A5E           X136:
+ 0A5E           X42:
+ 0A5E                   .dbline 712
+ 0A5E                   .dbline 713
+ 0A5E           ;            if (volume_level < 6){
+ 0A5E 80910000          lds R24,_volume_level
+ 0A62 8630              cpi R24,6
+ 0A64 30F4              brsh L176
+ 0A66           X43:
+ 0A66                   .dbline 713
+ 0A66                   .dbline 714
+ 0A66           ;                 volume3L = volume_level;
+ 0A66 282E              mov R2,R24
+ 0A68 20920000          sts _volume3L,R2
+ 0A6C                   .dbline 715
+ 0A6C           ;                 volume4L = volume_level;
+ 0A6C 20920000          sts _volume4L,R2
+ 0A70                   .dbline 716
+ 0A70           ;                 }
+ 0A70 0AC0              xjmp L177
+ 0A72           L176:
+ 0A72                   .dbline 717
+ 0A72           ;          else{
+ 0A72                   .dbline 718
+ 0A72           ;                 volume3L = volume_level - 6;
+ 0A72 80910000          lds R24,_volume_level
+ 0A76 8650              subi R24,6
+ 0A78 80930000          sts _volume3L,R24
+ 0A7C                   .dbline 719
+ 0A7C           ;                 volume4L = volume_level - 6;
+ 0A7C 80910000          lds R24,_volume_level
+ 0A80 8650              subi R24,6
+ 0A82 80930000          sts _volume4L,R24
+ 0A86                   .dbline 720
+ 0A86           ;                 }       
+ 0A86           L177:
+ 0A86                   .dbline 721
+ 0A86           ;          if (volume_level < 6){
+ 0A86 80910000          lds R24,_volume_level
+ 0A8A 8630              cpi R24,6
+ 0A8C 30F4              brsh L178
+ 0A8E           X44:
+ 0A8E                   .dbline 721
+ 0A8E                   .dbline 722
+ 0A8E           ;                 volume3R = volume_level;
+ 0A8E 282E              mov R2,R24
+ 0A90 20920000          sts _volume3R,R2
+ 0A94                   .dbline 723
+ 0A94           ;                 volume4R = volume_level;
+ 0A94 20920000          sts _volume4R,R2
+ 0A98                   .dbline 724
+ 0A98           ;                 }
+ 0A98 0AC0              xjmp L179
+ 0A9A           L178:
+ 0A9A                   .dbline 725
+ 0A9A           ;          else{
+ 0A9A                   .dbline 726
+ 0A9A           ;                 volume3R = volume_level - 6;
+ 0A9A 80910000          lds R24,_volume_level
+ 0A9E 8650              subi R24,6
+ 0AA0 80930000          sts _volume3R,R24
+ 0AA4                   .dbline 727
+ 0AA4           ;                 volume4R = volume_level - 6;
+ 0AA4 80910000          lds R24,_volume_level
+ 0AA8 8650              subi R24,6
+ 0AAA 80930000          sts _volume4R,R24
+ 0AAE                   .dbline 728
+ 0AAE           ;                 }
+ 0AAE           L179:
+ 0AAE                   .dbline 730
+ 0AAE           ;          
+ 0AAE           ;          volume1L = 0;
+ 0AAE 2224              clr R2
+ 0AB0 20920000          sts _volume1L,R2
+ 0AB4                   .dbline 731
+ 0AB4           ;          volume2L = 0;
+ 0AB4 20920000          sts _volume2L,R2
+ 0AB8                   .dbline 732
+ 0AB8           ;          volume5L = 0;
+ 0AB8 20920000          sts _volume5L,R2
+ 0ABC                   .dbline 733
+ 0ABC           ;          volume6L = 0;
+ 0ABC 20920000          sts _volume6L,R2
+ 0AC0                   .dbline 734
+ 0AC0           ;          volume7L = 0;
+ 0AC0 20920000          sts _volume7L,R2
+ 0AC4                   .dbline 735
+ 0AC4           ;          volume8L = 0;
+ 0AC4 20920000          sts _volume8L,R2
+ 0AC8                   .dbline 736
+ 0AC8           ;          volume9L = 0;
+ 0AC8 20920000          sts _volume9L,R2
+ 0ACC                   .dbline 737
+ 0ACC           ;          volume10L = 0;
+ 0ACC 20920000          sts _volume10L,R2
+ 0AD0                   .dbline 739
+ 0AD0           ;       
+ 0AD0           ;          volume1R = 0;
+ 0AD0 20920000          sts _volume1R,R2
+ 0AD4                   .dbline 740
+ 0AD4           ;          volume2R = 0;
+ 0AD4 20920000          sts _volume2R,R2
+ 0AD8                   .dbline 741
+ 0AD8           ;          volume5R = 0;
+ 0AD8 20920000          sts _volume5R,R2
+ 0ADC                   .dbline 742
+ 0ADC           ;          volume6R = 0;
+ 0ADC 20920000          sts _volume6R,R2
+ 0AE0                   .dbline 743
+ 0AE0           ;          volume7R = 0;
+ 0AE0 20920000          sts _volume7R,R2
+ 0AE4                   .dbline 744
+ 0AE4           ;          volume8R = 0;
+ 0AE4 20920000          sts _volume8R,R2
+ 0AE8                   .dbline 745
+ 0AE8           ;          volume9R = 0;
+ 0AE8 20920000          sts _volume9R,R2
+ 0AEC                   .dbline 746
+ 0AEC           ;          volume10R = 0;
+ 0AEC 20920000          sts _volume10R,R2
+ 0AF0                   .dbline 747
+ 0AF0           ;          }
+ 0AF0 33C2              xjmp L169
+ 0AF2           L174:
+ 0AF2                   .dbline 748
+ 0AF2           ;       else if (preset_selector == LEFT){
+ 0AF2 20900000          lds R2,_preset_selector
+ 0AF6 2220              tst R2
+ 0AF8 61F5              brne L180
+ 0AFA           X45:
+ 0AFA                   .dbline 748
+ 0AFA                   .dbline 749
+ 0AFA           ;           volume3L = volume_level;
+ 0AFA 20900000          lds R2,_volume_level
+ 0AFE 20920000          sts _volume3L,R2
+ 0B02                   .dbline 750
+ 0B02           ;            volume3R = volume_level;
+ 0B02 20920000          sts _volume3R,R2
+ 0B06                   .dbline 752
+ 0B06           ;           
+ 0B06           ;          volume1L = 0;
+ 0B06 2224              clr R2
+ 0B08 20920000          sts _volume1L,R2
+ 0B0C                   .dbline 753
+ 0B0C           ;          volume2L = 0;
+ 0B0C 20920000          sts _volume2L,R2
+ 0B10                   .dbline 754
+ 0B10           ;          volume4L = 0;
+ 0B10 20920000          sts _volume4L,R2
+ 0B14                   .dbline 755
+ 0B14           ;          volume5L = 0;
+ 0B14 20920000          sts _volume5L,R2
+ 0B18                   .dbline 756
+ 0B18           ;          volume6L = 0;
+ 0B18 20920000          sts _volume6L,R2
+ 0B1C                   .dbline 757
+ 0B1C           ;          volume7L = 0;
+ 0B1C 20920000          sts _volume7L,R2
+ 0B20                   .dbline 758
+ 0B20           ;          volume8L = 0;
+ 0B20 20920000          sts _volume8L,R2
+ 0B24                   .dbline 759
+ 0B24           ;          volume9L = 0;
+ 0B24 20920000          sts _volume9L,R2
+ 0B28                   .dbline 760
+ 0B28           ;          volume10L = 0;
+ 0B28 20920000          sts _volume10L,R2
+ 0B2C                   .dbline 762
+ 0B2C           ;       
+ 0B2C           ;          volume1R = 0;
+ 0B2C 20920000          sts _volume1R,R2
+ 0B30                   .dbline 763
+ 0B30           ;          volume2R = 0;
+ 0B30 20920000          sts _volume2R,R2
+ 0B34                   .dbline 764
+ 0B34           ;          volume4R = 0;
+ 0B34 20920000          sts _volume4R,R2
+ 0B38                   .dbline 765
+ 0B38           ;          volume5R = 0;
+ 0B38 20920000          sts _volume5R,R2
+ 0B3C                   .dbline 766
+ 0B3C           ;          volume6R = 0;
+ 0B3C 20920000          sts _volume6R,R2
+ 0B40                   .dbline 767
+ 0B40           ;          volume7R = 0;
+ 0B40 20920000          sts _volume7R,R2
+ 0B44                   .dbline 768
+ 0B44           ;          volume8R = 0;
+ 0B44 20920000          sts _volume8R,R2
+ 0B48                   .dbline 769
+ 0B48           ;          volume9R = 0;
+ 0B48 20920000          sts _volume9R,R2
+ 0B4C                   .dbline 770
+ 0B4C           ;          volume10R = 0;
+ 0B4C 20920000          sts _volume10R,R2
+ 0B50                   .dbline 771
+ 0B50           ;          }
+ 0B50 03C2              xjmp L169
+ 0B52           L180:
+ 0B52                   .dbline 772
+ 0B52           ;       else if (preset_selector == RIGHT){
+ 0B52 80910000          lds R24,_preset_selector
+ 0B56 8130              cpi R24,1
+ 0B58 09F0              breq X137
+ 0B5A FEC1              xjmp L169
+ 0B5C           X137:
+ 0B5C           X46:
+ 0B5C                   .dbline 772
+ 0B5C                   .dbline 773
+ 0B5C           ;            volume4L = volume_level;
+ 0B5C 20900000          lds R2,_volume_level
+ 0B60 20920000          sts _volume4L,R2
+ 0B64                   .dbline 774
+ 0B64           ;             volume4R = volume_level;
+ 0B64 20920000          sts _volume4R,R2
+ 0B68                   .dbline 776
+ 0B68           ;            
+ 0B68           ;          volume1L = 0;
+ 0B68 2224              clr R2
+ 0B6A 20920000          sts _volume1L,R2
+ 0B6E                   .dbline 777
+ 0B6E           ;          volume2L = 0;
+ 0B6E 20920000          sts _volume2L,R2
+ 0B72                   .dbline 778
+ 0B72           ;          volume3L = 0;
+ 0B72 20920000          sts _volume3L,R2
+ 0B76                   .dbline 779
+ 0B76           ;          volume5L = 0;
+ 0B76 20920000          sts _volume5L,R2
+ 0B7A                   .dbline 780
+ 0B7A           ;          volume6L = 0;
+ 0B7A 20920000          sts _volume6L,R2
+ 0B7E                   .dbline 781
+ 0B7E           ;          volume7L = 0;
+ 0B7E 20920000          sts _volume7L,R2
+ 0B82                   .dbline 782
+ 0B82           ;          volume8L = 0;
+ 0B82 20920000          sts _volume8L,R2
+ 0B86                   .dbline 783
+ 0B86           ;          volume9L = 0;
+ 0B86 20920000          sts _volume9L,R2
+ 0B8A                   .dbline 784
+ 0B8A           ;          volume10L = 0;
+ 0B8A 20920000          sts _volume10L,R2
+ 0B8E                   .dbline 786
+ 0B8E           ;       
+ 0B8E           ;          volume1R = 0;
+ 0B8E 20920000          sts _volume1R,R2
+ 0B92                   .dbline 787
+ 0B92           ;          volume2R = 0;
+ 0B92 20920000          sts _volume2R,R2
+ 0B96                   .dbline 788
+ 0B96           ;          volume3R = 0;
+ 0B96 20920000          sts _volume3R,R2
+ 0B9A                   .dbline 789
+ 0B9A           ;          volume5R = 0;
+ 0B9A 20920000          sts _volume5R,R2
+ 0B9E                   .dbline 790
+ 0B9E           ;          volume6R = 0;
+ 0B9E 20920000          sts _volume6R,R2
+ 0BA2                   .dbline 791
+ 0BA2           ;          volume7R = 0;
+ 0BA2 20920000          sts _volume7R,R2
+ 0BA6                   .dbline 792
+ 0BA6           ;          volume8R = 0;
+ 0BA6 20920000          sts _volume8R,R2
+ 0BAA                   .dbline 793
+ 0BAA           ;          volume9R = 0;
+ 0BAA 20920000          sts _volume9R,R2
+ 0BAE                   .dbline 794
+ 0BAE           ;          volume10R = 0;
+ 0BAE 20920000          sts _volume10R,R2
+ 0BB2                   .dbline 795
+ 0BB2           ;          }
+ 0BB2                   .dbline 796
+ 0BB2           ;       }
+ 0BB2 D2C1              xjmp L169
+ 0BB4           L168:
+ 0BB4                   .dbline 797
+ 0BB4           ;   else if (audio_monitor == chC){
+ 0BB4 80910000          lds R24,_audio_monitor
+ 0BB8 8334              cpi R24,67
+ 0BBA 09F0              breq X138
+ 0BBC E7C0              xjmp L184
+ 0BBE           X138:
+ 0BBE           X47:
+ 0BBE                   .dbline 797
+ 0BBE                   .dbline 798
+ 0BBE           ;       if (mode == MODE1)
+ 0BBE 80910000          lds R24,_mode
+ 0BC2 8130              cpi R24,1
+ 0BC4 19F4              brne L186
+ 0BC6           X48:
+ 0BC6                   .dbline 799
+ 0BC6           ;          monitor_individual_channels = YES;  // MONITOR INDIVIDUAL CHANNELS FROM PRESETS 
+ 0BC6 81E0              ldi R24,1
+ 0BC8 80930000          sts _monitor_individual_channels,R24
+ 0BCC           L186:
+ 0BCC                   .dbline 802
+ 0BCC           ;                                                                                  // THROUGH MONITOR OUTS. TURN OFF AES OUTS
+ 0BCC           ;       
+ 0BCC           ;       if (preset_selector == LEFT_AND_RIGHT){
+ 0BCC 80910000          lds R24,_preset_selector
+ 0BD0 8230              cpi R24,2
+ 0BD2 61F5              brne L188
+ 0BD4           X49:
+ 0BD4                   .dbline 802
+ 0BD4                   .dbline 803
+ 0BD4           ;            volume5L = volume_level;
+ 0BD4 20900000          lds R2,_volume_level
+ 0BD8 20920000          sts _volume5L,R2
+ 0BDC                   .dbline 804
+ 0BDC           ;             volume6R = volume_level;
+ 0BDC 20920000          sts _volume6R,R2
+ 0BE0                   .dbline 806
+ 0BE0           ;            
+ 0BE0           ;          volume1L = 0;
+ 0BE0 2224              clr R2
+ 0BE2 20920000          sts _volume1L,R2
+ 0BE6                   .dbline 807
+ 0BE6           ;          volume2L = 0;
+ 0BE6 20920000          sts _volume2L,R2
+ 0BEA                   .dbline 808
+ 0BEA           ;          volume3L = 0;
+ 0BEA 20920000          sts _volume3L,R2
+ 0BEE                   .dbline 809
+ 0BEE           ;          volume4L = 0;
+ 0BEE 20920000          sts _volume4L,R2
+ 0BF2                   .dbline 810
+ 0BF2           ;          volume6L = 0;
+ 0BF2 20920000          sts _volume6L,R2
+ 0BF6                   .dbline 811
+ 0BF6           ;          volume7L = 0;
+ 0BF6 20920000          sts _volume7L,R2
+ 0BFA                   .dbline 812
+ 0BFA           ;          volume8L = 0;
+ 0BFA 20920000          sts _volume8L,R2
+ 0BFE                   .dbline 813
+ 0BFE           ;          volume9L = 0;
+ 0BFE 20920000          sts _volume9L,R2
+ 0C02                   .dbline 814
+ 0C02           ;          volume10L = 0;
+ 0C02 20920000          sts _volume10L,R2
+ 0C06                   .dbline 816
+ 0C06           ;       
+ 0C06           ;          volume1R = 0;
+ 0C06 20920000          sts _volume1R,R2
+ 0C0A                   .dbline 817
+ 0C0A           ;          volume2R = 0;
+ 0C0A 20920000          sts _volume2R,R2
+ 0C0E                   .dbline 818
+ 0C0E           ;          volume3R = 0;
+ 0C0E 20920000          sts _volume3R,R2
+ 0C12                   .dbline 819
+ 0C12           ;          volume4R = 0;
+ 0C12 20920000          sts _volume4R,R2
+ 0C16                   .dbline 820
+ 0C16           ;          volume5R = 0;
+ 0C16 20920000          sts _volume5R,R2
+ 0C1A                   .dbline 821
+ 0C1A           ;          volume7R = 0;
+ 0C1A 20920000          sts _volume7R,R2
+ 0C1E                   .dbline 822
+ 0C1E           ;          volume8R = 0;
+ 0C1E 20920000          sts _volume8R,R2
+ 0C22                   .dbline 823
+ 0C22           ;          volume9R = 0;
+ 0C22 20920000          sts _volume9R,R2
+ 0C26                   .dbline 824
+ 0C26           ;          volume10R = 0;
+ 0C26 20920000          sts _volume10R,R2
+ 0C2A                   .dbline 825
+ 0C2A           ;          }
+ 0C2A 96C1              xjmp L185
+ 0C2C           L188:
+ 0C2C                   .dbline 826
+ 0C2C           ;       else if (preset_selector == LEFT_PLUS_RIGHT){
+ 0C2C 80910000          lds R24,_preset_selector
+ 0C30 8330              cpi R24,3
+ 0C32 09F0              breq X139
+ 0C34 4AC0              xjmp L190
+ 0C36           X139:
+ 0C36           X50:
+ 0C36                   .dbline 826
+ 0C36                   .dbline 827
+ 0C36           ;            if (volume_level < 6){
+ 0C36 80910000          lds R24,_volume_level
+ 0C3A 8630              cpi R24,6
+ 0C3C 30F4              brsh L192
+ 0C3E           X51:
+ 0C3E                   .dbline 827
+ 0C3E                   .dbline 828
+ 0C3E           ;                   volume5L = volume_level;
+ 0C3E 282E              mov R2,R24
+ 0C40 20920000          sts _volume5L,R2
+ 0C44                   .dbline 829
+ 0C44           ;                       volume6L = volume_level;
+ 0C44 20920000          sts _volume6L,R2
+ 0C48                   .dbline 830
+ 0C48           ;                       }
+ 0C48 0AC0              xjmp L193
+ 0C4A           L192:
+ 0C4A                   .dbline 831
+ 0C4A           ;            else{
+ 0C4A                   .dbline 832
+ 0C4A           ;                   volume5L = volume_level - 6;
+ 0C4A 80910000          lds R24,_volume_level
+ 0C4E 8650              subi R24,6
+ 0C50 80930000          sts _volume5L,R24
+ 0C54                   .dbline 833
+ 0C54           ;                       volume6L = volume_level - 6;
+ 0C54 80910000          lds R24,_volume_level
+ 0C58 8650              subi R24,6
+ 0C5A 80930000          sts _volume6L,R24
+ 0C5E                   .dbline 834
+ 0C5E           ;                       }
+ 0C5E           L193:
+ 0C5E                   .dbline 835
+ 0C5E           ;            if (volume_level < 6){
+ 0C5E 80910000          lds R24,_volume_level
+ 0C62 8630              cpi R24,6
+ 0C64 30F4              brsh L194
+ 0C66           X52:
+ 0C66                   .dbline 835
+ 0C66                   .dbline 836
+ 0C66           ;                   volume5R = volume_level;
+ 0C66 282E              mov R2,R24
+ 0C68 20920000          sts _volume5R,R2
+ 0C6C                   .dbline 837
+ 0C6C           ;                       volume6R = volume_level;
+ 0C6C 20920000          sts _volume6R,R2
+ 0C70                   .dbline 838
+ 0C70           ;                       }
+ 0C70 0AC0              xjmp L195
+ 0C72           L194:
+ 0C72                   .dbline 839
+ 0C72           ;            else{
+ 0C72                   .dbline 840
+ 0C72           ;               volume5R = volume_level - 6;
+ 0C72 80910000          lds R24,_volume_level
+ 0C76 8650              subi R24,6
+ 0C78 80930000          sts _volume5R,R24
+ 0C7C                   .dbline 841
+ 0C7C           ;                       volume6R = volume_level - 6;
+ 0C7C 80910000          lds R24,_volume_level
+ 0C80 8650              subi R24,6
+ 0C82 80930000          sts _volume6R,R24
+ 0C86                   .dbline 842
+ 0C86           ;                   }
+ 0C86           L195:
+ 0C86                   .dbline 844
+ 0C86           ;           
+ 0C86           ;          volume1L = 0;
+ 0C86 2224              clr R2
+ 0C88 20920000          sts _volume1L,R2
+ 0C8C                   .dbline 845
+ 0C8C           ;          volume2L = 0;
+ 0C8C 20920000          sts _volume2L,R2
+ 0C90                   .dbline 846
+ 0C90           ;          volume3L = 0;
+ 0C90 20920000          sts _volume3L,R2
+ 0C94                   .dbline 847
+ 0C94           ;          volume4L = 0;
+ 0C94 20920000          sts _volume4L,R2
+ 0C98                   .dbline 848
+ 0C98           ;          volume7L = 0;
+ 0C98 20920000          sts _volume7L,R2
+ 0C9C                   .dbline 849
+ 0C9C           ;          volume8L = 0;
+ 0C9C 20920000          sts _volume8L,R2
+ 0CA0                   .dbline 850
+ 0CA0           ;          volume9L = 0;
+ 0CA0 20920000          sts _volume9L,R2
+ 0CA4                   .dbline 851
+ 0CA4           ;          volume10L = 0;
+ 0CA4 20920000          sts _volume10L,R2
+ 0CA8                   .dbline 853
+ 0CA8           ;       
+ 0CA8           ;          volume1R = 0;
+ 0CA8 20920000          sts _volume1R,R2
+ 0CAC                   .dbline 854
+ 0CAC           ;          volume2R = 0;
+ 0CAC 20920000          sts _volume2R,R2
+ 0CB0                   .dbline 855
+ 0CB0           ;          volume3R = 0;
+ 0CB0 20920000          sts _volume3R,R2
+ 0CB4                   .dbline 856
+ 0CB4           ;          volume4R = 0;
+ 0CB4 20920000          sts _volume4R,R2
+ 0CB8                   .dbline 857
+ 0CB8           ;          volume7R = 0;
+ 0CB8 20920000          sts _volume7R,R2
+ 0CBC                   .dbline 858
+ 0CBC           ;          volume8R = 0;
+ 0CBC 20920000          sts _volume8R,R2
+ 0CC0                   .dbline 859
+ 0CC0           ;          volume9R = 0;
+ 0CC0 20920000          sts _volume9R,R2
+ 0CC4                   .dbline 860
+ 0CC4           ;          volume10R = 0;
+ 0CC4 20920000          sts _volume10R,R2
+ 0CC8                   .dbline 861
+ 0CC8           ;          }
+ 0CC8 47C1              xjmp L185
+ 0CCA           L190:
+ 0CCA                   .dbline 862
+ 0CCA           ;       else if (preset_selector == LEFT){
+ 0CCA 20900000          lds R2,_preset_selector
+ 0CCE 2220              tst R2
+ 0CD0 61F5              brne L196
+ 0CD2           X53:
+ 0CD2                   .dbline 862
+ 0CD2                   .dbline 863
+ 0CD2           ;            volume5L = volume_level;
+ 0CD2 20900000          lds R2,_volume_level
+ 0CD6 20920000          sts _volume5L,R2
+ 0CDA                   .dbline 864
+ 0CDA           ;            volume5R = volume_level;
+ 0CDA 20920000          sts _volume5R,R2
+ 0CDE                   .dbline 866
+ 0CDE           ;           
+ 0CDE           ;          volume1L = 0;
+ 0CDE 2224              clr R2
+ 0CE0 20920000          sts _volume1L,R2
+ 0CE4                   .dbline 867
+ 0CE4           ;          volume2L = 0;
+ 0CE4 20920000          sts _volume2L,R2
+ 0CE8                   .dbline 868
+ 0CE8           ;          volume3L = 0;
+ 0CE8 20920000          sts _volume3L,R2
+ 0CEC                   .dbline 869
+ 0CEC           ;          volume4L = 0;
+ 0CEC 20920000          sts _volume4L,R2
+ 0CF0                   .dbline 870
+ 0CF0           ;          volume6L = 0;
+ 0CF0 20920000          sts _volume6L,R2
+ 0CF4                   .dbline 871
+ 0CF4           ;          volume7L = 0;
+ 0CF4 20920000          sts _volume7L,R2
+ 0CF8                   .dbline 872
+ 0CF8           ;          volume8L = 0;
+ 0CF8 20920000          sts _volume8L,R2
+ 0CFC                   .dbline 873
+ 0CFC           ;          volume9L = 0;
+ 0CFC 20920000          sts _volume9L,R2
+ 0D00                   .dbline 874
+ 0D00           ;          volume10L = 0;
+ 0D00 20920000          sts _volume10L,R2
+ 0D04                   .dbline 876
+ 0D04           ;       
+ 0D04           ;          volume1R = 0;
+ 0D04 20920000          sts _volume1R,R2
+ 0D08                   .dbline 877
+ 0D08           ;          volume2R = 0;
+ 0D08 20920000          sts _volume2R,R2
+ 0D0C                   .dbline 878
+ 0D0C           ;          volume3R = 0;
+ 0D0C 20920000          sts _volume3R,R2
+ 0D10                   .dbline 879
+ 0D10           ;          volume4R = 0;
+ 0D10 20920000          sts _volume4R,R2
+ 0D14                   .dbline 880
+ 0D14           ;          volume6R = 0;
+ 0D14 20920000          sts _volume6R,R2
+ 0D18                   .dbline 881
+ 0D18           ;          volume7R = 0;
+ 0D18 20920000          sts _volume7R,R2
+ 0D1C                   .dbline 882
+ 0D1C           ;          volume8R = 0;
+ 0D1C 20920000          sts _volume8R,R2
+ 0D20                   .dbline 883
+ 0D20           ;          volume9R = 0;
+ 0D20 20920000          sts _volume9R,R2
+ 0D24                   .dbline 884
+ 0D24           ;          volume10R = 0;
+ 0D24 20920000          sts _volume10R,R2
+ 0D28                   .dbline 885
+ 0D28           ;          }
+ 0D28 17C1              xjmp L185
+ 0D2A           L196:
+ 0D2A                   .dbline 886
+ 0D2A           ;       else if (preset_selector == RIGHT){
+ 0D2A 80910000          lds R24,_preset_selector
+ 0D2E 8130              cpi R24,1
+ 0D30 09F0              breq X140
+ 0D32 12C1              xjmp L185
+ 0D34           X140:
+ 0D34           X54:
+ 0D34                   .dbline 886
+ 0D34                   .dbline 887
+ 0D34           ;           volume6L = volume_level;
+ 0D34 20900000          lds R2,_volume_level
+ 0D38 20920000          sts _volume6L,R2
+ 0D3C                   .dbline 888
+ 0D3C           ;            volume6R = volume_level;
+ 0D3C 20920000          sts _volume6R,R2
+ 0D40                   .dbline 890
+ 0D40           ;          
+ 0D40           ;          volume1L = 0;
+ 0D40 2224              clr R2
+ 0D42 20920000          sts _volume1L,R2
+ 0D46                   .dbline 891
+ 0D46           ;          volume2L = 0;
+ 0D46 20920000          sts _volume2L,R2
+ 0D4A                   .dbline 892
+ 0D4A           ;          volume3L = 0;
+ 0D4A 20920000          sts _volume3L,R2
+ 0D4E                   .dbline 893
+ 0D4E           ;          volume4L = 0;
+ 0D4E 20920000          sts _volume4L,R2
+ 0D52                   .dbline 894
+ 0D52           ;          volume5L = 0;
+ 0D52 20920000          sts _volume5L,R2
+ 0D56                   .dbline 895
+ 0D56           ;          volume7L = 0;
+ 0D56 20920000          sts _volume7L,R2
+ 0D5A                   .dbline 896
+ 0D5A           ;          volume8L = 0;
+ 0D5A 20920000          sts _volume8L,R2
+ 0D5E                   .dbline 897
+ 0D5E           ;          volume9L = 0;
+ 0D5E 20920000          sts _volume9L,R2
+ 0D62                   .dbline 898
+ 0D62           ;          volume10L = 0;
+ 0D62 20920000          sts _volume10L,R2
+ 0D66                   .dbline 900
+ 0D66           ;       
+ 0D66           ;          volume1R = 0;
+ 0D66 20920000          sts _volume1R,R2
+ 0D6A                   .dbline 901
+ 0D6A           ;          volume2R = 0;
+ 0D6A 20920000          sts _volume2R,R2
+ 0D6E                   .dbline 902
+ 0D6E           ;          volume3R = 0;
+ 0D6E 20920000          sts _volume3R,R2
+ 0D72                   .dbline 903
+ 0D72           ;          volume4R = 0;
+ 0D72 20920000          sts _volume4R,R2
+ 0D76                   .dbline 904
+ 0D76           ;          volume5R = 0;
+ 0D76 20920000          sts _volume5R,R2
+ 0D7A                   .dbline 905
+ 0D7A           ;          volume7R = 0;
+ 0D7A 20920000          sts _volume7R,R2
+ 0D7E                   .dbline 906
+ 0D7E           ;          volume8R = 0;
+ 0D7E 20920000          sts _volume8R,R2
+ 0D82                   .dbline 907
+ 0D82           ;          volume9R = 0;
+ 0D82 20920000          sts _volume9R,R2
+ 0D86                   .dbline 908
+ 0D86           ;          volume10R = 0;
+ 0D86 20920000          sts _volume10R,R2
+ 0D8A                   .dbline 909
+ 0D8A           ;          }
+ 0D8A                   .dbline 910
+ 0D8A           ;     }
+ 0D8A E6C0              xjmp L185
+ 0D8C           L184:
+ 0D8C                   .dbline 911
+ 0D8C           ;   else if (audio_monitor == chD){
+ 0D8C 80910000          lds R24,_audio_monitor
+ 0D90 8434              cpi R24,68
+ 0D92 09F0              breq X141
+ 0D94 E1C0              xjmp L200
+ 0D96           X141:
+ 0D96           X55:
+ 0D96                   .dbline 911
+ 0D96                   .dbline 912
+ 0D96           ;          monitor_individual_channels = YES;  // MONITOR INDIVIDUAL CHANNELS FROM PRESETS 
+ 0D96 81E0              ldi R24,1
+ 0D98 80930000          sts _monitor_individual_channels,R24
+ 0D9C                   .dbline 915
+ 0D9C           ;                                                                                  // THROUGH MONITOR OUTS. TURN OFF AES OUTS
+ 0D9C           ;       
+ 0D9C           ;       if (preset_selector == LEFT_AND_RIGHT){
+ 0D9C 80910000          lds R24,_preset_selector
+ 0DA0 8230              cpi R24,2
+ 0DA2 61F5              brne L202
+ 0DA4           X56:
+ 0DA4                   .dbline 915
+ 0DA4                   .dbline 916
+ 0DA4           ;            volume7L = volume_level;
+ 0DA4 20900000          lds R2,_volume_level
+ 0DA8 20920000          sts _volume7L,R2
+ 0DAC                   .dbline 917
+ 0DAC           ;            volume8R = volume_level;
+ 0DAC 20920000          sts _volume8R,R2
+ 0DB0                   .dbline 919
+ 0DB0           ;           
+ 0DB0           ;          volume1L = 0;
+ 0DB0 2224              clr R2
+ 0DB2 20920000          sts _volume1L,R2
+ 0DB6                   .dbline 920
+ 0DB6           ;          volume2L = 0;
+ 0DB6 20920000          sts _volume2L,R2
+ 0DBA                   .dbline 921
+ 0DBA           ;          volume3L = 0;
+ 0DBA 20920000          sts _volume3L,R2
+ 0DBE                   .dbline 922
+ 0DBE           ;          volume4L = 0;
+ 0DBE 20920000          sts _volume4L,R2
+ 0DC2                   .dbline 923
+ 0DC2           ;          volume5L = 0;
+ 0DC2 20920000          sts _volume5L,R2
+ 0DC6                   .dbline 924
+ 0DC6           ;          volume6L = 0;
+ 0DC6 20920000          sts _volume6L,R2
+ 0DCA                   .dbline 925
+ 0DCA           ;          volume8L = 0;
+ 0DCA 20920000          sts _volume8L,R2
+ 0DCE                   .dbline 926
+ 0DCE           ;          volume9L = 0;
+ 0DCE 20920000          sts _volume9L,R2
+ 0DD2                   .dbline 927
+ 0DD2           ;          volume10L = 0;
+ 0DD2 20920000          sts _volume10L,R2
+ 0DD6                   .dbline 929
+ 0DD6           ;       
+ 0DD6           ;          volume1R = 0;
+ 0DD6 20920000          sts _volume1R,R2
+ 0DDA                   .dbline 930
+ 0DDA           ;          volume2R = 0;
+ 0DDA 20920000          sts _volume2R,R2
+ 0DDE                   .dbline 931
+ 0DDE           ;          volume3R = 0;
+ 0DDE 20920000          sts _volume3R,R2
+ 0DE2                   .dbline 932
+ 0DE2           ;          volume4R = 0;
+ 0DE2 20920000          sts _volume4R,R2
+ 0DE6                   .dbline 933
+ 0DE6           ;          volume5R = 0;
+ 0DE6 20920000          sts _volume5R,R2
+ 0DEA                   .dbline 934
+ 0DEA           ;          volume6R = 0;
+ 0DEA 20920000          sts _volume6R,R2
+ 0DEE                   .dbline 935
+ 0DEE           ;          volume7R = 0;
+ 0DEE 20920000          sts _volume7R,R2
+ 0DF2                   .dbline 936
+ 0DF2           ;          volume9R = 0;
+ 0DF2 20920000          sts _volume9R,R2
+ 0DF6                   .dbline 937
+ 0DF6           ;          volume10R = 0;
+ 0DF6 20920000          sts _volume10R,R2
+ 0DFA                   .dbline 938
+ 0DFA           ;          }
+ 0DFA AEC0              xjmp L203
+ 0DFC           L202:
+ 0DFC                   .dbline 939
+ 0DFC           ;       else if (preset_selector == LEFT_PLUS_RIGHT){
+ 0DFC 80910000          lds R24,_preset_selector
+ 0E00 8330              cpi R24,3
+ 0E02 09F0              breq X142
+ 0E04 4AC0              xjmp L204
+ 0E06           X142:
+ 0E06           X57:
+ 0E06                   .dbline 939
+ 0E06                   .dbline 940
+ 0E06           ;           if (volume_level < 6){
+ 0E06 80910000          lds R24,_volume_level
+ 0E0A 8630              cpi R24,6
+ 0E0C 30F4              brsh L206
+ 0E0E           X58:
+ 0E0E                   .dbline 940
+ 0E0E                   .dbline 941
+ 0E0E           ;                        volume7L = volume_level;
+ 0E0E 282E              mov R2,R24
+ 0E10 20920000          sts _volume7L,R2
+ 0E14                   .dbline 942
+ 0E14           ;                        volume8L = volume_level;
+ 0E14 20920000          sts _volume8L,R2
+ 0E18                   .dbline 943
+ 0E18           ;                        }
+ 0E18 0AC0              xjmp L207
+ 0E1A           L206:
+ 0E1A                   .dbline 944
+ 0E1A           ;             else{
+ 0E1A                   .dbline 945
+ 0E1A           ;                    volume7L = volume_level - 6;
+ 0E1A 80910000          lds R24,_volume_level
+ 0E1E 8650              subi R24,6
+ 0E20 80930000          sts _volume7L,R24
+ 0E24                   .dbline 946
+ 0E24           ;                        volume8L = volume_level - 6;
+ 0E24 80910000          lds R24,_volume_level
+ 0E28 8650              subi R24,6
+ 0E2A 80930000          sts _volume8L,R24
+ 0E2E                   .dbline 947
+ 0E2E           ;                        }
+ 0E2E           L207:
+ 0E2E                   .dbline 948
+ 0E2E           ;             if (volume_level < 6){
+ 0E2E 80910000          lds R24,_volume_level
+ 0E32 8630              cpi R24,6
+ 0E34 30F4              brsh L208
+ 0E36           X59:
+ 0E36                   .dbline 948
+ 0E36                   .dbline 949
+ 0E36           ;                    volume7R = volume_level;
+ 0E36 282E              mov R2,R24
+ 0E38 20920000          sts _volume7R,R2
+ 0E3C                   .dbline 950
+ 0E3C           ;                    volume8R = volume_level;
+ 0E3C 20920000          sts _volume8R,R2
+ 0E40                   .dbline 951
+ 0E40           ;                        }
+ 0E40 0AC0              xjmp L209
+ 0E42           L208:
+ 0E42                   .dbline 952
+ 0E42           ;             else{
+ 0E42                   .dbline 953
+ 0E42           ;                        volume7R = volume_level - 6;
+ 0E42 80910000          lds R24,_volume_level
+ 0E46 8650              subi R24,6
+ 0E48 80930000          sts _volume7R,R24
+ 0E4C                   .dbline 954
+ 0E4C           ;                        volume8R = volume_level - 6;
+ 0E4C 80910000          lds R24,_volume_level
+ 0E50 8650              subi R24,6
+ 0E52 80930000          sts _volume8R,R24
+ 0E56                   .dbline 955
+ 0E56           ;                        }
+ 0E56           L209:
+ 0E56                   .dbline 957
+ 0E56           ;               
+ 0E56           ;          volume1L = 0;
+ 0E56 2224              clr R2
+ 0E58 20920000          sts _volume1L,R2
+ 0E5C                   .dbline 958
+ 0E5C           ;          volume2L = 0;
+ 0E5C 20920000          sts _volume2L,R2
+ 0E60                   .dbline 959
+ 0E60           ;          volume3L = 0;
+ 0E60 20920000          sts _volume3L,R2
+ 0E64                   .dbline 960
+ 0E64           ;          volume4L = 0;
+ 0E64 20920000          sts _volume4L,R2
+ 0E68                   .dbline 961
+ 0E68           ;          volume5L = 0;
+ 0E68 20920000          sts _volume5L,R2
+ 0E6C                   .dbline 962
+ 0E6C           ;          volume6L = 0;
+ 0E6C 20920000          sts _volume6L,R2
+ 0E70                   .dbline 963
+ 0E70           ;          volume9L = 0;
+ 0E70 20920000          sts _volume9L,R2
+ 0E74                   .dbline 964
+ 0E74           ;          volume10L = 0;
+ 0E74 20920000          sts _volume10L,R2
+ 0E78                   .dbline 966
+ 0E78           ;       
+ 0E78           ;          volume1R = 0;
+ 0E78 20920000          sts _volume1R,R2
+ 0E7C                   .dbline 967
+ 0E7C           ;          volume2R = 0;
+ 0E7C 20920000          sts _volume2R,R2
+ 0E80                   .dbline 968
+ 0E80           ;          volume3R = 0;
+ 0E80 20920000          sts _volume3R,R2
+ 0E84                   .dbline 969
+ 0E84           ;          volume4R = 0;
+ 0E84 20920000          sts _volume4R,R2
+ 0E88                   .dbline 970
+ 0E88           ;          volume5R = 0;
+ 0E88 20920000          sts _volume5R,R2
+ 0E8C                   .dbline 971
+ 0E8C           ;          volume6R = 0;
+ 0E8C 20920000          sts _volume6R,R2
+ 0E90                   .dbline 972
+ 0E90           ;          volume9R = 0;
+ 0E90 20920000          sts _volume9R,R2
+ 0E94                   .dbline 973
+ 0E94           ;          volume10R = 0;
+ 0E94 20920000          sts _volume10R,R2
+ 0E98                   .dbline 974
+ 0E98           ;          }
+ 0E98 5FC0              xjmp L205
+ 0E9A           L204:
+ 0E9A                   .dbline 975
+ 0E9A           ;       else if (preset_selector == LEFT){
+ 0E9A 20900000          lds R2,_preset_selector
+ 0E9E 2220              tst R2
+ 0EA0 61F5              brne L210
+ 0EA2           X60:
+ 0EA2                   .dbline 975
+ 0EA2                   .dbline 976
+ 0EA2           ;              volume7L = volume_level;
+ 0EA2 20900000          lds R2,_volume_level
+ 0EA6 20920000          sts _volume7L,R2
+ 0EAA                   .dbline 977
+ 0EAA           ;             volume7R = volume_level;
+ 0EAA 20920000          sts _volume7R,R2
+ 0EAE                   .dbline 979
+ 0EAE           ;                 
+ 0EAE           ;          volume1L = 0;
+ 0EAE 2224              clr R2
+ 0EB0 20920000          sts _volume1L,R2
+ 0EB4                   .dbline 980
+ 0EB4           ;          volume2L = 0;
+ 0EB4 20920000          sts _volume2L,R2
+ 0EB8                   .dbline 981
+ 0EB8           ;          volume3L = 0;
+ 0EB8 20920000          sts _volume3L,R2
+ 0EBC                   .dbline 982
+ 0EBC           ;          volume4L = 0;
+ 0EBC 20920000          sts _volume4L,R2
+ 0EC0                   .dbline 983
+ 0EC0           ;          volume5L = 0;
+ 0EC0 20920000          sts _volume5L,R2
+ 0EC4                   .dbline 984
+ 0EC4           ;          volume6L = 0;
+ 0EC4 20920000          sts _volume6L,R2
+ 0EC8                   .dbline 985
+ 0EC8           ;          volume8L = 0;
+ 0EC8 20920000          sts _volume8L,R2
+ 0ECC                   .dbline 986
+ 0ECC           ;          volume9L = 0;
+ 0ECC 20920000          sts _volume9L,R2
+ 0ED0                   .dbline 987
+ 0ED0           ;          volume10L = 0;
+ 0ED0 20920000          sts _volume10L,R2
+ 0ED4                   .dbline 989
+ 0ED4           ;       
+ 0ED4           ;          volume1R = 0;
+ 0ED4 20920000          sts _volume1R,R2
+ 0ED8                   .dbline 990
+ 0ED8           ;          volume2R = 0;
+ 0ED8 20920000          sts _volume2R,R2
+ 0EDC                   .dbline 991
+ 0EDC           ;          volume3R = 0;
+ 0EDC 20920000          sts _volume3R,R2
+ 0EE0                   .dbline 992
+ 0EE0           ;          volume4R = 0;
+ 0EE0 20920000          sts _volume4R,R2
+ 0EE4                   .dbline 993
+ 0EE4           ;          volume5R = 0;
+ 0EE4 20920000          sts _volume5R,R2
+ 0EE8                   .dbline 994
+ 0EE8           ;          volume6R = 0;
+ 0EE8 20920000          sts _volume6R,R2
+ 0EEC                   .dbline 995
+ 0EEC           ;          volume8R = 0;
+ 0EEC 20920000          sts _volume8R,R2
+ 0EF0                   .dbline 996
+ 0EF0           ;          volume9R = 0;
+ 0EF0 20920000          sts _volume9R,R2
+ 0EF4                   .dbline 997
+ 0EF4           ;          volume10R = 0;
+ 0EF4 20920000          sts _volume10R,R2
+ 0EF8                   .dbline 998
+ 0EF8           ;          }
+ 0EF8 2FC0              xjmp L211
+ 0EFA           L210:
+ 0EFA                   .dbline 999
+ 0EFA           ;       else if (preset_selector == RIGHT){
+ 0EFA 80910000          lds R24,_preset_selector
+ 0EFE 8130              cpi R24,1
+ 0F00 59F5              brne L212
+ 0F02           X61:
+ 0F02                   .dbline 999
+ 0F02                   .dbline 1000
+ 0F02           ;                volume8L = volume_level;
+ 0F02 20900000          lds R2,_volume_level
+ 0F06 20920000          sts _volume8L,R2
+ 0F0A                   .dbline 1001
+ 0F0A           ;            volume8R = volume_level;
+ 0F0A 20920000          sts _volume8R,R2
+ 0F0E                   .dbline 1003
+ 0F0E           ;           
+ 0F0E           ;          volume1L = 0;
+ 0F0E 2224              clr R2
+ 0F10 20920000          sts _volume1L,R2
+ 0F14                   .dbline 1004
+ 0F14           ;          volume2L = 0;
+ 0F14 20920000          sts _volume2L,R2
+ 0F18                   .dbline 1005
+ 0F18           ;          volume3L = 0;
+ 0F18 20920000          sts _volume3L,R2
+ 0F1C                   .dbline 1006
+ 0F1C           ;          volume4L = 0;
+ 0F1C 20920000          sts _volume4L,R2
+ 0F20                   .dbline 1007
+ 0F20           ;          volume5L = 0;
+ 0F20 20920000          sts _volume5L,R2
+ 0F24                   .dbline 1008
+ 0F24           ;          volume6L = 0;
+ 0F24 20920000          sts _volume6L,R2
+ 0F28                   .dbline 1009
+ 0F28           ;          volume7L = 0;
+ 0F28 20920000          sts _volume7L,R2
+ 0F2C                   .dbline 1010
+ 0F2C           ;          volume9L = 0;
+ 0F2C 20920000          sts _volume9L,R2
+ 0F30                   .dbline 1011
+ 0F30           ;          volume10L = 0;
+ 0F30 20920000          sts _volume10L,R2
+ 0F34                   .dbline 1013
+ 0F34           ;       
+ 0F34           ;          volume1R = 0;
+ 0F34 20920000          sts _volume1R,R2
+ 0F38                   .dbline 1014
+ 0F38           ;          volume2R = 0;
+ 0F38 20920000          sts _volume2R,R2
+ 0F3C                   .dbline 1015
+ 0F3C           ;          volume3R = 0;
+ 0F3C 20920000          sts _volume3R,R2
+ 0F40                   .dbline 1016
+ 0F40           ;          volume4R = 0;
+ 0F40 20920000          sts _volume4R,R2
+ 0F44                   .dbline 1017
+ 0F44           ;          volume5R = 0;
+ 0F44 20920000          sts _volume5R,R2
+ 0F48                   .dbline 1018
+ 0F48           ;          volume6R = 0;
+ 0F48 20920000          sts _volume6R,R2
+ 0F4C                   .dbline 1019
+ 0F4C           ;          volume7R = 0;
+ 0F4C 20920000          sts _volume7R,R2
+ 0F50                   .dbline 1020
+ 0F50           ;          volume9R = 0;
+ 0F50 20920000          sts _volume9R,R2
+ 0F54                   .dbline 1021
+ 0F54           ;          volume10R = 0;
+ 0F54 20920000          sts _volume10R,R2
+ 0F58                   .dbline 1022
+ 0F58           ;          }
+ 0F58           L212:
+ 0F58           L211:
+ 0F58           L205:
+ 0F58           L203:
+ 0F58                   .dbline 1023
+ 0F58           ;        }
+ 0F58           L200:
+ 0F58           L185:
+ 0F58           L169:
+ 0F58           L153:
+ 0F58           L147:
+ 0F58                   .dbline 1024
+ 0F58           ;   }
+ 0F58           L111:
+ 0F58                   .dbline 1027
+ 0F58           ; 
+ 0F58           ;  // calibration setup
+ 0F58           ;  CALIBRATION_SETUP();
+ 0F58 0E940000          xcall _CALIBRATION_SETUP
+ 0F5C                   .dbline 1030
+ 0F5C           ;  
+ 0F5C           ;  // input selector for CAT552
+ 0F5C           ;  if (mode == MODE1){
+ 0F5C 80910000          lds R24,_mode
+ 0F60 8130              cpi R24,1
+ 0F62 01F5              brne L214
+ 0F64           X62:
+ 0F64                   .dbline 1030
+ 0F64                   .dbline 1031
+ 0F64           ;       if (input == NO1)                                
+ 0F64 80910000          lds R24,_input
+ 0F68 8133              cpi R24,49
+ 0F6A 21F4              brne L216
+ 0F6C           X63:
+ 0F6C                   .dbline 1032
+ 0F6C           ;          altera_audio_input = 0x01;
+ 0F6C 81E0              ldi R24,1
+ 0F6E 80930000          sts _altera_audio_input,R24
+ 0F72 22C0              xjmp L215
+ 0F74           L216:
+ 0F74                   .dbline 1033
+ 0F74           ;       else if (input == NO2)
+ 0F74 80910000          lds R24,_input
+ 0F78 8233              cpi R24,50
+ 0F7A 21F4              brne L218
+ 0F7C           X64:
+ 0F7C                   .dbline 1034
+ 0F7C           ;          altera_audio_input = 0x02;
+ 0F7C 82E0              ldi R24,2
+ 0F7E 80930000          sts _altera_audio_input,R24
+ 0F82 1AC0              xjmp L215
+ 0F84           L218:
+ 0F84                   .dbline 1035
+ 0F84           ;       else if (input == NO3)
+ 0F84 80910000          lds R24,_input
+ 0F88 8333              cpi R24,51
+ 0F8A 21F4              brne L220
+ 0F8C           X65:
+ 0F8C                   .dbline 1036
+ 0F8C           ;          altera_audio_input = 0x04;
+ 0F8C 84E0              ldi R24,4
+ 0F8E 80930000          sts _altera_audio_input,R24
+ 0F92 12C0              xjmp L215
+ 0F94           L220:
+ 0F94                   .dbline 1037
+ 0F94           ;       else if (input == NO4)
+ 0F94 80910000          lds R24,_input
+ 0F98 8433              cpi R24,52
+ 0F9A 71F4              brne L215
+ 0F9C           X66:
+ 0F9C                   .dbline 1038
+ 0F9C           ;          altera_audio_input = 0x08;
+ 0F9C 88E0              ldi R24,8
+ 0F9E 80930000          sts _altera_audio_input,R24
+ 0FA2                   .dbline 1039
+ 0FA2           ;       }
+ 0FA2 0AC0              xjmp L215
+ 0FA4           L214:
+ 0FA4                   .dbline 1041
+ 0FA4           ;  
+ 0FA4           ;  else if (mode == MODE2){
+ 0FA4 80910000          lds R24,_mode
+ 0FA8 8230              cpi R24,2
+ 0FAA 31F4              brne L224
+ 0FAC           X67:
+ 0FAC                   .dbline 1041
+ 0FAC                   .dbline 1042
+ 0FAC           ;       altera_audio_input = 0;
+ 0FAC 2224              clr R2
+ 0FAE 20920000          sts _altera_audio_input,R2
+ 0FB2                   .dbline 1043
+ 0FB2           ;       RAW_bitstream_format = 255;
+ 0FB2 8FEF              ldi R24,255
+ 0FB4 80930000          sts _RAW_bitstream_format,R24
+ 0FB8                   .dbline 1044
+ 0FB8           ;       }
+ 0FB8           L224:
+ 0FB8           L215:
+ 0FB8                   .dbline 1047
+ 0FB8           ;  
+ 0FB8           ;   // SRC bypass mode
+ 0FB8           ;  if (mode == MODE2){
+ 0FB8 80910000          lds R24,_mode
+ 0FBC 8230              cpi R24,2
+ 0FBE 51F4              brne L226
+ 0FC0           X68:
+ 0FC0                   .dbline 1047
+ 0FC0                   .dbline 1048
+ 0FC0           ;       bypass4 = 0;
+ 0FC0 2224              clr R2
+ 0FC2 20920000          sts _bypass4,R2
+ 0FC6                   .dbline 1049
+ 0FC6           ;       bypass3 = 0;
+ 0FC6 20920000          sts _bypass3,R2
+ 0FCA                   .dbline 1050
+ 0FCA           ;       bypass2 = 0;
+ 0FCA 20920000          sts _bypass2,R2
+ 0FCE                   .dbline 1051
+ 0FCE           ;       bypass1 = 0;
+ 0FCE 20920000          sts _bypass1,R2
+ 0FD2                   .dbline 1052
+ 0FD2           ;       }
+ 0FD2 10C0              xjmp L227
+ 0FD4           L226:
+ 0FD4                   .dbline 1054
+ 0FD4           ;  
+ 0FD4           ;  else if (mode == MODE1){
+ 0FD4 80910000          lds R24,_mode
+ 0FD8 8130              cpi R24,1
+ 0FDA 61F4              brne L228
+ 0FDC           X69:
+ 0FDC                   .dbline 1054
+ 0FDC                   .dbline 1055
+ 0FDC           ;       bypass4 = 0x80;
+ 0FDC 80E8              ldi R24,128
+ 0FDE 80930000          sts _bypass4,R24
+ 0FE2                   .dbline 1056
+ 0FE2           ;       bypass3 = 0x40;
+ 0FE2 80E4              ldi R24,64
+ 0FE4 80930000          sts _bypass3,R24
+ 0FE8                   .dbline 1057
+ 0FE8           ;       bypass2 = 0x20;
+ 0FE8 80E2              ldi R24,32
+ 0FEA 80930000          sts _bypass2,R24
+ 0FEE                   .dbline 1058
+ 0FEE           ;       bypass1 = 0x10;
+ 0FEE 80E1              ldi R24,16
+ 0FF0 80930000          sts _bypass1,R24
+ 0FF4                   .dbline 1059
+ 0FF4           ;       }
+ 0FF4           L228:
+ 0FF4           L227:
+ 0FF4                   .dbline 1063
+ 0FF4           ;  
+ 0FF4           ;       
+ 0FF4           ;  // reference selector
+ 0FF4           ;  if ((reference != INTERNAL) && (ref_lock_status == LOCKED))
+ 0FF4 20900000          lds R2,_reference
+ 0FF8 2220              tst R2
+ 0FFA 41F0              breq L230
+ 0FFC           X70:
+ 0FFC 80910000          lds R24,_ref_lock_status
+ 1000 8130              cpi R24,1
+ 1002 21F4              brne L230
+ 1004           X71:
+ 1004                   .dbline 1064
+ 1004           ;     altera_reference_input = RMCK5;           // RMCK = 101
+ 1004 84E0              ldi R24,4
+ 1006 80930000          sts _altera_reference_input,R24
+ 100A 03C0              xjmp L231
+ 100C           L230:
+ 100C                   .dbline 1066
+ 100C           ;  else
+ 100C           ;       altera_reference_input = RMCK6;         // RMCK = 110
+ 100C 85E0              ldi R24,5
+ 100E 80930000          sts _altera_reference_input,R24
+ 1012           L231:
+ 1012                   .dbline 1069
+ 1012           ; 
+ 1012           ; // monitor output selector, either L/R output or Speaker output
+ 1012           ;  if (monitor_output == SPEAKER)
+ 1012 80910000          lds R24,_monitor_output
+ 1016 8130              cpi R24,1
+ 1018 21F4              brne L232
+ 101A           X72:
+ 101A                   .dbline 1070
+ 101A           ;       monitor_select = 0x80;          // allow presets speaker selects to be routed to monitor outputs
+ 101A 80E8              ldi R24,128
+ 101C 80930000          sts _monitor_select,R24
+ 1020 03C0              xjmp L233
+ 1022           L232:
+ 1022                   .dbline 1072
+ 1022           ;  else
+ 1022           ;       monitor_select = 0;
+ 1022 2224              clr R2
+ 1024 20920000          sts _monitor_select,R2
+ 1028           L233:
+ 1028                   .dbline 1074
+ 1028           ;  
+ 1028           ;  if (mode == MODE1)
+ 1028 80910000          lds R24,_mode
+ 102C 8130              cpi R24,1
+ 102E 19F4              brne L234
+ 1030           X73:
+ 1030                   .dbline 1075
+ 1030           ;       monitor_select = 0;                     // do not allow for the speaker outputs from aes1
+ 1030 2224              clr R2
+ 1032 20920000          sts _monitor_select,R2
+ 1036           L234:
+ 1036                   .dbline 1077
+ 1036           ; 
+ 1036           ;  if (mode == MODE2)
+ 1036 80910000          lds R24,_mode
+ 103A 8230              cpi R24,2
+ 103C 19F4              brne L236
+ 103E           X74:
+ 103E                   .dbline 1078
+ 103E           ;       monitor_select = 0;                     // do not allow for the speaker outputs from aes1
+ 103E 2224              clr R2
+ 1040 20920000          sts _monitor_select,R2
+ 1044           L236:
+ 1044                   .dbline 1083
+ 1044           ;       
+ 1044           ;  // Pro Logic enabled
+ 1044           ;  // in build 2 check if previously in pro logic if not reset 552
+ 1044           ;  // when initially in prologic
+ 1044           ;  PLE = 0;
+ 1044 2224              clr R2
+ 1046 20920000          sts _PLE,R2
+ 104A                   .dbline 1084
+ 104A           ;       if (pPLEenable == YES){
+ 104A 80910000          lds R24,_pPLEenable
+ 104E 8130              cpi R24,1
+ 1050 31F4              brne L238
+ 1052           X75:
+ 1052                   .dbline 1084
+ 1052                   .dbline 1085
+ 1052           ;          PORTE &= ~0x04;        // reset the DOLBY card
+ 1052 1A98              cbi 0x3,2
+ 1054                   .dbline 1086
+ 1054           ;          wait_us(500);
+ 1054 04EF              ldi R16,500
+ 1056 11E0              ldi R17,1
+ 1058 0E940000          xcall _wait_us
+ 105C                   .dbline 1087
+ 105C           ;          PORTE |= 0x04;
+ 105C 1A9A              sbi 0x3,2
+ 105E                   .dbline 1088
+ 105E           ;          }
+ 105E           L238:
+ 105E                   .dbline 1090
+ 105E           ;       
+ 105E           ;     monitor_select = 0;                       // do not allow for the speaker outputs from aes1
+ 105E 2224              clr R2
+ 1060 20920000          sts _monitor_select,R2
+ 1064                   .dbline 1092
+ 1064           ;       
+ 1064           ;       pPLEenable = NO;
+ 1064 20920000          sts _pPLEenable,R2
+ 1068                   .dbline 1110
+ 1068           ;       
+ 1068           ;  // Speaker on or off (in build 2 now becomes monitoring ON/OFF)
+ 1068           ;  //if (speaker == OFF)
+ 1068           ;       //speakerON = 0;
+ 1068           ;  //else
+ 1068           ;       //speakerON = 0x10;
+ 1068           ;  
+ 1068           ; /* if (monitor == OFF){
+ 1068           ;       monitorON = 0;
+ 1068           ;       //mode2volume = 0;
+ 1068           ;  else{
+ 1068           ;       monitorON = 0x10;
+ 1068           ;       //mode2volume = 0;
+ 1068           ;       }
+ 1068           ; */
+ 1068           ;       
+ 1068           ;  // Speaker on or off
+ 1068           ;  if (speaker_enabled == NO)
+ 1068 20900000          lds R2,_speaker_enabled
+ 106C 2220              tst R2
+ 106E 31F4              brne L240
+ 1070           X76:
+ 1070                   .dbline 1111
+ 1070           ;       mute_speaker_flag |= BIT4;
+ 1070 80910000          lds R24,_mute_speaker_flag
+ 1074 8061              ori R24,16
+ 1076 80930000          sts _mute_speaker_flag,R24
+ 107A 05C0              xjmp L241
+ 107C           L240:
+ 107C                   .dbline 1113
+ 107C           ;  else
+ 107C           ;     mute_speaker_flag &= ~BIT4;
+ 107C 80910000          lds R24,_mute_speaker_flag
+ 1080 8F7E              andi R24,239
+ 1082 80930000          sts _mute_speaker_flag,R24
+ 1086           L241:
+ 1086                   .dbline 1116
+ 1086           ;       
+ 1086           ;  // Outputs variable or fixed
+ 1086           ;  if (output == FIXED){
+ 1086 80910000          lds R24,_output
+ 108A 8130              cpi R24,1
+ 108C 51F4              brne L242
+ 108E           X77:
+ 108E                   .dbline 1116
+ 108E                   .dbline 1117
+ 108E           ;       output1 = FIXED_OUTPUT_GAIN;
+ 108E 8DE3              ldi R24,61
+ 1090 80930000          sts _output1,R24
+ 1094                   .dbline 1118
+ 1094           ;       output2 = FIXED_OUTPUT_GAIN;
+ 1094 80930000          sts _output2,R24
+ 1098                   .dbline 1119
+ 1098           ;       output3 = FIXED_OUTPUT_GAIN;
+ 1098 80930000          sts _output3,R24
+ 109C                   .dbline 1120
+ 109C           ;       output4 = FIXED_OUTPUT_GAIN;
+ 109C 80930000          sts _output4,R24
+ 10A0                   .dbline 1121
+ 10A0           ;       }
+ 10A0 0EC0              xjmp L243
+ 10A2           L242:
+ 10A2                   .dbline 1122
+ 10A2           ;  else if (output == VARIABLE){
+ 10A2 20900000          lds R2,_output
+ 10A6 2220              tst R2
+ 10A8 51F4              brne L244
+ 10AA           X78:
+ 10AA                   .dbline 1122
+ 10AA                   .dbline 1123
+ 10AA           ;          output1 = volume_level;
+ 10AA 20900000          lds R2,_volume_level
+ 10AE 20920000          sts _output1,R2
+ 10B2                   .dbline 1124
+ 10B2           ;          output2 = volume_level;
+ 10B2 20920000          sts _output2,R2
+ 10B6                   .dbline 1125
+ 10B6           ;          output3 = volume_level;
+ 10B6 20920000          sts _output3,R2
+ 10BA                   .dbline 1126
+ 10BA           ;          output4 = volume_level;
+ 10BA 20920000          sts _output4,R2
+ 10BE                   .dbline 1127
+ 10BE           ;       }
+ 10BE           L244:
+ 10BE           L243:
+ 10BE                   .dbline 1130
+ 10BE           ;  
+ 10BE           ;  // Voice Over enabled
+ 10BE           ;  VoiceoverEnable = 0;
+ 10BE 2224              clr R2
+ 10C0 20920000          sts _VoiceoverEnable,R2
+ 10C4                   .dbline 1131
+ 10C4           ;  swap = 0;
+ 10C4 20920000          sts _swap,R2
+ 10C8                   .dbline 1132
+ 10C8           ;  DimEnable = UNITY_DIM_GAIN;
+ 10C8 8DE3              ldi R24,61
+ 10CA 80930000          sts _DimEnable,R24
+ 10CE                   .dbline 1135
+ 10CE           ;         
+ 10CE           ;  // dialnorm enabled
+ 10CE           ;  if (dialnorm_enabled == YES)
+ 10CE 80910000          lds R24,_dialnorm_enabled
+ 10D2 8130              cpi R24,1
+ 10D4 19F4              brne L246
+ 10D6           X79:
+ 10D6                   .dbline 1138
+ 10D6           ;       //dialnorm_settings = (0xFF) & (BIT5);
+ 10D6           ;       //dialnorm_settings = BIT5;
+ 10D6           ;       dialnorm_settings = 0;
+ 10D6 20920000          sts _dialnorm_settings,R2
+ 10DA 03C0              xjmp L247
+ 10DC           L246:
+ 10DC                   .dbline 1141
+ 10DC           ;  else
+ 10DC           ;        //dialnorm_settings = (0xFF) & (BIT7 | BIT6 | BIT5);
+ 10DC           ;        dialnorm_settings = 0xE0;
+ 10DC 80EE              ldi R24,224
+ 10DE 80930000          sts _dialnorm_settings,R24
+ 10E2           L247:
+ 10E2                   .dbline 1144
+ 10E2           ;                               
+ 10E2           ;  // source type selector for AES inputs
+ 10E2           ;  if (mode == MODE1){
+ 10E2 80910000          lds R24,_mode
+ 10E6 8130              cpi R24,1
+ 10E8 09F0              breq X143
+ 10EA DEC0              xjmp L248
+ 10EC           X143:
+ 10EC           X80:
+ 10EC                   .dbline 1144
+ 10EC                   .dbline 1145
+ 10EC           ;       CS8416_write4(0x01,0x14); // send to address 1
+ 10EC 24E1              ldi R18,20
+ 10EE 30E0              ldi R19,0
+ 10F0 01E0              ldi R16,1
+ 10F2 10E0              ldi R17,0
+ 10F4 0E940000          xcall _CS8416_write4
+ 10F8                   .dbline 1146
+ 10F8           ;       if (monitor_individual_channels == YES){
+ 10F8 80910000          lds R24,_monitor_individual_channels
+ 10FC 8130              cpi R24,1
+ 10FE 61F4              brne L250
+ 1100           X81:
+ 1100                   .dbline 1146
+ 1100                   .dbline 1147
+ 1100           ;          monitor_select = 0x80;       // allow presets speaker selects to be routed to monitor outputs
+ 1100 80E8              ldi R24,128
+ 1102 80930000          sts _monitor_select,R24
+ 1106                   .dbline 1148
+ 1106           ;          output1 = 0;
+ 1106 2224              clr R2
+ 1108 20920000          sts _output1,R2
+ 110C                   .dbline 1149
+ 110C           ;          output2 = 0;
+ 110C 20920000          sts _output2,R2
+ 1110                   .dbline 1150
+ 1110           ;          output3 = 0;
+ 1110 20920000          sts _output3,R2
+ 1114                   .dbline 1151
+ 1114           ;          output4 = 0;
+ 1114 20920000          sts _output4,R2
+ 1118                   .dbline 1152
+ 1118           ;          }
+ 1118           L250:
+ 1118                   .dbline 1153
+ 1118           ;       if ((input_type == AES75) || (input_type == SET2_AES75) || (input_type == SET3_AES75)){
+ 1118 20900000          lds R2,_input_type
+ 111C 822D              mov R24,R2
+ 111E 8130              cpi R24,1
+ 1120 21F0              breq L255
+ 1122           X82:
+ 1122 8031              cpi R24,16
+ 1124 11F0              breq L255
+ 1126           X83:
+ 1126 8531              cpi R24,21
+ 1128 A9F4              brne L252
+ 112A           X84:
+ 112A           L255:
+ 112A                   .dbline 1153
+ 112A                   .dbline 1154
+ 112A           ;          altera_aes4_input = 0x0E;
+ 112A 8EE0              ldi R24,14
+ 112C 80930000          sts _altera_aes4_input,R24
+ 1130                   .dbline 1155
+ 1130           ;          altera_aes3_input_MSB = 0x01;
+ 1130 81E0              ldi R24,1
+ 1132 80930000          sts _altera_aes3_input_MSB,R24
+ 1136                   .dbline 1156
+ 1136           ;          altera_aes3_input_LSB = 0x80;
+ 1136 80E8              ldi R24,128
+ 1138 80930000          sts _altera_aes3_input_LSB,R24
+ 113C                   .dbline 1157
+ 113C           ;          altera_aes2_input = 0x28;
+ 113C 88E2              ldi R24,40
+ 113E 80930000          sts _altera_aes2_input,R24
+ 1142                   .dbline 1158
+ 1142           ;          altera_aes1_input = 0x04;
+ 1142 84E0              ldi R24,4
+ 1144 80930000          sts _altera_aes1_input,R24
+ 1148                   .dbline 1159
+ 1148           ;          demuxselect = 0;
+ 1148 2224              clr R2
+ 114A 20920000          sts _demuxselect,R2
+ 114E                   .dbline 1160
+ 114E           ;          demux12select = 0;
+ 114E 20920000          sts _demux12select,R2
+ 1152                   .dbline 1161
+ 1152           ;          }
+ 1152 17C1              xjmp L249
+ 1154           L252:
+ 1154                   .dbline 1162
+ 1154           ;     else if ((input_type == AES110) || (input_type == SET2_AES110) || (input_type == SET3_AES110)){
+ 1154 20900000          lds R2,_input_type
+ 1158 822D              mov R24,R2
+ 115A 8230              cpi R24,2
+ 115C 21F0              breq L259
+ 115E           X85:
+ 115E 8131              cpi R24,17
+ 1160 11F0              breq L259
+ 1162           X86:
+ 1162 8631              cpi R24,22
+ 1164 99F4              brne L256
+ 1166           X87:
+ 1166           L259:
+ 1166                   .dbline 1162
+ 1166                   .dbline 1163
+ 1166           ;          altera_aes4_input = 0x06;
+ 1166 86E0              ldi R24,6
+ 1168 80930000          sts _altera_aes4_input,R24
+ 116C                   .dbline 1164
+ 116C           ;          altera_aes3_input_MSB = 0x00;
+ 116C 2224              clr R2
+ 116E 20920000          sts _altera_aes3_input_MSB,R2
+ 1172                   .dbline 1165
+ 1172           ;          altera_aes3_input_LSB = 0x80;
+ 1172 80E8              ldi R24,128
+ 1174 80930000          sts _altera_aes3_input_LSB,R24
+ 1178                   .dbline 1166
+ 1178           ;          altera_aes2_input = 0x08;
+ 1178 88E0              ldi R24,8
+ 117A 80930000          sts _altera_aes2_input,R24
+ 117E                   .dbline 1167
+ 117E           ;          altera_aes1_input = 0x00;
+ 117E 20920000          sts _altera_aes1_input,R2
+ 1182                   .dbline 1168
+ 1182           ;          demuxselect = 0;
+ 1182 20920000          sts _demuxselect,R2
+ 1186                   .dbline 1169
+ 1186           ;          demux12select = 0;
+ 1186 20920000          sts _demux12select,R2
+ 118A                   .dbline 1170
+ 118A           ;          }
+ 118A FBC0              xjmp L249
+ 118C           L256:
+ 118C                   .dbline 1171
+ 118C           ;     else if ((input_type == SDI12) || (input_type == SET2_SDI12) || (input_type == SET3_SDI12)){
+ 118C 40910000          lds R20,_input_type
+ 1190 4430              cpi R20,4
+ 1192 21F0              breq L263
+ 1194           X88:
+ 1194 4231              cpi R20,18
+ 1196 11F0              breq L263
+ 1198           X89:
+ 1198 4731              cpi R20,23
+ 119A 39F5              brne L260
+ 119C           X90:
+ 119C           L263:
+ 119C                   .dbline 1171
+ 119C                   .dbline 1172
+ 119C           ;          demuxselect = 0x20;
+ 119C 80E2              ldi R24,32
+ 119E 80930000          sts _demuxselect,R24
+ 11A2                   .dbline 1173
+ 11A2           ;          demux12select = 0x40;
+ 11A2 80E4              ldi R24,64
+ 11A4 80930000          sts _demux12select,R24
+ 11A8                   .dbline 1176
+ 11A8           ;          //altera_audio_input = 0x01;
+ 11A8           ;          
+ 11A8           ;          if (input == NO1)                             
+ 11A8 80910000          lds R24,_input
+ 11AC 8133              cpi R24,49
+ 11AE 21F4              brne L264
+ 11B0           X91:
+ 11B0                   .dbline 1177
+ 11B0           ;                 altera_audio_input = 0x01;
+ 11B0 81E0              ldi R24,1
+ 11B2 80930000          sts _altera_audio_input,R24
+ 11B6 E5C0              xjmp L249
+ 11B8           L264:
+ 11B8                   .dbline 1178
+ 11B8           ;          else if (input == NO2)
+ 11B8 80910000          lds R24,_input
+ 11BC 8233              cpi R24,50
+ 11BE 21F4              brne L266
+ 11C0           X92:
+ 11C0                   .dbline 1179
+ 11C0           ;                       altera_audio_input = 0x02;
+ 11C0 82E0              ldi R24,2
+ 11C2 80930000          sts _altera_audio_input,R24
+ 11C6 DDC0              xjmp L249
+ 11C8           L266:
+ 11C8                   .dbline 1180
+ 11C8           ;          else if (input == NO3)
+ 11C8 80910000          lds R24,_input
+ 11CC 8333              cpi R24,51
+ 11CE 21F4              brne L268
+ 11D0           X93:
+ 11D0                   .dbline 1181
+ 11D0           ;                       altera_audio_input = 0x04;
+ 11D0 84E0              ldi R24,4
+ 11D2 80930000          sts _altera_audio_input,R24
+ 11D6 D5C0              xjmp L249
+ 11D8           L268:
+ 11D8                   .dbline 1182
+ 11D8           ;          else if (input == NO4)
+ 11D8 80910000          lds R24,_input
+ 11DC 8433              cpi R24,52
+ 11DE 09F0              breq X144
+ 11E0 D0C0              xjmp L249
+ 11E2           X144:
+ 11E2           X94:
+ 11E2                   .dbline 1183
+ 11E2           ;                       altera_audio_input = 0x08;
+ 11E2 88E0              ldi R24,8
+ 11E4 80930000          sts _altera_audio_input,R24
+ 11E8                   .dbline 1201
+ 11E8           ;       
+ 11E8           ;          
+ 11E8           ;          /*if ((input == NO1) || (input == NO2)){
+ 11E8           ;                 altera_aes4_input = 0x06;                      //AES4
+ 11E8           ;                 altera_aes3_input_MSB = 0x00;          //AES3
+ 11E8           ;                 altera_aes3_input_LSB = 0x80;          
+ 11E8           ;                 altera_aes2_input = 0x08;                      //AES2
+ 11E8           ;                 altera_aes1_input = 0x00;                      //AES1
+ 11E8           ;                 }
+ 11E8           ;          else{
+ 11E8           ;                 altera_aes4_input = 0x02;                      //AES2
+ 11E8           ;                 altera_aes3_input_MSB = 0x00;          //AES1
+ 11E8           ;                 altera_aes3_input_LSB = 0x00;
+ 11E8           ;                 altera_aes2_input = 0x18;                      //AES4
+ 11E8           ;                 altera_aes1_input = 0x02;                      //AES3
+ 11E8           ;                 }*/
+ 11E8           ;          
+ 11E8           ;          }
+ 11E8 CCC0              xjmp L249
+ 11EA           L260:
+ 11EA                   .dbline 1202
+ 11EA           ;       else if ((input_type == ANALOG) || (input_type == SET2_ANALOG) || (input_type == SET3_ANALOG)){
+ 11EA 40910000          lds R20,_input_type
+ 11EE 4330              cpi R20,3
+ 11F0 21F0              breq L275
+ 11F2           X95:
+ 11F2 4F30              cpi R20,15
+ 11F4 11F0              breq L275
+ 11F6           X96:
+ 11F6 4431              cpi R20,20
+ 11F8 39F5              brne L272
+ 11FA           X97:
+ 11FA           L275:
+ 11FA                   .dbline 1202
+ 11FA                   .dbline 1203
+ 11FA           ;          demuxselect = 0x20;
+ 11FA 80E2              ldi R24,32
+ 11FC 80930000          sts _demuxselect,R24
+ 1200                   .dbline 1204
+ 1200           ;          demux12select = 0x00;
+ 1200 2224              clr R2
+ 1202 20920000          sts _demux12select,R2
+ 1206                   .dbline 1207
+ 1206           ;          //altera_audio_input = 0x01;
+ 1206           ;          
+ 1206           ;          if (input == NO1)                             
+ 1206 80910000          lds R24,_input
+ 120A 8133              cpi R24,49
+ 120C 21F4              brne L276
+ 120E           X98:
+ 120E                   .dbline 1208
+ 120E           ;                 altera_audio_input = 0x01;
+ 120E 81E0              ldi R24,1
+ 1210 80930000          sts _altera_audio_input,R24
+ 1214 B6C0              xjmp L249
+ 1216           L276:
+ 1216                   .dbline 1209
+ 1216           ;          else if (input == NO2)
+ 1216 80910000          lds R24,_input
+ 121A 8233              cpi R24,50
+ 121C 21F4              brne L278
+ 121E           X99:
+ 121E                   .dbline 1210
+ 121E           ;                       altera_audio_input = 0x02;
+ 121E 82E0              ldi R24,2
+ 1220 80930000          sts _altera_audio_input,R24
+ 1224 AEC0              xjmp L249
+ 1226           L278:
+ 1226                   .dbline 1211
+ 1226           ;          else if (input == NO3)
+ 1226 80910000          lds R24,_input
+ 122A 8333              cpi R24,51
+ 122C 21F4              brne L280
+ 122E           X100:
+ 122E                   .dbline 1212
+ 122E           ;                       altera_audio_input = 0x04;
+ 122E 84E0              ldi R24,4
+ 1230 80930000          sts _altera_audio_input,R24
+ 1234 A6C0              xjmp L249
+ 1236           L280:
+ 1236                   .dbline 1213
+ 1236           ;          else if (input == NO4)
+ 1236 80910000          lds R24,_input
+ 123A 8433              cpi R24,52
+ 123C 09F0              breq X145
+ 123E A1C0              xjmp L249
+ 1240           X145:
+ 1240           X101:
+ 1240                   .dbline 1214
+ 1240           ;                       altera_audio_input = 0x08;
+ 1240 88E0              ldi R24,8
+ 1242 80930000          sts _altera_audio_input,R24
+ 1246                   .dbline 1232
+ 1246           ;       
+ 1246           ;          
+ 1246           ;          /*if ((input == NO1) || (input == NO2)){
+ 1246           ;                 altera_aes4_input = 0x06;                      //AES4
+ 1246           ;                 altera_aes3_input_MSB = 0x00;          //AES3
+ 1246           ;                 altera_aes3_input_LSB = 0x80;          
+ 1246           ;                 altera_aes2_input = 0x08;                      //AES2
+ 1246           ;                 altera_aes1_input = 0x00;                      //AES1
+ 1246           ;                 }
+ 1246           ;          else{
+ 1246           ;                 altera_aes4_input = 0x02;                      //AES2
+ 1246           ;                 altera_aes3_input_MSB = 0x00;          //AES1
+ 1246           ;                 altera_aes3_input_LSB = 0x00;
+ 1246           ;                 altera_aes2_input = 0x18;                      //AES4
+ 1246           ;                 altera_aes1_input = 0x02;                      //AES3
+ 1246           ;                 }*/
+ 1246           ;          
+ 1246           ;          }
+ 1246 9DC0              xjmp L249
+ 1248           L272:
+ 1248                   .dbline 1233
+ 1248           ;     else if ((input_type == SDI34) || (input_type == SET2_SDI34) || (input_type == SET3_SDI34)){
+ 1248 40910000          lds R20,_input_type
+ 124C 4530              cpi R20,5
+ 124E 29F0              breq L287
+ 1250           X102:
+ 1250 4331              cpi R20,19
+ 1252 19F0              breq L287
+ 1254           X103:
+ 1254 4831              cpi R20,24
+ 1256 09F0              breq X146
+ 1258 94C0              xjmp L249
+ 125A           X146:
+ 125A           X104:
+ 125A           L287:
+ 125A                   .dbline 1233
+ 125A                   .dbline 1234
+ 125A           ;          demuxselect = 0x20;
+ 125A 80E2              ldi R24,32
+ 125C 80930000          sts _demuxselect,R24
+ 1260                   .dbline 1235
+ 1260           ;          demux12select = 0x40;
+ 1260 80E4              ldi R24,64
+ 1262 80930000          sts _demux12select,R24
+ 1266                   .dbline 1237
+ 1266           ;          //altera_audio_input = 0x01;
+ 1266           ;          if (input == NO1)                             
+ 1266 80910000          lds R24,_input
+ 126A 8133              cpi R24,49
+ 126C 21F4              brne L288
+ 126E           X105:
+ 126E                   .dbline 1238
+ 126E           ;                 altera_audio_input = 0x01;
+ 126E 81E0              ldi R24,1
+ 1270 80930000          sts _altera_audio_input,R24
+ 1274 86C0              xjmp L249
+ 1276           L288:
+ 1276                   .dbline 1239
+ 1276           ;          else if (input == NO2)
+ 1276 80910000          lds R24,_input
+ 127A 8233              cpi R24,50
+ 127C 21F4              brne L290
+ 127E           X106:
+ 127E                   .dbline 1240
+ 127E           ;                       altera_audio_input = 0x02;
+ 127E 82E0              ldi R24,2
+ 1280 80930000          sts _altera_audio_input,R24
+ 1284 7EC0              xjmp L249
+ 1286           L290:
+ 1286                   .dbline 1241
+ 1286           ;          else if (input == NO3)
+ 1286 80910000          lds R24,_input
+ 128A 8333              cpi R24,51
+ 128C 21F4              brne L292
+ 128E           X107:
+ 128E                   .dbline 1242
+ 128E           ;                       altera_audio_input = 0x04;
+ 128E 84E0              ldi R24,4
+ 1290 80930000          sts _altera_audio_input,R24
+ 1294 76C0              xjmp L249
+ 1296           L292:
+ 1296                   .dbline 1243
+ 1296           ;          else if (input == NO4)
+ 1296 80910000          lds R24,_input
+ 129A 8433              cpi R24,52
+ 129C 09F0              breq X147
+ 129E 71C0              xjmp L249
+ 12A0           X147:
+ 12A0           X108:
+ 12A0                   .dbline 1244
+ 12A0           ;                       altera_audio_input = 0x08;
+ 12A0 88E0              ldi R24,8
+ 12A2 80930000          sts _altera_audio_input,R24
+ 12A6                   .dbline 1262
+ 12A6           ;       
+ 12A6           ;          
+ 12A6           ;          /*if ((input == NO1) || (input == NO2)){
+ 12A6           ;                 altera_aes4_input = 0x06;                      //AES4
+ 12A6           ;                 altera_aes3_input_MSB = 0x00;          //AES3
+ 12A6           ;                 altera_aes3_input_LSB = 0x80;
+ 12A6           ;                 altera_aes2_input = 0x08;                      //AES2
+ 12A6           ;                 altera_aes1_input = 0x00;                      //AES1
+ 12A6           ;                 }
+ 12A6           ;          else{
+ 12A6           ;                 altera_aes4_input = 0x02;                      //AES2
+ 12A6           ;                 altera_aes3_input_MSB = 0x00;          //AES1
+ 12A6           ;                 altera_aes3_input_LSB = 0x40;
+ 12A6           ;                 altera_aes2_input = 0x18;                      //AES4
+ 12A6           ;                 altera_aes1_input = 0x02;                      //AES3
+ 12A6           ;                 }*/
+ 12A6           ;          
+ 12A6           ;          }    
+ 12A6                   .dbline 1263
+ 12A6           ;       }
+ 12A6 6DC0              xjmp L249
+ 12A8           L248:
+ 12A8                   .dbline 1264
+ 12A8           ;   else if (mode == MODE2){
+ 12A8 80910000          lds R24,_mode
+ 12AC 8230              cpi R24,2
+ 12AE 09F0              breq X148
+ 12B0 68C0              xjmp L296
+ 12B2           X148:
+ 12B2           X109:
+ 12B2                   .dbline 1264
+ 12B2                   .dbline 1265
+ 12B2           ;       CS8416_write4(0x01,0x14); // send to address 1
+ 12B2 24E1              ldi R18,20
+ 12B4 30E0              ldi R19,0
+ 12B6 01E0              ldi R16,1
+ 12B8 10E0              ldi R17,0
+ 12BA 0E940000          xcall _CS8416_write4
+ 12BE                   .dbline 1266
+ 12BE           ;       if ((input_type == AES75) || (input_type == SET1_AES75)){
+ 12BE 40910000          lds R20,_input_type
+ 12C2 4130              cpi R20,1
+ 12C4 11F0              breq L300
+ 12C6           X110:
+ 12C6 4B30              cpi R20,11
+ 12C8 A9F4              brne L298
+ 12CA           X111:
+ 12CA           L300:
+ 12CA                   .dbline 1266
+ 12CA                   .dbline 1267
+ 12CA           ;          altera_aes4_input = 0x0E;
+ 12CA 8EE0              ldi R24,14
+ 12CC 80930000          sts _altera_aes4_input,R24
+ 12D0                   .dbline 1268
+ 12D0           ;          altera_aes3_input_MSB = 0x01;
+ 12D0 81E0              ldi R24,1
+ 12D2 80930000          sts _altera_aes3_input_MSB,R24
+ 12D6                   .dbline 1269
+ 12D6           ;          altera_aes3_input_LSB = 0x80;
+ 12D6 80E8              ldi R24,128
+ 12D8 80930000          sts _altera_aes3_input_LSB,R24
+ 12DC                   .dbline 1270
+ 12DC           ;          altera_aes2_input = 0x28;
+ 12DC 88E2              ldi R24,40
+ 12DE 80930000          sts _altera_aes2_input,R24
+ 12E2                   .dbline 1271
+ 12E2           ;          altera_aes1_input = 0x04;
+ 12E2 84E0              ldi R24,4
+ 12E4 80930000          sts _altera_aes1_input,R24
+ 12E8                   .dbline 1272
+ 12E8           ;          demuxselect = 0;
+ 12E8 2224              clr R2
+ 12EA 20920000          sts _demuxselect,R2
+ 12EE                   .dbline 1273
+ 12EE           ;          demux12select = 0;
+ 12EE 20920000          sts _demux12select,R2
+ 12F2                   .dbline 1274
+ 12F2           ;          }
+ 12F2 47C0              xjmp L299
+ 12F4           L298:
+ 12F4                   .dbline 1275
+ 12F4           ;     else if ((input_type == AES110) || (input_type == SET1_AES110)){
+ 12F4 40910000          lds R20,_input_type
+ 12F8 4230              cpi R20,2
+ 12FA 11F0              breq L303
+ 12FC           X112:
+ 12FC 4C30              cpi R20,12
+ 12FE 99F4              brne L301
+ 1300           X113:
+ 1300           L303:
+ 1300                   .dbline 1275
+ 1300                   .dbline 1276
+ 1300           ;          altera_aes4_input = 0x06;
+ 1300 86E0              ldi R24,6
+ 1302 80930000          sts _altera_aes4_input,R24
+ 1306                   .dbline 1277
+ 1306           ;          altera_aes3_input_MSB = 0x00;
+ 1306 2224              clr R2
+ 1308 20920000          sts _altera_aes3_input_MSB,R2
+ 130C                   .dbline 1278
+ 130C           ;          altera_aes3_input_LSB = 0x80;
+ 130C 80E8              ldi R24,128
+ 130E 80930000          sts _altera_aes3_input_LSB,R24
+ 1312                   .dbline 1279
+ 1312           ;          altera_aes2_input = 0x08;
+ 1312 88E0              ldi R24,8
+ 1314 80930000          sts _altera_aes2_input,R24
+ 1318                   .dbline 1280
+ 1318           ;          altera_aes1_input = 0x00;
+ 1318 20920000          sts _altera_aes1_input,R2
+ 131C                   .dbline 1281
+ 131C           ;          demuxselect = 0;
+ 131C 20920000          sts _demuxselect,R2
+ 1320                   .dbline 1282
+ 1320           ;          demux12select = 0;
+ 1320 20920000          sts _demux12select,R2
+ 1324                   .dbline 1283
+ 1324           ;          }
+ 1324 2EC0              xjmp L302
+ 1326           L301:
+ 1326                   .dbline 1284
+ 1326           ;     else if ((input_type == SDI12) || (input_type == SET1_SDI12)){
+ 1326 40910000          lds R20,_input_type
+ 132A 4430              cpi R20,4
+ 132C 11F0              breq L306
+ 132E           X114:
+ 132E 4D30              cpi R20,13
+ 1330 51F4              brne L304
+ 1332           X115:
+ 1332           L306:
+ 1332                   .dbline 1284
+ 1332                   .dbline 1285
+ 1332           ;          demuxselect = 0x20;
+ 1332 80E2              ldi R24,32
+ 1334 80930000          sts _demuxselect,R24
+ 1338                   .dbline 1286
+ 1338           ;          demux12select = 0x40;
+ 1338 80E4              ldi R24,64
+ 133A 80930000          sts _demux12select,R24
+ 133E                   .dbline 1288
+ 133E           ;          //altera_audio_input = 0x01;
+ 133E           ;          altera_audio_input = 0;
+ 133E 2224              clr R2
+ 1340 20920000          sts _altera_audio_input,R2
+ 1344                   .dbline 1303
+ 1344           ;          /*if ((input == NO1) || (input == NO2)){
+ 1344           ;                 altera_aes4_input = 0x06;
+ 1344           ;                 altera_aes3_input_MSB = 0x00;
+ 1344           ;                 altera_aes3_input_LSB = 0x80;
+ 1344           ;                 altera_aes2_input = 0x08;
+ 1344           ;                 altera_aes1_input = 0x00;
+ 1344           ;                 }
+ 1344           ;          else{
+ 1344           ;                 altera_aes4_input = 0x00;
+ 1344           ;                 altera_aes3_input_MSB = 0x00;
+ 1344           ;                 altera_aes3_input_LSB = 0x40;
+ 1344           ;                 altera_aes2_input = 0x10;
+ 1344           ;                 altera_aes1_input = 0x03;
+ 1344           ;                 }*/
+ 1344           ;          }
+ 1344 1EC0              xjmp L305
+ 1346           L304:
+ 1346                   .dbline 1304
+ 1346           ;       else if ((input_type == ANALOG) || (input_type == SET1_ANALOG)){
+ 1346 40910000          lds R20,_input_type
+ 134A 4330              cpi R20,3
+ 134C 11F0              breq L309
+ 134E           X116:
+ 134E 4A30              cpi R20,10
+ 1350 49F4              brne L307
+ 1352           X117:
+ 1352           L309:
+ 1352                   .dbline 1304
+ 1352                   .dbline 1305
+ 1352           ;          demuxselect = 0x20;
+ 1352 80E2              ldi R24,32
+ 1354 80930000          sts _demuxselect,R24
+ 1358                   .dbline 1306
+ 1358           ;          demux12select = 0x00;
+ 1358 2224              clr R2
+ 135A 20920000          sts _demux12select,R2
+ 135E                   .dbline 1308
+ 135E           ;          //altera_audio_input = 0x01;
+ 135E           ;          altera_audio_input = 0;
+ 135E 20920000          sts _altera_audio_input,R2
+ 1362                   .dbline 1323
+ 1362           ;          /*if ((input == NO1) || (input == NO2)){
+ 1362           ;                 altera_aes4_input = 0x06;
+ 1362           ;                 altera_aes3_input_MSB = 0x00;
+ 1362           ;                 altera_aes3_input_LSB = 0x80;
+ 1362           ;                 altera_aes2_input = 0x08;
+ 1362           ;                 altera_aes1_input = 0x00;
+ 1362           ;                 }
+ 1362           ;          else{
+ 1362           ;                 altera_aes4_input = 0x00;
+ 1362           ;                 altera_aes3_input_MSB = 0x00;
+ 1362           ;                 altera_aes3_input_LSB = 0x40;
+ 1362           ;                 altera_aes2_input = 0x10;
+ 1362           ;                 altera_aes1_input = 0x03;
+ 1362           ;                 }*/
+ 1362           ;          }
+ 1362 0FC0              xjmp L308
+ 1364           L307:
+ 1364                   .dbline 1324
+ 1364           ;     else if ((input_type == SDI34) || (input_type == SET1_SDI34)){
+ 1364 40910000          lds R20,_input_type
+ 1368 4530              cpi R20,5
+ 136A 11F0              breq L312
+ 136C           X118:
+ 136C 4E30              cpi R20,14
+ 136E 49F4              brne L310
+ 1370           X119:
+ 1370           L312:
+ 1370                   .dbline 1324
+ 1370                   .dbline 1325
+ 1370           ;          demuxselect = 0x20;
+ 1370 80E2              ldi R24,32
+ 1372 80930000          sts _demuxselect,R24
+ 1376                   .dbline 1326
+ 1376           ;          demux12select = 0x40;
+ 1376 80E4              ldi R24,64
+ 1378 80930000          sts _demux12select,R24
+ 137C                   .dbline 1328
+ 137C           ;          //altera_audio_input = 0x01;
+ 137C           ;          altera_audio_input = 0;
+ 137C 2224              clr R2
+ 137E 20920000          sts _altera_audio_input,R2
+ 1382                   .dbline 1343
+ 1382           ;          /*if ((input == NO1) || (input == NO2)){
+ 1382           ;                 altera_aes4_input = 0x06;
+ 1382           ;                 altera_aes3_input_MSB = 0x00;
+ 1382           ;                 altera_aes3_input_LSB = 0x80;
+ 1382           ;                 altera_aes2_input = 0x08;
+ 1382           ;                 altera_aes1_input = 0x00;
+ 1382           ;                 }
+ 1382           ;          else{
+ 1382           ;                 altera_aes4_input = 0x00;
+ 1382           ;                 altera_aes3_input_MSB = 0x00;
+ 1382           ;                 altera_aes3_input_LSB = 0x40;
+ 1382           ;                 altera_aes2_input = 0x10;
+ 1382           ;                 altera_aes1_input = 0x03;
+ 1382           ;                 }*/
+ 1382           ;          }    
+ 1382           L310:
+ 1382           L308:
+ 1382           L305:
+ 1382           L302:
+ 1382           L299:
+ 1382                   .dbline 1344
+ 1382           ;       }  
+ 1382           L296:
+ 1382           L249:
+ 1382                   .dbline -2
+ 1382           L105:
+ 1382                   .dbline 0 ; func end
+ 1382 4991              ld R20,y+
+ 1384 0895              ret
+ 1386                   .dbend
+ 1386                   .dbfunc e ALTERA_read_write _ALTERA_read_write fV
+ 1386           ;          index -> R20
+                        .even
+ 1386           _ALTERA_read_write::
+ 1386 4A93              st -y,R20
+ 1388                   .dbline -1
+ 1388                   .dbline 1351
+ 1388           ; }
+ 1388           ; /*****************************************************************/
+ 1388           ; // This is a multi byte write routine to the ALTERA that also reads
+ 1388           ; // data at the same time from the ALTERA.
+ 1388           ; 
+ 1388           ; void ALTERA_read_write(void)
+ 1388           ; {
+ 1388                   .dbline 1352
+ 1388           ;  unsigned char index = 0;
+ 1388 4427              clr R20
+ 138A                   .dbline 1354
+ 138A           ;  
+ 138A           ;  ALTERA_FSYNCH_HIGH;
+ 138A AF9A              sbi 0x15,7
+ 138C 11C0              xjmp L315
+ 138E           L314:
+ 138E                   .dbline 1356
+ 138E           ;  
+ 138E           ;  while (index < ALTERA_BUFFER){
+ 138E                   .dbline 1357
+ 138E           ;          ALTERA_BUFFER_in[index] = ALTERA_read_write_data(ALTERA_BUFFER_out[index]);
+ 138E 80E0              ldi R24,<_ALTERA_BUFFER_out
+ 1390 90E0              ldi R25,>_ALTERA_BUFFER_out
+ 1392 E42F              mov R30,R20
+ 1394 FF27              clr R31
+ 1396 E80F              add R30,R24
+ 1398 F91F              adc R31,R25
+ 139A 0081              ldd R16,z+0
+ 139C 1127              clr R17
+ 139E 0CD0              xcall _ALTERA_read_write_data
+ 13A0 80E0              ldi R24,<_ALTERA_BUFFER_in
+ 13A2 90E0              ldi R25,>_ALTERA_BUFFER_in
+ 13A4 E42F              mov R30,R20
+ 13A6 FF27              clr R31
+ 13A8 E80F              add R30,R24
+ 13AA F91F              adc R31,R25
+ 13AC 0083              std z+0,R16
+ 13AE                   .dbline 1358
+ 13AE           ;          index++;
+ 13AE 4395              inc R20
+ 13B0                   .dbline 1359
+ 13B0           ;          }
+ 13B0           L315:
+ 13B0                   .dbline 1356
+ 13B0 4035              cpi R20,80
+ 13B2 68F3              brlo L314
+ 13B4           X149:
+ 13B4                   .dbline -2
+ 13B4           L313:
+ 13B4                   .dbline 0 ; func end
+ 13B4 4991              ld R20,y+
+ 13B6 0895              ret
+ 13B8                   .dbsym r index 20 c
+ 13B8                   .dbend
+ 13B8                   .dbfunc e ALTERA_read_write_data _ALTERA_read_write_data fc
+ 13B8           ;              i -> R22
+ 13B8           ;        data_in -> R20
+ 13B8           ;       data_out -> R16
+                        .even
+ 13B8           _ALTERA_read_write_data::
+ 13B8 4A93              st -y,R20
+ 13BA 6A93              st -y,R22
+ 13BC                   .dbline -1
+ 13BC                   .dbline 1368
+ 13BC           ; }
+ 13BC           ; /*****************************************************************/
+ 13BC           ; // Call this routine to write data to the ALTERA one bit at a time.
+ 13BC           ; // The number of bit shifted in are limited by constant BIT_COUNTER.
+ 13BC           ; // MSB is shifted out first.
+ 13BC           ; // e.g. write_data(DIP_SWITCHES);
+ 13BC           ;  
+ 13BC           ; unsigned char ALTERA_read_write_data(unsigned char data_out)
+ 13BC           ; {
+ 13BC                   .dbline 1369
+ 13BC           ;  unsigned char i, data_in = 0;
+ 13BC 4427              clr R20
+ 13BE                   .dbline 1371
+ 13BE           ;  
+ 13BE           ;  ALTERA_CLOCK_LOW;                              // have clock low
+ 13BE AE98              cbi 0x15,6
+ 13C0                   .dbline 1373
+ 13C0           ;  
+ 13C0           ;  for (i = 0; i < BIT_COUNTER; i++)      //BIT COUNTER = 8
+ 13C0 6627              clr R22
+ 13C2 10C0              xjmp L321
+ 13C4           L318:
+ 13C4                   .dbline 1374
+ 13C4           ;  {
+ 13C4                   .dbline 1375
+ 13C4           ;   if ((data_out & 0x80) == 0)
+ 13C4 07FD              sbrc R16,7
+ 13C6 02C0              rjmp L322
+ 13C8           X150:
+ 13C8                   .dbline 1376
+ 13C8           ;        ALTERA_WRITE_LOW;                        // send 0 for data
+ 13C8 AD98              cbi 0x15,5
+ 13CA 01C0              xjmp L323
+ 13CC           L322:
+ 13CC                   .dbline 1378
+ 13CC           ;   else
+ 13CC           ;        ALTERA_WRITE_HIGH;                       // send 1 for data
+ 13CC AD9A              sbi 0x15,5
+ 13CE           L323:
+ 13CE                   .dbline 1380
+ 13CE           ;   
+ 13CE           ;   data_out = data_out << 1;             // left shift 1 place
+ 13CE 000F              lsl R16
+ 13D0                   .dbline 1382
+ 13D0           ;   
+ 13D0           ;   ALTERA_CLOCK_HIGH;
+ 13D0 AE9A              sbi 0x15,6
+ 13D2                   .dbline 1384
+ 13D2           ;   
+ 13D2           ;   data_in = data_in << 1;               // left shift 1 place
+ 13D2 440F              lsl R20
+ 13D4                   .dbline 1386
+ 13D4           ;   
+ 13D4           ;   if ((DATA_READ) != 0)
+ 13D4 9C9B              sbis 0x13,4
+ 13D6 02C0              rjmp L324
+ 13D8           X151:
+ 13D8                   .dbline 1387
+ 13D8           ;        data_in |= 0x01;                         // received 1 for data
+ 13D8 4160              ori R20,1
+ 13DA 01C0              xjmp L325
+ 13DC           L324:
+ 13DC                   .dbline 1389
+ 13DC           ;   else
+ 13DC           ;        data_in &= ~0x01;                        // received 0 for data
+ 13DC 4E7F              andi R20,254
+ 13DE           L325:
+ 13DE                   .dbline 1391
+ 13DE           ;   
+ 13DE           ;   ALTERA_CLOCK_LOW;
+ 13DE AE98              cbi 0x15,6
+ 13E0                   .dbline 1393
+ 13E0           ;   
+ 13E0           ;   ALTERA_FSYNCH_LOW;
+ 13E0 AF98              cbi 0x15,7
+ 13E2                   .dbline 1395
+ 13E2           ;   
+ 13E2           ;    }
+ 13E2           L319:
+ 13E2                   .dbline 1373
+ 13E2 6395              inc R22
+ 13E4           L321:
+ 13E4                   .dbline 1373
+ 13E4 6830              cpi R22,8
+ 13E6 70F3              brlo L318
+ 13E8           X152:
+ 13E8                   .dbline 1397
+ 13E8           ; 
+ 13E8           ;  return data_in;
+ 13E8 042F              mov R16,R20
+ 13EA                   .dbline -2
+ 13EA           L317:
+ 13EA                   .dbline 0 ; func end
+ 13EA 6991              ld R22,y+
+ 13EC 4991              ld R20,y+
+ 13EE 0895              ret
+ 13F0                   .dbsym r i 22 c
+ 13F0                   .dbsym r data_in 20 c
+ 13F0                   .dbsym r data_out 16 c
+ 13F0                   .dbend
+ 13F0                   .dbfunc e alteraWriteParallelControlData _alteraWriteParallelControlData fV
+ 13F0           ;           data -> R16,R17
+                        .even
+ 13F0           _alteraWriteParallelControlData::
+ 13F0                   .dbline -1
+ 13F0                   .dbline 1407
+ 13F0           ; }
+ 13F0           ; 
+ 13F0           ; /****************************************************************/
+ 13F0           ; /* Desc: Routine writes parallel control data to the Altera
+ 13F0           ; /*
+ 13F0           ; /*
+ 13F0           ; /*
+ 13F0           ; /****************************************************************/
+ 13F0           ; void alteraWriteParallelControlData(unsigned int data)
+ 13F0           ; {
+ 13F0                   .dbline 1408
+ 13F0           ;        if (data == 0)
+ 13F0 0030              cpi R16,0
+ 13F2 0107              cpc R16,R17
+ 13F4 39F4              brne L327
+ 13F6           X153:
+ 13F6                   .dbline 1409
+ 13F6           ;        {
+ 13F6                   .dbline 1410
+ 13F6           ;               PORTC &= 0xF7;
+ 13F6 85B3              in R24,0x15
+ 13F8 877F              andi R24,247
+ 13FA 85BB              out 0x15,R24
+ 13FC                   .dbline 1411
+ 13FC           ;               test = 0; 
+ 13FC 2224              clr R2
+ 13FE 20920000          sts _test,R2
+ 1402                   .dbline 1412
+ 1402           ;        }
+ 1402 04C0              xjmp L328
+ 1404           L327:
+ 1404                   .dbline 1414
+ 1404           ;        else
+ 1404           ;        {
+ 1404                   .dbline 1415
+ 1404           ;                PORTC|= 0X08;
+ 1404 AB9A              sbi 0x15,3
+ 1406                   .dbline 1416
+ 1406           ;                test = 1;
+ 1406 81E0              ldi R24,1
+ 1408 80930000          sts _test,R24
+ 140C                   .dbline 1417
+ 140C           ;        }
+ 140C           L328:
+ 140C                   .dbline 1420
+ 140C           ;        
+ 140C           ;        // test for changes in state for 32 channel group select
+ 140C           ;        if (test != ptest)
+ 140C 20900000          lds R2,_ptest
+ 1410 30900000          lds R3,_test
+ 1414 3214              cp R3,R2
+ 1416 09F0              breq L329
+ 1418           X154:
+ 1418                   .dbline 1421
+ 1418           ;        {
+ 1418                   .dbline 1422
+ 1418           ;               NOP();
+ 1418 0000              nop
+ 141A                   .dbline 1423
+ 141A           ;        }
+ 141A           L329:
+ 141A                   .dbline 1425
+ 141A           ;        
+ 141A           ;        ptest = test;
+ 141A 20900000          lds R2,_test
+ 141E 20920000          sts _ptest,R2
+ 1422                   .dbline -2
+ 1422           L326:
+ 1422                   .dbline 0 ; func end
+ 1422 0895              ret
+ 1424                   .dbsym r data 16 i
+ 1424                   .dbend
+ 1424           ; }
+ 1424           ; 
+ 1424           ; 
+ 1424           ; 
+ 1424           ; 
+ 1424           ; 
+ 1424           ; /******** THIS IS THE END OF THE ALTERA SUBROUTINES *************/

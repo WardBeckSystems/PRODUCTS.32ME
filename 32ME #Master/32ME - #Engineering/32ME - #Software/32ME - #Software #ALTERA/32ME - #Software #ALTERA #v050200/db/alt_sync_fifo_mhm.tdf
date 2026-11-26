@@ -1,0 +1,121 @@
+--alt_sync_fifo DEVICE_FAMILY="Cyclone" LPM_NUMWORDS=64 LPM_SHOWAHEAD="OFF" LPM_WIDTH=2 LPM_WIDTHU=6 OVERFLOW_CHECKING="OFF" UNDERFLOW_CHECKING="OFF" USE_EAB="ON" aclr data q rdclk rdempty rdfull rdreq rdusedw wrclk wrempty wrfull wrreq wrusedw
+--VERSION_BEGIN 4.1 cbx_a_gray2bin 2004:03:06:00:52:20:SJ cbx_a_graycounter 2004:03:05:02:46:42:SJ cbx_altdpram 2004:05:14:13:10:08:SJ cbx_altsyncram 2004:07:08:11:16:08:SJ cbx_cycloneii 2004:05:18:11:27:16:SJ cbx_dcfifo 2004:06:03:11:08:42:SJ cbx_fifo_common 2003:08:19:18:07:00:SJ cbx_flex10ke 2002:10:18:16:54:38:SJ cbx_lpm_add_sub 2004:06:23:12:24:04:SJ cbx_lpm_compare 2004:04:12:17:30:12:SJ cbx_lpm_counter 2004:07:12:18:53:30:SJ cbx_lpm_decode 2004:03:10:10:44:06:SJ cbx_lpm_mux 2004:03:10:10:50:34:SJ cbx_mgl 2004:06:17:17:30:06:SJ cbx_scfifo 2004:06:03:11:12:32:SJ cbx_stratix 2004:04:28:15:20:14:SJ cbx_stratixii 2004:05:18:11:28:28:SJ cbx_util 2004:03:29:17:03:30:SJ  VERSION_END
+
+
+--  Copyright (C) 1988-2002 Altera Corporation
+--  Any  megafunction  design,  and related netlist (encrypted  or  decrypted),
+--  support information,  device programming or simulation file,  and any other
+--  associated  documentation or information  provided by  Altera  or a partner
+--  under  Altera's   Megafunction   Partnership   Program  may  be  used  only
+--  to program  PLD  devices (but not masked  PLD  devices) from  Altera.   Any
+--  other  use  of such  megafunction  design,  netlist,  support  information,
+--  device programming or simulation file,  or any other  related documentation
+--  or information  is prohibited  for  any  other purpose,  including, but not
+--  limited to  modification,  reverse engineering,  de-compiling, or use  with
+--  any other  silicon devices,  unless such use is  explicitly  licensed under
+--  a separate agreement with  Altera  or a megafunction partner.  Title to the
+--  intellectual property,  including patents,  copyrights,  trademarks,  trade
+--  secrets,  or maskworks,  embodied in any such megafunction design, netlist,
+--  support  information,  device programming or simulation file,  or any other
+--  related documentation or information provided by  Altera  or a megafunction
+--  partner, remains with Altera, the megafunction partner, or their respective
+--  licensors. No other licenses, including any licenses needed under any third
+--  party's intellectual property, are provided herein.
+
+
+FUNCTION dpram_0om (data[1..0], inclock, outclock, outclocken, rdaddress[5..0], wraddress[5..0], wren)
+RETURNS ( q[1..0]);
+FUNCTION carry_sum (cin, sin)
+RETURNS ( cout, sout);
+FUNCTION add_sub_pe8 (dataa[5..0], datab[5..0])
+RETURNS ( cout, result[5..0]);
+FUNCTION add_sub_vv7 (dataa[6..0], datab[6..0])
+RETURNS ( result[6..0]);
+FUNCTION cntr_8v7 (aclr, clock, cnt_en)
+RETURNS ( q[6..0]);
+
+--synthesis_resources = lut 28 ram_bits (auto) 128 
+SUBDESIGN alt_sync_fifo_mhm
+( 
+	aclr	:	input;
+	data[1..0]	:	input;
+	q[1..0]	:	output;
+	rdclk	:	input;
+	rdempty	:	output;
+	rdfull	:	output;
+	rdreq	:	input;
+	rdusedw[5..0]	:	output;
+	wrclk	:	input;
+	wrempty	:	output;
+	wrfull	:	output;
+	wrreq	:	input;
+	wrusedw[5..0]	:	output;
+) 
+VARIABLE 
+	dpram5 : dpram_0om;
+	cs11a[1..0] : carry_sum;
+	cs12a[6..0] : carry_sum;
+	cs13a[6..0] : carry_sum;
+	cs7a[6..0] : carry_sum;
+	dffe10a[6..0] : dffe;
+	dffe6a[6..0] : dffe;
+	dffe8a[6..0] : dffe;
+	dffe9a[6..0] : dffe;
+	add_sub3 : add_sub_pe8;
+	add_sub4 : add_sub_vv7;
+	cntr2 : cntr_8v7;
+	fast_feed_read	: WIRE;
+	read_count_actual[6..0]	: WIRE;
+	read_delay_stratix[6..0]	: WIRE;
+	w1w	: WIRE;
+	w2w	: WIRE;
+
+BEGIN 
+	dpram5.data[] = data[];
+	dpram5.inclock = wrclk;
+	dpram5.outclock = rdclk;
+	dpram5.outclocken = w2w;
+	dpram5.rdaddress[5..0] = read_count_actual[5..0];
+	dpram5.wraddress[5..0] = cntr2.q[5..0];
+	dpram5.wren = w1w;
+	cs11a[].cin = ( ((! cs11a[0..0].cout) & wrreq), ((! (cntr2.q[6..6] $ dffe10a[6..6].Q)) $ add_sub3.cout));
+	cs11a[].sin = ( ((! cs11a[0..0].cout) & wrreq), ((! (cntr2.q[6..6] $ dffe10a[6..6].Q)) $ add_sub3.cout));
+	cs12a[].cin = ( ((! (cntr2.q[6..1] $ dffe10a[6..1].Q)) & cs12a[5..0].cout), (! (cntr2.q[0..0] $ dffe10a[0..0].Q)));
+	cs12a[].sin = ( ((! (cntr2.q[6..1] $ dffe10a[6..1].Q)) & cs12a[5..0].cout), (! (cntr2.q[0..0] $ dffe10a[0..0].Q)));
+	cs13a[].cin = ( ((! (dffe9a[6..1].Q $ read_delay_stratix[6..1])) & cs13a[5..0].cout), (! (dffe9a[0..0].Q $ read_delay_stratix[0..0])));
+	cs13a[].sin = ( ((! (dffe9a[6..1].Q $ read_delay_stratix[6..1])) & cs13a[5..0].cout), (! (dffe9a[0..0].Q $ read_delay_stratix[0..0])));
+	cs7a[].cin = ( (read_count_actual[6..1] & cs7a[5..0].cout), (fast_feed_read & read_count_actual[0..0]));
+	cs7a[].sin = ( (read_count_actual[6..1] $ cs7a[5..0].cout), (fast_feed_read $ read_count_actual[0..0]));
+	dffe10a[].CLK = wrclk;
+	dffe10a[].CLRN = (! aclr);
+	dffe10a[].D = read_delay_stratix[];
+	dffe6a[].CLK = rdclk;
+	dffe6a[].CLRN = (! aclr);
+	dffe6a[].D = cs7a[].sout;
+	dffe8a[].CLK = wrclk;
+	dffe8a[].CLRN = (! aclr);
+	dffe8a[].D = cntr2.q[];
+	dffe9a[].CLK = rdclk;
+	dffe9a[].CLRN = (! aclr);
+	dffe9a[].D = dffe8a[].Q;
+	add_sub3.dataa[5..0] = cntr2.q[5..0];
+	add_sub3.datab[5..0] = dffe10a[5..0].Q;
+	add_sub4.dataa[] = dffe9a[].Q;
+	add_sub4.datab[] = read_delay_stratix[];
+	cntr2.aclr = aclr;
+	cntr2.clock = wrclk;
+	cntr2.cnt_en = w1w;
+	fast_feed_read = rdreq;
+	q[] = dpram5.q[];
+	rdempty = cs13a[6..6].sout;
+	rdfull = add_sub4.result[6..6];
+	rdusedw[5..0] = add_sub4.result[5..0];
+	read_count_actual[] = dffe6a[].Q;
+	read_delay_stratix[] = read_count_actual[];
+	w1w = wrreq;
+	w2w = rdreq;
+	wrempty = cs12a[6..6].sout;
+	wrfull = cs11a[0..0].sout;
+	wrusedw[5..0] = add_sub3.result[5..0];
+END;
+--VALID FILE

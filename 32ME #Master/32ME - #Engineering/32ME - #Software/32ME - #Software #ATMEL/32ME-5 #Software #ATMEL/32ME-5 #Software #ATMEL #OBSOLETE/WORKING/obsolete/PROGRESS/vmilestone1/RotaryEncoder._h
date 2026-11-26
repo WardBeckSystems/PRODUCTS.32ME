@@ -1,0 +1,15 @@
+#ifndef __ROTARYENCODER_H
+#define __ROTARYENCODER_H
+
+#include "Main.h"
+#include "common.h"
+#include "SIEMENS83.h"
+#include "eeprom.h"
+
+unsigned char RENCAppendStatusBit(int bit_position, unsigned int status, unsigned char data);
+void TRANSLATE_ENCODER1(unsigned char encoder1);
+void TRANSLATE_ENCODER2(unsigned char endcode2);
+void SWITCH_ENCODER1(void);
+void SHAFT_ENCODER1(void);
+
+#endif

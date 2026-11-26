@@ -1,0 +1,25 @@
+                        .module analog.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\AMS8\Software\Atmel\Ams8e-5\v200w\analog.c
+ 0000                   .dbfunc e ANALOG_CHECK _ANALOG_CHECK fV
+                        .even
+ 0000           _ANALOG_CHECK::
+ 0000                   .dbline -1
+ 0000                   .dbline 7
+ 0000           ; #include <iom128v.h>  //The ATMEGA128 header file supplied by ICC AVR
+ 0000           ; #include <macros.h>           //The Asm-to-C header file for common functions such as NOP, WDR etc.
+ 0000           ; #include <eeprom.h>           //The EEPROM read and write functions
+ 0000           ; 
+ 0000           ; /*************************************************************/
+ 0000           ; void ANALOG_CHECK(void)
+ 0000           ; {
+ 0000                   .dbline 10
+ 0000           ; // if (analog_available == YES)
+ 0000           ; //    audio_source_max = ANALOG;
+ 0000           ;       NOP();
+ 0000 0000              nop
+ 0002                   .dbline -2
+ 0002           L1:
+ 0002                   .dbline 0 ; func end
+ 0002 0895              ret
+ 0004                   .dbend

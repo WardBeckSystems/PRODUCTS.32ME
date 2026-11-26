@@ -1,0 +1,86 @@
+                        .module AMS8-5.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\32ChannelMon\AMS8\Atmel\AMS8-B\AMS8-5\v1001\AMS8-5.c
+ 0000                   .dbfunc e SHIFT_OUT _SHIFT_OUT fV
+ 0000           ;              i -> R20
+ 0000           ;       data_out -> R16
+                        .even
+ 0000           _SHIFT_OUT::
+ 0000 4A93              st -y,R20
+ 0002                   .dbline -1
+ 0002                   .dbline 9
+ 0002           ; //AMS8-5 for AMS8-1B
+ 0002           ; 
+ 0002           ; #include "common.h"
+ 0002           ; 
+ 0002           ; void SHIFT_OUT(unsigned char data_out);
+ 0002           ; 
+ 0002           ; /********************************************************************/
+ 0002           ; void SHIFT_OUT(unsigned char data_out)
+ 0002           ; {
+ 0002                   .dbline 12
+ 0002           ;  unsigned char i;
+ 0002           ;  
+ 0002           ;  SHIFT_STROBE_LOW;
+ 0002 DA98              cbi 0x1b,2
+ 0004                   .dbline 13
+ 0004           ;  SHIFT_CLOCK_LOW;                               // have clock low
+ 0004 D898              cbi 0x1b,0
+ 0006                   .dbline 15
+ 0006           ;  
+ 0006           ;  for (i=0;i<BIT_COUNTER;i++)                            //BIT COUNTER = 8
+ 0006 4427              clr R20
+ 0008 09C0              xjmp L5
+ 000A           L2:
+ 000A                   .dbline 16
+ 000A           ;  {
+ 000A                   .dbline 17
+ 000A           ;   if ((data_out & BIT7) == 0)
+ 000A 07FD              sbrc R16,7
+ 000C 02C0              rjmp L6
+ 000E           X0:
+ 000E                   .dbline 18
+ 000E           ;        SHIFT_DATA_WRITE_LOW;                        // send 0 for data
+ 000E D998              cbi 0x1b,1
+ 0010 01C0              xjmp L7
+ 0012           L6:
+ 0012                   .dbline 20
+ 0012           ;   else
+ 0012           ;        SHIFT_DATA_WRITE_HIGH;                   // send 1 for data
+ 0012 D99A              sbi 0x1b,1
+ 0014           L7:
+ 0014                   .dbline 22
+ 0014           ;   
+ 0014           ;   data_out = data_out << 1;             // left shift 1 place
+ 0014 000F              lsl R16
+ 0016                   .dbline 24
+ 0016           ; 
+ 0016           ;   SHIFT_CLOCK_HIGH;
+ 0016 D89A              sbi 0x1b,0
+ 0018                   .dbline 25
+ 0018           ;   SHIFT_CLOCK_LOW;
+ 0018 D898              cbi 0x1b,0
+ 001A                   .dbline 26
+ 001A           ;   }
+ 001A           L3:
+ 001A                   .dbline 15
+ 001A 4395              inc R20
+ 001C           L5:
+ 001C                   .dbline 15
+ 001C 4830              cpi R20,8
+ 001E A8F3              brlo L2
+ 0020           X1:
+ 0020                   .dbline 28
+ 0020           ;   
+ 0020           ;   SHIFT_STROBE_HIGH;
+ 0020 DA9A              sbi 0x1b,2
+ 0022                   .dbline -2
+ 0022           L1:
+ 0022                   .dbline 0 ; func end
+ 0022 4991              ld R20,y+
+ 0024 0895              ret
+ 0026                   .dbsym r i 20 c
+ 0026                   .dbsym r data_out 16 c
+ 0026                   .dbend
+ 0026           ; }
+ 0026           ; 

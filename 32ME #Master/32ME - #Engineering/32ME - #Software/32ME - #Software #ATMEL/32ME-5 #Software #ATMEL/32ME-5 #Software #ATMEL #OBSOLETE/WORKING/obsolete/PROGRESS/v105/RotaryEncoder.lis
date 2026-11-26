@@ -1,0 +1,715 @@
+                        .module RotaryEncoder.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\WBSProducts\ME\32ME\Software\ATMEL\ams8-5\WORKING\CURRENT\RotaryEncoder.c
+ 0000                   .dbfunc e RENCAppendStatusBit _RENCAppendStatusBit fc
+ 0000           ;           data -> R10
+ 0000           ;         status -> R14,R15
+ 0000           ;    bitLocation -> R12,R13
+                        .even
+ 0000           _RENCAppendStatusBit::
+ 0000 0E940000          xcall push_xgset00FC
+ 0004 7901              movw R14,R18
+ 0006 6801              movw R12,R16
+ 0008 AE80              ldd R10,y+6
+ 000A                   .dbline -1
+ 000A                   .dbline 15
+ 000A           ; 
+ 000A           ; #include "RotaryEncoder.h"
+ 000A           ; 
+ 000A           ; 
+ 000A           ; /***********************************************************************/       
+ 000A           ; /* Desc: Function sets the specified bit location as 1 or zero                   */
+ 000A           ; /* Vars:  int bit_location : specified bit position 0 - 7                        */
+ 000A           ; /*              int status: value 0 or 1                                                                         */
+ 000A           ; /*              unsigned char data : the byte of data to be set and returned */
+ 000A           ; /*                                                                                                                                       */
+ 000A           ; /*                                                                                                                                       */
+ 000A           ; /***********************************************************************/
+ 000A           ; 
+ 000A           ; unsigned char RENCAppendStatusBit(int bitLocation, unsigned int status, unsigned char data)
+ 000A           ; {
+ 000A                   .dbline 16
+ 000A           ;        if (status == 0)
+ 000A EE20              tst R14
+ 000C 81F4              brne L2
+ 000E FF20              tst R15
+ 0010 71F4              brne L2
+ 0012           X0:
+ 0012                   .dbline 17
+ 0012           ;        {
+ 0012                   .dbline 18
+ 0012           ;               data &= ~(1<<bitLocation);  // append 1 to bit_location
+ 0012 01E0              ldi R16,1
+ 0014 10E0              ldi R17,0
+ 0016 9601              movw R18,R12
+ 0018 0E940000          xcall lsl16
+ 001C 1801              movw R2,R16
+ 001E 2094              com R2
+ 0020 3094              com R3
+ 0022 4A2C              mov R4,R10
+ 0024 5524              clr R5
+ 0026 4220              and R4,R2
+ 0028 5320              and R5,R3
+ 002A A42C              mov R10,R4
+ 002C                   .dbline 19
+ 002C           ;        }
+ 002C 0AC0              xjmp L3
+ 002E           L2:
+ 002E                   .dbline 21
+ 002E           ;        else
+ 002E           ;        {
+ 002E                   .dbline 22
+ 002E           ;            data |= (1<<bitLocation); // append 0 to bit location "bit_location"
+ 002E 01E0              ldi R16,1
+ 0030 10E0              ldi R17,0
+ 0032 9601              movw R18,R12
+ 0034 0E940000          xcall lsl16
+ 0038 2A2C              mov R2,R10
+ 003A 3324              clr R3
+ 003C 202A              or R2,R16
+ 003E 312A              or R3,R17
+ 0040 A22C              mov R10,R2
+ 0042                   .dbline 24
+ 0042           ;        
+ 0042           ;        }
+ 0042           L3:
+ 0042                   .dbline 25
+ 0042           ;        return data;
+ 0042 0A2D              mov R16,R10
+ 0044                   .dbline -2
+ 0044           L1:
+ 0044                   .dbline 0 ; func end
+ 0044 0C940000          xjmp pop_xgset00FC
+ 0048                   .dbsym r data 10 c
+ 0048                   .dbsym r status 14 i
+ 0048                   .dbsym r bitLocation 12 I
+ 0048                   .dbend
+ 0048                   .dbfunc e SWITCH_ENCODER1 _SWITCH_ENCODER1 fV
+                        .even
+ 0048           _SWITCH_ENCODER1::
+ 0048                   .dbline -1
+ 0048                   .dbline 33
+ 0048           ; }
+ 0048           ; 
+ 0048           ; 
+ 0048           ; /****************************************************************/
+ 0048           ; /*                            This is the section for the SHAFT Encoder 1             */
+ 0048           ; /****************************************************************/
+ 0048           ; void SWITCH_ENCODER1(void)
+ 0048           ; {
+ 0048                   .dbline 34
+ 0048           ;  encoder1_data = READ_ENCODER1();              //read the encoder pins
+ 0048 0E940000          xcall _READ_ENCODER1
+ 004C 00930000          sts _encoder1_data,R16
+ 0050                   .dbline 35
+ 0050           ;  TRANSLATE_ENCODER1(encoder1_data);            //this routine translates the encoder data
+ 0050 03D0              xcall _TRANSLATE_ENCODER1
+ 0052                   .dbline 36
+ 0052           ;  DEBOUNCE_ENCODER1();                                  //this routine debounces the encoder button 1
+ 0052 0E940000          xcall _DEBOUNCE_ENCODER1
+ 0056                   .dbline -2
+ 0056           L4:
+ 0056                   .dbline 0 ; func end
+ 0056 0895              ret
+ 0058                   .dbend
+ 0058                   .dbfunc e TRANSLATE_ENCODER1 _TRANSLATE_ENCODER1 fV
+ 0058           ;       encoder1 -> R10
+                        .even
+ 0058           _TRANSLATE_ENCODER1::
+ 0058 AA92              st -y,R10
+ 005A A02E              mov R10,R16
+ 005C                   .dbline -1
+ 005C                   .dbline 40
+ 005C           ; }
+ 005C           ; /**************************************************************/
+ 005C           ; void TRANSLATE_ENCODER1(unsigned char encoder1)
+ 005C           ; {
+ 005C                   .dbline 41
+ 005C           ;    if ((encoder1 & 0x04) == 0)
+ 005C A2FC              sbrc R10,2
+ 005E B1C0              rjmp L6
+ 0060           X1:
+ 0060                   .dbline 42
+ 0060           ;    {
+ 0060                   .dbline 43
+ 0060           ;       if (release1 == 0 && switch1 == 0)
+ 0060 20900000          lds R2,_release1
+ 0064 2220              tst R2
+ 0066 09F0              breq X17
+ 0068 D0C0              xjmp L7
+ 006A           X17:
+ 006A           X2:
+ 006A 20900000          lds R2,_switch1
+ 006E 30900100          lds R3,_switch1+1
+ 0072 2220              tst R2
+ 0074 09F0              breq X18
+ 0076 C9C0              xjmp L7
+ 0078           X18:
+ 0078 3320              tst R3
+ 007A 09F0              breq X19
+ 007C C6C0              xjmp L7
+ 007E           X19:
+ 007E           X3:
+ 007E                   .dbline 44
+ 007E           ;         {
+ 007E                   .dbline 45
+ 007E           ;            switch1 = 1;          // encoder1 switch is pressed
+ 007E 81E0              ldi R24,1
+ 0080 90E0              ldi R25,0
+ 0082 90930100          sts _switch1+1,R25
+ 0086 80930000          sts _switch1,R24
+ 008A                   .dbline 46
+ 008A           ;                activity_counter = 0;
+ 008A 2224              clr R2
+ 008C 3324              clr R3
+ 008E 30920100          sts _activity_counter+1,R3
+ 0092 20920000          sts _activity_counter,R2
+ 0096                   .dbline 47
+ 0096           ;                refresh = YES;
+ 0096 80930000          sts _refresh,R24
+ 009A                   .dbline 48
+ 009A           ;                input_refresh = YES;
+ 009A 80930000          sts _input_refresh,R24
+ 009E                   .dbline 49
+ 009E           ;                communication_monitor_counter = 0;
+ 009E 30920100          sts _communication_monitor_counter+1,R3
+ 00A2 20920000          sts _communication_monitor_counter,R2
+ 00A6                   .dbline 51
+ 00A6           ;                  
+ 00A6           ;                if ((pushbuttons == SETUP_SEQUENCE_COUNTER) && (screen != SETUP_SCREEN))
+ 00A6 80910000          lds R24,_pushbuttons
+ 00AA 8234              cpi R24,66
+ 00AC 09F5              brne L10
+ 00AE           X4:
+ 00AE 80910000          lds R24,_screen
+ 00B2 8536              cpi R24,101
+ 00B4 E9F0              breq L10
+ 00B6           X5:
+ 00B6                   .dbline 52
+ 00B6           ;                {
+ 00B6                   .dbline 53
+ 00B6           ;                   screen = SETUP_SCREEN;
+ 00B6 85E6              ldi R24,101
+ 00B8 80930000          sts _screen,R24
+ 00BC                   .dbline 54
+ 00BC           ;                       screen_display = SETUP_SCREEN;
+ 00BC 80930000          sts _screen_display,R24
+ 00C0                   .dbline 55
+ 00C0           ;                       system_setup = SETUP_SCREEN;
+ 00C0 80930000          sts _system_setup,R24
+ 00C4                   .dbline 56
+ 00C4           ;                       setup = VERSION_DISPLAY_SCREEN;
+ 00C4 81EF              ldi R24,241
+ 00C6 80930000          sts _setup,R24
+ 00CA                   .dbline 57
+ 00CA           ;                       PROCESS_SETUP_SOURCES();
+ 00CA 0E940000          xcall _PROCESS_SETUP_SOURCES
+ 00CE                   .dbline 58
+ 00CE           ;                       SIEMENS8_lcd_display(VersionDis);
+ 00CE 00E0              ldi R16,<_VersionDis
+ 00D0 10E0              ldi R17,>_VersionDis
+ 00D2 0E940000          xcall _SIEMENS8_lcd_display
+ 00D6                   .dbline 59
+ 00D6           ;                       input_refresh = NO;
+ 00D6 2224              clr R2
+ 00D8 20920000          sts _input_refresh,R2
+ 00DC                   .dbline 60
+ 00DC           ;                       information_refresh = YES;
+ 00DC 81E0              ldi R24,1
+ 00DE 80930000          sts _information_refresh,R24
+ 00E2                   .dbline 62
+ 00E2           ;                                 
+ 00E2           ;                       communication_mode = SETUP_SCREEN;
+ 00E2 85E6              ldi R24,101
+ 00E4 80930000          sts _communication_mode,R24
+ 00E8                   .dbline 63
+ 00E8           ;                       communication_refresh = YES;
+ 00E8 81E0              ldi R24,1
+ 00EA 80930000          sts _communication_refresh,R24
+ 00EE                   .dbline 65
+ 00EE           ;                                 
+ 00EE           ;                }
+ 00EE 8DC0              xjmp L7
+ 00F0           L10:
+ 00F0                   .dbline 67
+ 00F0           ;                         
+ 00F0           ;                else if ((screen == INFORMATION_SCREEN) || (screen == PRESET_SCREEN))
+ 00F0 20900000          lds R2,_screen
+ 00F4 2220              tst R2
+ 00F6 19F0              breq L14
+ 00F8           X6:
+ 00F8 822D              mov R24,R2
+ 00FA 8330              cpi R24,3
+ 00FC B9F4              brne L12
+ 00FE           X7:
+ 00FE           L14:
+ 00FE                   .dbline 68
+ 00FE           ;                {
+ 00FE                   .dbline 70
+ 00FE           ;                   //SIEMENS8_lcd_display(line2);
+ 00FE           ;                       screen = SOURCE_SCREEN;
+ 00FE 81E0              ldi R24,1
+ 0100 80930000          sts _screen,R24
+ 0104                   .dbline 71
+ 0104           ;                       screen_display = SOURCE_SCREEN;
+ 0104 80930000          sts _screen_display,R24
+ 0108                   .dbline 73
+ 0108           ;                         
+ 0108           ;                       communication_mode = SOURCE_SCREEN;
+ 0108 80930000          sts _communication_mode,R24
+ 010C                   .dbline 74
+ 010C           ;                       source_encoder_pressed = YES;
+ 010C 80930000          sts _source_encoder_pressed,R24
+ 0110                   .dbline 77
+ 0110           ;                         
+ 0110           ; //                      if (mode == DOLBY_MODE){
+ 0110           ;                       preset = 0;
+ 0110 2224              clr R2
+ 0112 20920000          sts _preset,R2
+ 0116                   .dbline 78
+ 0116           ;                       input &= ~0x09;                                  // clear presets
+ 0116 80910000          lds R24,_input
+ 011A 867F              andi R24,246
+ 011C 80930000          sts _input,R24
+ 0120                   .dbline 79
+ 0120           ;                       preset_tally = 0;
+ 0120 20920000          sts _preset_tally,R2
+ 0124                   .dbline 80
+ 0124           ;                       input_refresh = YES;
+ 0124 81E0              ldi R24,1
+ 0126 80930000          sts _input_refresh,R24
+ 012A                   .dbline 85
+ 012A           ;                                
+ 012A           ; //                             PROCESS_AUDIO_SOURCE(source);
+ 012A           ;          
+ 012A           ; //                             }
+ 012A           ;          }
+ 012A 6FC0              xjmp L7
+ 012C           L12:
+ 012C                   .dbline 87
+ 012C           ;                         
+ 012C           ;                else if (screen == SOURCE_SCREEN)
+ 012C 80910000          lds R24,_screen
+ 0130 8130              cpi R24,1
+ 0132 71F4              brne L15
+ 0134           X8:
+ 0134                   .dbline 88
+ 0134           ;                {
+ 0134                   .dbline 89
+ 0134           ;                   SIEMENS8_lcd_display(information);
+ 0134 00E0              ldi R16,<_information
+ 0136 10E0              ldi R17,>_information
+ 0138 0E940000          xcall _SIEMENS8_lcd_display
+ 013C                   .dbline 90
+ 013C           ;                       screen = INFORMATION_SCREEN;            // display the information configuration screen
+ 013C 2224              clr R2
+ 013E 20920000          sts _screen,R2
+ 0142                   .dbline 91
+ 0142           ;                       display = CONFIGURATION;
+ 0142 20920000          sts _display,R2
+ 0146                   .dbline 92
+ 0146           ;                       screen_display = INFORMATION_SCREEN;
+ 0146 20920000          sts _screen_display,R2
+ 014A                   .dbline 94
+ 014A           ;                         
+ 014A           ;                       communication_mode = INFORMATION_SCREEN;
+ 014A 20920000          sts _communication_mode,R2
+ 014E                   .dbline 96
+ 014E           ;                         
+ 014E           ;                }
+ 014E 5DC0              xjmp L7
+ 0150           L15:
+ 0150                   .dbline 98
+ 0150           ;                       
+ 0150           ;                else if ((screen == SETUP_SCREEN) && (setup == EXIT_SYSTEM_SCREEN))
+ 0150 80910000          lds R24,_screen
+ 0154 8536              cpi R24,101
+ 0156 09F0              breq X20
+ 0158 58C0              xjmp L7
+ 015A           X20:
+ 015A           X9:
+ 015A 80910000          lds R24,_setup
+ 015E 803F              cpi R24,240
+ 0160 09F0              breq X21
+ 0162 53C0              xjmp L7
+ 0164           X21:
+ 0164           X10:
+ 0164                   .dbline 99
+ 0164           ;                {
+ 0164                   .dbline 100
+ 0164           ;                   SIEMENS8_lcd_display(information);
+ 0164 00E0              ldi R16,<_information
+ 0166 10E0              ldi R17,>_information
+ 0168 0E940000          xcall _SIEMENS8_lcd_display
+ 016C                   .dbline 101
+ 016C           ;                       screen = INFORMATION_SCREEN;            // display the information configuration screen
+ 016C 2224              clr R2
+ 016E 20920000          sts _screen,R2
+ 0172                   .dbline 102
+ 0172           ;                       screen_display = INFORMATION_SCREEN;
+ 0172 20920000          sts _screen_display,R2
+ 0176                   .dbline 103
+ 0176           ;                       display = CONFIGURATION;          
+ 0176 20920000          sts _display,R2
+ 017A                   .dbline 104
+ 017A           ;                       input_refresh = NO;
+ 017A 20920000          sts _input_refresh,R2
+ 017E                   .dbline 105
+ 017E           ;                       information_refresh = YES;
+ 017E 81E0              ldi R24,1
+ 0180 80930000          sts _information_refresh,R24
+ 0184                   .dbline 106
+ 0184           ;                       SAVE_MODE_IN_EEPROM();
+ 0184 0E940000          xcall _SAVE_MODE_IN_EEPROM
+ 0188                   .dbline 108
+ 0188           ;                                
+ 0188           ;                       communication_mode = INFORMATION_SCREEN;
+ 0188 2224              clr R2
+ 018A 20920000          sts _communication_mode,R2
+ 018E                   .dbline 109
+ 018E           ;                       communication_refresh = YES;
+ 018E 81E0              ldi R24,1
+ 0190 80930000          sts _communication_refresh,R24
+ 0194                   .dbline 110
+ 0194           ;                       if (aes75_enabled == YES)
+ 0194 80910000          lds R24,_aes75_enabled
+ 0198 8130              cpi R24,1
+ 019A 39F4              brne L19
+ 019C           X11:
+ 019C                   .dbline 111
+ 019C           ;                       {
+ 019C                   .dbline 112
+ 019C           ;                          if (source == AES110)
+ 019C 80910000          lds R24,_source
+ 01A0 8230              cpi R24,2
+ 01A2 19F4              brne L21
+ 01A4           X12:
+ 01A4                   .dbline 113
+ 01A4           ;                             source = AES75;
+ 01A4 81E0              ldi R24,1
+ 01A6 80930000          sts _source,R24
+ 01AA           L21:
+ 01AA                   .dbline 114
+ 01AA           ;                       }
+ 01AA           L19:
+ 01AA                   .dbline 115
+ 01AA           ;                       if (aes75_enabled == NO)
+ 01AA 20900000          lds R2,_aes75_enabled
+ 01AE 2220              tst R2
+ 01B0 61F5              brne L7
+ 01B2           X13:
+ 01B2                   .dbline 116
+ 01B2           ;                       {
+ 01B2                   .dbline 117
+ 01B2           ;                          if (source == AES75)
+ 01B2 80910000          lds R24,_source
+ 01B6 8130              cpi R24,1
+ 01B8 41F5              brne L7
+ 01BA           X14:
+ 01BA                   .dbline 118
+ 01BA           ;                             source = AES110;
+ 01BA 82E0              ldi R24,2
+ 01BC 80930000          sts _source,R24
+ 01C0                   .dbline 119
+ 01C0           ;                       } 
+ 01C0                   .dbline 120
+ 01C0           ;            }
+ 01C0                   .dbline 122
+ 01C0           ;                           
+ 01C0           ;       }
+ 01C0                   .dbline 123
+ 01C0           ;    }
+ 01C0 24C0              xjmp L7
+ 01C2           L6:
+ 01C2                   .dbline 126
+ 01C2           ;               
+ 01C2           ;    else
+ 01C2           ;    {
+ 01C2                   .dbline 128
+ 01C2           ;    // encoder1 switch is not pressed
+ 01C2           ;       if (switch1 == 1)
+ 01C2 80910000          lds R24,_switch1
+ 01C6 90910100          lds R25,_switch1+1
+ 01CA 8130              cpi R24,1
+ 01CC E0E0              ldi R30,0
+ 01CE 9E07              cpc R25,R30
+ 01D0 E1F4              brne L27
+ 01D2           X15:
+ 01D2                   .dbline 129
+ 01D2           ;         {
+ 01D2                   .dbline 130
+ 01D2           ;            release1 = 1;
+ 01D2 81E0              ldi R24,1
+ 01D4 80930000          sts _release1,R24
+ 01D8                   .dbline 131
+ 01D8           ;                preset_counter = 0;
+ 01D8 2224              clr R2
+ 01DA 3324              clr R3
+ 01DC 30920100          sts _preset_counter+1,R3
+ 01E0 20920000          sts _preset_counter,R2
+ 01E4                   .dbline 132
+ 01E4           ;                if (source_encoder_pressed)
+ 01E4 20900000          lds R2,_source_encoder_pressed
+ 01E8 2220              tst R2
+ 01EA 79F0              breq L29
+ 01EC           X16:
+ 01EC                   .dbline 133
+ 01EC           ;                {
+ 01EC                   .dbline 134
+ 01EC           ;                   SIEMENS8_lcd_display(information);
+ 01EC 00E0              ldi R16,<_information
+ 01EE 10E0              ldi R17,>_information
+ 01F0 0E940000          xcall _SIEMENS8_lcd_display
+ 01F4                   .dbline 135
+ 01F4           ;                       screen = INFORMATION_SCREEN;            // display the information configuration screen
+ 01F4 2224              clr R2
+ 01F6 20920000          sts _screen,R2
+ 01FA                   .dbline 136
+ 01FA           ;                       display = CONFIGURATION;
+ 01FA 20920000          sts _display,R2
+ 01FE                   .dbline 137
+ 01FE           ;                       screen_display = INFORMATION_SCREEN;
+ 01FE 20920000          sts _screen_display,R2
+ 0202                   .dbline 139
+ 0202           ;                         
+ 0202           ;                       communication_mode = INFORMATION_SCREEN;
+ 0202 20920000          sts _communication_mode,R2
+ 0206                   .dbline 141
+ 0206           ;                         
+ 0206           ;                       source_encoder_pressed = NO;
+ 0206 20920000          sts _source_encoder_pressed,R2
+ 020A                   .dbline 142
+ 020A           ;                }
+ 020A           L29:
+ 020A                   .dbline 143
+ 020A           ;         }
+ 020A           L27:
+ 020A                   .dbline 144
+ 020A           ;    }
+ 020A           L7:
+ 020A                   .dbline -2
+ 020A           L5:
+ 020A                   .dbline 0 ; func end
+ 020A A990              ld R10,y+
+ 020C 0895              ret
+ 020E                   .dbsym r encoder1 10 c
+ 020E                   .dbend
+ 020E                   .dbfunc e SHAFT_ENCODER1 _SHAFT_ENCODER1 fV
+                        .even
+ 020E           _SHAFT_ENCODER1::
+ 020E                   .dbline -1
+ 020E                   .dbline 148
+ 020E           ; }
+ 020E           ; /****************************************************************/
+ 020E           ; void SHAFT_ENCODER1(void)
+ 020E           ; {
+ 020E                   .dbline 149
+ 020E           ;  encoder1_data = READ_SHAFT_ENCODER1();                //read the encoder pins
+ 020E 0E940000          xcall _READ_SHAFT_ENCODER1
+ 0212 00930000          sts _encoder1_data,R16
+ 0216                   .dbline 150
+ 0216           ;  TRANSLATE_SHAFT_ENCODER1(encoder1_data); //this routine translates the encoder data
+ 0216 0E940000          xcall _TRANSLATE_SHAFT_ENCODER1
+ 021A                   .dbline 151
+ 021A           ;  PROCESS_SHAFT_ENCODER1(shaft_encoder1); //this routine processes the shaft encoder data
+ 021A 00910000          lds R16,_shaft_encoder1
+ 021E 0E940000          xcall _PROCESS_SHAFT_ENCODER1
+ 0222                   .dbline -2
+ 0222           L31:
+ 0222                   .dbline 0 ; func end
+ 0222 0895              ret
+ 0224                   .dbend
+ 0224                   .dbfunc e SWITCH_ENCODER2 _SWITCH_ENCODER2 fV
+                        .even
+ 0224           _SWITCH_ENCODER2::
+ 0224                   .dbline -1
+ 0224                   .dbline 159
+ 0224           ; }
+ 0224           ;                       
+ 0224           ; 
+ 0224           ; /***************************************************************/
+ 0224           ; /*    This is the section for the SHAFT Encoder 2                        */
+ 0224           ; /***************************************************************/
+ 0224           ; void SWITCH_ENCODER2(void)
+ 0224           ; {
+ 0224                   .dbline 160
+ 0224           ;  encoder2_data = READ_ENCODER2();              //read the encoder pins
+ 0224 0E940000          xcall _READ_ENCODER2
+ 0228 00930000          sts _encoder2_data,R16
+ 022C                   .dbline 161
+ 022C           ;  TRANSLATE_ENCODER2(encoder2_data);            //this routine translates the encoder data
+ 022C 03D0              xcall _TRANSLATE_ENCODER2
+ 022E                   .dbline 162
+ 022E           ;  DEBOUNCE_ENCODER2();                                  //this routine debounces the encoder button 2
+ 022E 0E940000          xcall _DEBOUNCE_ENCODER2
+ 0232                   .dbline -2
+ 0232           L32:
+ 0232                   .dbline 0 ; func end
+ 0232 0895              ret
+ 0234                   .dbend
+ 0234                   .dbfunc e TRANSLATE_ENCODER2 _TRANSLATE_ENCODER2 fV
+ 0234           ;       encoder2 -> R16
+                        .even
+ 0234           _TRANSLATE_ENCODER2::
+ 0234                   .dbline -1
+ 0234                   .dbline 168
+ 0234           ; }
+ 0234           ; 
+ 0234           ;  
+ 0234           ; /**************************************************************/
+ 0234           ; void TRANSLATE_ENCODER2(unsigned char encoder2)
+ 0234           ; {
+ 0234                   .dbline 169
+ 0234           ;    if ((encoder2 & 0x08) == 0)
+ 0234 03FD              sbrc R16,3
+ 0236 37C0              rjmp L34
+ 0238           X22:
+ 0238                   .dbline 170
+ 0238           ;    {
+ 0238                   .dbline 171
+ 0238           ;       if (release2 == 0 && switch2 == 0)
+ 0238 20900000          lds R2,_release2
+ 023C 2220              tst R2
+ 023E 09F0              breq X34
+ 0240 44C0              xjmp L35
+ 0242           X34:
+ 0242           X23:
+ 0242 20900000          lds R2,_switch2
+ 0246 30900100          lds R3,_switch2+1
+ 024A 2220              tst R2
+ 024C F1F5              brne L35
+ 024E 3320              tst R3
+ 0250 E1F5              brne L35
+ 0252           X24:
+ 0252                   .dbline 172
+ 0252           ;         {
+ 0252                   .dbline 173
+ 0252           ;            switch2 = 1;          // encoder2 switch is pressed
+ 0252 81E0              ldi R24,1
+ 0254 90E0              ldi R25,0
+ 0256 90930100          sts _switch2+1,R25
+ 025A 80930000          sts _switch2,R24
+ 025E                   .dbline 174
+ 025E           ;                if ((screen_display != SETUP_SCREEN) && (screen_display != SYSTEM_SETUP_SCREEN) && (screen_display != ASSIGN_SETUP_SCREEN) && (screen_display != VERSION_SCREEN) && (screen_display != LEFT_MIX_SCREEN) && (screen_display != RIGHT_MIX_SCREEN) && (screen_display != INPUT_SCREEN))
+ 025E 20900000          lds R2,_screen_display
+ 0262 822D              mov R24,R2
+ 0264 8536              cpi R24,101
+ 0266 89F1              breq L35
+ 0268           X25:
+ 0268 8436              cpi R24,100
+ 026A 79F1              breq L35
+ 026C           X26:
+ 026C 8736              cpi R24,103
+ 026E 69F1              breq L35
+ 0270           X27:
+ 0270 8836              cpi R24,104
+ 0272 59F1              breq L35
+ 0274           X28:
+ 0274 8B30              cpi R24,11
+ 0276 49F1              breq L35
+ 0278           X29:
+ 0278 8C30              cpi R24,12
+ 027A 39F1              breq L35
+ 027C           X30:
+ 027C 8636              cpi R24,102
+ 027E 29F1              breq L35
+ 0280           X31:
+ 0280                   .dbline 175
+ 0280           ;                {
+ 0280                   .dbline 176
+ 0280           ;                   screen_display = VOLUME_SCREEN;
+ 0280 8AE0              ldi R24,10
+ 0282 80930000          sts _screen_display,R24
+ 0286                   .dbline 178
+ 0286           ;                         
+ 0286           ;                       communication_mode = VOLUME_SCREEN;
+ 0286 80930000          sts _communication_mode,R24
+ 028A                   .dbline 200
+ 028A           ;                         
+ 028A           ; /* Ali-Rem Start
+ 028A           ;                        if (mute == NO)
+ 028A           ;                        {
+ 028A           ;                           mute = YES;
+ 028A           ;                               SIEMENS8_lcd_display(mute_temp);
+ 028A           ;                                // changed october 19, 2006
+ 028A           ;                                //if (volume < Volume_Max)
+ 028A           ;                               if (volume < (Volume_Max+1))
+ 028A           ;                                  mute_level = volume;
+ 028A           ;                               volume = 255;
+ 028A           ;                        }
+ 028A           ;                    else
+ 028A           ;                        {
+ 028A           ;                           mute = NO;
+ 028A           ;                               volume = mute_level;
+ 028A           ;                               PROCESS_VOLUME_INFORMATION(volume);
+ 028A           ;                               SIEMENS8_lcd_display(line5);
+ 028A           ;                        }
+ 028A           ; //Ali-Rem End */      
+ 028A           ; //Ali-Add Start
+ 028A           ;                   pairEncoderPressed = YES;
+ 028A 81E0              ldi R24,1
+ 028C 80930000          sts _pairEncoderPressed,R24
+ 0290                   .dbline 201
+ 0290           ;                       encoderSwitchToggle = ~encoderSwitchToggle;
+ 0290 20900000          lds R2,_encoderSwitchToggle
+ 0294 30900100          lds R3,_encoderSwitchToggle+1
+ 0298 2094              com R2
+ 029A 3094              com R3
+ 029C 30920100          sts _encoderSwitchToggle+1,R3
+ 02A0 20920000          sts _encoderSwitchToggle,R2
+ 02A4                   .dbline 203
+ 02A4           ; //Ali-Add End                          
+ 02A4           ;            }
+ 02A4                   .dbline 204
+ 02A4           ;       }
+ 02A4                   .dbline 205
+ 02A4           ;    }
+ 02A4 12C0              xjmp L35
+ 02A6           L34:
+ 02A6                   .dbline 207
+ 02A6           ;    else
+ 02A6           ;    {
+ 02A6                   .dbline 209
+ 02A6           ;       // encoder2 switch is not pressed
+ 02A6           ;       if (switch2 == 1)
+ 02A6 80910000          lds R24,_switch2
+ 02AA 90910100          lds R25,_switch2+1
+ 02AE 8130              cpi R24,1
+ 02B0 E0E0              ldi R30,0
+ 02B2 9E07              cpc R25,R30
+ 02B4 51F4              brne L40
+ 02B6           X32:
+ 02B6                   .dbline 210
+ 02B6           ;       { //Ali-Add
+ 02B6                   .dbline 211
+ 02B6           ;            release2 = 1;
+ 02B6 81E0              ldi R24,1
+ 02B8 80930000          sts _release2,R24
+ 02BC                   .dbline 213
+ 02BC           ; //Ali_Add Start
+ 02BC           ;                if (pairEncoderPressed)
+ 02BC 20900000          lds R2,_pairEncoderPressed
+ 02C0 2220              tst R2
+ 02C2 19F0              breq L42
+ 02C4           X33:
+ 02C4                   .dbline 214
+ 02C4           ;                   pairEncoderPressed = NO;
+ 02C4 2224              clr R2
+ 02C6 20920000          sts _pairEncoderPressed,R2
+ 02CA           L42:
+ 02CA                   .dbline 216
+ 02CA           ;                       
+ 02CA           ;       }                       
+ 02CA           L40:
+ 02CA                   .dbline 218
+ 02CA           ; //Ali-Add End
+ 02CA           ;    }
+ 02CA           L35:
+ 02CA                   .dbline -2
+ 02CA           L33:
+ 02CA                   .dbline 0 ; func end
+ 02CA 0895              ret
+ 02CC                   .dbsym r encoder2 16 c
+ 02CC                   .dbend
+ 02CC           ; }     
+ 02CC           ; 

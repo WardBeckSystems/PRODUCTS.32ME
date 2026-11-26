@@ -1,0 +1,21 @@
+Added Component: Designator=P3(PAN500)
+Added Component: Designator=TB1(PHEN3)
+Added Component: Designator=TB2(PHEN3)
+Added Pin To Net: NetName=GND Pin=P3-5
+Added Pin To Net: NetName=GND Pin=TB1-3
+Added Pin To Net: NetName=GND Pin=TB2-3
+Added Pin To Net: NetName=NetP3_1 Pin=P3-1
+Added Pin To Net: NetName=NetP3_1 Pin=TB2-1
+Added Net: Name=NetP3_1
+Added Pin To Net: NetName=NetP3_2 Pin=P3-2
+Added Pin To Net: NetName=NetP3_2 Pin=TB2-2
+Added Net: Name=NetP3_2
+Added Pin To Net: NetName=NetP3_3 Pin=P3-3
+Added Pin To Net: NetName=NetP3_3 Pin=TB1-1
+Added Net: Name=NetP3_3
+Added Pin To Net: NetName=NetP3_4 Pin=P3-4
+Added Pin To Net: NetName=NetP3_4 Pin=TB1-2
+Added Net: Name=NetP3_4
+Added Member To Class: ClassName=32ME_DB25_Boards Member=Component P3 PAN500
+Added Member To Class: ClassName=32ME_DB25_Boards Member=Component TB1 {Value}
+Added Member To Class: ClassName=32ME_DB25_Boards Member=Component TB2 {Value}

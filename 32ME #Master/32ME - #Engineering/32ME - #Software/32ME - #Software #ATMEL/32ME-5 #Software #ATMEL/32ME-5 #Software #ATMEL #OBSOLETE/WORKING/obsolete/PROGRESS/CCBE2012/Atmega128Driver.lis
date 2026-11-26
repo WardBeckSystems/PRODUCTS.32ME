@@ -1,0 +1,492 @@
+                        .module Atmega128Driver.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\WBSProducts\ME\32ME\Software\ATMEL\ams8-5\WORKING\CURRENT\Atmega128Driver.c
+ 0000                   .dbfunc e atmelReadPin _atmelReadPin fI
+ 0000           ;           data -> R10,R11
+ 0000           ;            pin -> R18,R19
+ 0000           ;           port -> R16,R17
+                        .even
+ 0000           _atmelReadPin::
+ 0000 AA92              st -y,R10
+ 0002 BA92              st -y,R11
+ 0004                   .dbline -1
+ 0004                   .dbline 34
+ 0004           ; /********************************************************************************/
+ 0004           ; /*                    Name:   Atmega128Driver.c                                                                               */
+ 0004           ; /*                                                                                                                                                            */
+ 0004           ; /*    Descriptions:   Driver for ATmega128                                                                */                                                                                                                                                          
+ 0004           ; /*                                                                                                                                                            */
+ 0004           ; /*        Revision:   June 2012                       Peter Lo                                                        */
+ 0004           ; /*                                    - Created                                                                                                       */
+ 0004           ; /********************************************************************************/
+ 0004           ; 
+ 0004           ; 
+ 0004           ; #include "Atmega128Driver.h"
+ 0004           ; 
+ 0004           ; 
+ 0004           ; /********************************************************************************/
+ 0004           ; /*                    Name:   atmelReadPin                                                                                    */
+ 0004           ; /*                                                                                                                                                            */
+ 0004           ; /*      Parameters:   *(volatile unsigned char *)port, int pin                                    */
+ 0004           ; /*                                    - Port location of pin. Options: PORTA, PORTB, PORTC,       */
+ 0004           ; /*                                      PORTD PORTE, PORTF, PORTG                                             */      
+ 0004           ; /*                                    - Pin location. Options: 00000001, 00000010, 00000100,      */
+ 0004           ; /*                                      00001000, 00010000, 00100000, 01000000, 10000000          */                                                                                                                                                          
+ 0004           ; /*                                                                                                                                                            */
+ 0004           ; /*  Return Value:     int data
+ 0004           ; /*                                    - data read from specified input pin.  Data is returned
+ 0004           ; /*                                      in bit position of specified pin.  All other bits masked      */
+ 0004           ; /*                                      to equal 0.
+ 0004           ; /*
+ 0004           ; /*    Descriptions:   Read data from [pin] of [port].                                                     */
+ 0004           ; /*                                                                                                                                                            */
+ 0004           ; /********************************************************************************/
+ 0004           ; 
+ 0004           ; 
+ 0004           ; int atmelReadPin(volatile unsigned char *port, int pin)
+ 0004           ; {
+ 0004                   .dbline 37
+ 0004           ;        int data;
+ 0004           ;        
+ 0004           ;        if (port == (volatile unsigned char *)0x22)
+ 0004 0232              cpi R16,34
+ 0006 E0E0              ldi R30,0
+ 0008 1E07              cpc R17,R30
+ 000A 29F4              brne L2
+ 000C           X0:
+ 000C                   .dbline 38
+ 000C           ;        {
+ 000C                   .dbline 39
+ 000C           ;               data = PINA;
+ 000C A9B2              in R10,0x19
+ 000E BB24              clr R11
+ 0010                   .dbline 40
+ 0010           ;               data &= pin;
+ 0010 A222              and R10,R18
+ 0012 B322              and R11,R19
+ 0014                   .dbline 41
+ 0014           ;        }
+ 0014 36C0              xjmp L3
+ 0016           L2:
+ 0016                   .dbline 42
+ 0016           ;        else if (port == (volatile unsigned char *)0x25)
+ 0016 0532              cpi R16,37
+ 0018 E0E0              ldi R30,0
+ 001A 1E07              cpc R17,R30
+ 001C 29F4              brne L4
+ 001E           X1:
+ 001E                   .dbline 43
+ 001E           ;        {
+ 001E                   .dbline 44
+ 001E           ;               data = PINB;
+ 001E A6B2              in R10,0x16
+ 0020 BB24              clr R11
+ 0022                   .dbline 45
+ 0022           ;               data &= pin;
+ 0022 A222              and R10,R18
+ 0024 B322              and R11,R19
+ 0026                   .dbline 46
+ 0026           ;        }
+ 0026 2DC0              xjmp L5
+ 0028           L4:
+ 0028                   .dbline 47
+ 0028           ;        else if (port == (volatile unsigned char *)0x28)
+ 0028 0832              cpi R16,40
+ 002A E0E0              ldi R30,0
+ 002C 1E07              cpc R17,R30
+ 002E 29F4              brne L6
+ 0030           X2:
+ 0030                   .dbline 48
+ 0030           ;        {
+ 0030                   .dbline 49
+ 0030           ;               data = PINC;
+ 0030 A3B2              in R10,0x13
+ 0032 BB24              clr R11
+ 0034                   .dbline 50
+ 0034           ;               data &= pin;
+ 0034 A222              and R10,R18
+ 0036 B322              and R11,R19
+ 0038                   .dbline 51
+ 0038           ;        }
+ 0038 24C0              xjmp L7
+ 003A           L6:
+ 003A                   .dbline 52
+ 003A           ;        else if (port == (volatile unsigned char *)0x2B)
+ 003A 0B32              cpi R16,43
+ 003C E0E0              ldi R30,0
+ 003E 1E07              cpc R17,R30
+ 0040 29F4              brne L8
+ 0042           X3:
+ 0042                   .dbline 53
+ 0042           ;        {
+ 0042                   .dbline 54
+ 0042           ;               data = PIND;
+ 0042 A0B2              in R10,0x10
+ 0044 BB24              clr R11
+ 0046                   .dbline 55
+ 0046           ;               data &= pin;
+ 0046 A222              and R10,R18
+ 0048 B322              and R11,R19
+ 004A                   .dbline 56
+ 004A           ;        }
+ 004A 1BC0              xjmp L9
+ 004C           L8:
+ 004C                   .dbline 57
+ 004C           ;        else if (port == (volatile unsigned char *)0x2E)
+ 004C 0E32              cpi R16,46
+ 004E E0E0              ldi R30,0
+ 0050 1E07              cpc R17,R30
+ 0052 29F4              brne L10
+ 0054           X4:
+ 0054                   .dbline 58
+ 0054           ;        {
+ 0054                   .dbline 59
+ 0054           ;               data = PINE;
+ 0054 A1B0              in R10,0x1
+ 0056 BB24              clr R11
+ 0058                   .dbline 60
+ 0058           ;               data &= pin;
+ 0058 A222              and R10,R18
+ 005A B322              and R11,R19
+ 005C                   .dbline 61
+ 005C           ;        }
+ 005C 12C0              xjmp L11
+ 005E           L10:
+ 005E                   .dbline 62
+ 005E           ;        else if (port == (volatile unsigned char *)0x31)
+ 005E 0133              cpi R16,49
+ 0060 E0E0              ldi R30,0
+ 0062 1E07              cpc R17,R30
+ 0064 29F4              brne L12
+ 0066           X5:
+ 0066                   .dbline 63
+ 0066           ;        {
+ 0066                   .dbline 64
+ 0066           ;               data = PINF;
+ 0066 A0B0              in R10,0x0
+ 0068 BB24              clr R11
+ 006A                   .dbline 65
+ 006A           ;               data &= pin;
+ 006A A222              and R10,R18
+ 006C B322              and R11,R19
+ 006E                   .dbline 66
+ 006E           ;        }
+ 006E 09C0              xjmp L13
+ 0070           L12:
+ 0070                   .dbline 67
+ 0070           ;        else if (port == (volatile unsigned char *)0x34)
+ 0070 0433              cpi R16,52
+ 0072 E0E0              ldi R30,0
+ 0074 1E07              cpc R17,R30
+ 0076 29F4              brne L14
+ 0078           X6:
+ 0078                   .dbline 68
+ 0078           ;        {
+ 0078                   .dbline 69
+ 0078           ;               data = PING;
+ 0078 A0906300          lds R10,99
+ 007C BB24              clr R11
+ 007E                   .dbline 70
+ 007E           ;               data &= pin;
+ 007E A222              and R10,R18
+ 0080 B322              and R11,R19
+ 0082                   .dbline 71
+ 0082           ;        }
+ 0082           L14:
+ 0082           L13:
+ 0082           L11:
+ 0082           L9:
+ 0082           L7:
+ 0082           L5:
+ 0082           L3:
+ 0082                   .dbline 72
+ 0082           ;        return data;
+ 0082 8501              movw R16,R10
+ 0084                   .dbline -2
+ 0084           L1:
+ 0084                   .dbline 0 ; func end
+ 0084 B990              ld R11,y+
+ 0086 A990              ld R10,y+
+ 0088 0895              ret
+ 008A                   .dbsym r data 10 I
+ 008A                   .dbsym r pin 18 I
+ 008A                   .dbsym r port 16 pc
+ 008A                   .dbend
+ 008A                   .dbfunc e atmelWrite _atmelWrite fV
+ 008A           ;    writeStatus -> R20,R21
+ 008A           ;              i -> R10,R11
+ 008A           ;     countShift -> R10,R11
+ 008A           ;           data -> y+4
+ 008A           ;         setPin -> R18,R19
+ 008A           ;        setPort -> R16,R17
+                        .even
+ 008A           _atmelWrite::
+ 008A 0E940000          xcall push_xgset300C
+ 008E                   .dbline -1
+ 008E                   .dbline 93
+ 008E           ; 
+ 008E           ; }
+ 008E           ; 
+ 008E           ; /********************************************************************************/
+ 008E           ; /*                    Name:   atmelWrite                                                                                              */
+ 008E           ; /*                                                                                                                                                            */
+ 008E           ; /*      Parameters:   int port, int pin, int data                                                                 */
+ 008E           ; /*                                    - Port location of pin. Options: PORTA, PORTB, PORTC,       */
+ 008E           ; /*                                      PORTD PORTE, PORTF, PORTG                                             */      
+ 008E           ; /*                                    - Pin location. Options: 00000001, 00000010, 00000100,      */
+ 008E           ; /*                                      00001000, 00010000, 00100000, 01000000, 10000000              */                                                                                      
+ 008E           ; /*                                    - sets output pin high or low. Options: ONE, ZERO                       */       
+ 008E           ; /*                                                                                                                                                            */
+ 008E           ; /*                                                                                                                                                            */
+ 008E           ; /*  Return Value:     None                                                                                            */
+ 008E           ; /*                                                                                                                                                            */
+ 008E           ; /*    Descriptions:   Write [data] to [pin] of [port].                                                        */
+ 008E           ; /*                                                                                                                                                            */
+ 008E           ; /********************************************************************************/
+ 008E           ; void atmelWrite(volatile unsigned char *setPort, int setPin, int data )
+ 008E           ; {
+ 008E                   .dbline 94
+ 008E           ;       int countShift=0, i=0, writeStatus=1;
+ 008E                   .dbline 94
+ 008E AA24              clr R10
+ 0090 BB24              clr R11
+ 0092                   .dbline 94
+ 0092 41E0              ldi R20,1
+ 0094 50E0              ldi R21,0
+ 0096                   .dbline 96
+ 0096           ;       // locates the bit position of pin
+ 0096           ;       if (data == 1)
+ 0096 8C81              ldd R24,y+4
+ 0098 9D81              ldd R25,y+5
+ 009A 8130              cpi R24,1
+ 009C E0E0              ldi R30,0
+ 009E 9E07              cpc R25,R30
+ 00A0 39F4              brne L17
+ 00A2           X7:
+ 00A2                   .dbline 97
+ 00A2           ;       {
+ 00A2                   .dbline 99
+ 00A2           ;          // write data to port
+ 00A2           ;          *setPort |= setPin;
+ 00A2 F801              movw R30,R16
+ 00A4 2080              ldd R2,z+0
+ 00A6 3324              clr R3
+ 00A8 222A              or R2,R18
+ 00AA 332A              or R3,R19
+ 00AC 2082              std z+0,R2
+ 00AE                   .dbline 100
+ 00AE           ;       }
+ 00AE 09C0              xjmp L18
+ 00B0           L17:
+ 00B0                   .dbline 102
+ 00B0           ;       else
+ 00B0           ;       {
+ 00B0                   .dbline 104
+ 00B0           ;               // write data to port
+ 00B0           ;               *setPort &= ~setPin;
+ 00B0 1901              movw R2,R18
+ 00B2 2094              com R2
+ 00B4 3094              com R3
+ 00B6 F801              movw R30,R16
+ 00B8 4080              ldd R4,z+0
+ 00BA 5524              clr R5
+ 00BC 4220              and R4,R2
+ 00BE 5320              and R5,R3
+ 00C0 4082              std z+0,R4
+ 00C2                   .dbline 105
+ 00C2           ;       }
+ 00C2           L18:
+ 00C2                   .dbline -2
+ 00C2           L16:
+ 00C2                   .dbline 0 ; func end
+ 00C2 0C940000          xjmp pop_xgset300C
+ 00C6                   .dbsym r writeStatus 20 I
+ 00C6                   .dbsym r i 10 I
+ 00C6                   .dbsym r countShift 10 I
+ 00C6                   .dbsym l data 4 I
+ 00C6                   .dbsym r setPin 18 I
+ 00C6                   .dbsym r setPort 16 pc
+ 00C6                   .dbend
+ 00C6                   .dbfunc e atmelIOPortInit _atmelIOPortInit fV
+ 00C6           ;       porttemp -> R14,R15
+ 00C6           ;        ddrtemp -> R10,R11
+ 00C6           ; setPullDirection -> R22,R23
+ 00C6           ;   setDirection -> R20,R21
+ 00C6           ;         setDDR -> R12,R13
+ 00C6           ;         setPin -> R18,R19
+ 00C6           ;        setPort -> R16,R17
+                        .even
+ 00C6           _atmelIOPortInit::
+ 00C6 0E940000          xcall push_xgsetF0FC
+ 00CA CA84              ldd R12,y+10
+ 00CC DB84              ldd R13,y+11
+ 00CE 4C85              ldd R20,y+12
+ 00D0 5D85              ldd R21,y+13
+ 00D2 6E85              ldd R22,y+14
+ 00D4 7F85              ldd R23,y+15
+ 00D6                   .dbline -1
+ 00D6                   .dbline 128
+ 00D6           ; }
+ 00D6           ; 
+ 00D6           ; /*******************************************************************************
+ 00D6           ; /* Name:               atmelIOPortInit 
+ 00D6           ; /* Parameters:                        setPort:        PORTA, PORTB, PORTC, PORTD, PORTE
+ 00D6           ; /*                                                                    PORTF, PORTG
+ 00D6           ; /*                                                                    -Group to which the IO port belongs
+ 00D6           ; /*                                             setPin:        00000001, 00000010, 00000100, 00001000, 00010000
+ 00D6           ; /*                                                                    00100000, 01000000, 10000000                                            
+ 00D6           ; /*                                                                    - Location of pin to intialize
+ 00D6           ; /*                               setDirection:        IOPORTIN, IOPORTOUT
+ 00D6           ; /*                                                                - sets pin as an input or output
+ 00D6           ; /*                       setPullDirection:    UP, DOWN
+ 00D6           ; /*                                                                    - Only neccessary when initializing pin as
+ 00D6           ; /*                                                                      an input. Will set the input pin to a pull
+ 00D6           ; /*                                                                      up or pull down state.        
+ 00D6           ; /*
+ 00D6           ; /* Return Value:                                      None
+ 00D6           ; /*
+ 00D6           ; /* Description:                                               Initializes specified ATmega pin.  
+ 00D6           ; /******************************************************************************/
+ 00D6           ; void atmelIOPortInit(volatile unsigned char *setPort, int setPin, volatile unsigned char *setDDR, int setDirection, int setPullDirection)
+ 00D6           ; {
+ 00D6                   .dbline 129
+ 00D6           ;         int ddrtemp = 0, porttemp=0;
+ 00D6 AA24              clr R10
+ 00D8 BB24              clr R11
+ 00DA                   .dbline 129
+ 00DA EE24              clr R14
+ 00DC FF24              clr R15
+ 00DE                   .dbline 131
+ 00DE           ;         
+ 00DE           ;         ddrtemp = DDRA;
+ 00DE AAB2              in R10,0x1a
+ 00E0 BB24              clr R11
+ 00E2                   .dbline 132
+ 00E2           ;         porttemp = PORTA;
+ 00E2 EBB2              in R14,0x1b
+ 00E4 FF24              clr R15
+ 00E6                   .dbline 135
+ 00E6           ;         
+ 00E6           ;          // PORTA pinx is an input
+ 00E6           ;          if (setDirection == IOPORTIN)
+ 00E6 4030              cpi R20,0
+ 00E8 4507              cpc R20,R21
+ 00EA 09F0              breq X12
+ 00EC 27C0              xjmp L20
+ 00EE           X12:
+ 00EE           X8:
+ 00EE                   .dbline 136
+ 00EE           ;          {
+ 00EE                   .dbline 138
+ 00EE           ;                 // set pinx as input 
+ 00EE           ;                 *setDDR &= ~setPin;
+ 00EE 1901              movw R2,R18
+ 00F0 2094              com R2
+ 00F2 3094              com R3
+ 00F4 F601              movw R30,R12
+ 00F6 4080              ldd R4,z+0
+ 00F8 5524              clr R5
+ 00FA 4220              and R4,R2
+ 00FC 5320              and R5,R3
+ 00FE 4082              std z+0,R4
+ 0100                   .dbline 139
+ 0100           ;                 ddrtemp = DDRA; 
+ 0100 AAB2              in R10,0x1a
+ 0102 BB24              clr R11
+ 0104                   .dbline 142
+ 0104           ; 
+ 0104           ;                 // configure input pinx as pull down 
+ 0104           ;                 if (setPullDirection == PULLDOWN)
+ 0104 6030              cpi R22,0
+ 0106 6707              cpc R22,R23
+ 0108 61F4              brne L22
+ 010A           X9:
+ 010A                   .dbline 143
+ 010A           ;                 {
+ 010A                   .dbline 144
+ 010A           ;                        *setPort &= ~setPin;
+ 010A 1901              movw R2,R18
+ 010C 2094              com R2
+ 010E 3094              com R3
+ 0110 F801              movw R30,R16
+ 0112 4080              ldd R4,z+0
+ 0114 5524              clr R5
+ 0116 4220              and R4,R2
+ 0118 5320              and R5,R3
+ 011A 4082              std z+0,R4
+ 011C                   .dbline 145
+ 011C           ;                        porttemp = PORTA;
+ 011C EBB2              in R14,0x1b
+ 011E FF24              clr R15
+ 0120                   .dbline 146
+ 0120           ;                 }
+ 0120 19C0              xjmp L21
+ 0122           L22:
+ 0122                   .dbline 148
+ 0122           ;                 // configure input pinx as pull up
+ 0122           ;                 else if (setPullDirection == PULLUP)
+ 0122 6130              cpi R22,1
+ 0124 E0E0              ldi R30,0
+ 0126 7E07              cpc R23,R30
+ 0128 A9F4              brne L21
+ 012A           X10:
+ 012A                   .dbline 149
+ 012A           ;                 {
+ 012A                   .dbline 150
+ 012A           ;                        *setPort |= setPin;
+ 012A F801              movw R30,R16
+ 012C 2080              ldd R2,z+0
+ 012E 3324              clr R3
+ 0130 222A              or R2,R18
+ 0132 332A              or R3,R19
+ 0134 2082              std z+0,R2
+ 0136                   .dbline 151
+ 0136           ;                        porttemp = PORTA;
+ 0136 EBB2              in R14,0x1b
+ 0138 FF24              clr R15
+ 013A                   .dbline 152
+ 013A           ;                 }
+ 013A                   .dbline 153
+ 013A           ;          }
+ 013A 0CC0              xjmp L21
+ 013C           L20:
+ 013C                   .dbline 155
+ 013C           ;          // PORTA pinx is an output
+ 013C           ;          else if (setDirection == IOPORTOUT)
+ 013C 4130              cpi R20,1
+ 013E E0E0              ldi R30,0
+ 0140 5E07              cpc R21,R30
+ 0142 41F4              brne L26
+ 0144           X11:
+ 0144                   .dbline 156
+ 0144           ;          {
+ 0144                   .dbline 158
+ 0144           ;                 // set pinx as output 
+ 0144           ;                 *setDDR |= setPin; 
+ 0144 F601              movw R30,R12
+ 0146 2080              ldd R2,z+0
+ 0148 3324              clr R3
+ 014A 222A              or R2,R18
+ 014C 332A              or R3,R19
+ 014E 2082              std z+0,R2
+ 0150                   .dbline 159
+ 0150           ;                 ddrtemp = DDRA;
+ 0150 AAB2              in R10,0x1a
+ 0152 BB24              clr R11
+ 0154                   .dbline 160
+ 0154           ;          }
+ 0154           L26:
+ 0154           L21:
+ 0154                   .dbline -2
+ 0154           L19:
+ 0154                   .dbline 0 ; func end
+ 0154 0C940000          xjmp pop_xgsetF0FC
+ 0158                   .dbsym r porttemp 14 I
+ 0158                   .dbsym r ddrtemp 10 I
+ 0158                   .dbsym r setPullDirection 22 I
+ 0158                   .dbsym r setDirection 20 I
+ 0158                   .dbsym r setDDR 12 pc
+ 0158                   .dbsym r setPin 18 I
+ 0158                   .dbsym r setPort 16 pc
+ 0158                   .dbend
+ 0158           ; }

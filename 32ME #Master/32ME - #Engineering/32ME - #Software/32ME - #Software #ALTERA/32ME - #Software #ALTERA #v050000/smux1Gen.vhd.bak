@@ -1,0 +1,84 @@
+-----------------------------------------------------------------------------
+-- Desc: Converts audio data from I64 MADI interface module to I2S format  --
+--			I64 interface module provides 8 parallel data pins each with 		--
+--			8 channels of 32 bit audio + aux.  therefore; mclk = 256 fsync		--
+--																									--
+--																									--
+--  Rev:		Peter Lo July 5, 2012 Created												--
+----------------------------------------------------------------------------- 
+
+LIBRARY ieee;
+USE ieee.std_logic_1164.ALL;
+USE ieee.std_logic_unsigned.all;
+
+ENTITY smux1Gen IS
+PORT
+(
+
+	smux1_mclk		: in	STD_LOGIC;
+	smux1_fsync		: in	STD_LOGIC;
+	smux1_data1		: out	STD_LOGIC;
+	smux1_data2		: out STD_LOGIC;
+	smux1_data3		: out STD_LOGIC;
+	smux1_data4		: out STD_LOGIC;
+	
+	smux1_mclk_out			: out	STD_LOGIC;
+	smux1_fsync_out		: out	STD_LOGIC;
+	
+	start_flag_out			: out STD_LOGIC;
+	
+	
+	
+	toggle		  : out STD_LOGIC:='0';
+	smux1_counter : out STD_LOGIC_VECTOR (8 DOWNTO 0);	
+	test1out : out std_logic:='0';
+	test2out : out std_logic:='0';
+	test3out : out std_logic:='0'
+	
+);
+  
+END smux1Gen;
+
+ARCHITECTURE a OF smux1Gen IS
+
+    SIGNAL smux1_pfsync   : STD_LOGIC:='0' ; 
+	 SIGNAL start_flag	  : STD_LOGIC:='0';
+	 SIGNAL data_counter	  : STD_LOGIC_VECTOR (8 DOWNTO 0):=(others =>'0');
+	 SIGNAL toggle_sig	  : STD_LOGIC:='0';
+	 
+    BEGIN
+      
+		process (smux1_mclk)
+		BEGIN
+			if rising_edge (smux1_mclk) then
+				if (smux1_pfsync > smux1_fsync) then
+					toggle_sig <= not toggle_sig;
+					toggle<= toggle_sig;
+					start_flag <= '1';
+					start_flag_out <= start_flag;
+					data_counter <= "000000000";
+					smux1_data1 <= data_counter(2);
+					data_counter <= data_counter +1;
+				elsif (start_flag = '1') then
+					smux1_data1 <= data_counter (2);
+					data_counter <= data_counter +1;
+				else
+					-- do nothing
+				
+				end if;
+				
+				smux1_pfsync <= smux1_fsync;
+				smux1_counter <= data_counter;
+			
+			end if;
+   
+			smux1_mclk_out <= smux1_mclk;
+			smux1_fsync_out <= smux1_fsync;
+   
+		end process;
+		
+		
+  
+  
+END a; 
+

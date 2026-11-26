@@ -1,0 +1,370 @@
+                        .module AMS8E1Iss3.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\WBSProducts\ME\32ME\Software\ATMEL\ams8-1\WORKING\CURRENT\AMS8E1Iss3.c
+ 0000                   .dbfunc e initialization _initialization fV
+                        .even
+ 0000           _initialization::
+ 0000                   .dbline -1
+ 0000                   .dbline 18
+ 0000           ; /******************************************************************************/
+ 0000           ; /**  Desc:  Atmega 128 I/O initialization for AMS8E-1 Iss3 board                       **/
+ 0000           ; /**   Rev:    Created June 25, 2012 - Peter Lo                                                                 **/
+ 0000           ; /**
+ 0000           ; /******************************************************************************/
+ 0000           ; 
+ 0000           ; #include "AMS8E1Iss3.h"
+ 0000           ; 
+ 0000           ; static void AMS832Or64SelectHigh(void);
+ 0000           ; static void AMS832Or64SelectLow(void);
+ 0000           ; 
+ 0000           ; static unsigned int pthirtyTwoGroupSelect;
+ 0000           ; 
+ 0000           ; 
+ 0000           ; /**************************************************************/
+ 0000           ; //call this routine to initialise all peripherals
+ 0000           ; void initialization(void)
+ 0000           ; {
+ 0000                   .dbline 21
+ 0000           ;  //stop errant interrupts until set up
+ 0000           ; 
+ 0000           ;  CLI();                                 //disable all interrupts
+ 0000 F894              cli
+ 0002                   .dbline 22
+ 0002           ;  XDIV  = 0x00;                          //xtal divider
+ 0002 2224              clr R2
+ 0004 2CBE              out 0x3c,R2
+ 0006                   .dbline 23
+ 0006           ;  XMCRA = 0x00;                          //external memory
+ 0006 20926D00          sts 109,R2
+ 000A                   .dbline 24
+ 000A           ;  port_init();
+ 000A 12D0              xcall _port_init
+ 000C                   .dbline 25
+ 000C           ;  spi_init();
+ 000C 0E940000          xcall _spi_init
+ 0010                   .dbline 26
+ 0010           ;  watchdog_init();
+ 0010 30D0              xcall _watchdog_init
+ 0012                   .dbline 27
+ 0012           ;  uart0_init();
+ 0012 0E940000          xcall _uart0_init
+ 0016                   .dbline 29
+ 0016           ;  //uart1_init(); plo removed only used on mlc8
+ 0016           ;  AMS8Init32Or64SelectIO(); // initialize group select I/O
+ 0016 31D0              xcall _AMS8Init32Or64SelectIO
+ 0018                   .dbline 30
+ 0018           ;  MCUCR = 0x00;
+ 0018 2224              clr R2
+ 001A 25BE              out 0x35,R2
+ 001C                   .dbline 31
+ 001C           ;  MCUCSR = 0x00;                         //JTAG enabled
+ 001C 24BE              out 0x34,R2
+ 001E                   .dbline 32
+ 001E           ;  EICRA = 0x00;                          //extended ext ints
+ 001E 20926A00          sts 106,R2
+ 0022                   .dbline 33
+ 0022           ;  EICRB = 0x00;                          //extended ext ints
+ 0022 2ABE              out 0x3a,R2
+ 0024                   .dbline 34
+ 0024           ;  EIMSK = 0x00;
+ 0024 29BE              out 0x39,R2
+ 0026                   .dbline 35
+ 0026           ;  TIMSK = 0x00;                          //timer interrupt sources
+ 0026 27BE              out 0x37,R2
+ 0028                   .dbline 36
+ 0028           ;  ETIMSK = 0x00;                 //extended timer interrupt sources
+ 0028 20927D00          sts 125,R2
+ 002C                   .dbline 37
+ 002C           ;  SEI();                                 //re-enable interrupts
+ 002C 7894              sei
+ 002E                   .dbline -2
+ 002E           L1:
+ 002E                   .dbline 0 ; func end
+ 002E 0895              ret
+ 0030                   .dbend
+ 0030                   .dbfunc e port_init _port_init fV
+                        .even
+ 0030           _port_init::
+ 0030                   .dbline -1
+ 0030                   .dbline 45
+ 0030           ; 
+ 0030           ;  //all peripherals are now initialised
+ 0030           ; }
+ 0030           ; /*********************************************************************/
+ 0030           ; // in the data direction registers 1 = output, 0 = input
+ 0030           ; 
+ 0030           ; void port_init(void)
+ 0030           ; {
+ 0030                   .dbline 46
+ 0030           ;  PORTA = 0xFF;
+ 0030 8FEF              ldi R24,255
+ 0032 8BBB              out 0x1b,R24
+ 0034                   .dbline 47
+ 0034           ;  DDRA  = 0xF0;
+ 0034 80EF              ldi R24,240
+ 0036 8ABB              out 0x1a,R24
+ 0038                   .dbline 51
+ 0038           ;  
+ 0038           ; //Ali-Rem PORTB = 0xF4;
+ 0038           ; //Ali-Rem DDRB  = 0xFB;
+ 0038           ;  PORTB = 0xE4; //Ali-Add
+ 0038 84EE              ldi R24,228
+ 003A 88BB              out 0x18,R24
+ 003C                   .dbline 52
+ 003C           ;  DDRB  = 0xE3; //Ali-Add
+ 003C 83EE              ldi R24,227
+ 003E 87BB              out 0x17,R24
+ 0040                   .dbline 54
+ 0040           ;  
+ 0040           ;  PORTC = 0xBF; //m103 output only
+ 0040 8FEB              ldi R24,191
+ 0042 85BB              out 0x15,R24
+ 0044                   .dbline 55
+ 0044           ;  DDRC  = 0xEF;
+ 0044 8FEE              ldi R24,239
+ 0046 84BB              out 0x14,R24
+ 0048                   .dbline 57
+ 0048           ;  
+ 0048           ;  PORTD = 0xFF;
+ 0048 8FEF              ldi R24,255
+ 004A 82BB              out 0x12,R24
+ 004C                   .dbline 58
+ 004C           ;  DDRD  = 0xBF;
+ 004C 8FEB              ldi R24,191
+ 004E 81BB              out 0x11,R24
+ 0050                   .dbline 60
+ 0050           ;  
+ 0050           ;  PORTE = 0xAF;
+ 0050 8FEA              ldi R24,175
+ 0052 83B9              out 0x3,R24
+ 0054                   .dbline 61
+ 0054           ;  DDRE  = 0x47;
+ 0054 87E4              ldi R24,71
+ 0056 82B9              out 0x2,R24
+ 0058                   .dbline 63
+ 0058           ;  
+ 0058           ;  PORTF = 0xFF;
+ 0058 8FEF              ldi R24,255
+ 005A 80936200          sts 98,R24
+ 005E                   .dbline 65
+ 005E           ;  //DDRF  = 0xFC;
+ 005E           ;  DDRF  = 0xF4;
+ 005E 84EF              ldi R24,244
+ 0060 80936100          sts 97,R24
+ 0064                   .dbline 67
+ 0064           ;  
+ 0064           ;  PORTG = 0x1B;
+ 0064 8BE1              ldi R24,27
+ 0066 80936500          sts 101,R24
+ 006A                   .dbline 68
+ 006A           ;  DDRG  = 0xFD;
+ 006A 8DEF              ldi R24,253
+ 006C 80936400          sts 100,R24
+ 0070                   .dbline -2
+ 0070           L2:
+ 0070                   .dbline 0 ; func end
+ 0070 0895              ret
+ 0072                   .dbend
+ 0072                   .dbfunc e watchdog_init _watchdog_init fV
+                        .even
+ 0072           _watchdog_init::
+ 0072                   .dbline -1
+ 0072                   .dbline 77
+ 0072           ;  
+ 0072           ;  
+ 0072           ;  
+ 0072           ; }
+ 0072           ; /******************************************************************/
+ 0072           ; //Watchdog initialisation
+ 0072           ; // prescale: 16K cycles
+ 0072           ; void watchdog_init(void)
+ 0072           ; {
+ 0072                   .dbline 78
+ 0072           ;  WDR(); //this prevents a timout on enabling
+ 0072 A895              wdr
+ 0074                   .dbline 79
+ 0074           ;  WDTCR = 0x08; //WATCHDOG ENABLED - dont forget to issue WDRs
+ 0074 88E0              ldi R24,8
+ 0076 81BD              out 0x21,R24
+ 0078                   .dbline -2
+ 0078           L3:
+ 0078                   .dbline 0 ; func end
+ 0078 0895              ret
+ 007A                   .dbend
+ 007A                   .dbfunc e AMS8Init32Or64SelectIO _AMS8Init32Or64SelectIO fV
+                        .even
+ 007A           _AMS8Init32Or64SelectIO::
+ 007A 2697              sbiw R28,6
+ 007C                   .dbline -1
+ 007C                   .dbline 83
+ 007C           ; }
+ 007C           ; 
+ 007C           ; void AMS8Init32Or64SelectIO (void)
+ 007C           ; {
+ 007C                   .dbline 84
+ 007C           ;        atmelIOPortInit (&AMS832OR64SELPORT, BIT(AMS832OR64SELPIN), &AMS832OR64SELDDR, IOPORTOUT, PULLDOWN);
+ 007C 2224              clr R2
+ 007E 3324              clr R3
+ 0080 3D82              std y+5,R3
+ 0082 2C82              std y+4,R2
+ 0084 81E0              ldi R24,1
+ 0086 90E0              ldi R25,0
+ 0088 9B83              std y+3,R25
+ 008A 8A83              std y+2,R24
+ 008C 84E3              ldi R24,52
+ 008E 9983              std y+1,R25
+ 0090 8883              std y+0,R24
+ 0092 21E0              ldi R18,1
+ 0094 30E0              ldi R19,0
+ 0096 05E3              ldi R16,53
+ 0098 10E0              ldi R17,0
+ 009A 0E940000          xcall _atmelIOPortInit
+ 009E                   .dbline 85
+ 009E           ;        AMS832Or64SelectLow();
+ 009E 29D0              xcall _AMS832Or64SelectLow
+ 00A0                   .dbline -2
+ 00A0           L4:
+ 00A0                   .dbline 0 ; func end
+ 00A0 2696              adiw R28,6
+ 00A2 0895              ret
+ 00A4                   .dbend
+ 00A4                   .dbfunc e AMS8Check32Or64Select _AMS8Check32Or64Select fV
+ 00A4           ; thirtyTwoGroupSelect -> R10,R11
+                        .even
+ 00A4           _AMS8Check32Or64Select::
+ 00A4 AA92              st -y,R10
+ 00A6 BA92              st -y,R11
+ 00A8 5801              movw R10,R16
+ 00AA                   .dbline -1
+ 00AA                   .dbline 96
+ 00AA           ;        
+ 00AA           ; }
+ 00AA           ; //=======================================================//
+ 00AA           ; //  Name: AMS8Check32Or64Select                                                        //
+ 00AA           ; //  Desc: Function checks to see if 32/64 group selector //
+ 00AA           ; //              has been toggled.  If so, change of state is   //
+ 00AA           ; //              indicated to fpga.                                                     //
+ 00AA           ; //                                                                                                             //
+ 00AA           ; //=======================================================//
+ 00AA           ; void AMS8Check32Or64Select (unsigned int thirtyTwoGroupSelect)
+ 00AA           ; {
+ 00AA                   .dbline 97
+ 00AA           ;        if (pthirtyTwoGroupSelect != thirtyTwoGroupSelect)
+ 00AA 20900000          lds R2,_pthirtyTwoGroupSelect
+ 00AE 30900100          lds R3,_pthirtyTwoGroupSelect+1
+ 00B2 2A14              cp R2,R10
+ 00B4 3B04              cpc R3,R11
+ 00B6 49F0              breq L6
+ 00B8           X0:
+ 00B8                   .dbline 98
+ 00B8           ;        {
+ 00B8                   .dbline 100
+ 00B8           ;                
+ 00B8           ;                if (thirtyTwoGroupSelect == 0)
+ 00B8 AA20              tst R10
+ 00BA 29F4              brne L8
+ 00BC BB20              tst R11
+ 00BE 19F4              brne L8
+ 00C0           X1:
+ 00C0                   .dbline 101
+ 00C0           ;                {
+ 00C0                   .dbline 102
+ 00C0           ;                       AMS832Or64SelectLow();
+ 00C0 18D0              xcall _AMS832Or64SelectLow
+ 00C2                   .dbline 103
+ 00C2           ;                       NOP();
+ 00C2 0000              nop
+ 00C4                   .dbline 104
+ 00C4           ;                }
+ 00C4 02C0              xjmp L9
+ 00C6           L8:
+ 00C6                   .dbline 106
+ 00C6           ;                else
+ 00C6           ;                {
+ 00C6                   .dbline 107
+ 00C6           ;                       AMS832Or64SelectHigh();
+ 00C6 08D0              xcall _AMS832Or64SelectHigh
+ 00C8                   .dbline 108
+ 00C8           ;                       NOP();
+ 00C8 0000              nop
+ 00CA                   .dbline 109
+ 00CA           ;                }
+ 00CA           L9:
+ 00CA                   .dbline 110
+ 00CA           ;        }
+ 00CA           L6:
+ 00CA                   .dbline 112
+ 00CA           ;        
+ 00CA           ;        pthirtyTwoGroupSelect = thirtyTwoGroupSelect;
+ 00CA B0920100          sts _pthirtyTwoGroupSelect+1,R11
+ 00CE A0920000          sts _pthirtyTwoGroupSelect,R10
+ 00D2                   .dbline -2
+ 00D2           L5:
+ 00D2                   .dbline 0 ; func end
+ 00D2 B990              ld R11,y+
+ 00D4 A990              ld R10,y+
+ 00D6 0895              ret
+ 00D8                   .dbsym r thirtyTwoGroupSelect 10 i
+ 00D8                   .dbend
+ 00D8                   .dbfunc s AMS832Or64SelectHigh _AMS832Or64SelectHigh fV
+                        .even
+ 00D8           _AMS832Or64SelectHigh:
+ 00D8 2297              sbiw R28,2
+ 00DA                   .dbline -1
+ 00DA                   .dbline 116
+ 00DA           ; }
+ 00DA           ; 
+ 00DA           ; static void AMS832Or64SelectHigh(void)
+ 00DA           ; {
+ 00DA                   .dbline 117
+ 00DA           ;         atmelWrite (&AMS832OR64SELPORT, BIT(AMS832OR64SELPIN), 1);
+ 00DA 81E0              ldi R24,1
+ 00DC 90E0              ldi R25,0
+ 00DE 9983              std y+1,R25
+ 00E0 8883              std y+0,R24
+ 00E2 21E0              ldi R18,1
+ 00E4 30E0              ldi R19,0
+ 00E6 05E3              ldi R16,53
+ 00E8 10E0              ldi R17,0
+ 00EA 0E940000          xcall _atmelWrite
+ 00EE                   .dbline -2
+ 00EE           L10:
+ 00EE                   .dbline 0 ; func end
+ 00EE 2296              adiw R28,2
+ 00F0 0895              ret
+ 00F2                   .dbend
+ 00F2                   .dbfunc s AMS832Or64SelectLow _AMS832Or64SelectLow fV
+                        .even
+ 00F2           _AMS832Or64SelectLow:
+ 00F2 2297              sbiw R28,2
+ 00F4                   .dbline -1
+ 00F4                   .dbline 121
+ 00F4           ; }
+ 00F4           ; 
+ 00F4           ; static void AMS832Or64SelectLow(void)
+ 00F4           ; {
+ 00F4                   .dbline 122
+ 00F4           ;         atmelWrite (&AMS832OR64SELPORT, BIT(AMS832OR64SELPIN), 0);
+ 00F4 2224              clr R2
+ 00F6 3324              clr R3
+ 00F8 3982              std y+1,R3
+ 00FA 2882              std y+0,R2
+ 00FC 21E0              ldi R18,1
+ 00FE 30E0              ldi R19,0
+ 0100 05E3              ldi R16,53
+ 0102 10E0              ldi R17,0
+ 0104 0E940000          xcall _atmelWrite
+ 0108                   .dbline -2
+ 0108           L11:
+ 0108                   .dbline 0 ; func end
+ 0108 2296              adiw R28,2
+ 010A 0895              ret
+ 010C                   .dbend
+                        .area bss(ram, con, rel)
+ 0000                   .dbfile H:\Engineering\WBSProducts\ME\32ME\Software\ATMEL\ams8-1\WORKING\CURRENT\AMS8E1Iss3.c
+ 0000           _pthirtyTwoGroupSelect:
+ 0000                   .blkb 2
+ 0002                   .dbsym s pthirtyTwoGroupSelect _pthirtyTwoGroupSelect i
+ 0002           ; }
+ 0002           ; 
+ 0002           ; 

@@ -1,0 +1,1 @@
+uart0.o: H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\common.h C:\iccv7avr\include\iom128v.h C:\iccv7avr\include\macros.h C:\iccv7avr\include\eeprom.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\AMS8-5.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\mode5.h

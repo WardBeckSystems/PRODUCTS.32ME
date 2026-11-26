@@ -1,0 +1,55 @@
+--altaccumulate CARRY_CHAIN="MANUAL" CARRY_CHAIN_LENGTH=48 DEVICE_FAMILY="Cyclone IV E" LPM_REPRESENTATION="UNSIGNED" WIDTH_IN=19 WIDTH_OUT=26 clken clock data result sload
+--VERSION_BEGIN 11.1 cbx_altaccumulate 2011:10:31:21:11:05:SJ cbx_cycloneii 2011:10:31:21:11:05:SJ cbx_lpm_add_sub 2011:10:31:21:11:05:SJ cbx_mgl 2011:10:31:21:12:31:SJ cbx_stratix 2011:10:31:21:11:05:SJ cbx_stratixii 2011:10:31:21:11:05:SJ  VERSION_END
+
+
+-- Copyright (C) 1991-2011 Altera Corporation
+--  Your use of Altera Corporation's design tools, logic functions 
+--  and other software and tools, and its AMPP partner logic 
+--  functions, and any output files from any of the foregoing 
+--  (including device programming or simulation files), and any 
+--  associated documentation or information are expressly subject 
+--  to the terms and conditions of the Altera Program License 
+--  Subscription Agreement, Altera MegaCore Function License 
+--  Agreement, or other applicable license agreement, including, 
+--  without limitation, that your use is for the sole purpose of 
+--  programming logic devices manufactured by Altera and sold by 
+--  Altera or its authorized distributors.  Please refer to the 
+--  applicable agreement for further details.
+
+
+FUNCTION cycloneive_lcell_comb (cin, dataa, datab, datac, datad)
+WITH ( DONT_TOUCH, LUT_MASK, SUM_LUTC_INPUT)
+RETURNS ( combout, cout);
+
+--synthesis_resources = lut 26 reg 26 
+SUBDESIGN accum_enf
+( 
+	clken	:	input;
+	clock	:	input;
+	data[18..0]	:	input;
+	result[25..0]	:	output;
+	sload	:	input;
+) 
+VARIABLE 
+	acc_cella[25..0] : cycloneive_lcell_comb
+		WITH (
+			LUT_MASK = "96E8",
+			SUM_LUTC_INPUT = "cin"
+		);
+	acc_ffa[25..0] : dffeas;
+	data_wire[25..0]	: WIRE;
+
+BEGIN 
+	acc_cella[].cin = ( acc_cella[24..0].cout, B"0");
+	acc_cella[].dataa = acc_ffa[].q;
+	acc_cella[].datab = data_wire[];
+	acc_cella[].datad = B"11111111111111111111111111";
+	acc_ffa[].asdata = ( B"0000000", data[]);
+	acc_ffa[].clk = clock;
+	acc_ffa[].d = acc_cella[].combout;
+	acc_ffa[].ena = clken;
+	acc_ffa[].sload = sload;
+	data_wire[] = ( B"0000000", data[]);
+	result[] = acc_ffa[].q;
+END;
+--VALID FILE

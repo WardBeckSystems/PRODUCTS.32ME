@@ -1,0 +1,6 @@
+1. h3, h4 ,h5, h7 are mirrored.  Needs to be other way. temporarily fixed by swapping data_in and LE on ams8e-4 meter board.
+2. x2 body touching component c60
+3. Some standoffs are close to tracks!  Need more spacing.
+4. H5 pins 2, 4, 6, 8 not connected.
+5. PCB is too long.  when lid is placed on 32ME unit, it rubs against the end of pCB board where character display is located.  Nex revision of pcb board I must shorten the pcb board.
+

@@ -1,0 +1,3 @@
+//AMS8-5 for AMS8-1B
+
+void SHIFT_OUT(unsigned char data_out);

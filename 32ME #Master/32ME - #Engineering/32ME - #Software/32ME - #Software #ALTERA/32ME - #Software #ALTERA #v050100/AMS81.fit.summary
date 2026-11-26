@@ -1,0 +1,16 @@
+Fitter Status : Successful - Wed Feb 04 13:10:41 2015
+Quartus II 32-bit Version : 11.1 Build 173 11/01/2011 SJ Web Edition
+Revision Name : AMS81
+Top-level Entity Name : AMS81
+Family : Cyclone IV E
+Device : EP4CE30F23I7
+Timing Models : Final
+Total logic elements : 20,037 / 28,848 ( 69 % )
+    Total combinational functions : 18,328 / 28,848 ( 64 % )
+    Dedicated logic registers : 12,187 / 28,848 ( 42 % )
+Total registers : 12187
+Total pins : 233 / 329 ( 71 % )
+Total virtual pins : 0
+Total memory bits : 226,304 / 608,256 ( 37 % )
+Embedded Multiplier 9-bit elements : 47 / 132 ( 36 % )
+Total PLLs : 1 / 4 ( 25 % )

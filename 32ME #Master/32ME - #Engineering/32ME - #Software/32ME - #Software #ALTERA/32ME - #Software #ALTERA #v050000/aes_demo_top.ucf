@@ -1,0 +1,116 @@
+//------------------------------------------------------------------------------ 
+// Copyright (c) 2006 Xilinx, Inc. 
+// All Rights Reserved 
+//------------------------------------------------------------------------------ 
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /   Vendor: Xilinx 
+// \   \   \/    Author: John F. Snow, Advanced Product Division, Xilinx, Inc.
+//  \   \        Filename: $RCSfile: aes_demo_top.ucf,rcs $
+//  /   /        Date Last Modified:  $Date: 2006-08-31 14:58:47-06 $
+// /___/   /\    Date Created: May 2, 2006 
+// \   \  /  \ 
+//  \___\/\___\ 
+// 
+//
+// Revision History: 
+// $Log: aes_demo_top.ucf,rcs $
+// Revision 1.1  2006-08-31 14:58:47-06  jsnow
+// Modified AES Rx inputs to singled-ended LVCMOS due to changes
+// on the Spartan 3E board.
+//
+// Revision 1.0  2006-05-22 15:35:20-06  jsnow
+// Initial version.
+//
+//------------------------------------------------------------------------------ 
+//
+//     XILINX IS PROVIDING THIS DESIGN, CODE, OR INFORMATION "AS IS"
+//     SOLELY FOR USE IN DEVELOPING PROGRAMS AND SOLUTIONS FOR
+//     XILINX DEVICES.  BY PROVIDING THIS DESIGN, CODE, OR INFORMATION
+//     AS ONE POSSIBLE IMPLEMENTATION OF THIS FEATURE, APPLICATION
+//     OR STANDARD, XILINX IS MAKING NO REPRESENTATION THAT THIS
+//     IMPLEMENTATION IS FREE FROM ANY CLAIMS OF INFRINGEMENT,
+//     AND YOU ARE RESPONSIBLE FOR OBTAINING ANY RIGHTS YOU MAY REQUIRE
+//     FOR YOUR IMPLEMENTATION.  XILINX EXPRESSLY DISCLAIMS ANY
+//     WARRANTY WHATSOEVER WITH RESPECT TO THE ADEQUACY OF THE
+//     IMPLEMENTATION, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OR
+//     REPRESENTATIONS THAT THIS IMPLEMENTATION IS FREE FROM CLAIMS OF
+//     INFRINGEMENT, IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+//     FOR A PARTICULAR PURPOSE.
+//
+//------------------------------------------------------------------------------ 
+NET "clk_135M" TNM_NET = "clk_135M";
+TIMESPEC "TS_clk_135M" = PERIOD "clk_135M" 135 MHz HIGH 50% INPUT_JITTER 0.1 ns;
+
+NET "clk_audio_vcxo" TNM_NET = "clk_audio_vcxo";
+TIMESPEC "TS_clk_audio_vcxo" = PERIOD "clk_audio_vcxo" 25 MHz HIGH 50% INPUT_JITTER 0.1 ns;
+
+NET "aes1_rx" TIG;
+NET "aes2_rx" TIG;
+
+NET "PAD_aes1_rx"           LOC = "E7"  ;
+NET "PAD_aes1_tx_n"         LOC = "A2"  ;
+NET "PAD_aes1_tx_p"         LOC = "B2"  ;
+NET "PAD_aes2_rx"           LOC = "A5"  ;
+NET "PAD_aes2_tx_n"         LOC = "C5"  ; 
+NET "PAD_aes2_tx_p"         LOC = "D5"  ; 
+NET "PAD_audio_vcxo_dat"    LOC = "J6"  ; 
+NET "PAD_audio_vcxo_sclk"   LOC = "J2"  ; 
+NET "PAD_audio_vcxo_syncb"  LOC = "J1"  ; 
+NET "PAD_brev<0>"           LOC = "D15"  ; 
+NET "PAD_brev<1>"           LOC = "C15"  ; 
+NET "PAD_brev<2>"           LOC = "E14"  ; 
+NET "PAD_brev<3>"           LOC = "E15"  ; 
+NET "PAD_clk_135M_n"        LOC = "G11"  ;
+NET "PAD_clk_135M_p"        LOC = "F11"  ;
+NET "PAD_clk_audio_vcxo"    LOC = "W9"  ; 
+NET "PAD_grst"              LOC = "E19"  ; 
+NET "PAD_led_green<10>"     LOC = "C11" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_green<11>"     LOC = "B15" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_green<12>"     LOC = "D14" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_green<13>"     LOC = "A14" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_green<14>"     LOC = "C13" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_green<15>"     LOC = "D12" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_green<16>"     LOC = "F12" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_green<17>"     LOC = "E9"  | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_green<18>"     LOC = "J3"  | IOSTANDARD = LVCMOS33 ; 
+NET "PAD_led_green<1>"      LOC = "N1"  | IOSTANDARD = LVCMOS33 ; 
+NET "PAD_led_green<2>"      LOC = "D3"  | IOSTANDARD = LVCMOS33 ; 
+NET "PAD_led_green<3>"      LOC = "E4"  | IOSTANDARD = LVCMOS33 ; 
+NET "PAD_led_green<4>"      LOC = "B1"  | IOSTANDARD = LVCMOS33 ; 
+NET "PAD_led_green<5>"      LOC = "A8"  | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_green<6>"      LOC = "C7"  | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_green<7>"      LOC = "E8"  | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_green<8>"      LOC = "E16" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_green<9>"      LOC = "F14" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_red<10>"       LOC = "G7"  | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_red<11>"       LOC = "A15" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_red<12>"       LOC = "C14" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_red<13>"       LOC = "A13" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_red<14>"       LOC = "B13" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_red<15>"       LOC = "C12" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_red<16>"       LOC = "E12" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_red<17>"       LOC = "F9"  | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_red<18>"       LOC = "J4"  | IOSTANDARD = LVCMOS33 ; 
+NET "PAD_led_red<1>"        LOC = "N2"  | IOSTANDARD = LVCMOS33 ; 
+NET "PAD_led_red<2>"        LOC = "D2"  | IOSTANDARD = LVCMOS33 ; 
+NET "PAD_led_red<3>"        LOC = "E3"  | IOSTANDARD = LVCMOS33 ; 
+NET "PAD_led_red<4>"        LOC = "C1"  | IOSTANDARD = LVCMOS33 ; 
+NET "PAD_led_red<5>"        LOC = "A3"  | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_red<6>"        LOC = "A12" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_red<7>"        LOC = "C10" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_red<8>"        LOC = "E13" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_led_red<9>"        LOC = "F13" | IOSTANDARD = LVCMOS25 ; 
+NET "PAD_sw<0>"             LOC = "B20"  ; 
+NET "PAD_sw<10>"            LOC = "R16"  ; 
+NET "PAD_sw<11>"            LOC = "R19"  ; 
+NET "PAD_sw<1>"             LOC = "G15"  ; 
+NET "PAD_sw<2>"             LOC = "G18"  ; 
+NET "PAD_sw<3>"             LOC = "H14"  ; 
+NET "PAD_sw<4>"             LOC = "J15"  ; 
+NET "PAD_sw<5>"             LOC = "L18"  ; 
+NET "PAD_sw<6>"             LOC = "M20"  ; 
+NET "PAD_sw<7>"             LOC = "N14"  ; 
+NET "PAD_sw<8>"             LOC = "N20"  ; 
+NET "PAD_sw<9>"             LOC = "P15"  ; 
+NET "PAD_xo_135M_fsel"      LOC = "D9"  ; 

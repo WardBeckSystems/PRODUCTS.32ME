@@ -1,0 +1,174 @@
+Flow report for AMS81
+Wed Feb 04 13:12:01 2015
+Quartus II 32-bit Version 11.1 Build 173 11/01/2011 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Flow Summary
+  3. Flow Settings
+  4. Flow Non-Default Global Settings
+  5. Flow Elapsed Time
+  6. Flow OS Summary
+  7. Flow Log
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2011 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-------------------------------------------------------------------------------+
+; Flow Summary                                                                  ;
++------------------------------------+------------------------------------------+
+; Flow Status                        ; Successful - Wed Feb 04 13:12:01 2015    ;
+; Quartus II 32-bit Version          ; 11.1 Build 173 11/01/2011 SJ Web Edition ;
+; Revision Name                      ; AMS81                                    ;
+; Top-level Entity Name              ; AMS81                                    ;
+; Family                             ; Cyclone IV E                             ;
+; Device                             ; EP4CE30F23I7                             ;
+; Timing Models                      ; Final                                    ;
+; Total logic elements               ; 20,037 / 28,848 ( 69 % )                 ;
+;     Total combinational functions  ; 18,328 / 28,848 ( 64 % )                 ;
+;     Dedicated logic registers      ; 12,187 / 28,848 ( 42 % )                 ;
+; Total registers                    ; 12187                                    ;
+; Total pins                         ; 233 / 329 ( 71 % )                       ;
+; Total virtual pins                 ; 0                                        ;
+; Total memory bits                  ; 226,304 / 608,256 ( 37 % )               ;
+; Embedded Multiplier 9-bit elements ; 47 / 132 ( 36 % )                        ;
+; Total PLLs                         ; 1 / 4 ( 25 % )                           ;
++------------------------------------+------------------------------------------+
+
+
++-----------------------------------------+
+; Flow Settings                           ;
++-------------------+---------------------+
+; Option            ; Setting             ;
++-------------------+---------------------+
+; Start date & time ; 02/04/2015 12:47:23 ;
+; Main task         ; Compilation         ;
+; Revision Name     ; AMS81               ;
++-------------------+---------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Flow Non-Default Global Settings                                                                                                                                                                                  ;
++---------------------------------------------------+---------------------------------------------------------------------------------------------+---------------+-------------+-----------------------------------+
+; Assignment Name                                   ; Value                                                                                       ; Default Value ; Entity Name ; Section Id                        ;
++---------------------------------------------------+---------------------------------------------------------------------------------------------+---------------+-------------+-----------------------------------+
+; ADV_NETLIST_OPT_SYNTH_WYSIWYG_REMAP               ; On                                                                                          ; Off           ; --          ; --                                ;
+; COMPILER_SIGNATURE_ID                             ; 95642762272.142307204302008                                                                 ; --            ; --          ; --                                ;
+; CYCLONEII_OPTIMIZATION_TECHNIQUE                  ; Speed                                                                                       ; Balanced      ; --          ; --                                ;
+; CYCLONE_OPTIMIZATION_TECHNIQUE                    ; Speed                                                                                       ; Balanced      ; --          ; --                                ;
+; EDA_BOARD_DESIGN_SIGNAL_INTEGRITY_TOOL            ; IBIS (Signal Integrity)                                                                     ; <None>        ; --          ; --                                ;
+; EDA_OUTPUT_DATA_FORMAT                            ; Ibis                                                                                        ; --            ; --          ; eda_board_design_signal_integrity ;
+; ENABLE_SIGNALTAP                                  ; Off                                                                                         ; --            ; --          ; --                                ;
+; FITTER_EARLY_TIMING_ESTIMATE_MODE                 ; Pessimistic                                                                                 ; Realistic     ; --          ; --                                ;
+; FITTER_EFFORT                                     ; Standard Fit                                                                                ; Auto Fit      ; --          ; --                                ;
+; HUB_INSTANCE_NAME                                 ; auto_hub                                                                                    ; sld_hub_inst  ; --          ; --                                ;
+; IP_TOOL_NAME                                      ; ALTPLL                                                                                      ; --            ; --          ; --                                ;
+; IP_TOOL_NAME                                      ; ALTPLL                                                                                      ; --            ; --          ; --                                ;
+; IP_TOOL_NAME                                      ; ALTPLL                                                                                      ; --            ; --          ; --                                ;
+; IP_TOOL_NAME                                      ; ALTPLL                                                                                      ; --            ; --          ; --                                ;
+; IP_TOOL_NAME                                      ; ALTCLKCTRL                                                                                  ; --            ; --          ; --                                ;
+; IP_TOOL_VERSION                                   ; 10.1                                                                                        ; --            ; --          ; --                                ;
+; IP_TOOL_VERSION                                   ; 10.1                                                                                        ; --            ; --          ; --                                ;
+; IP_TOOL_VERSION                                   ; 11.1                                                                                        ; --            ; --          ; --                                ;
+; IP_TOOL_VERSION                                   ; 11.1                                                                                        ; --            ; --          ; --                                ;
+; IP_TOOL_VERSION                                   ; 11.1                                                                                        ; --            ; --          ; --                                ;
+; MAX_CORE_JUNCTION_TEMP                            ; 100                                                                                         ; --            ; --          ; --                                ;
+; MIN_CORE_JUNCTION_TEMP                            ; -40                                                                                         ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; C:/Ali/Projects/32ChannelMon/AMS8/Altera/v203/AMS81.dpf                                     ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; C:/Documents and Settings/Ward Beck/Desktop/ams81_32chan/altera/v203alioriginalv1/AMS81.dpf ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; H:/Engineering/WBSProducts/ME/32ME/Software/ALTERA/WORKING/CURRENT/AMS81.dpf                ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; altpll0.bsf                                                                                 ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; altpll0.cmp                                                                                 ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; altpll0.ppf                                                                                 ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; altpll1.bsf                                                                                 ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; altpll1_bb.v                                                                                ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; altpll1.ppf                                                                                 ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; plla.bsf                                                                                    ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; plla.cmp                                                                                    ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; plla.ppf                                                                                    ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; altpll2.bsf                                                                                 ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; altpll2.cmp                                                                                 ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; altpll2.ppf                                                                                 ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; altclkctrl0.bsf                                                                             ; --            ; --          ; --                                ;
+; MISC_FILE                                         ; altclkctrl0.cmp                                                                             ; --            ; --          ; --                                ;
+; OPTIMIZE_MULTI_CORNER_TIMING                      ; On                                                                                          ; Off           ; --          ; --                                ;
+; PARTITION_COLOR                                   ; 16764057                                                                                    ; --            ; --          ; Top                               ;
+; PARTITION_FITTER_PRESERVATION_LEVEL               ; PLACEMENT_AND_ROUTING                                                                       ; --            ; --          ; Top                               ;
+; PARTITION_NETLIST_TYPE                            ; SOURCE                                                                                      ; --            ; --          ; Top                               ;
+; PHYSICAL_SYNTHESIS_ASYNCHRONOUS_SIGNAL_PIPELINING ; On                                                                                          ; Off           ; --          ; --                                ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC                    ; On                                                                                          ; Off           ; --          ; --                                ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA           ; On                                                                                          ; Off           ; --          ; --                                ;
+; PHYSICAL_SYNTHESIS_EFFORT                         ; Extra                                                                                       ; Normal        ; --          ; --                                ;
+; PHYSICAL_SYNTHESIS_MAP_LOGIC_TO_MEMORY_FOR_AREA   ; On                                                                                          ; Off           ; --          ; --                                ;
+; PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION           ; On                                                                                          ; Off           ; --          ; --                                ;
+; PHYSICAL_SYNTHESIS_REGISTER_RETIMING              ; On                                                                                          ; Off           ; --          ; --                                ;
+; POWER_BOARD_THERMAL_MODEL                         ; None (CONSERVATIVE)                                                                         ; --            ; --          ; --                                ;
+; POWER_PRESET_COOLING_SOLUTION                     ; No Heat Sink With Still Air                                                                 ; --            ; --          ; --                                ;
+; POWER_USE_TA_VALUE                                ; 30                                                                                          ; 25            ; --          ; --                                ;
+; SEARCH_PATH                                       ; c:/ali/projects/32me/fpga/v050100/aesrxsrc                                                  ; --            ; --          ; --                                ;
+; USE_SIGNALTAP_FILE                                ; stp1.stp                                                                                    ; --            ; --          ; --                                ;
+; VERILOG_INPUT_VERSION                             ; SystemVerilog_2005                                                                          ; Verilog_2001  ; --          ; --                                ;
+; VERILOG_SHOW_LMF_MAPPING_MESSAGES                 ; Off                                                                                         ; --            ; --          ; --                                ;
+; VHDL_SHOW_LMF_MAPPING_MESSAGES                    ; Off                                                                                         ; --            ; --          ; --                                ;
++---------------------------------------------------+---------------------------------------------------------------------------------------------+---------------+-------------+-----------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------+
+; Flow Elapsed Time                                                                                                             ;
++---------------------------+--------------+-------------------------+---------------------+------------------------------------+
+; Module Name               ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
++---------------------------+--------------+-------------------------+---------------------+------------------------------------+
+; Analysis & Synthesis      ; 00:06:39     ; 1.0                     ; 429 MB              ; 00:06:06                           ;
+; Fitter                    ; 00:16:16     ; 1.0                     ; 616 MB              ; 00:15:55                           ;
+; Assembler                 ; 00:00:11     ; 1.0                     ; 348 MB              ; 00:00:08                           ;
+; TimeQuest Timing Analyzer ; 00:00:50     ; 1.0                     ; 418 MB              ; 00:00:48                           ;
+; EDA Netlist Writer        ; 00:00:10     ; 1.0                     ; 503 MB              ; 00:00:10                           ;
+; Total                     ; 00:24:06     ; --                      ; --                  ; 00:23:07                           ;
++---------------------------+--------------+-------------------------+---------------------+------------------------------------+
+
+
++-----------------------------------------------------------------------------------------+
+; Flow OS Summary                                                                         ;
++---------------------------+------------------+------------+------------+----------------+
+; Module Name               ; Machine Hostname ; OS Name    ; OS Version ; Processor type ;
++---------------------------+------------------+------------+------------+----------------+
+; Analysis & Synthesis      ; ALI-PC           ; Windows XP ; 5.1        ; i686           ;
+; Fitter                    ; ALI-PC           ; Windows XP ; 5.1        ; i686           ;
+; Assembler                 ; ALI-PC           ; Windows XP ; 5.1        ; i686           ;
+; TimeQuest Timing Analyzer ; ALI-PC           ; Windows XP ; 5.1        ; i686           ;
+; EDA Netlist Writer        ; ALI-PC           ; Windows XP ; 5.1        ; i686           ;
++---------------------------+------------------+------------+------------+----------------+
+
+
+------------
+; Flow Log ;
+------------
+quartus_map --read_settings_files=on --write_settings_files=off AMS81 -c AMS81
+quartus_fit --read_settings_files=off --write_settings_files=off AMS81 -c AMS81
+quartus_asm --read_settings_files=off --write_settings_files=off AMS81 -c AMS81
+quartus_sta AMS81 -c AMS81
+quartus_eda --read_settings_files=off --write_settings_files=off AMS81 -c AMS81
+
+
+

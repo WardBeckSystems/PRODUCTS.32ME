@@ -1,0 +1,6 @@
+Change Net Name : Old Net Name=NetP3_1 New Net Name=ANALOG_L_P
+Change Net Name : Old Net Name=NetP3_2 New Net Name=ANALOG_L_N
+Change Net Name : Old Net Name=NetP3_3 New Net Name=ANALOG_R_P
+Change Net Name : Old Net Name=NetP3_4 New Net Name=ANALOG_R_N
+Added Differential Pair: Name=ANALOG_L
+Added Differential Pair: Name=ANALOG_R

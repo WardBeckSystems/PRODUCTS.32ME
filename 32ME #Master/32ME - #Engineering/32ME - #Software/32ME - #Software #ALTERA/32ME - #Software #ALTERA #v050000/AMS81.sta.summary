@@ -1,0 +1,185 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 100C Model Setup 'MCLK_I64'
+Slack : -0.053
+TNS   : -1.438
+
+Type  : Slow 1200mV 100C Model Setup 'PLLOUT_I64_49M'
+Slack : 1.122
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Setup 'PLLOUT_I64_98M'
+Slack : 4.093
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Hold 'MCLK_I64'
+Slack : -0.396
+TNS   : -192.343
+
+Type  : Slow 1200mV 100C Model Hold 'PLLOUT_I64_98M'
+Slack : 0.340
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Hold 'PLLOUT_I64_49M'
+Slack : 0.397
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Recovery 'PLLOUT_I64_49M'
+Slack : 2.656
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Removal 'PLLOUT_I64_49M'
+Slack : 15.850
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'PLLOUT_I64_98M'
+Slack : 4.794
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'PLLOUT_I64_49M'
+Slack : 9.921
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'MCLK_I64'
+Slack : 40.208
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'TDM_OUT_SCLK_TP'
+Slack : 311.755
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'TDM_FSYNC_OUT'
+Slack : 10406.064
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'LRCLKOUT_I2S'
+Slack : 10406.121
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'FSYNC_I64'
+Slack : 20796.000
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Setup 'MCLK_I64'
+Slack : -0.139
+TNS   : -47.390
+
+Type  : Slow 1200mV -40C Model Setup 'PLLOUT_I64_49M'
+Slack : 2.520
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Setup 'PLLOUT_I64_98M'
+Slack : 5.067
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Hold 'MCLK_I64'
+Slack : -0.355
+TNS   : -181.033
+
+Type  : Slow 1200mV -40C Model Hold 'PLLOUT_I64_49M'
+Slack : 0.330
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Hold 'PLLOUT_I64_98M'
+Slack : 0.342
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Recovery 'PLLOUT_I64_49M'
+Slack : 3.823
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Removal 'PLLOUT_I64_49M'
+Slack : 14.911
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'PLLOUT_I64_98M'
+Slack : 4.792
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'PLLOUT_I64_49M'
+Slack : 9.875
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'MCLK_I64'
+Slack : 40.172
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'TDM_OUT_SCLK_TP'
+Slack : 311.755
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'TDM_FSYNC_OUT'
+Slack : 10406.050
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'LRCLKOUT_I2S'
+Slack : 10406.143
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'FSYNC_I64'
+Slack : 20796.000
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Setup 'MCLK_I64'
+Slack : -0.095
+TNS   : -30.628
+
+Type  : Fast 1200mV -40C Model Setup 'PLLOUT_I64_49M'
+Slack : 5.817
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Setup 'PLLOUT_I64_98M'
+Slack : 6.858
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Hold 'MCLK_I64'
+Slack : -0.191
+TNS   : -82.710
+
+Type  : Fast 1200mV -40C Model Hold 'PLLOUT_I64_98M'
+Slack : 0.130
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Hold 'PLLOUT_I64_49M'
+Slack : 0.170
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Recovery 'PLLOUT_I64_49M'
+Slack : 6.507
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Removal 'PLLOUT_I64_49M'
+Slack : 12.890
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'PLLOUT_I64_98M'
+Slack : 4.826
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'PLLOUT_I64_49M'
+Slack : 9.919
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'MCLK_I64'
+Slack : 39.842
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'TDM_OUT_SCLK_TP'
+Slack : 314.743
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'LRCLKOUT_I2S'
+Slack : 10406.097
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'TDM_FSYNC_OUT'
+Slack : 10406.164
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'FSYNC_I64'
+Slack : 20796.000
+TNS   : 0.000
+
+------------------------------------------------------------

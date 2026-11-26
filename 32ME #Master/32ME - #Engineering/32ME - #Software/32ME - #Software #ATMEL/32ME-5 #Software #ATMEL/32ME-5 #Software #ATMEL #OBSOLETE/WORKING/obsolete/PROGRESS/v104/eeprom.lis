@@ -1,0 +1,832 @@
+                        .module eeprom.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\WBSProducts\ME\32ME\Software\ATMEL\ams8-5\WORKING\CURRENT\eeprom.c
+ 0000                   .dbfunc e EEPROM_initialization _EEPROM_initialization fV
+                        .even
+ 0000           _EEPROM_initialization::
+ 0000                   .dbline -1
+ 0000                   .dbline 11
+ 0000           ; #include "common.h"
+ 0000           ; #include "eeprom.h"
+ 0000           ; //void EEPROM_initialization(void);
+ 0000           ; //void SAVE_DATA(unsigned char address1, unsigned char data1);
+ 0000           ; unsigned char READ_BOARD_ISSUE(unsigned char address);
+ 0000           ; 
+ 0000           ; /***************************************************************/
+ 0000           ; /*    This is the section for the EEPROM subroutines                     */
+ 0000           ; /***************************************************************/
+ 0000           ; void EEPROM_initialization(void)
+ 0000           ; {
+ 0000                   .dbline 13
+ 0000           ;  // Reset the EEPROM control and data registers
+ 0000           ;  EEDR = 0;
+ 0000 2224              clr R2
+ 0002 2DBA              out 0x1d,R2
+ 0004                   .dbline 14
+ 0004           ;  EECR = 0;
+ 0004 2CBA              out 0x1c,R2
+ 0006                   .dbline -2
+ 0006           L1:
+ 0006                   .dbline 0 ; func end
+ 0006 0895              ret
+ 0008                   .dbend
+ 0008                   .dbfunc e SAVE_DATA _SAVE_DATA fV
+ 0008           ;          data1 -> R10
+ 0008           ;       address1 -> R12
+                        .even
+ 0008           _SAVE_DATA::
+ 0008 AA92              st -y,R10
+ 000A CA92              st -y,R12
+ 000C A22E              mov R10,R18
+ 000E C02E              mov R12,R16
+ 0010                   .dbline -1
+ 0010                   .dbline 18
+ 0010           ; }
+ 0010           ; /*************************************************************/
+ 0010           ; void SAVE_DATA(unsigned char address1, unsigned char data1)
+ 0010           ; {
+ 0010 01C0              xjmp L4
+ 0012           L3:
+ 0012                   .dbline 20
+ 0012           ;  while (EEPROMwrite(address1, data1))
+ 0012           ;       WDR();
+ 0012 A895              wdr
+ 0014           L4:
+ 0014                   .dbline 19
+ 0014 2A2D              mov R18,R10
+ 0016 0C2D              mov R16,R12
+ 0018 1127              clr R17
+ 001A 0E940000          xcall _EEPROMwrite
+ 001E 0030              cpi R16,0
+ 0020 0107              cpc R16,R17
+ 0022 B9F7              brne L3
+ 0024           X0:
+ 0024                   .dbline -2
+ 0024           L2:
+ 0024                   .dbline 0 ; func end
+ 0024 C990              ld R12,y+
+ 0026 A990              ld R10,y+
+ 0028 0895              ret
+ 002A                   .dbsym r data1 10 c
+ 002A                   .dbsym r address1 12 c
+ 002A                   .dbend
+ 002A                   .dbfunc e READ_BOARD_ISSUE _READ_BOARD_ISSUE fc
+ 002A           ;         result -> R10
+ 002A           ;        address -> R12
+                        .even
+ 002A           _READ_BOARD_ISSUE::
+ 002A AA92              st -y,R10
+ 002C CA92              st -y,R12
+ 002E C02E              mov R12,R16
+ 0030                   .dbline -1
+ 0030                   .dbline 24
+ 0030           ; }
+ 0030           ; /*************************************************************/
+ 0030           ; unsigned char READ_BOARD_ISSUE(unsigned char address)
+ 0030           ; {
+ 0030                   .dbline 25
+ 0030           ;  unsigned char result = 0;
+ 0030 AA24              clr R10
+ 0032                   .dbline 27
+ 0032           ;  
+ 0032           ;  if (EEPROMread(0x01) == 0xAA){
+ 0032 01E0              ldi R16,1
+ 0034 10E0              ldi R17,0
+ 0036 0E940000          xcall _EEPROMread
+ 003A 0A3A              cpi R16,170
+ 003C 29F4              brne L7
+ 003E           X1:
+ 003E                   .dbline 27
+ 003E                   .dbline 28
+ 003E           ;       result = EEPROMread(address);           // check if valid data has been stored in EEPROM
+ 003E 0C2D              mov R16,R12
+ 0040 1127              clr R17
+ 0042 0E940000          xcall _EEPROMread
+ 0046 A02E              mov R10,R16
+ 0048                   .dbline 29
+ 0048           ;     }
+ 0048           L7:
+ 0048                   .dbline 31
+ 0048           ;  
+ 0048           ;  return result;
+ 0048 0A2D              mov R16,R10
+ 004A                   .dbline -2
+ 004A           L6:
+ 004A                   .dbline 0 ; func end
+ 004A C990              ld R12,y+
+ 004C A990              ld R10,y+
+ 004E 0895              ret
+ 0050                   .dbsym r result 10 c
+ 0050                   .dbsym r address 12 c
+ 0050                   .dbend
+ 0050                   .dbfunc e SAVE_MODE_IN_EEPROM _SAVE_MODE_IN_EEPROM fV
+                        .even
+ 0050           _SAVE_MODE_IN_EEPROM::
+ 0050                   .dbline -1
+ 0050                   .dbline 36
+ 0050           ; }
+ 0050           ; 
+ 0050           ; /*************************************************************/
+ 0050           ; void SAVE_MODE_IN_EEPROM(void)
+ 0050           ; {
+ 0050                   .dbline 37
+ 0050           ;  CLI();
+ 0050 F894              cli
+ 0052 01C0              xjmp L11
+ 0054           L10:
+ 0054                   .dbline 41
+ 0054           ;  
+ 0054           ;  // Store key information, if startup does not read 0xAA at address 230 do not allow information to be read from EEPROM
+ 0054           ;       while (EEPROMwrite(KEY_ADDRESS_MODE, KEY))
+ 0054           ;               WDR();
+ 0054 A895              wdr
+ 0056           L11:
+ 0056                   .dbline 40
+ 0056 2AEA              ldi R18,170
+ 0058 06EE              ldi R16,230
+ 005A 10E0              ldi R17,0
+ 005C 0E940000          xcall _EEPROMwrite
+ 0060 0030              cpi R16,0
+ 0062 0107              cpc R16,R17
+ 0064 B9F7              brne L10
+ 0066           X2:
+ 0066                   .dbline 43
+ 0066           ;       
+ 0066           ;       WDR();
+ 0066 A895              wdr
+ 0068                   .dbline 44
+ 0068           ;       SAVE_DATA(VOLUME_SETUP_ADDRESS, volume_setup_level);
+ 0068 20910000          lds R18,_volume_setup_level
+ 006C 06ED              ldi R16,214
+ 006E CCDF              xcall _SAVE_DATA
+ 0070                   .dbline 45
+ 0070           ;       WDR();
+ 0070 A895              wdr
+ 0072                   .dbline 46
+ 0072           ;       SAVE_DATA(OUTPUT_ADDRESS, output);
+ 0072 20910000          lds R18,_output
+ 0076 04EE              ldi R16,228
+ 0078 C7DF              xcall _SAVE_DATA
+ 007A                   .dbline 47
+ 007A           ;       WDR();
+ 007A A895              wdr
+ 007C                   .dbline 48
+ 007C           ;       SAVE_DATA(SPEAKER_ADDRESS, speaker);
+ 007C 20910000          lds R18,_speaker
+ 0080 02EE              ldi R16,226
+ 0082 C2DF              xcall _SAVE_DATA
+ 0084                   .dbline 49
+ 0084           ;       WDR();
+ 0084 A895              wdr
+ 0086                   .dbline 50
+ 0086           ;       SAVE_DATA(CALIBRATION_ADDRESS, cal_level);
+ 0086 20910000          lds R18,_cal_level
+ 008A 0FED              ldi R16,223
+ 008C BDDF              xcall _SAVE_DATA
+ 008E                   .dbline 51
+ 008E           ;       WDR();
+ 008E A895              wdr
+ 0090                   .dbline 52
+ 0090           ;       SAVE_DATA(AES75_ENABLED_ADDRESS, aes75_enabled);
+ 0090 20910000          lds R18,_aes75_enabled
+ 0094 03EE              ldi R16,227
+ 0096 B8DF              xcall _SAVE_DATA
+ 0098                   .dbline 53
+ 0098           ;       WDR();
+ 0098 A895              wdr
+ 009A                   .dbline 54
+ 009A           ;       SAVE_DATA(REFERENCE_ADDRESS, reference);
+ 009A 20910000          lds R18,_reference
+ 009E 00EE              ldi R16,224
+ 00A0 B3DF              xcall _SAVE_DATA
+ 00A2                   .dbline 55
+ 00A2           ;       WDR();
+ 00A2 A895              wdr
+ 00A4                   .dbline 56
+ 00A4           ;       SAVE_DATA(MULTI_ADDRESS, multi);
+ 00A4 20910000          lds R18,_multi
+ 00A8 05EE              ldi R16,229
+ 00AA AEDF              xcall _SAVE_DATA
+ 00AC                   .dbline 57
+ 00AC           ;       WDR();
+ 00AC A895              wdr
+ 00AE                   .dbline 58
+ 00AE           ;       SAVE_DATA(DIALNORM_ADDRESS, dialnorm_settings);
+ 00AE 20910000          lds R18,_dialnorm_settings
+ 00B2 0EED              ldi R16,222
+ 00B4 A9DF              xcall _SAVE_DATA
+ 00B6                   .dbline 59
+ 00B6           ;       WDR();
+ 00B6 A895              wdr
+ 00B8                   .dbline 60
+ 00B8           ;       SAVE_DATA(OUTPUT4_ADDRESS, output4_settings);
+ 00B8 20910000          lds R18,_output4_settings
+ 00BC 01EE              ldi R16,225
+ 00BE A4DF              xcall _SAVE_DATA
+ 00C0                   .dbline 61
+ 00C0           ;       WDR();
+ 00C0 A895              wdr
+ 00C2                   .dbline 62
+ 00C2           ;       SAVE_DATA(MONITOR_MODE_ADDRESS, monitor_mode_output);
+ 00C2 20910000          lds R18,_monitor_mode_output
+ 00C6 05ED              ldi R16,213
+ 00C8 9FDF              xcall _SAVE_DATA
+ 00CA                   .dbline 63
+ 00CA           ;       WDR();
+ 00CA A895              wdr
+ 00CC                   .dbline 64
+ 00CC           ;       SAVE_DATA(SOURCE_ADDRESS, source);
+ 00CC 20910000          lds R18,_source
+ 00D0 0DED              ldi R16,221
+ 00D2 9ADF              xcall _SAVE_DATA
+ 00D4                   .dbline 65
+ 00D4           ;       WDR();
+ 00D4 A895              wdr
+ 00D6                   .dbline 66
+ 00D6           ;       SAVE_DATA(ANALOG_ADDRESS, analog_input_source);
+ 00D6 20910000          lds R18,_analog_input_source
+ 00DA 0BED              ldi R16,219
+ 00DC 95DF              xcall _SAVE_DATA
+ 00DE                   .dbline 67
+ 00DE           ;       WDR();
+ 00DE A895              wdr
+ 00E0                   .dbline 68
+ 00E0           ;       SAVE_DATA(AES75_ADDRESS, aes75_input_source);
+ 00E0 20910000          lds R18,_aes75_input_source
+ 00E4 0AED              ldi R16,218
+ 00E6 90DF              xcall _SAVE_DATA
+ 00E8                   .dbline 69
+ 00E8           ;       WDR();
+ 00E8 A895              wdr
+ 00EA                   .dbline 70
+ 00EA           ;       SAVE_DATA(AES110_ADDRESS, aes110_input_source);
+ 00EA 20910000          lds R18,_aes110_input_source
+ 00EE 09ED              ldi R16,217
+ 00F0 8BDF              xcall _SAVE_DATA
+ 00F2                   .dbline 71
+ 00F2           ;       WDR();
+ 00F2 A895              wdr
+ 00F4                   .dbline 72
+ 00F4           ;       SAVE_DATA(SDI12_ADDRESS, sdi12_input_source);
+ 00F4 20910000          lds R18,_sdi12_input_source
+ 00F8 08ED              ldi R16,216
+ 00FA 86DF              xcall _SAVE_DATA
+ 00FC                   .dbline 73
+ 00FC           ;       WDR();
+ 00FC A895              wdr
+ 00FE                   .dbline 74
+ 00FE           ;       SAVE_DATA(SDI34_ADDRESS, sdi34_input_source);
+ 00FE 20910000          lds R18,_sdi34_input_source
+ 0102 07ED              ldi R16,215
+ 0104 81DF              xcall _SAVE_DATA
+ 0106                   .dbline 76
+ 0106           ;       
+ 0106           ;  SEI();
+ 0106 7894              sei
+ 0108                   .dbline -2
+ 0108           L9:
+ 0108                   .dbline 0 ; func end
+ 0108 0895              ret
+ 010A                   .dbend
+ 010A                   .dbfunc e RECALL_MODE_FROM_EEPROM _RECALL_MODE_FROM_EEPROM fV
+ 010A           ;           data -> R20
+                        .even
+ 010A           _RECALL_MODE_FROM_EEPROM::
+ 010A AA92              st -y,R10
+ 010C 4A93              st -y,R20
+ 010E                   .dbline -1
+ 010E                   .dbline 81
+ 010E           ;  
+ 010E           ; }
+ 010E           ; /*************************************************************/
+ 010E           ; void RECALL_MODE_FROM_EEPROM(void)
+ 010E           ; {
+ 010E                   .dbline 84
+ 010E           ;  unsigned char data;
+ 010E           ;  
+ 010E           ;  data = EEPROMread(KEY_ADDRESS_MODE);         // check if valid data has been stored in EEPROM
+ 010E 06EE              ldi R16,230
+ 0110 10E0              ldi R17,0
+ 0112 0E940000          xcall _EEPROMread
+ 0116 402F              mov R20,R16
+ 0118                   .dbline 86
+ 0118           ;  
+ 0118           ;  if (data == KEY){
+ 0118 0A3A              cpi R16,170
+ 011A 09F0              breq X4
+ 011C 87C0              xjmp L14
+ 011E           X4:
+ 011E           X3:
+ 011E                   .dbline 86
+ 011E                   .dbline 87
+ 011E           ;       WDR();
+ 011E A895              wdr
+ 0120                   .dbline 88
+ 0120           ;       volume_setup_level = EEPROMread(VOLUME_SETUP_ADDRESS);
+ 0120 06ED              ldi R16,214
+ 0122 10E0              ldi R17,0
+ 0124 0E940000          xcall _EEPROMread
+ 0128 00930000          sts _volume_setup_level,R16
+ 012C                   .dbline 89
+ 012C           ;       volume = volume_setup_level;
+ 012C 202E              mov R2,R16
+ 012E 20920000          sts _volume,R2
+ 0132                   .dbline 90
+ 0132           ;       ext_volume = volume;
+ 0132 20920000          sts _ext_volume,R2
+ 0136                   .dbline 91
+ 0136           ;       WDR();
+ 0136 A895              wdr
+ 0138                   .dbline 92
+ 0138           ;       output = EEPROMread(OUTPUT_ADDRESS);
+ 0138 04EE              ldi R16,228
+ 013A 10E0              ldi R17,0
+ 013C 0E940000          xcall _EEPROMread
+ 0140 A02E              mov R10,R16
+ 0142 A0920000          sts _output,R10
+ 0146                   .dbline 93
+ 0146           ;       WDR();
+ 0146 A895              wdr
+ 0148                   .dbline 94
+ 0148           ;       speaker = EEPROMread(SPEAKER_ADDRESS);
+ 0148 02EE              ldi R16,226
+ 014A 10E0              ldi R17,0
+ 014C 0E940000          xcall _EEPROMread
+ 0150 A02E              mov R10,R16
+ 0152 A0920000          sts _speaker,R10
+ 0156                   .dbline 95
+ 0156           ;       WDR();
+ 0156 A895              wdr
+ 0158                   .dbline 96
+ 0158           ;       cal_level = EEPROMread(CALIBRATION_ADDRESS);
+ 0158 0FED              ldi R16,223
+ 015A 10E0              ldi R17,0
+ 015C 0E940000          xcall _EEPROMread
+ 0160 A02E              mov R10,R16
+ 0162 A0920000          sts _cal_level,R10
+ 0166                   .dbline 97
+ 0166           ;       WDR();
+ 0166 A895              wdr
+ 0168                   .dbline 98
+ 0168           ;       aes75_enabled = EEPROMread(AES75_ENABLED_ADDRESS);
+ 0168 03EE              ldi R16,227
+ 016A 10E0              ldi R17,0
+ 016C 0E940000          xcall _EEPROMread
+ 0170 A02E              mov R10,R16
+ 0172 A0920000          sts _aes75_enabled,R10
+ 0176                   .dbline 99
+ 0176           ;       WDR();
+ 0176 A895              wdr
+ 0178                   .dbline 100
+ 0178           ;       reference = EEPROMread(REFERENCE_ADDRESS);
+ 0178 00EE              ldi R16,224
+ 017A 10E0              ldi R17,0
+ 017C 0E940000          xcall _EEPROMread
+ 0180 A02E              mov R10,R16
+ 0182 A0920000          sts _reference,R10
+ 0186                   .dbline 101
+ 0186           ;       WDR();
+ 0186 A895              wdr
+ 0188                   .dbline 102
+ 0188           ;       multi = EEPROMread(MULTI_ADDRESS) & 0x3F;
+ 0188 05EE              ldi R16,229
+ 018A 10E0              ldi R17,0
+ 018C 0E940000          xcall _EEPROMread
+ 0190 402F              mov R20,R16
+ 0192 842F              mov R24,R20
+ 0194 8F73              andi R24,63
+ 0196 80930000          sts _multi,R24
+ 019A                   .dbline 103
+ 019A           ;       WDR();
+ 019A A895              wdr
+ 019C                   .dbline 104
+ 019C           ;       dialnorm_settings = EEPROMread(DIALNORM_ADDRESS);
+ 019C 0EED              ldi R16,222
+ 019E 10E0              ldi R17,0
+ 01A0 0E940000          xcall _EEPROMread
+ 01A4 A02E              mov R10,R16
+ 01A6 A0920000          sts _dialnorm_settings,R10
+ 01AA                   .dbline 105
+ 01AA           ;       WDR();
+ 01AA A895              wdr
+ 01AC                   .dbline 106
+ 01AC           ;       output4_settings = EEPROMread(OUTPUT4_ADDRESS);
+ 01AC 01EE              ldi R16,225
+ 01AE 10E0              ldi R17,0
+ 01B0 0E940000          xcall _EEPROMread
+ 01B4 A02E              mov R10,R16
+ 01B6 A0920000          sts _output4_settings,R10
+ 01BA                   .dbline 107
+ 01BA           ;       WDR();
+ 01BA A895              wdr
+ 01BC                   .dbline 108
+ 01BC           ;       monitor_mode_output = EEPROMread(MONITOR_MODE_ADDRESS);
+ 01BC 05ED              ldi R16,213
+ 01BE 10E0              ldi R17,0
+ 01C0 0E940000          xcall _EEPROMread
+ 01C4 A02E              mov R10,R16
+ 01C6 A0920000          sts _monitor_mode_output,R10
+ 01CA                   .dbline 109
+ 01CA           ;       WDR();
+ 01CA A895              wdr
+ 01CC                   .dbline 110
+ 01CC           ;       source = EEPROMread(SOURCE_ADDRESS);
+ 01CC 0DED              ldi R16,221
+ 01CE 10E0              ldi R17,0
+ 01D0 0E940000          xcall _EEPROMread
+ 01D4 A02E              mov R10,R16
+ 01D6 A0920000          sts _source,R10
+ 01DA                   .dbline 111
+ 01DA           ;       WDR();
+ 01DA A895              wdr
+ 01DC                   .dbline 112
+ 01DC           ;       analog_input_source = EEPROMread(ANALOG_ADDRESS);
+ 01DC 0BED              ldi R16,219
+ 01DE 10E0              ldi R17,0
+ 01E0 0E940000          xcall _EEPROMread
+ 01E4 A02E              mov R10,R16
+ 01E6 A0920000          sts _analog_input_source,R10
+ 01EA                   .dbline 113
+ 01EA           ;       WDR();
+ 01EA A895              wdr
+ 01EC                   .dbline 114
+ 01EC           ;       aes75_input_source = EEPROMread(AES75_ADDRESS);
+ 01EC 0AED              ldi R16,218
+ 01EE 10E0              ldi R17,0
+ 01F0 0E940000          xcall _EEPROMread
+ 01F4 A02E              mov R10,R16
+ 01F6 A0920000          sts _aes75_input_source,R10
+ 01FA                   .dbline 115
+ 01FA           ;       WDR();
+ 01FA A895              wdr
+ 01FC                   .dbline 116
+ 01FC           ;       aes110_input_source = EEPROMread(AES110_ADDRESS);
+ 01FC 09ED              ldi R16,217
+ 01FE 10E0              ldi R17,0
+ 0200 0E940000          xcall _EEPROMread
+ 0204 A02E              mov R10,R16
+ 0206 A0920000          sts _aes110_input_source,R10
+ 020A                   .dbline 117
+ 020A           ;       WDR();
+ 020A A895              wdr
+ 020C                   .dbline 118
+ 020C           ;       sdi12_input_source = EEPROMread(SDI12_ADDRESS);
+ 020C 08ED              ldi R16,216
+ 020E 10E0              ldi R17,0
+ 0210 0E940000          xcall _EEPROMread
+ 0214 A02E              mov R10,R16
+ 0216 A0920000          sts _sdi12_input_source,R10
+ 021A                   .dbline 119
+ 021A           ;       WDR();
+ 021A A895              wdr
+ 021C                   .dbline 120
+ 021C           ;       sdi34_input_source = EEPROMread(SDI34_ADDRESS);
+ 021C 07ED              ldi R16,215
+ 021E 10E0              ldi R17,0
+ 0220 0E940000          xcall _EEPROMread
+ 0224 A02E              mov R10,R16
+ 0226 A0920000          sts _sdi34_input_source,R10
+ 022A                   .dbline 121
+ 022A           ;       }
+ 022A 0BC0              xjmp L15
+ 022C           L14:
+ 022C                   .dbline 122
+ 022C           ;  else{
+ 022C                   .dbline 123
+ 022C           ;     analog_input_source = 1;
+ 022C 81E0              ldi R24,1
+ 022E 80930000          sts _analog_input_source,R24
+ 0232                   .dbline 124
+ 0232           ;       aes75_input_source = 1;
+ 0232 80930000          sts _aes75_input_source,R24
+ 0236                   .dbline 125
+ 0236           ;       aes110_input_source = 1;
+ 0236 80930000          sts _aes110_input_source,R24
+ 023A                   .dbline 126
+ 023A           ;       sdi12_input_source = 1;
+ 023A 80930000          sts _sdi12_input_source,R24
+ 023E                   .dbline 127
+ 023E           ;       sdi34_input_source = 1;
+ 023E 80930000          sts _sdi34_input_source,R24
+ 0242                   .dbline 128
+ 0242           ;       }
+ 0242           L15:
+ 0242                   .dbline -2
+ 0242           L13:
+ 0242                   .dbline 0 ; func end
+ 0242 4991              ld R20,y+
+ 0244 A990              ld R10,y+
+ 0246 0895              ret
+ 0248                   .dbsym r data 20 c
+ 0248                   .dbend
+ 0248                   .dbfunc e RECALL _RECALL fc
+ 0248           ;          data1 -> y+0
+ 0248           ;    array_index -> R12
+ 0248           ;          index -> R10
+ 0248           ;         offset -> R20
+                        .even
+ 0248           _RECALL::
+ 0248 0E940000          xcall push_xgset303C
+ 024C 402F              mov R20,R16
+ 024E 2897              sbiw R28,8
+ 0250                   .dbline -1
+ 0250                   .dbline 132
+ 0250           ; }
+ 0250           ; /*************************************************************/
+ 0250           ; unsigned char RECALL(unsigned char offset)
+ 0250           ; {
+ 0250                   .dbline 133
+ 0250           ;  unsigned char index = offset, array_index = 0;
+ 0250 A42E              mov R10,R20
+ 0252                   .dbline 133
+ 0252 CC24              clr R12
+ 0254 11C0              xjmp L18
+ 0256           L17:
+ 0256                   .dbline 136
+ 0256           ;  unsigned char data1[CHANNELS];
+ 0256           ;  
+ 0256           ;  while (index < (offset + 8)){
+ 0256                   .dbline 137
+ 0256           ;       data1[array_index] = EEPROMread(offset+index);
+ 0256 2A2C              mov R2,R10
+ 0258 3324              clr R3
+ 025A 042F              mov R16,R20
+ 025C 1127              clr R17
+ 025E 020D              add R16,R2
+ 0260 131D              adc R17,R3
+ 0262 0E940000          xcall _EEPROMread
+ 0266 CE01              movw R24,R28
+ 0268 EC2D              mov R30,R12
+ 026A FF27              clr R31
+ 026C E80F              add R30,R24
+ 026E F91F              adc R31,R25
+ 0270 0083              std z+0,R16
+ 0272                   .dbline 138
+ 0272           ;       index++;
+ 0272 A394              inc R10
+ 0274                   .dbline 139
+ 0274           ;       array_index++;
+ 0274 C394              inc R12
+ 0276                   .dbline 142
+ 0276           ;       
+ 0276           ;       // clear watchdog timer, just in case
+ 0276           ;       WDR();
+ 0276 A895              wdr
+ 0278                   .dbline 143
+ 0278           ;       }
+ 0278           L18:
+ 0278                   .dbline 136
+ 0278 842F              mov R24,R20
+ 027A 885F              subi R24,248    ; addi 8
+ 027C A816              cp R10,R24
+ 027E 58F3              brlo L17
+ 0280           X5:
+ 0280                   .dbline 145
+ 0280           ; 
+ 0280           ;  return data1[CHANNELS];
+ 0280 0885              ldd R16,y+8
+ 0282                   .dbline -2
+ 0282           L16:
+ 0282                   .dbline 0 ; func end
+ 0282 2896              adiw R28,8
+ 0284 0C940000          xjmp pop_xgset303C
+ 0288                   .dbsym l data1 0 A[8:8]c
+ 0288                   .dbsym r array_index 12 c
+ 0288                   .dbsym r index 10 c
+ 0288                   .dbsym r offset 20 c
+ 0288                   .dbend
+ 0288                   .dbfunc e SAVE _SAVE fV
+ 0288           ;          index -> R20,R21
+ 0288           ;          data4 -> R22,R23
+ 0288           ;          data3 -> R10,R11
+ 0288           ;          data2 -> R12,R13
+ 0288           ;          data1 -> R14,R15
+                        .even
+ 0288           _SAVE::
+ 0288 0E940000          xcall push_xgsetF0FC
+ 028C 6901              movw R12,R18
+ 028E 7801              movw R14,R16
+ 0290 AA84              ldd R10,y+10
+ 0292 BB84              ldd R11,y+11
+ 0294 6C85              ldd R22,y+12
+ 0296 7D85              ldd R23,y+13
+ 0298                   .dbline -1
+ 0298                   .dbline 149
+ 0298           ; }
+ 0298           ; 
+ 0298           ; void SAVE(unsigned char *data1, unsigned char *data2, unsigned char *data3, unsigned char *data4)
+ 0298           ; {
+ 0298                   .dbline 150
+ 0298           ;  int index = 0;
+ 0298 4427              clr R20
+ 029A 5527              clr R21
+ 029C 17C0              xjmp L23
+ 029E           L25:
+ 029E                   .dbline 155
+ 029E           ;  
+ 029E           ;  
+ 029E           ;  while (index < 8){
+ 029E           ;       while (EEPROMwrite((preset_index*32)+index+1, *data1))
+ 029E           ;               WDR();
+ 029E A895              wdr
+ 02A0           L26:
+ 02A0                   .dbline 154
+ 02A0 F701              movw R30,R14
+ 02A2 2081              ldd R18,z+0
+ 02A4 20900000          lds R2,_preset_index
+ 02A8 80E2              ldi R24,32
+ 02AA 829D              mul R24,R2
+ 02AC 8001              movw R16,R0
+ 02AE 040F              add R16,R20
+ 02B0 151F              adc R17,R21
+ 02B2 0F5F              subi R16,255  ; offset = 1
+ 02B4 1F4F              sbci R17,255
+ 02B6 0E940000          xcall _EEPROMwrite
+ 02BA 0030              cpi R16,0
+ 02BC 0107              cpc R16,R17
+ 02BE 79F7              brne L25
+ 02C0           X6:
+ 02C0                   .dbline 158
+ 02C0           ;               
+ 02C0           ;       // clear watchdog timer, just in case
+ 02C0           ;       WDR();
+ 02C0 A895              wdr
+ 02C2                   .dbline 160
+ 02C2           ;  
+ 02C2           ;       index++;
+ 02C2 4F5F              subi R20,255  ; offset = 1
+ 02C4 5F4F              sbci R21,255
+ 02C6                   .dbline 161
+ 02C6           ;       data1++;
+ 02C6 C701              movw R24,R14
+ 02C8 0196              adiw R24,1
+ 02CA 7C01              movw R14,R24
+ 02CC                   .dbline 162
+ 02CC           ;       }
+ 02CC           L23:
+ 02CC                   .dbline 153
+ 02CC 4830              cpi R20,8
+ 02CE E0E0              ldi R30,0
+ 02D0 5E07              cpc R21,R30
+ 02D2 34F3              brlt L26
+ 02D4           X7:
+ 02D4 17C0              xjmp L29
+ 02D6           L31:
+ 02D6                   .dbline 166
+ 02D6           ;  
+ 02D6           ;  while (index < 16){
+ 02D6           ;       while (EEPROMwrite((preset_index*32)+index+1, *data2))
+ 02D6           ;               WDR();
+ 02D6 A895              wdr
+ 02D8           L32:
+ 02D8                   .dbline 165
+ 02D8 F601              movw R30,R12
+ 02DA 2081              ldd R18,z+0
+ 02DC 20900000          lds R2,_preset_index
+ 02E0 80E2              ldi R24,32
+ 02E2 829D              mul R24,R2
+ 02E4 8001              movw R16,R0
+ 02E6 040F              add R16,R20
+ 02E8 151F              adc R17,R21
+ 02EA 0F5F              subi R16,255  ; offset = 1
+ 02EC 1F4F              sbci R17,255
+ 02EE 0E940000          xcall _EEPROMwrite
+ 02F2 0030              cpi R16,0
+ 02F4 0107              cpc R16,R17
+ 02F6 79F7              brne L31
+ 02F8           X8:
+ 02F8                   .dbline 169
+ 02F8           ;        
+ 02F8           ;       // clear watchdog timer, just in case
+ 02F8           ;       WDR();
+ 02F8 A895              wdr
+ 02FA                   .dbline 171
+ 02FA           ;       
+ 02FA           ;       index++;
+ 02FA 4F5F              subi R20,255  ; offset = 1
+ 02FC 5F4F              sbci R21,255
+ 02FE                   .dbline 172
+ 02FE           ;       data2++;
+ 02FE C601              movw R24,R12
+ 0300 0196              adiw R24,1
+ 0302 6C01              movw R12,R24
+ 0304                   .dbline 173
+ 0304           ;       }
+ 0304           L29:
+ 0304                   .dbline 164
+ 0304 4031              cpi R20,16
+ 0306 E0E0              ldi R30,0
+ 0308 5E07              cpc R21,R30
+ 030A 34F3              brlt L32
+ 030C           X9:
+ 030C 18C0              xjmp L35
+ 030E           L37:
+ 030E                   .dbline 177
+ 030E           ;  
+ 030E           ;  while (index < 24){
+ 030E           ;       while (EEPROMwrite((preset_index*32)+index+1, *data3))
+ 030E           ;               WDR();
+ 030E A895              wdr
+ 0310           L38:
+ 0310                   .dbline 176
+ 0310 F501              movw R30,R10
+ 0312 2081              ldd R18,z+0
+ 0314 20900000          lds R2,_preset_index
+ 0318 80E2              ldi R24,32
+ 031A 829D              mul R24,R2
+ 031C 8001              movw R16,R0
+ 031E 040F              add R16,R20
+ 0320 151F              adc R17,R21
+ 0322 0F5F              subi R16,255  ; offset = 1
+ 0324 1F4F              sbci R17,255
+ 0326 0E940000          xcall _EEPROMwrite
+ 032A 6801              movw R12,R16
+ 032C 0030              cpi R16,0
+ 032E 0107              cpc R16,R17
+ 0330 71F7              brne L37
+ 0332           X10:
+ 0332                   .dbline 180
+ 0332           ;        
+ 0332           ;       // clear watchdog timer, just in case
+ 0332           ;       WDR();
+ 0332 A895              wdr
+ 0334                   .dbline 182
+ 0334           ;       
+ 0334           ;       index++;
+ 0334 4F5F              subi R20,255  ; offset = 1
+ 0336 5F4F              sbci R21,255
+ 0338                   .dbline 183
+ 0338           ;       data3++;
+ 0338 C501              movw R24,R10
+ 033A 0196              adiw R24,1
+ 033C 5C01              movw R10,R24
+ 033E                   .dbline 184
+ 033E           ;       }
+ 033E           L35:
+ 033E                   .dbline 175
+ 033E 4831              cpi R20,24
+ 0340 E0E0              ldi R30,0
+ 0342 5E07              cpc R21,R30
+ 0344 2CF3              brlt L38
+ 0346           X11:
+ 0346 17C0              xjmp L41
+ 0348           L43:
+ 0348                   .dbline 188
+ 0348           ;  
+ 0348           ;  while (index < 32){
+ 0348           ;       while (EEPROMwrite((preset_index*32)+index+1, *data4))
+ 0348           ;               WDR();
+ 0348 A895              wdr
+ 034A           L44:
+ 034A                   .dbline 187
+ 034A FB01              movw R30,R22
+ 034C 2081              ldd R18,z+0
+ 034E 20900000          lds R2,_preset_index
+ 0352 80E2              ldi R24,32
+ 0354 829D              mul R24,R2
+ 0356 8001              movw R16,R0
+ 0358 040F              add R16,R20
+ 035A 151F              adc R17,R21
+ 035C 0F5F              subi R16,255  ; offset = 1
+ 035E 1F4F              sbci R17,255
+ 0360 0E940000          xcall _EEPROMwrite
+ 0364 5801              movw R10,R16
+ 0366 0030              cpi R16,0
+ 0368 0107              cpc R16,R17
+ 036A 71F7              brne L43
+ 036C           X12:
+ 036C                   .dbline 191
+ 036C           ;        
+ 036C           ;       // clear watchdog timer, just in case
+ 036C           ;       WDR();
+ 036C A895              wdr
+ 036E                   .dbline 193
+ 036E           ;       
+ 036E           ;       index++;
+ 036E 4F5F              subi R20,255  ; offset = 1
+ 0370 5F4F              sbci R21,255
+ 0372                   .dbline 194
+ 0372           ;       data4++;
+ 0372 6F5F              subi R22,255  ; offset = 1
+ 0374 7F4F              sbci R23,255
+ 0376                   .dbline 195
+ 0376           ;       }
+ 0376           L41:
+ 0376                   .dbline 186
+ 0376 4032              cpi R20,32
+ 0378 E0E0              ldi R30,0
+ 037A 5E07              cpc R21,R30
+ 037C 34F3              brlt L44
+ 037E           X13:
+ 037E                   .dbline -2
+ 037E           L21:
+ 037E                   .dbline 0 ; func end
+ 037E 0C940000          xjmp pop_xgsetF0FC
+ 0382                   .dbsym r index 20 I
+ 0382                   .dbsym r data4 22 pc
+ 0382                   .dbsym r data3 10 pc
+ 0382                   .dbsym r data2 12 pc
+ 0382                   .dbsym r data1 14 pc
+ 0382                   .dbend
+ 0382           ;  
+ 0382           ; }

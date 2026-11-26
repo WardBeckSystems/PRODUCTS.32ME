@@ -1,0 +1,185 @@
+                        .module AMS8E1Iss3.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\WBSProducts\ME\32ME\Software\ATMEL\ams8-1\WORKING\CURRENT\AMS8E1Iss3.c
+ 0000                   .dbfunc e initialization _initialization fV
+                        .even
+ 0000           _initialization::
+ 0000                   .dbline -1
+ 0000                   .dbline 13
+ 0000           ; /******************************************************************************/
+ 0000           ; /**  Desc:  Atmega 128 I/O initialization for AMS8E-1 Iss3 board                       **/
+ 0000           ; /**   Rev:    Created June 25, 2012 - Peter Lo                                                                 **/
+ 0000           ; /**
+ 0000           ; /******************************************************************************/
+ 0000           ; 
+ 0000           ; #include "AMS8E1Iss3.h"
+ 0000           ; 
+ 0000           ; 
+ 0000           ; /**************************************************************/
+ 0000           ; //call this routine to initialise all peripherals
+ 0000           ; void initialization(void)
+ 0000           ; {
+ 0000                   .dbline 16
+ 0000           ;  //stop errant interrupts until set up
+ 0000           ; 
+ 0000           ;  CLI();                                 //disable all interrupts
+ 0000 F894              cli
+ 0002                   .dbline 17
+ 0002           ;  XDIV  = 0x00;                          //xtal divider
+ 0002 2224              clr R2
+ 0004 2CBE              out 0x3c,R2
+ 0006                   .dbline 18
+ 0006           ;  XMCRA = 0x00;                          //external memory
+ 0006 20926D00          sts 109,R2
+ 000A                   .dbline 19
+ 000A           ;  port_init();
+ 000A 11D0              xcall _port_init
+ 000C                   .dbline 20
+ 000C           ;  spi_init();
+ 000C 0E940000          xcall _spi_init
+ 0010                   .dbline 21
+ 0010           ;  watchdog_init();
+ 0010 2FD0              xcall _watchdog_init
+ 0012                   .dbline 22
+ 0012           ;  uart0_init();
+ 0012 0E940000          xcall _uart0_init
+ 0016                   .dbline 25
+ 0016           ;  //uart1_init(); plo removed only used on mlc8
+ 0016           ;  
+ 0016           ;  MCUCR = 0x00;
+ 0016 2224              clr R2
+ 0018 25BE              out 0x35,R2
+ 001A                   .dbline 26
+ 001A           ;  MCUCSR = 0x00;                         //JTAG enabled
+ 001A 24BE              out 0x34,R2
+ 001C                   .dbline 27
+ 001C           ;  EICRA = 0x00;                          //extended ext ints
+ 001C 20926A00          sts 106,R2
+ 0020                   .dbline 28
+ 0020           ;  EICRB = 0x00;                          //extended ext ints
+ 0020 2ABE              out 0x3a,R2
+ 0022                   .dbline 29
+ 0022           ;  EIMSK = 0x00;
+ 0022 29BE              out 0x39,R2
+ 0024                   .dbline 30
+ 0024           ;  TIMSK = 0x00;                          //timer interrupt sources
+ 0024 27BE              out 0x37,R2
+ 0026                   .dbline 31
+ 0026           ;  ETIMSK = 0x00;                 //extended timer interrupt sources
+ 0026 20927D00          sts 125,R2
+ 002A                   .dbline 32
+ 002A           ;  SEI();                                 //re-enable interrupts
+ 002A 7894              sei
+ 002C                   .dbline -2
+ 002C           L1:
+ 002C                   .dbline 0 ; func end
+ 002C 0895              ret
+ 002E                   .dbend
+ 002E                   .dbfunc e port_init _port_init fV
+                        .even
+ 002E           _port_init::
+ 002E                   .dbline -1
+ 002E                   .dbline 40
+ 002E           ; 
+ 002E           ;  //all peripherals are now initialised
+ 002E           ; }
+ 002E           ; /*********************************************************************/
+ 002E           ; // in the data direction registers 1 = output, 0 = input
+ 002E           ; 
+ 002E           ; void port_init(void)
+ 002E           ; {
+ 002E                   .dbline 41
+ 002E           ;  PORTA = 0xFF;
+ 002E 8FEF              ldi R24,255
+ 0030 8BBB              out 0x1b,R24
+ 0032                   .dbline 42
+ 0032           ;  DDRA  = 0xF0;
+ 0032 80EF              ldi R24,240
+ 0034 8ABB              out 0x1a,R24
+ 0036                   .dbline 46
+ 0036           ;  
+ 0036           ; //Ali-Rem PORTB = 0xF4;
+ 0036           ; //Ali-Rem DDRB  = 0xFB;
+ 0036           ;  PORTB = 0xE4; //Ali-Add
+ 0036 84EE              ldi R24,228
+ 0038 88BB              out 0x18,R24
+ 003A                   .dbline 47
+ 003A           ;  DDRB  = 0xE3; //Ali-Add
+ 003A 83EE              ldi R24,227
+ 003C 87BB              out 0x17,R24
+ 003E                   .dbline 49
+ 003E           ;  
+ 003E           ;  PORTC = 0xBF; //m103 output only
+ 003E 8FEB              ldi R24,191
+ 0040 85BB              out 0x15,R24
+ 0042                   .dbline 50
+ 0042           ;  DDRC  = 0xEF;
+ 0042 8FEE              ldi R24,239
+ 0044 84BB              out 0x14,R24
+ 0046                   .dbline 52
+ 0046           ;  
+ 0046           ;  PORTD = 0xFF;
+ 0046 8FEF              ldi R24,255
+ 0048 82BB              out 0x12,R24
+ 004A                   .dbline 53
+ 004A           ;  DDRD  = 0xBF;
+ 004A 8FEB              ldi R24,191
+ 004C 81BB              out 0x11,R24
+ 004E                   .dbline 55
+ 004E           ;  
+ 004E           ;  PORTE = 0xAF;
+ 004E 8FEA              ldi R24,175
+ 0050 83B9              out 0x3,R24
+ 0052                   .dbline 56
+ 0052           ;  DDRE  = 0x47;
+ 0052 87E4              ldi R24,71
+ 0054 82B9              out 0x2,R24
+ 0056                   .dbline 58
+ 0056           ;  
+ 0056           ;  PORTF = 0xFF;
+ 0056 8FEF              ldi R24,255
+ 0058 80936200          sts 98,R24
+ 005C                   .dbline 60
+ 005C           ;  //DDRF  = 0xFC;
+ 005C           ;  DDRF  = 0xF4;
+ 005C 84EF              ldi R24,244
+ 005E 80936100          sts 97,R24
+ 0062                   .dbline 62
+ 0062           ;  
+ 0062           ;  PORTG = 0x1B;
+ 0062 8BE1              ldi R24,27
+ 0064 80936500          sts 101,R24
+ 0068                   .dbline 63
+ 0068           ;  DDRG  = 0xFD;
+ 0068 8DEF              ldi R24,253
+ 006A 80936400          sts 100,R24
+ 006E                   .dbline -2
+ 006E           L2:
+ 006E                   .dbline 0 ; func end
+ 006E 0895              ret
+ 0070                   .dbend
+ 0070                   .dbfunc e watchdog_init _watchdog_init fV
+                        .even
+ 0070           _watchdog_init::
+ 0070                   .dbline -1
+ 0070                   .dbline 70
+ 0070           ;  
+ 0070           ; }
+ 0070           ; /******************************************************************/
+ 0070           ; //Watchdog initialisation
+ 0070           ; // prescale: 16K cycles
+ 0070           ; void watchdog_init(void)
+ 0070           ; {
+ 0070                   .dbline 71
+ 0070           ;  WDR(); //this prevents a timout on enabling
+ 0070 A895              wdr
+ 0072                   .dbline 72
+ 0072           ;  WDTCR = 0x08; //WATCHDOG ENABLED - dont forget to issue WDRs
+ 0072 88E0              ldi R24,8
+ 0074 81BD              out 0x21,R24
+ 0076                   .dbline -2
+ 0076           L3:
+ 0076                   .dbline 0 ; func end
+ 0076 0895              ret
+ 0078                   .dbend
+ 0078           ; }

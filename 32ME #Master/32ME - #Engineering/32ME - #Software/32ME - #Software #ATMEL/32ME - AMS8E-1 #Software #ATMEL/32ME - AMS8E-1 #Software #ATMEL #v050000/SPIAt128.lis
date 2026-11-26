@@ -1,0 +1,322 @@
+                        .module SPIAt128.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-1\WORKING\CCBE2012\SPIAt128.c
+ 0000                   .dbfunc e spi_init _spi_init fV
+                        .even
+ 0000           _spi_init::
+ 0000                   .dbline -1
+ 0000                   .dbline 7
+ 0000           ; #include "SPIAt128.h"
+ 0000           ; 
+ 0000           ; /*******************************************************************/
+ 0000           ; //SPI initialisation
+ 0000           ; // clock rate: 1228799hz
+ 0000           ; void spi_init(void)
+ 0000           ; {
+ 0000                   .dbline 8
+ 0000           ;  SPCR = 0xCC; //setup SPI
+ 0000 8CEC              ldi R24,204
+ 0002 8DB9              out 0xd,R24
+ 0004                   .dbline 9
+ 0004           ;  SPSR = 0x00; //setup SPI
+ 0004 2224              clr R2
+ 0006 2EB8              out 0xe,R2
+ 0008                   .dbline -2
+ 0008           L1:
+ 0008                   .dbline 0 ; func end
+ 0008 0895              ret
+ 000A                   .dbend
+ 000A                   .dbfunc e SPI_control _SPI_control fV
+                        .even
+ 000A           _SPI_control::
+ 000A                   .dbline -1
+ 000A                   .dbline 13
+ 000A           ; }
+ 000A           ; /*****************************************************************/
+ 000A           ; void SPI_control(void)
+ 000A           ; {
+ 000A                   .dbline 14
+ 000A           ;  if (buffer_count >= SPI_BUFFER_CONSTANT){
+ 000A 80910000          lds R24,_buffer_count
+ 000E 8330              cpi R24,3
+ 0010 10F0              brlo L3
+ 0012           X0:
+ 0012                   .dbline 14
+ 0012                   .dbline 15
+ 0012           ;       SPI_disable1();
+ 0012 15D0              xcall _SPI_disable1
+ 0014                   .dbline 16
+ 0014           ;       }
+ 0014 13C0              xjmp L4
+ 0016           L3:
+ 0016                   .dbline 17
+ 0016           ;  else if (loop_counter == LOOP_CONSTANT){
+ 0016 80910000          lds R24,_loop_counter
+ 001A 90910100          lds R25,_loop_counter+1
+ 001E 8039              cpi R24,144
+ 0020 E1E0              ldi R30,1
+ 0022 9E07              cpc R25,R30
+ 0024 11F4              brne L5
+ 0026           X1:
+ 0026                   .dbline 17
+ 0026                   .dbline 18
+ 0026           ;       SPI_enable1();
+ 0026 17D0              xcall _SPI_enable1
+ 0028                   .dbline 19
+ 0028           ;       }
+ 0028 09C0              xjmp L6
+ 002A           L5:
+ 002A                   .dbline 21
+ 002A           ;  else
+ 002A           ;       loop_counter++;
+ 002A 80910000          lds R24,_loop_counter
+ 002E 90910100          lds R25,_loop_counter+1
+ 0032 0196              adiw R24,1
+ 0034 90930100          sts _loop_counter+1,R25
+ 0038 80930000          sts _loop_counter,R24
+ 003C           L6:
+ 003C           L4:
+ 003C                   .dbline -2
+ 003C           L2:
+ 003C                   .dbline 0 ; func end
+ 003C 0895              ret
+ 003E                   .dbend
+ 003E                   .dbfunc e SPI_disable1 _SPI_disable1 fV
+                        .even
+ 003E           _SPI_disable1::
+ 003E                   .dbline -1
+ 003E                   .dbline 27
+ 003E           ;       
+ 003E           ; }
+ 003E           ; 
+ 003E           ;       
+ 003E           ; void SPI_disable1(void)
+ 003E           ; {
+ 003E                   .dbline 28
+ 003E           ;  SPCR &= ~0x80;                 // disable the SPI interrupt
+ 003E 6F98              cbi 0xd,7
+ 0040                   .dbline 29
+ 0040           ;  buffer_full = NO;
+ 0040 2224              clr R2
+ 0042 20920000          sts _buffer_full,R2
+ 0046                   .dbline 30
+ 0046           ;  loop_counter = 0;
+ 0046 3324              clr R3
+ 0048 30920100          sts _loop_counter+1,R3
+ 004C 20920000          sts _loop_counter,R2
+ 0050                   .dbline 31
+ 0050           ;  buffer_count = 0;
+ 0050 20920000          sts _buffer_count,R2
+ 0054                   .dbline -2
+ 0054           L7:
+ 0054                   .dbline 0 ; func end
+ 0054 0895              ret
+ 0056                   .dbend
+ 0056                   .dbfunc e SPI_enable1 _SPI_enable1 fV
+                        .even
+ 0056           _SPI_enable1::
+ 0056                   .dbline -1
+ 0056                   .dbline 35
+ 0056           ; }
+ 0056           ; 
+ 0056           ; void SPI_enable1(void)
+ 0056           ; {
+ 0056                   .dbline 36
+ 0056           ;  SPCR |= 0x80;                 // enable the SPI interrupt
+ 0056 6F9A              sbi 0xd,7
+ 0058                   .dbline 37
+ 0058           ;  buffer_full = NO;
+ 0058 2224              clr R2
+ 005A 20920000          sts _buffer_full,R2
+ 005E                   .dbline 38
+ 005E           ;  loop_counter = 0;
+ 005E 3324              clr R3
+ 0060 30920100          sts _loop_counter+1,R3
+ 0064 20920000          sts _loop_counter,R2
+ 0068                   .dbline -2
+ 0068           L8:
+ 0068                   .dbline 0 ; func end
+ 0068 0895              ret
+ 006A                   .dbend
+ 006A                   .dbfunc e SPI_disable _SPI_disable fV
+                        .even
+ 006A           _SPI_disable::
+ 006A                   .dbline -1
+ 006A                   .dbline 43
+ 006A           ; }
+ 006A           ; 
+ 006A           ;       
+ 006A           ; void SPI_disable(void)
+ 006A           ; {
+ 006A                   .dbline 44
+ 006A           ;  SPCR &= ~0x80;                 // disable the SPI interrupt
+ 006A 6F98              cbi 0xd,7
+ 006C                   .dbline 45
+ 006C           ;  buffer_full = NO;
+ 006C 2224              clr R2
+ 006E 20920000          sts _buffer_full,R2
+ 0072                   .dbline -2
+ 0072           L9:
+ 0072                   .dbline 0 ; func end
+ 0072 0895              ret
+ 0074                   .dbend
+ 0074                   .dbfunc e SPI_enable _SPI_enable fV
+                        .even
+ 0074           _SPI_enable::
+ 0074                   .dbline -1
+ 0074                   .dbline 51
+ 0074           ;  //loop_counter = 0;
+ 0074           ;  //buffer_count = 0;
+ 0074           ; }
+ 0074           ; 
+ 0074           ; void SPI_enable(void)
+ 0074           ; {
+ 0074                   .dbline 52
+ 0074           ;  SPCR |= 0x80;                 // enable the SPI interrupt
+ 0074 6F9A              sbi 0xd,7
+ 0076                   .dbline 53
+ 0076           ;  buffer_full = NO;
+ 0076 2224              clr R2
+ 0078 20920000          sts _buffer_full,R2
+ 007C                   .dbline -2
+ 007C           L10:
+ 007C                   .dbline 0 ; func end
+ 007C 0895              ret
+ 007E                   .dbend
+                        .area vector(rom, abs)
+                        .org 68
+ 0044 0C943F00          jmp _spi_stc_isr
+                        .area text(rom, con, rel)
+ 007E                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-1\WORKING\CCBE2012\SPIAt128.c
+ 007E                   .dbfunc e spi_stc_isr _spi_stc_isr fV
+                        .even
+ 007E           _spi_stc_isr::
+ 007E 2A92              st -y,R2
+ 0080 8A93              st -y,R24
+ 0082 9A93              st -y,R25
+ 0084 EA93              st -y,R30
+ 0086 FA93              st -y,R31
+ 0088 2FB6              in R2,0x3f
+ 008A 2A92              st -y,R2
+ 008C                   .dbline -1
+ 008C                   .dbline 59
+ 008C           ;  //loop_counter = 0;
+ 008C           ; }
+ 008C           ; /*****************************************************************/
+ 008C           ; #pragma interrupt_handler spi_stc_isr:18
+ 008C           ; void spi_stc_isr(void)
+ 008C           ; {
+ 008C                   .dbline 63
+ 008C           ;  
+ 008C           ;  //byte in SPDR has been sent/received
+ 008C           ; 
+ 008C           ;  if (frame_sync == NO){
+ 008C 20900000          lds R2,_frame_sync
+ 0090 2220              tst R2
+ 0092 A9F4              brne L12
+ 0094           X2:
+ 0094                   .dbline 63
+ 0094                   .dbline 64
+ 0094           ;       frame_sync2 = frame_sync1;                              //move the previous byte to the MSByte
+ 0094 20900000          lds R2,_frame_sync1
+ 0098 20920000          sts _frame_sync2,R2
+ 009C                   .dbline 65
+ 009C           ;       frame_sync1 = SPDR;                                             //move the new byte to the LSByte
+ 009C 2FB0              in R2,0xf
+ 009E 20920000          sts _frame_sync1,R2
+ 00A2                   .dbline 67
+ 00A2           ;       
+ 00A2           ;       if (frame_sync2 == 0x02 && frame_sync1 == 0xCF){
+ 00A2 80910000          lds R24,_frame_sync2
+ 00A6 8230              cpi R24,2
+ 00A8 51F5              brne L13
+ 00AA           X3:
+ 00AA 822D              mov R24,R2
+ 00AC 8F3C              cpi R24,207
+ 00AE 39F5              brne L13
+ 00B0           X4:
+ 00B0                   .dbline 67
+ 00B0                   .dbline 68
+ 00B0           ;          frame_sync = YES;                               //if frame sync has been received, put the rest of data in the array
+ 00B0 81E0              ldi R24,1
+ 00B2 80930000          sts _frame_sync,R24
+ 00B6                   .dbline 69
+ 00B6           ;          receive_in = 0;                                         //reset index
+ 00B6 2224              clr R2
+ 00B8 20920000          sts _receive_in,R2
+ 00BC                   .dbline 70
+ 00BC           ;          }
+ 00BC                   .dbline 71
+ 00BC           ;        }   
+ 00BC 20C0              xjmp L13
+ 00BE           L12:
+ 00BE                   .dbline 73
+ 00BE           ;  
+ 00BE           ;  else if (frame_sync == YES){
+ 00BE 80910000          lds R24,_frame_sync
+ 00C2 8130              cpi R24,1
+ 00C4 E1F4              brne L16
+ 00C6           X5:
+ 00C6                   .dbline 73
+ 00C6                   .dbline 74
+ 00C6           ;       if (receive_in < 134){
+ 00C6 80910000          lds R24,_receive_in
+ 00CA 8638              cpi R24,134
+ 00CC 78F4              brsh L18
+ 00CE           X6:
+ 00CE                   .dbline 74
+ 00CE                   .dbline 75
+ 00CE           ;          SPI_data_buffer[receive_in] = SPDR;          //if frame sync has been received load buffer
+ 00CE 80E0              ldi R24,<_SPI_data_buffer
+ 00D0 90E0              ldi R25,>_SPI_data_buffer
+ 00D2 E0910000          lds R30,_receive_in
+ 00D6 FF27              clr R31
+ 00D8 E80F              add R30,R24
+ 00DA F91F              adc R31,R25
+ 00DC 2FB0              in R2,0xf
+ 00DE 2082              std z+0,R2
+ 00E0                   .dbline 76
+ 00E0           ;          receive_in++;                                                        //increment index
+ 00E0 80910000          lds R24,_receive_in
+ 00E4 8F5F              subi R24,255    ; addi 1
+ 00E6 80930000          sts _receive_in,R24
+ 00EA                   .dbline 77
+ 00EA           ;          }
+ 00EA 09C0              xjmp L19
+ 00EC           L18:
+ 00EC                   .dbline 78
+ 00EC           ;       else{
+ 00EC                   .dbline 79
+ 00EC           ;          SPI_data_buffer[135] = SPDR;                         //if frame sync has been received load buffer
+ 00EC 2FB0              in R2,0xf
+ 00EE 20928700          sts _SPI_data_buffer+135,R2
+ 00F2                   .dbline 80
+ 00F2           ;          frame_sync = NO;                                                     //look for next frame sync
+ 00F2 2224              clr R2
+ 00F4 20920000          sts _frame_sync,R2
+ 00F8                   .dbline 81
+ 00F8           ;          buffer_full = YES;                                           //buffer is full, allow for translation
+ 00F8 81E0              ldi R24,1
+ 00FA 80930000          sts _buffer_full,R24
+ 00FE                   .dbline 82
+ 00FE           ;          }
+ 00FE           L19:
+ 00FE                   .dbline 83
+ 00FE           ;       }
+ 00FE           L16:
+ 00FE           L13:
+ 00FE                   .dbline -2
+ 00FE           L11:
+ 00FE                   .dbline 0 ; func end
+ 00FE 2990              ld R2,y+
+ 0100 2FBE              out 0x3f,R2
+ 0102 F991              ld R31,y+
+ 0104 E991              ld R30,y+
+ 0106 9991              ld R25,y+
+ 0108 8991              ld R24,y+
+ 010A 2990              ld R2,y+
+ 010C 1895              reti
+ 010E                   .dbend
+ 010E           ; 
+ 010E           ; }
+ 010E           ; 

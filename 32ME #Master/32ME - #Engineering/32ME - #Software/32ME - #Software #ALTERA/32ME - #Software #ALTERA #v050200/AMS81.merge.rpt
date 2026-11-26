@@ -1,0 +1,430 @@
+Partition Merge report for AMS81
+Wed Jul 11 12:23:14 2012
+Quartus II Version 10.1 Build 153 11/29/2010 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Partition Merge Summary
+  3. Partition Merge Netlist Types Used
+  4. Connections to In-System Debugging Instance "auto_signaltap_0"
+  5. Partition Merge Partition Statistics
+  6. Partition Merge Resource Usage Summary
+  7. Partition Merge RAM Summary
+  8. Partition Merge Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2010 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-------------------------------------------------------------------+
+; Partition Merge Summary                                           ;
++------------------------+------------------------------------------+
+; Partition Merge Status ; Successful - Wed Jul 11 12:23:13 2012    ;
+; Quartus II Version     ; 10.1 Build 153 11/29/2010 SJ Web Edition ;
+; Revision Name          ; AMS81                                    ;
+; Top-level Entity Name  ; AMS81                                    ;
+; Family                 ; Cyclone                                  ;
+; Total logic elements   ; 1,930                                    ;
+; Total pins             ; 102                                      ;
+; Total virtual pins     ; 0                                        ;
+; Total memory bits      ; 11,392                                   ;
+; Total PLLs             ; 0                                        ;
++------------------------+------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge Netlist Types Used                                                                                            ;
++--------------------------------+----------------+-------------------+------------------------+--------------------------------+
+; Partition Name                 ; Partition Type ; Netlist Type Used ; Netlist Type Requested ; Partition Contents             ;
++--------------------------------+----------------+-------------------+------------------------+--------------------------------+
+; Top                            ; User-created   ; Source File       ; Source File            ;                                ;
+; sld_hub:auto_hub               ; Auto-generated ; Post-Synthesis    ; Post-Synthesis         ; sld_hub:auto_hub               ;
+; sld_signaltap:auto_signaltap_0 ; Auto-generated ; Post-Synthesis    ; Post-Synthesis         ; sld_signaltap:auto_signaltap_0 ;
+; hard_block:auto_generated_inst ; Auto-generated ; Source File       ; Source File            ; hard_block:auto_generated_inst ;
++--------------------------------+----------------+-------------------+------------------------+--------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Connections to In-System Debugging Instance "auto_signaltap_0"                                                                                       ;
++-------------------------------------+---------------+-----------+----------------+-------------------+-------------------------------------+---------+
+; Name                                ; Type          ; Status    ; Partition Name ; Netlist Type Used ; Actual Connection                   ; Details ;
++-------------------------------------+---------------+-----------+----------------+-------------------+-------------------------------------+---------+
+; TP1                                 ; pre-synthesis ; connected ; Top            ; post-synthesis    ; TP1                                 ; N/A     ;
+; TP1                                 ; pre-synthesis ; connected ; Top            ; post-synthesis    ; TP1                                 ; N/A     ;
+; TP2                                 ; pre-synthesis ; connected ; Top            ; post-synthesis    ; TP2                                 ; N/A     ;
+; TP3                                 ; pre-synthesis ; connected ; Top            ; post-synthesis    ; TP3                                 ; N/A     ;
+; TP3                                 ; pre-synthesis ; connected ; Top            ; post-synthesis    ; TP3                                 ; N/A     ;
+; TP4                                 ; pre-synthesis ; connected ; Top            ; post-synthesis    ; TP4                                 ; N/A     ;
+; TP4                                 ; pre-synthesis ; connected ; Top            ; post-synthesis    ; TP4                                 ; N/A     ;
+; TP5                                 ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2s_sclk       ; N/A     ;
+; TP5                                 ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2s_sclk       ; N/A     ;
+; TP6                                 ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2s_lrclk      ; N/A     ;
+; TP6                                 ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2s_lrclk      ; N/A     ;
+; TP7                                 ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2s1           ; N/A     ;
+; TP7                                 ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2s1           ; N/A     ;
+; smux1Gen:inst10|data_counter[0]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[0]     ; N/A     ;
+; smux1Gen:inst10|data_counter[0]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[0]     ; N/A     ;
+; smux1Gen:inst10|data_counter[1]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[1]     ; N/A     ;
+; smux1Gen:inst10|data_counter[1]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[1]     ; N/A     ;
+; smux1Gen:inst10|data_counter[2]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[2]     ; N/A     ;
+; smux1Gen:inst10|data_counter[2]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[2]     ; N/A     ;
+; smux1Gen:inst10|data_counter[3]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[3]     ; N/A     ;
+; smux1Gen:inst10|data_counter[3]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[3]     ; N/A     ;
+; smux1Gen:inst10|data_counter[4]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[4]     ; N/A     ;
+; smux1Gen:inst10|data_counter[4]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[4]     ; N/A     ;
+; smux1Gen:inst10|data_counter[5]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[5]     ; N/A     ;
+; smux1Gen:inst10|data_counter[5]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[5]     ; N/A     ;
+; smux1Gen:inst10|data_counter[6]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[6]     ; N/A     ;
+; smux1Gen:inst10|data_counter[6]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[6]     ; N/A     ;
+; smux1Gen:inst10|data_counter[7]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[7]     ; N/A     ;
+; smux1Gen:inst10|data_counter[7]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[7]     ; N/A     ;
+; smux1Gen:inst10|data_counter[8]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[8]     ; N/A     ;
+; smux1Gen:inst10|data_counter[8]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|data_counter[8]     ; N/A     ;
+; smux1Gen:inst10|smux1_counter[0]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[0]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[1]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[1]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[2]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[2]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[3]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[3]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[4]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[4]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[5]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[5]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[6]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[6]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[7]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[7]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[8]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_counter[8]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                 ; N/A     ;
+; smux1Gen:inst10|smux1_data1         ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|smux1_data1         ; N/A     ;
+; smux1Gen:inst10|smux1_data1         ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|smux1_data1         ; N/A     ;
+; smux1Gen:inst10|smux1_fsync         ; pre-synthesis ; connected ; Top            ; post-synthesis    ; TP1                                 ; N/A     ;
+; smux1Gen:inst10|smux1_fsync         ; pre-synthesis ; connected ; Top            ; post-synthesis    ; TP1                                 ; N/A     ;
+; smux1Gen:inst10|smux1_fsync_out     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|smux1_fsync_out     ; N/A     ;
+; smux1Gen:inst10|smux1_fsync_out     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1Gen:inst10|smux1_fsync_out     ; N/A     ;
+; smux1x4_i2sx16:inst3|i2s1           ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2s1           ; N/A     ;
+; smux1x4_i2sx16:inst3|i2s1           ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2s1           ; N/A     ;
+; smux1x4_i2sx16:inst3|i2s_lrclk      ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2s_lrclk      ; N/A     ;
+; smux1x4_i2sx16:inst3|i2s_lrclk      ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2s_lrclk      ; N/A     ;
+; smux1x4_i2sx16:inst3|i2s_sclk       ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2s_sclk       ; N/A     ;
+; smux1x4_i2sx16:inst3|i2s_sclk       ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2s_sclk       ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[0] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[0] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[0] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[0] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[1] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[1] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[1] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[1] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[2] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[2] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[2] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[2] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[3] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[3] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[3] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[3] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[4] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[4] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[4] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[4] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[5] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[5] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[5] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[5] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[6] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[6] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[6] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[6] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[7] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[7] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[7] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[7] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[8] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[8] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[8] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[8] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[9] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[9] ; N/A     ;
+; smux1x4_i2sx16:inst3|tdm_counter[9] ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|tdm_counter[9] ; N/A     ;
+; smux1x4_i2sx16:inst3|test1out       ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|test1out       ; N/A     ;
+; smux1x4_i2sx16:inst3|test1out       ; pre-synthesis ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|test1out       ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[0]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[0]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[0]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[0]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[10] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[10] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[10] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[10] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[11] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[11] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[11] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[11] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[12] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[12] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[12] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[12] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[13] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[13] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[13] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[13] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[14] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[14] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[14] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[14] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[15] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[15] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[15] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[15] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[16] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[16] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[16] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[16] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[17] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[17] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[17] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[17] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[18] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[18] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[18] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[18] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[19] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[19] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[19] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[19] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[1]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[1]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[1]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[1]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[20] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[20] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[20] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[20] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[21] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[21] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[21] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[21] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[22] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[22] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[22] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[22] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[23] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[23] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[23] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[23] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[24] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[24] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[24] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[24] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[25] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[25] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[25] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[25] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[26] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[26] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[26] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[26] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[27] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[27] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[27] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[27] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[28] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[28] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[28] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[28] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[29] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[29] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[29] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[29] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[2]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[2]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[2]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[2]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[30] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[30] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[30] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[30] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[31] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[31] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[31] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[31] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[32] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[32] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[32] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[32] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[33] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[33] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[33] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[33] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[34] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[34] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[34] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[34] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[35] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[35] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[35] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[35] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[36] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[36] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[36] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[36] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[37] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[37] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[37] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[37] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[38] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[38] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[38] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[38] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[39] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[39] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[39] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[39] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[3]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[3]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[3]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[3]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[40] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[40] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[40] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[40] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[41] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[41] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[41] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[41] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[42] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[42] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[42] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[42] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[43] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[43] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[43] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[43] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[44] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[44] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[44] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[44] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[45] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[45] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[45] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[45] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[46] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[46] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[46] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[46] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[47] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[47] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[47] ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[47] ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[4]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[4]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[4]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[4]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[5]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[5]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[5]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[5]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[6]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[6]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[6]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[6]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[7]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[7]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[7]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[7]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[8]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[8]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[8]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[8]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[9]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[9]  ; N/A     ;
+; smux1x4_i2sx16:inst3|i2soutreg1[9]  ; post-fitting  ; connected ; Top            ; post-synthesis    ; smux1x4_i2sx16:inst3|i2soutreg1[9]  ; N/A     ;
++-------------------------------------+---------------+-----------+----------------+-------------------+-------------------------------------+---------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge Partition Statistics                                                                                                    ;
++---------------------------------------------+------+------------------+--------------------------------+--------------------------------+
+; Statistic                                   ; Top  ; sld_hub:auto_hub ; sld_signaltap:auto_signaltap_0 ; hard_block:auto_generated_inst ;
++---------------------------------------------+------+------------------+--------------------------------+--------------------------------+
+; Total logic elements                        ; 318  ; 119              ; 1493                           ; 0                              ;
+;     -- Combinational with no register       ; 22   ; 46               ; 212                            ; 0                              ;
+;     -- Register only                        ; 260  ; 14               ; 985                            ; 0                              ;
+;     -- Combinational with a register        ; 36   ; 59               ; 296                            ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Logic element usage by number of LUT inputs ;      ;                  ;                                ;                                ;
+;     -- 4 input functions                    ; 0    ; 0                ; 0                              ; 0                              ;
+;     -- 3 input functions                    ; 0    ; 0                ; 0                              ; 0                              ;
+;     -- 2 input functions                    ; 0    ; 0                ; 0                              ; 0                              ;
+;     -- 1 input functions                    ; 0    ; 0                ; 0                              ; 0                              ;
+;     -- 0 input functions                    ; 0    ; 0                ; 0                              ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Logic elements by mode                      ;      ;                  ;                                ;                                ;
+;     -- normal mode                          ; 0    ; 0                ; 0                              ; 0                              ;
+;     -- arithmetic mode                      ; 0    ; 0                ; 0                              ; 0                              ;
+;     -- qfbk mode                            ; 0    ; 0                ; 0                              ; 0                              ;
+;     -- register cascade mode                ; 0    ; 0                ; 0                              ; 0                              ;
+;     -- synchronous clear/load mode          ; 0    ; 0                ; 0                              ; 0                              ;
+;     -- asynchronous clear/load mode         ; 0    ; 0                ; 0                              ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Total registers                             ; 296  ; 73               ; 1281                           ; 0                              ;
+; Virtual pins                                ; 0    ; 0                ; 0                              ; 0                              ;
+; I/O pins                                    ; 102  ; 0                ; 0                              ; 0                              ;
+; DSP block 9-bit elements                    ; 0    ; 0                ; 0                              ; 0                              ;
+; Total memory bits                           ; 0    ; 0                ; 11392                          ; 0                              ;
+; Total RAM block bits                        ; 0    ; 0                ; 0                              ; 0                              ;
+; JTAG                                        ; 1    ; 0                ; 0                              ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Connections                                 ;      ;                  ;                                ;                                ;
+;     -- Input Connections                    ; 1    ; 111              ; 1838                           ; 0                              ;
+;     -- Registered Input Connections         ; 0    ; 101              ; 1519                           ; 0                              ;
+;     -- Output Connections                   ; 1743 ; 206              ; 1                              ; 0                              ;
+;     -- Registered Output Connections        ; 152  ; 205              ; 0                              ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Internal Connections                        ;      ;                  ;                                ;                                ;
+;     -- Total Connections                    ; 2678 ; 716              ; 6785                           ; 0                              ;
+;     -- Registered Connections               ; 558  ; 606              ; 5373                           ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; External Connections                        ;      ;                  ;                                ;                                ;
+;     -- Top                                  ; 0    ; 103              ; 1641                           ; 0                              ;
+;     -- sld_hub:auto_hub                     ; 103  ; 16               ; 198                            ; 0                              ;
+;     -- sld_signaltap:auto_signaltap_0       ; 1641 ; 198              ; 0                              ; 0                              ;
+;     -- hard_block:auto_generated_inst       ; 0    ; 0                ; 0                              ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Partition Interface                         ;      ;                  ;                                ;                                ;
+;     -- Input Ports                          ; 56   ; 18               ; 235                            ; 0                              ;
+;     -- Output Ports                         ; 85   ; 36               ; 188                            ; 0                              ;
+;     -- Bidir Ports                          ; 0    ; 0                ; 0                              ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Registered Ports                            ;      ;                  ;                                ;                                ;
+;     -- Registered Input Ports               ; 0    ; 11               ; 190                            ; 0                              ;
+;     -- Registered Output Ports              ; 0    ; 26               ; 1                              ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Port Connectivity                           ;      ;                  ;                                ;                                ;
+;     -- Input Ports driven by GND            ; 0    ; 1                ; 18                             ; 0                              ;
+;     -- Output Ports driven by GND           ; 0    ; 0                ; 0                              ; 0                              ;
+;     -- Input Ports driven by VCC            ; 0    ; 0                ; 0                              ; 0                              ;
+;     -- Output Ports driven by VCC           ; 0    ; 0                ; 0                              ; 0                              ;
+;     -- Input Ports with no Source           ; 0    ; 0                ; 35                             ; 0                              ;
+;     -- Output Ports with no Source          ; 0    ; 0                ; 0                              ; 0                              ;
+;     -- Input Ports with no Fanout           ; 0    ; 1                ; 40                             ; 0                              ;
+;     -- Output Ports with no Fanout          ; 0    ; 14               ; 179                            ; 0                              ;
++---------------------------------------------+------+------------------+--------------------------------+--------------------------------+
+Note: Resource usage numbers presented for Partitions containing post-synthesis logic are estimates.  For Partitions containing post-fit logic, resource usage numbers are accurate based on previous placement information.  Actual Fitter results may vary depending on current Fitter Preservation Level assignments.
+
+
++-----------------------------------------------------+
+; Partition Merge Resource Usage Summary              ;
++---------------------------------------------+-------+
+; Resource                                    ; Usage ;
++---------------------------------------------+-------+
+; Total logic elements                        ; 1930  ;
+;     -- Combinational with no register       ; 280   ;
+;     -- Register only                        ; 1259  ;
+;     -- Combinational with a register        ; 391   ;
+;                                             ;       ;
+; Logic element usage by number of LUT inputs ;       ;
+;     -- 4 input functions                    ; 451   ;
+;     -- 3 input functions                    ; 90    ;
+;     -- 2 input functions                    ; 101   ;
+;     -- 1 input functions                    ; 23    ;
+;     -- 0 input functions                    ; 6     ;
+;                                             ;       ;
+; Logic elements by mode                      ;       ;
+;     -- normal mode                          ; 1860  ;
+;     -- arithmetic mode                      ; 70    ;
+;     -- qfbk mode                            ; 0     ;
+;     -- register cascade mode                ; 0     ;
+;     -- synchronous clear/load mode          ; 44    ;
+;     -- asynchronous clear/load mode         ; 496   ;
+;                                             ;       ;
+; Total registers                             ; 1650  ;
+; Total logic cells in carry chains           ; 82    ;
+; I/O pins                                    ; 102   ;
+; Total memory bits                           ; 11392 ;
+; Maximum fan-out node                        ; TP2   ;
+; Maximum fan-out                             ; 1135  ;
+; Total fan-out                               ; 8122  ;
+; Average fan-out                             ; 3.82  ;
++---------------------------------------------+-------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge RAM Summary                                                                                                                                                                                                                                         ;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+------+
+; Name                                                                                                                                                           ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size  ; MIF  ;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+------+
+; sld_signaltap:auto_signaltap_0|sld_signaltap_impl:sld_signaltap_body|altsyncram:\stp_non_zero_ram_gen:stp_buffer_ram|altsyncram_ui14:auto_generated|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 128          ; 89           ; 128          ; 89           ; 11392 ; None ;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+------+
+
+
++--------------------------+
+; Partition Merge Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Partition Merge
+    Info: Version 10.1 Build 153 11/29/2010 SJ Web Edition
+    Info: Processing started: Wed Jul 11 12:23:07 2012
+Info: Command: quartus_cdb --read_settings_files=off --write_settings_files=off AMS81 -c AMS81 --merge=on
+Critical Warning: Setting INCREMENTAL_COMPILATION to "OFF" is no longer supported. Assignment is ignored. To disable partitions, set the IGNORE_PARTITIONS global assignment to "ON" instead.
+Info: Using synthesis netlist for partition "Top"
+Info: Using synthesis netlist for partition "sld_hub:auto_hub"
+Info: Using synthesis netlist for partition "sld_signaltap:auto_signaltap_0"
+Info: Succesfully connected in-system debug instance "auto_signaltap_0" to all 179 required data inputs, trigger inputs, acquisition clocks, and dynamic pins
+Info: Resolved and merged 3 partition(s)
+Info: Generating hard_block partition "hard_block:auto_generated_inst"
+Warning: Design contains 33 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "AES_IN_1"
+    Warning (15610): No output dependent on input pin "AES_IN_2"
+    Warning (15610): No output dependent on input pin "AES_IN_3"
+    Warning (15610): No output dependent on input pin "AES_IN_4"
+    Warning (15610): No output dependent on input pin "AES5_REF_MCLK"
+    Warning (15610): No output dependent on input pin "SRCDATA2"
+    Warning (15610): No output dependent on input pin "SRCDATA3"
+    Warning (15610): No output dependent on input pin "SRCDATA4"
+    Warning (15610): No output dependent on input pin "RMCK1"
+    Warning (15610): No output dependent on input pin "RMCK2"
+    Warning (15610): No output dependent on input pin "RMCK3"
+    Warning (15610): No output dependent on input pin "RMCK4"
+    Warning (15610): No output dependent on input pin "SRCDATA1"
+    Warning (15610): No output dependent on input pin "DSPCLK2"
+    Warning (15610): No output dependent on input pin "portc0"
+    Warning (15610): No output dependent on input pin "portc1"
+    Warning (15610): No output dependent on input pin "portc2"
+    Warning (15610): No output dependent on input pin "portc3"
+    Warning (15610): No output dependent on input pin "TFS1"
+    Warning (15610): No output dependent on input pin "portg0"
+    Warning (15610): No output dependent on input pin "flag7"
+    Warning (15610): No output dependent on input pin "flag8"
+    Warning (15610): No output dependent on input pin "flag9"
+    Warning (15610): No output dependent on input pin "DT0A"
+    Warning (15610): No output dependent on input pin "AES_OUT_5"
+    Warning (15610): No output dependent on input pin "AES_OUT_7"
+    Warning (15610): No output dependent on input pin "AES_OUT_8"
+    Warning (15610): No output dependent on input pin "AES_OUT_6"
+    Warning (15610): No output dependent on input pin "AES_OUT_1"
+    Warning (15610): No output dependent on input pin "AES_OUT_2"
+    Warning (15610): No output dependent on input pin "AES_OUT_3"
+    Warning (15610): No output dependent on input pin "AES_OUT_4"
+    Warning (15610): No output dependent on input pin "SRCDATA5"
+Info: Implemented 2126 device resources after synthesis - the final resource count might be different
+    Info: Implemented 56 input pins
+    Info: Implemented 50 output pins
+    Info: Implemented 1930 logic cells
+    Info: Implemented 89 RAM segments
+Info: Quartus II Partition Merge was successful. 0 errors, 35 warnings
+    Info: Peak virtual memory: 210 megabytes
+    Info: Processing ended: Wed Jul 11 12:23:14 2012
+    Info: Elapsed time: 00:00:07
+    Info: Total CPU time (on all processors): 00:00:02
+
+

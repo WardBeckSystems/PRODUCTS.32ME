@@ -1,0 +1,61 @@
+# BEGIN Project Options
+SET flowvendor = MentorHDL
+SET vhdlsim = False
+SET verilogsim = True
+SET workingdirectory = C:\Work\ISE_projects\Coregen_projects\AES3\tmp
+SET speedgrade = -10
+SET simulationfiles = Behavioral
+SET asysymbol = False
+SET addpads = False
+# SET outputdirectory = C:\work\ISE_projects\Coregen_projects\AES3\
+SET device = xc4vfx60
+# SET projectname = AES3
+SET implementationfiletype = Edif
+SET busformat = BusFormatParenNotRipped
+SET foundationsym = False
+SET package = ff672
+SET createndf = False
+SET designentry = Verilog
+SET devicefamily = virtex4
+SET formalverification = False
+SET removerpms = False
+# END Project Options
+# BEGIN Select
+SELECT Multiplier family Xilinx,_Inc. 7.0
+# END Select
+# BEGIN Parameters
+CSET pipelined=Maximum
+CSET create_rpm=false
+CSET output_width=26
+CSET port_a_input=Parallel
+CSET asynchronous_clear=false
+CSET synchronous_clear=true
+CSET memory_type=Distributed_Memory
+CSET clock_enable=false
+CSET port_a_data=Signed
+CSET clk_cycles_per_input=8
+CSET load_done_output=false
+CSET ce_overrides=CE_Overrides_SCLR
+CSET nd=false
+CSET register_input=false
+CSET port_b_width=23
+CSET port_b_data=Unsigned
+CSET port_b_constant_value=5592405
+CSET component_name=mult_one_third
+CSET port_a_width=24
+CSET style=Rectangular_Shape
+CSET output_hold_register=true
+CSET multiplier_construction=Use_LUTs
+CSET multiplier_type=Sequential
+CSET output_options=Registered
+CSET port_b_constant=true
+CSET reload_options=Stop_During_Reload
+CSET rfd=false
+CSET virtex2_multiplier_optimization=Area
+CSET reloadable=false
+CSET rdy=false
+# END Parameters
+GENERATE
+
+
+

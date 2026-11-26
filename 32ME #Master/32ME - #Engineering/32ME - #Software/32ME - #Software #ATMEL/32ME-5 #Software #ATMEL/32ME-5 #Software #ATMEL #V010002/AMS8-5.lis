@@ -1,0 +1,767 @@
+                        .module AMS8-5.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\AMS8-5.c
+                        .area data(ram, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\AMS8-5.c
+ 0000           _selectorToggle:
+ 0000                   .blkb 2
+                        .area idata
+ 0000 0000              .word 0
+                        .area data(ram, con, rel)
+ 0002                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\AMS8-5.c
+ 0002                   .dbsym s selectorToggle _selectorToggle i
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\AMS8-5.c
+ 0000                   .dbfunc e SHIFT_OUT _SHIFT_OUT fV
+ 0000           ;              i -> R20
+ 0000           ;       data_out -> R16
+                        .even
+ 0000           _SHIFT_OUT::
+ 0000 4A93              st -y,R20
+ 0002                   .dbline -1
+ 0002                   .dbline 23
+ 0002           ; //AMS8-5 for AMS8-1B
+ 0002           ; #include "AMS8-5.h"
+ 0002           ; //void SHIFT_OUT(unsigned char data_out);
+ 0002           ; 
+ 0002           ; extern unsigned char thirtyTwoMEAudioStatus;// = 0;
+ 0002           ; 
+ 0002           ; extern char Volume[];// = {chV, chO, chL, chU, chM, chE, SPACE, SPACE, NULL};
+ 0002           ; extern char PairSel[];// = {chP, cha, chi, chr, SPACE, chS, che, chl, NULL};
+ 0002           ; extern char Sel3264[];// = {NO3, NO2, SPACE, chO, chR, SPACE, NO6, NO4, NULL};
+ 0002           ; extern char sampleRateScreen[];// = {chS, chR, SPACE, SPACE, SPACE, SPACE, SPACE, SPACE, NULL};
+ 0002           ; 
+ 0002           ; extern char line4[];// =    {SPACE, SPACE, SPACE, SPACE, SPACE, chV, cho, chl, NULL};
+ 0002           ; extern char line5[];// = {SPACE, SPACE, DASH, NO6, NO0, SPACE, chd, chB, NULL};
+ 0002           ; extern unsigned char pairSelect;
+ 0002           ; 
+ 0002           ; 
+ 0002           ; 
+ 0002           ; 
+ 0002           ; static unsigned int selectorToggle = 0;  // Global variable
+ 0002           ; 
+ 0002           ; /*******************************************************************/
+ 0002           ; void SHIFT_OUT(unsigned char data_out)
+ 0002           ; {
+ 0002                   .dbline 26
+ 0002           ;  unsigned char i;
+ 0002           ;  
+ 0002           ;  SHIFT_STROBE_LOW;
+ 0002 DA98              cbi 0x1b,2
+ 0004                   .dbline 27
+ 0004           ;  SHIFT_CLOCK_LOW;                               // have clock low
+ 0004 D898              cbi 0x1b,0
+ 0006                   .dbline 29
+ 0006           ;  
+ 0006           ;  for (i=0;i<BIT_COUNTER;i++)                            //BIT COUNTER = 8
+ 0006 4427              clr R20
+ 0008 09C0              xjmp L5
+ 000A           L2:
+ 000A                   .dbline 30
+ 000A           ;  {
+ 000A                   .dbline 31
+ 000A           ;   if ((data_out & BIT7) == 0)
+ 000A 07FD              sbrc R16,7
+ 000C 02C0              rjmp L6
+ 000E           X0:
+ 000E                   .dbline 32
+ 000E           ;        SHIFT_DATA_WRITE_LOW;                        // send 0 for data
+ 000E D998              cbi 0x1b,1
+ 0010 01C0              xjmp L7
+ 0012           L6:
+ 0012                   .dbline 34
+ 0012           ;   else
+ 0012           ;        SHIFT_DATA_WRITE_HIGH;                   // send 1 for data
+ 0012 D99A              sbi 0x1b,1
+ 0014           L7:
+ 0014                   .dbline 36
+ 0014           ;   
+ 0014           ;   data_out = data_out << 1;             // left shift 1 place
+ 0014 000F              lsl R16
+ 0016                   .dbline 38
+ 0016           ; 
+ 0016           ;   SHIFT_CLOCK_HIGH;
+ 0016 D89A              sbi 0x1b,0
+ 0018                   .dbline 39
+ 0018           ;   SHIFT_CLOCK_LOW;
+ 0018 D898              cbi 0x1b,0
+ 001A                   .dbline 40
+ 001A           ;   }
+ 001A           L3:
+ 001A                   .dbline 29
+ 001A 4395              inc R20
+ 001C           L5:
+ 001C                   .dbline 29
+ 001C 4830              cpi R20,8
+ 001E A8F3              brlo L2
+ 0020           X1:
+ 0020                   .dbline 42
+ 0020           ;   
+ 0020           ;   SHIFT_STROBE_HIGH;
+ 0020 DA9A              sbi 0x1b,2
+ 0022                   .dbline -2
+ 0022           L1:
+ 0022                   .dbline 0 ; func end
+ 0022 4991              ld R20,y+
+ 0024 0895              ret
+ 0026                   .dbsym r i 20 c
+ 0026                   .dbsym r data_out 16 c
+ 0026                   .dbend
+ 0026                   .dbfunc e ams8FunctionalStateMachine _ams8FunctionalStateMachine fV
+ 0026           ; encoderActionx -> R20
+                        .even
+ 0026           _ams8FunctionalStateMachine::
+ 0026 4A93              st -y,R20
+ 0028 402F              mov R20,R16
+ 002A                   .dbline -1
+ 002A                   .dbline 55
+ 002A           ; }
+ 002A           ; 
+ 002A           ; /*==================== FUNCTION BASED ON STATE ================================*/
+ 002A           ; /*******************************************************************************/
+ 002A           ; /* Name ams8FunctionalStateMachine 
+ 002A           ; /* Global Variables: unsigned int rotaryEncoder_currentstate
+ 002A           ; /* Desc : 
+ 002A           ; /* 
+ 002A           ; /*
+ 002A           ; /*
+ 002A           ; /******************************************************************************/
+ 002A           ; void ams8FunctionalStateMachine(unsigned char encoderActionx)
+ 002A           ; {
+ 002A                   .dbline 56
+ 002A           ;        switch (rotaryEncoder_currentstate)
+ 002A 20900000          lds R2,_rotaryEncoder_currentstate
+ 002E 30900100          lds R3,_rotaryEncoder_currentstate+1
+ 0032 C101              movw R24,R2
+ 0034 8130              cpi R24,1
+ 0036 E0E0              ldi R30,0
+ 0038 9E07              cpc R25,R30
+ 003A 81F0              breq L11
+ 003C           X2:
+ 003C 8230              cpi R24,2
+ 003E E0E0              ldi R30,0
+ 0040 9E07              cpc R25,R30
+ 0042 09F4              brne X14
+ 0044 40C0              xjmp L20
+ 0046           X14:
+ 0046           X3:
+ 0046 8330              cpi R24,3
+ 0048 E0E0              ldi R30,0
+ 004A 9E07              cpc R25,R30
+ 004C 09F4              brne X15
+ 004E 6BC0              xjmp L29
+ 0050           X15:
+ 0050           X4:
+ 0050 8430              cpi R24,4
+ 0052 E0E0              ldi R30,0
+ 0054 9E07              cpc R25,R30
+ 0056 09F4              brne X16
+ 0058 76C0              xjmp L30
+ 005A           X16:
+ 005A           X5:
+ 005A 7CC0              xjmp L10
+ 005C           L11:
+ 005C                   .dbline 60
+ 005C           ;        {
+ 005C           ;                       case ROTARYENCODER_VOLUME_STATE:
+ 005C           ;                                
+ 005C           ;                                screen = SETUP_SCREEN;
+ 005C 85E6              ldi R24,101
+ 005E 80930000          sts _screen,R24
+ 0062                   .dbline 61
+ 0062           ;                                setup = VOLUME_SETUP_SCREEN;
+ 0062 82EF              ldi R24,242
+ 0064 80930000          sts _setup,R24
+ 0068                   .dbline 62
+ 0068           ;                                communication_mode = SETUP_SCREEN;
+ 0068 85E6              ldi R24,101
+ 006A 80930000          sts _communication_mode,R24
+ 006E                   .dbline 63
+ 006E           ;                                screen_display = VOLUME_SCREEN;
+ 006E 8AE0              ldi R24,10
+ 0070 80930000          sts _screen_display,R24
+ 0074                   .dbline 64
+ 0074           ;                                if (encoderActionx == UP)
+ 0074 4130              cpi R20,1
+ 0076 71F4              brne L12
+ 0078           X6:
+ 0078                   .dbline 65
+ 0078           ;                                {
+ 0078                   .dbline 66
+ 0078           ;                                       if (volume_setup_level >= Volume_Max)
+ 0078 80910000          lds R24,_volume_setup_level
+ 007C 8C34              cpi R24,76
+ 007E 20F0              brlo L14
+ 0080           X7:
+ 0080                   .dbline 67
+ 0080           ;                                  volume_setup_level = Volume_Max;     // reset
+ 0080 8CE4              ldi R24,76
+ 0082 80930000          sts _volume_setup_level,R24
+ 0086 16C0              xjmp L13
+ 0088           L14:
+ 0088                   .dbline 69
+ 0088           ;                                       else
+ 0088           ;                                          volume_setup_level++;        //
+ 0088 80910000          lds R24,_volume_setup_level
+ 008C 8F5F              subi R24,255    ; addi 1
+ 008E 80930000          sts _volume_setup_level,R24
+ 0092                   .dbline 70
+ 0092           ;                                }
+ 0092 10C0              xjmp L13
+ 0094           L12:
+ 0094                   .dbline 71
+ 0094           ;                        else if (encoderActionx == DOWN)
+ 0094 4230              cpi R20,2
+ 0096 71F4              brne L16
+ 0098           X8:
+ 0098                   .dbline 72
+ 0098           ;                                {
+ 0098                   .dbline 73
+ 0098           ;                                       if (volume_setup_level <= Volume_Min)
+ 0098 80E0              ldi R24,0
+ 009A 20900000          lds R2,_volume_setup_level
+ 009E 8215              cp R24,R2
+ 00A0 20F0              brlo L18
+ 00A2           X9:
+ 00A2                   .dbline 74
+ 00A2           ;                                  volume_setup_level = Volume_Min; // reset
+ 00A2 2224              clr R2
+ 00A4 20920000          sts _volume_setup_level,R2
+ 00A8 05C0              xjmp L19
+ 00AA           L18:
+ 00AA                   .dbline 76
+ 00AA           ;                                   else
+ 00AA           ;                                          volume_setup_level--;         //
+ 00AA 80910000          lds R24,_volume_setup_level
+ 00AE 8150              subi R24,1
+ 00B0 80930000          sts _volume_setup_level,R24
+ 00B4           L19:
+ 00B4                   .dbline 77
+ 00B4           ;                                }
+ 00B4           L16:
+ 00B4           L13:
+ 00B4                   .dbline 78
+ 00B4           ;                                PROCESS_VOLUME_INFORMATION(volume_setup_level);
+ 00B4 00910000          lds R16,_volume_setup_level
+ 00B8 0E940000          xcall _PROCESS_VOLUME_INFORMATION
+ 00BC                   .dbline 79
+ 00BC           ;                                SIEMENS8_lcd_display(line5);
+ 00BC 00E0              ldi R16,<_line5
+ 00BE 10E0              ldi R17,>_line5
+ 00C0 0E940000          xcall _SIEMENS8_lcd_display
+ 00C4                   .dbline 81
+ 00C4           ;                                                       
+ 00C4           ;                       break;
+ 00C4 47C0              xjmp L10
+ 00C6           L20:
+ 00C6                   .dbline 85
+ 00C6           ;                       
+ 00C6           ;                       case ROTARYENCODER_PAIRSELECTOR_STATE:
+ 00C6           ;                                
+ 00C6           ;                                screen_display = VOLUME_SCREEN;
+ 00C6 8AE0              ldi R24,10
+ 00C8 80930000          sts _screen_display,R24
+ 00CC                   .dbline 86
+ 00CC           ;                                SIEMENS8_lcd_display(PairSel);
+ 00CC 00E0              ldi R16,<_PairSel
+ 00CE 10E0              ldi R17,>_PairSel
+ 00D0 0E940000          xcall _SIEMENS8_lcd_display
+ 00D4                   .dbline 88
+ 00D4           ;                       
+ 00D4           ;                                if (encoderActionx == UP)
+ 00D4 4130              cpi R20,1
+ 00D6 89F4              brne L21
+ 00D8           X10:
+ 00D8                   .dbline 89
+ 00D8           ;                                { 
+ 00D8                   .dbline 90
+ 00D8           ;                                       if ((0x7F & pairSelect) == PAIR_SELECT_MAX)
+ 00D8 80910000          lds R24,_pairSelect
+ 00DC 8F77              andi R24,127
+ 00DE 8E31              cpi R24,30
+ 00E0 31F4              brne L23
+ 00E2           X11:
+ 00E2                   .dbline 91
+ 00E2           ;                                       {
+ 00E2                   .dbline 92
+ 00E2           ;                                  pairSelect = pairSelect - PAIR_SELECT_MAX;
+ 00E2 80910000          lds R24,_pairSelect
+ 00E6 8E51              subi R24,30
+ 00E8 80930000          sts _pairSelect,R24
+ 00EC                   .dbline 93
+ 00EC           ;                                       }
+ 00EC 33C0              xjmp L10
+ 00EE           L23:
+ 00EE                   .dbline 95
+ 00EE           ;                                       else   
+ 00EE           ;                                       {   
+ 00EE                   .dbline 96
+ 00EE           ;                                          pairSelect = pairSelect + 2;
+ 00EE 80910000          lds R24,_pairSelect
+ 00F2 8E5F              subi R24,254    ; addi 2
+ 00F4 80930000          sts _pairSelect,R24
+ 00F8                   .dbline 97
+ 00F8           ;                                       }
+ 00F8                   .dbline 99
+ 00F8           ;                                  
+ 00F8           ;                                }  
+ 00F8 2DC0              xjmp L10
+ 00FA           L21:
+ 00FA                   .dbline 101
+ 00FA           ;                                
+ 00FA           ;                                else if (encoder_action2 == DOWN)
+ 00FA 80910000          lds R24,_encoder_action2
+ 00FE 8230              cpi R24,2
+ 0100 81F4              brne L25
+ 0102           X12:
+ 0102                   .dbline 102
+ 0102           ;                                {
+ 0102                   .dbline 103
+ 0102           ;                                        if ((0x7F & pairSelect) == PAIR_SELECT_MIN)
+ 0102 80910000          lds R24,_pairSelect
+ 0106 8F77              andi R24,127
+ 0108 31F4              brne L27
+ 010A           X13:
+ 010A                   .dbline 104
+ 010A           ;                                        {
+ 010A                   .dbline 105
+ 010A           ;                                       pairSelect = pairSelect + PAIR_SELECT_MAX;
+ 010A 80910000          lds R24,_pairSelect
+ 010E 825E              subi R24,226    ; addi 30
+ 0110 80930000          sts _pairSelect,R24
+ 0114                   .dbline 107
+ 0114           ;                                 
+ 0114           ;                                        }
+ 0114 1FC0              xjmp L10
+ 0116           L27:
+ 0116                   .dbline 109
+ 0116           ;                                        else
+ 0116           ;                                        {   
+ 0116                   .dbline 110
+ 0116           ;                                        pairSelect = pairSelect - 2;
+ 0116 80910000          lds R24,_pairSelect
+ 011A 8250              subi R24,2
+ 011C 80930000          sts _pairSelect,R24
+ 0120                   .dbline 112
+ 0120           ;                                
+ 0120           ;                                }
+ 0120                   .dbline 115
+ 0120           ;                                
+ 0120           ;                                
+ 0120           ;                                }
+ 0120 19C0              xjmp L10
+ 0122           L25:
+ 0122                   .dbline 117
+ 0122           ;                                else
+ 0122           ;                                {
+ 0122                   .dbline 118
+ 0122           ;                                        NOP(); //do nothing
+ 0122 0000              nop
+ 0124                   .dbline 119
+ 0124           ;                                }
+ 0124                   .dbline 120
+ 0124           ;                                break;
+ 0124 17C0              xjmp L10
+ 0126           L29:
+ 0126                   .dbline 124
+ 0126           ;                       
+ 0126           ;                       case ROTARYENCODER_GROUPSELECTOR_STATE:
+ 0126           ;                       
+ 0126           ;                                thirtyTwoMEAudioStatus = 0;
+ 0126 2224              clr R2
+ 0128 20920000          sts _thirtyTwoMEAudioStatus,R2
+ 012C                   .dbline 125
+ 012C           ;                                screen_display = VOLUME_SCREEN;
+ 012C 8AE0              ldi R24,10
+ 012E 80930000          sts _screen_display,R24
+ 0132                   .dbline 127
+ 0132           ;                                
+ 0132           ;                                ams8ToggleBit(thirtyTwoMEAudioStatus, GROUPSELREGBIT);
+ 0132 21E0              ldi R18,1
+ 0134 30E0              ldi R19,0
+ 0136 022D              mov R16,R2
+ 0138 1127              clr R17
+ 013A 11D0              xcall _ams8ToggleBit
+ 013C                   .dbline 129
+ 013C           ;                                
+ 013C           ;                                SIEMENS8_lcd_display(Sel3264);
+ 013C 00E0              ldi R16,<_Sel3264
+ 013E 10E0              ldi R17,>_Sel3264
+ 0140 0E940000          xcall _SIEMENS8_lcd_display
+ 0144                   .dbline 133
+ 0144           ;                               
+ 0144           ;                               // PROCESS_VOLUME_INFORMATION(volume, pushbuttonCounter);
+ 0144           ;                       
+ 0144           ;                       break;
+ 0144 07C0              xjmp L10
+ 0146           L30:
+ 0146                   .dbline 137
+ 0146           ;                       
+ 0146           ;                       case ROTARYENCODER_SAMPLERATESELECTOR_STATE:
+ 0146           ;                                
+ 0146           ;                                screen_display = VOLUME_SCREEN;
+ 0146 8AE0              ldi R24,10
+ 0148 80930000          sts _screen_display,R24
+ 014C                   .dbline 138
+ 014C           ;                                SIEMENS8_lcd_display(sampleRateScreen);
+ 014C 00E0              ldi R16,<_sampleRateScreen
+ 014E 10E0              ldi R17,>_sampleRateScreen
+ 0150 0E940000          xcall _SIEMENS8_lcd_display
+ 0154                   .dbline 142
+ 0154           ;                       
+ 0154           ;                               // PROCESS_VOLUME_INFORMATION(volume, pushbuttonCounter);
+ 0154           ;                       
+ 0154           ;                       break;
+ 0154                   .dbline 146
+ 0154           ;                       
+ 0154           ;                       default: // back to ROTARYENCODER_VOLUME_STATE
+ 0154           ;                       
+ 0154           ;                       break;
+ 0154           L10:
+ 0154                   .dbline 150
+ 0154           ;                               
+ 0154           ;        }
+ 0154           ;        
+ 0154           ;        encoder_action2 = 0;
+ 0154 2224              clr R2
+ 0156 20920000          sts _encoder_action2,R2
+ 015A                   .dbline -2
+ 015A           L8:
+ 015A                   .dbline 0 ; func end
+ 015A 4991              ld R20,y+
+ 015C 0895              ret
+ 015E                   .dbsym r encoderActionx 20 c
+ 015E                   .dbend
+ 015E                   .dbfunc e ams8ToggleBit _ams8ToggleBit fc
+ 015E           ;       tempByte -> R10
+ 015E           ;           bitx -> R18
+ 015E           ;          bytex -> R16
+                        .even
+ 015E           _ams8ToggleBit::
+ 015E AA92              st -y,R10
+ 0160                   .dbline -1
+ 0160                   .dbline 155
+ 0160           ;        
+ 0160           ; }
+ 0160           ; 
+ 0160           ; unsigned char ams8ToggleBit(unsigned char bytex, unsigned char bitx)
+ 0160           ; {
+ 0160                   .dbline 159
+ 0160           ;       unsigned char tempByte;
+ 0160           ;       
+ 0160           ;       // toggle neccessary bits
+ 0160           ;       tempByte = bytex;
+ 0160 A02E              mov R10,R16
+ 0162                   .dbline 160
+ 0162           ;       tempByte = ~tempByte;
+ 0162 A094              com R10
+ 0164                   .dbline 161
+ 0164           ;       tempByte &= (tempByte & bitx);
+ 0164 2A2C              mov R2,R10
+ 0166 2222              and R2,R18
+ 0168 A220              and R10,R2
+ 016A                   .dbline 164
+ 016A           ;       
+ 016A           ;       // append to original byte
+ 016A           ;       bytex &= ~bitx;
+ 016A 222E              mov R2,R18
+ 016C 2094              com R2
+ 016E 0221              and R16,R2
+ 0170                   .dbline 165
+ 0170           ;       bytex |= tempByte;
+ 0170 0A29              or R16,R10
+ 0172                   .dbline 167
+ 0172           ;       
+ 0172           ;       return bytex;
+ 0172                   .dbline -2
+ 0172           L31:
+ 0172                   .dbline 0 ; func end
+ 0172 A990              ld R10,y+
+ 0174 0895              ret
+ 0176                   .dbsym r tempByte 10 c
+ 0176                   .dbsym r bitx 18 c
+ 0176                   .dbsym r bytex 16 c
+ 0176                   .dbend
+ 0176                   .dbfunc e AMS8Init32SelectorIO _AMS8Init32SelectorIO fV
+                        .even
+ 0176           _AMS8Init32SelectorIO::
+ 0176 2697              sbiw R28,6
+ 0178                   .dbline -1
+ 0178                   .dbline 179
+ 0178           ; }
+ 0178           ; 
+ 0178           ; 
+ 0178           ; /*==================== 33/ 64 SELECTOR RELATED FUNCTIONS ====================**/
+ 0178           ; 
+ 0178           ; /******************************************************************************/
+ 0178           ; /** Desc: Initializes Atega128 IO as output to selector LED's                          **/
+ 0178           ; /**                                                                                                                                                    **/
+ 0178           ; /**                                                                                                                                                    **/
+ 0178           ; /******************************************************************************/
+ 0178           ; void AMS8Init32SelectorIO(void)
+ 0178           ; {
+ 0178                   .dbline 182
+ 0178           ;        // initialize port, pins, data direction on atmel
+ 0178           ;        // 33 - 64 LED indicator
+ 0178           ;        atmelIOPortInit(&SEL64PORT, BIT(SEL64PIN), &SEL64DDR, IOPORTOUT, PULLDOWN);
+ 0178 2224              clr R2
+ 017A 3324              clr R3
+ 017C 3D82              std y+5,R3
+ 017E 2C82              std y+4,R2
+ 0180 81E0              ldi R24,1
+ 0182 90E0              ldi R25,0
+ 0184 9B83              std y+3,R25
+ 0186 8A83              std y+2,R24
+ 0188 84E3              ldi R24,52
+ 018A 9983              std y+1,R25
+ 018C 8883              std y+0,R24
+ 018E 22E0              ldi R18,2
+ 0190 30E0              ldi R19,0
+ 0192 05E3              ldi R16,53
+ 0194 10E0              ldi R17,0
+ 0196 0E940000          xcall _atmelIOPortInit
+ 019A                   .dbline 185
+ 019A           ;        
+ 019A           ;        // 1 - 32 LED indicator
+ 019A           ;        atmelIOPortInit(&SEL32PORT, BIT(SEL32PIN), &SEL32DDR, IOPORTOUT, PULLDOWN);
+ 019A 2224              clr R2
+ 019C 3324              clr R3
+ 019E 3D82              std y+5,R3
+ 01A0 2C82              std y+4,R2
+ 01A2 81E0              ldi R24,1
+ 01A4 90E0              ldi R25,0
+ 01A6 9B83              std y+3,R25
+ 01A8 8A83              std y+2,R24
+ 01AA 84E3              ldi R24,52
+ 01AC 9983              std y+1,R25
+ 01AE 8883              std y+0,R24
+ 01B0 21E0              ldi R18,1
+ 01B2 30E0              ldi R19,0
+ 01B4 05E3              ldi R16,53
+ 01B6 10E0              ldi R17,0
+ 01B8 0E940000          xcall _atmelIOPortInit
+ 01BC                   .dbline 187
+ 01BC           ;        
+ 01BC           ;        AMS832SelectorOn(); // turn on 1-32 Selector LED upon intialization
+ 01BC 1FD0              xcall _AMS832SelectorOn
+ 01BE                   .dbline 188
+ 01BE           ;        AMS864SelectorOff();
+ 01BE 45D0              xcall _AMS864SelectorOff
+ 01C0                   .dbline -2
+ 01C0           L32:
+ 01C0                   .dbline 0 ; func end
+ 01C0 2696              adiw R28,6
+ 01C2 0895              ret
+ 01C4                   .dbend
+ 01C4                   .dbfunc e AMS8ToggleSelector _AMS8ToggleSelector fi
+                        .even
+ 01C4           _AMS8ToggleSelector::
+ 01C4                   .dbline -1
+ 01C4                   .dbline 204
+ 01C4           ;        
+ 01C4           ; }
+ 01C4           ; 
+ 01C4           ; /******************************************************************************/
+ 01C4           ; /** Desc: Alternates turning on the 1-32 Selector LED or 33 - 64 LED on        **/
+ 01C4           ; /**             each time this function is called.  Both selector LED's will never **/
+ 01C4           ; /**             be illuminated simultaneously.                                                                         **/
+ 01C4           ; /**
+ 01C4           ; /** Params: selectorToggle
+ 01C4           ; /**                   - a static global variable used to toggle between 1st selector and 
+ 01C4           ;                         2nd selector LED.
+ 01C4           ; /**
+ 01C4           ; /**
+ 01C4           ; /******************************************************************************/
+ 01C4           ; unsigned int AMS8ToggleSelector(void)
+ 01C4           ; {
+ 01C4                   .dbline 205
+ 01C4           ;         selectorToggle = ~selectorToggle;
+ 01C4 20900000          lds R2,_selectorToggle
+ 01C8 30900100          lds R3,_selectorToggle+1
+ 01CC 2094              com R2
+ 01CE 3094              com R3
+ 01D0 30920100          sts _selectorToggle+1,R3
+ 01D4 20920000          sts _selectorToggle,R2
+ 01D8                   .dbline 207
+ 01D8           ;          
+ 01D8           ;         if (selectorToggle == 0)
+ 01D8 2220              tst R2
+ 01DA 49F4              brne L34
+ 01DC 3320              tst R3
+ 01DE 39F4              brne L34
+ 01E0           X17:
+ 01E0                   .dbline 208
+ 01E0           ;         {
+ 01E0                   .dbline 209
+ 01E0           ;                AMS864SelectorOff();
+ 01E0 34D0              xcall _AMS864SelectorOff
+ 01E2                   .dbline 210
+ 01E2           ;                AMS832SelectorOn();
+ 01E2 0CD0              xcall _AMS832SelectorOn
+ 01E4                   .dbline 212
+ 01E4           ;                
+ 01E4           ;                return selectorToggle;
+ 01E4 00910000          lds R16,_selectorToggle
+ 01E8 10910100          lds R17,_selectorToggle+1
+ 01EC 06C0              xjmp L33
+ 01EE           L34:
+ 01EE                   .dbline 215
+ 01EE           ;         }
+ 01EE           ;         else
+ 01EE           ;         {
+ 01EE                   .dbline 216
+ 01EE           ;                 AMS832SelectorOff();
+ 01EE 13D0              xcall _AMS832SelectorOff
+ 01F0                   .dbline 217
+ 01F0           ;                 AMS864SelectorOn();
+ 01F0 1FD0              xcall _AMS864SelectorOn
+ 01F2                   .dbline 219
+ 01F2           ;                 
+ 01F2           ;                 return selectorToggle;
+ 01F2 00910000          lds R16,_selectorToggle
+ 01F6 10910100          lds R17,_selectorToggle+1
+ 01FA                   .dbline -2
+ 01FA           L33:
+ 01FA                   .dbline 0 ; func end
+ 01FA 0895              ret
+ 01FC                   .dbend
+ 01FC                   .dbfunc s AMS832SelectorOn _AMS832SelectorOn fV
+                        .even
+ 01FC           _AMS832SelectorOn:
+ 01FC 2297              sbiw R28,2
+ 01FE                   .dbline -1
+ 01FE                   .dbline 229
+ 01FE           ;         }       
+ 01FE           ; }
+ 01FE           ; 
+ 01FE           ; /******************************************************************************/
+ 01FE           ; /** Desc: Turns on 1-32 Selector LED                                                                   **/
+ 01FE           ; /**                                                                                                                                                    **/
+ 01FE           ; /**                                                                                                                                                    **/
+ 01FE           ; /******************************************************************************/
+ 01FE           ; static void AMS832SelectorOn(void)
+ 01FE           ; {
+ 01FE                   .dbline 230
+ 01FE           ;        atmelWrite( &SEL32PORT, BIT(SEL32PIN), 1 );
+ 01FE 81E0              ldi R24,1
+ 0200 90E0              ldi R25,0
+ 0202 9983              std y+1,R25
+ 0204 8883              std y+0,R24
+ 0206 21E0              ldi R18,1
+ 0208 30E0              ldi R19,0
+ 020A 05E3              ldi R16,53
+ 020C 10E0              ldi R17,0
+ 020E 0E940000          xcall _atmelWrite
+ 0212                   .dbline -2
+ 0212           L36:
+ 0212                   .dbline 0 ; func end
+ 0212 2296              adiw R28,2
+ 0214 0895              ret
+ 0216                   .dbend
+ 0216                   .dbfunc s AMS832SelectorOff _AMS832SelectorOff fV
+                        .even
+ 0216           _AMS832SelectorOff:
+ 0216 2297              sbiw R28,2
+ 0218                   .dbline -1
+ 0218                   .dbline 239
+ 0218           ; }
+ 0218           ; 
+ 0218           ; /******************************************************************************/
+ 0218           ; /** Desc: Turns off 1-32 Selector LED                                                                          **/
+ 0218           ; /**                                                                                                                                                    **/
+ 0218           ; /**                                                                                                                                                    **/
+ 0218           ; /******************************************************************************/
+ 0218           ; static void AMS832SelectorOff(void)
+ 0218           ; {
+ 0218                   .dbline 240
+ 0218           ;        atmelWrite( &SEL32PORT, BIT(SEL32PIN), 0 );
+ 0218 2224              clr R2
+ 021A 3324              clr R3
+ 021C 3982              std y+1,R3
+ 021E 2882              std y+0,R2
+ 0220 21E0              ldi R18,1
+ 0222 30E0              ldi R19,0
+ 0224 05E3              ldi R16,53
+ 0226 10E0              ldi R17,0
+ 0228 0E940000          xcall _atmelWrite
+ 022C                   .dbline -2
+ 022C           L37:
+ 022C                   .dbline 0 ; func end
+ 022C 2296              adiw R28,2
+ 022E 0895              ret
+ 0230                   .dbend
+ 0230                   .dbfunc s AMS864SelectorOn _AMS864SelectorOn fV
+                        .even
+ 0230           _AMS864SelectorOn:
+ 0230 2297              sbiw R28,2
+ 0232                   .dbline -1
+ 0232                   .dbline 249
+ 0232           ; }
+ 0232           ; 
+ 0232           ; /******************************************************************************/
+ 0232           ; /** Desc: Turns on 33-64 Selector LED                                                                  **/
+ 0232           ; /**                                                                                                                                                    **/
+ 0232           ; /**                                                                                                                                                    **/
+ 0232           ; /******************************************************************************/
+ 0232           ; static void AMS864SelectorOn(void)
+ 0232           ; {
+ 0232                   .dbline 250
+ 0232           ;        atmelWrite( &SEL32PORT, BIT(SEL64PIN), 1 );
+ 0232 81E0              ldi R24,1
+ 0234 90E0              ldi R25,0
+ 0236 9983              std y+1,R25
+ 0238 8883              std y+0,R24
+ 023A 22E0              ldi R18,2
+ 023C 30E0              ldi R19,0
+ 023E 05E3              ldi R16,53
+ 0240 10E0              ldi R17,0
+ 0242 0E940000          xcall _atmelWrite
+ 0246                   .dbline -2
+ 0246           L38:
+ 0246                   .dbline 0 ; func end
+ 0246 2296              adiw R28,2
+ 0248 0895              ret
+ 024A                   .dbend
+ 024A                   .dbfunc s AMS864SelectorOff _AMS864SelectorOff fV
+                        .even
+ 024A           _AMS864SelectorOff:
+ 024A 2297              sbiw R28,2
+ 024C                   .dbline -1
+ 024C                   .dbline 254
+ 024C           ; }
+ 024C           ; 
+ 024C           ; static void AMS864SelectorOff(void)
+ 024C           ; {
+ 024C                   .dbline 255
+ 024C           ;        atmelWrite( &SEL32PORT, BIT(SEL64PIN), 0 );
+ 024C 2224              clr R2
+ 024E 3324              clr R3
+ 0250 3982              std y+1,R3
+ 0252 2882              std y+0,R2
+ 0254 22E0              ldi R18,2
+ 0256 30E0              ldi R19,0
+ 0258 05E3              ldi R16,53
+ 025A 10E0              ldi R17,0
+ 025C 0E940000          xcall _atmelWrite
+ 0260                   .dbline -2
+ 0260           L39:
+ 0260                   .dbline 0 ; func end
+ 0260 2296              adiw R28,2
+ 0262 0895              ret
+ 0264                   .dbend
+                        .area bss(ram, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\AMS8-5.c
+ 0000           _time:
+ 0000                   .blkb 1
+ 0001                   .dbfile H:\Engineering\RD\RD22-MADI\Software\ATMEL\ams8-5\WORKING\CCBE2012PinMap\TimerLib.h
+ 0001                   .dbsym s time _time c
+ 0001           _timerSel:
+ 0001                   .blkb 1
+ 0002                   .dbsym s timerSel _timerSel c
+ 0002           ; }
+ 0002           ; 
+ 0002           ; /**======================END OF SELECTOR FUNCTIONS ===========================**/
+ 0002           ; 
+ 0002           ; 
+ 0002           ; 
+ 0002           ; 

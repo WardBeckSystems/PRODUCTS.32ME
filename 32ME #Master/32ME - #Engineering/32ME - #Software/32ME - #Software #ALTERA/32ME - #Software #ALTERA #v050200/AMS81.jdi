@@ -1,0 +1,8 @@
+<sld_project_info>
+  <file_info>
+    <file checksum="0x00E98CE3" device="EP4CE30F23C7" path="AMS81.sof" usercode="0xFFFFFFFF"/>
+    <file checksum="0x19C712E6" device="EPCS16" path="AMS81.pof" usercode="0x00000000"/>
+  </file_info>
+  <hub_info ir_width="0" node_count="0"/>
+  <node_info/>
+</sld_project_info>

@@ -1,0 +1,14 @@
+<?xml version="1.0" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="file:///C:/Program Files/Analog Devices/VisualDSP 4.0/System/linker_log.xsl"?>
+<DOCUMENT gen_time='Mon Mar 12 16:33:33 2012
+'>
+<MSG id='00C112B8' mid='li1021' type='Error'>
+<TEXT><![CDATA[The following symbols referenced in processor 'p0' could not be resolved:
+        'main' referenced from '.\Debug\ams81_ISR_table.doj'
+        'sport0_isr' referenced from '.\Debug\ams81_ISR_table.doj'
+        'tcb0_rx0a' referenced from '.\Debug\ams81_INIT.doj'
+        'tcb2_rx1a' referenced from '.\Debug\ams81_INIT.doj'
+        'tcb4_tx0a' referenced from '.\Debug\ams81_INIT.doj'
+        'tcb6_tx1a' referenced from '.\Debug\ams81_INIT.doj']]></TEXT>
+</MSG>
+</DOCUMENT>

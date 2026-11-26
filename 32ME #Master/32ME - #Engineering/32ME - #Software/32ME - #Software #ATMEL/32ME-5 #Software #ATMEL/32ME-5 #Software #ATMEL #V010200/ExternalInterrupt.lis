@@ -1,0 +1,930 @@
+                        .module ExternalInterrupt.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\Ali\Desktop\V010200\ExternalInterrupt.c
+ 0000                   .dbfunc e interruptTriggerSetup _interruptTriggerSetup fV
+ 0000           ;     intTrigger -> R18,R19
+ 0000           ;         intPin -> R16,R17
+                        .even
+ 0000           _interruptTriggerSetup::
+ 0000                   .dbline -1
+ 0000                   .dbline 29
+ 0000           ; #include "ExternalInterrupt.h"
+ 0000           ; 
+ 0000           ; /**************************************************************************************************/
+ 0000           ; /*  Name: externalInterruptInit
+ 0000           ; /*  Parameters are set in ExternalInterrupt.h
+ 0000           ; /*  Refer to ExternalInterrupt.h for parameter options.
+ 0000           ; /*  Function should be placed in main program and only be called once
+ 0000           ; /*  Function should be called in the following format
+ 0000           ; /*  externalInterruptInit(&INTPORT, &INTPIN, &INTDDR, &INTPULL, &INTTRIG);
+ 0000           ; /**************************************************************************************************/
+ 0000           ; 
+ 0000           ; //interrupt handler definition must be defined based on which pin is used
+ 0000           ; //Ex.  If your external interrupt is on PORTE BIT4 use:
+ 0000           ; //#pragma interrupt_handler externalInterrupt_isr:iv_EXT_INT4
+ 0000           ; //This statement and its related code should be placed in a file related to your interrupt.
+ 0000           ; 
+ 0000           ; /***************function prototypes************/
+ 0000           ; 
+ 0000           ; //void externalInterruptInit(volatile unsigned char *intPort, int intPin, volatile unsigned char *intDDR, int intPullUpDown, int intTrigger);
+ 0000           ; //void interruptTriggerSetup(int intPin, int intTrigger);
+ 0000           ; //void interruptEnable(int intPin);
+ 0000           ; /**********************************************/
+ 0000           ; 
+ 0000           ; /**********************************************/
+ 0000           ; //This function sets the interrupt trigger bits ISCn1 and ISCn0
+ 0000           ; //where n corresponds to the external interrupt port
+ 0000           ; //Ex. PORT D BIT 0 will set ISC01 and ISC00
+ 0000           ; void interruptTriggerSetup(int intPin, int intTrigger)
+ 0000           ; {
+ 0000                   .dbline 30
+ 0000           ;        if (intPin == BIT0)
+ 0000 0130              cpi R16,1
+ 0002 E0E0              ldi R30,0
+ 0004 1E07              cpc R17,R30
+ 0006 F9F4              brne L2
+ 0008           X0:
+ 0008                   .dbline 31
+ 0008           ;        {
+ 0008                   .dbline 32
+ 0008           ;               if (intTrigger == ACTIVELOW)
+ 0008 2030              cpi R18,0
+ 000A 2307              cpc R18,R19
+ 000C 29F4              brne L4
+ 000E           X1:
+ 000E                   .dbline 33
+ 000E           ;               {
+ 000E                   .dbline 34
+ 000E           ;                  EICRA &= ~((1 << ISC01) | (1 << ISC00));
+ 000E 80916A00          lds R24,106
+ 0012 8C7F              andi R24,252
+ 0014 80936A00          sts 106,R24
+ 0018                   .dbline 35
+ 0018           ;               }
+ 0018           L4:
+ 0018                   .dbline 36
+ 0018           ;               if (intTrigger == FALLINGEDGE)
+ 0018 2230              cpi R18,2
+ 001A E0E0              ldi R30,0
+ 001C 3E07              cpc R19,R30
+ 001E 51F4              brne L6
+ 0020           X2:
+ 0020                   .dbline 37
+ 0020           ;               {
+ 0020                   .dbline 38
+ 0020           ;                  EICRA |= (1 << ISC01);
+ 0020 80916A00          lds R24,106
+ 0024 8260              ori R24,2
+ 0026 80936A00          sts 106,R24
+ 002A                   .dbline 39
+ 002A           ;                  EICRA &= ~(1 << ISC00);
+ 002A 80916A00          lds R24,106
+ 002E 8E7F              andi R24,254
+ 0030 80936A00          sts 106,R24
+ 0034                   .dbline 40
+ 0034           ;               }
+ 0034           L6:
+ 0034                   .dbline 41
+ 0034           ;               if (intTrigger == RISINGEDGE)
+ 0034 2330              cpi R18,3
+ 0036 E0E0              ldi R30,0
+ 0038 3E07              cpc R19,R30
+ 003A 29F4              brne L8
+ 003C           X3:
+ 003C                   .dbline 42
+ 003C           ;               {
+ 003C                   .dbline 43
+ 003C           ;                  EICRA |= ((1 << ISC01) | (1 << ISC00));
+ 003C 80916A00          lds R24,106
+ 0040 8360              ori R24,3
+ 0042 80936A00          sts 106,R24
+ 0046                   .dbline 44
+ 0046           ;               }
+ 0046           L8:
+ 0046                   .dbline 45
+ 0046           ;        }
+ 0046           L2:
+ 0046                   .dbline 46
+ 0046           ;        if (intPin == BIT1)
+ 0046 0230              cpi R16,2
+ 0048 E0E0              ldi R30,0
+ 004A 1E07              cpc R17,R30
+ 004C F9F4              brne L10
+ 004E           X4:
+ 004E                   .dbline 47
+ 004E           ;        {
+ 004E                   .dbline 48
+ 004E           ;               if (intTrigger == ACTIVELOW)
+ 004E 2030              cpi R18,0
+ 0050 2307              cpc R18,R19
+ 0052 29F4              brne L12
+ 0054           X5:
+ 0054                   .dbline 49
+ 0054           ;               {
+ 0054                   .dbline 50
+ 0054           ;                  EICRA &= ~((1 << ISC11) | (1 << ISC10));
+ 0054 80916A00          lds R24,106
+ 0058 837F              andi R24,243
+ 005A 80936A00          sts 106,R24
+ 005E                   .dbline 51
+ 005E           ;               }
+ 005E           L12:
+ 005E                   .dbline 52
+ 005E           ;               if (intTrigger == FALLINGEDGE)
+ 005E 2230              cpi R18,2
+ 0060 E0E0              ldi R30,0
+ 0062 3E07              cpc R19,R30
+ 0064 51F4              brne L14
+ 0066           X6:
+ 0066                   .dbline 53
+ 0066           ;               {
+ 0066                   .dbline 54
+ 0066           ;                  EICRA |= (1 << ISC11);
+ 0066 80916A00          lds R24,106
+ 006A 8860              ori R24,8
+ 006C 80936A00          sts 106,R24
+ 0070                   .dbline 55
+ 0070           ;                  EICRA &= ~(1 << ISC10);
+ 0070 80916A00          lds R24,106
+ 0074 8B7F              andi R24,251
+ 0076 80936A00          sts 106,R24
+ 007A                   .dbline 56
+ 007A           ;               }
+ 007A           L14:
+ 007A                   .dbline 57
+ 007A           ;               if (intTrigger == RISINGEDGE)
+ 007A 2330              cpi R18,3
+ 007C E0E0              ldi R30,0
+ 007E 3E07              cpc R19,R30
+ 0080 29F4              brne L16
+ 0082           X7:
+ 0082                   .dbline 58
+ 0082           ;               {
+ 0082                   .dbline 59
+ 0082           ;                  EICRA |= ((1 << ISC11) | (1 << ISC10));
+ 0082 80916A00          lds R24,106
+ 0086 8C60              ori R24,12
+ 0088 80936A00          sts 106,R24
+ 008C                   .dbline 60
+ 008C           ;               }
+ 008C           L16:
+ 008C                   .dbline 61
+ 008C           ;        }
+ 008C           L10:
+ 008C                   .dbline 62
+ 008C           ;        if (intPin == BIT2)
+ 008C 0430              cpi R16,4
+ 008E E0E0              ldi R30,0
+ 0090 1E07              cpc R17,R30
+ 0092 F9F4              brne L18
+ 0094           X8:
+ 0094                   .dbline 63
+ 0094           ;        {
+ 0094                   .dbline 64
+ 0094           ;               if (intTrigger == ACTIVELOW)
+ 0094 2030              cpi R18,0
+ 0096 2307              cpc R18,R19
+ 0098 29F4              brne L20
+ 009A           X9:
+ 009A                   .dbline 65
+ 009A           ;               {
+ 009A                   .dbline 66
+ 009A           ;                  EICRA &= ~((1 << ISC21) | (1 << ISC20));
+ 009A 80916A00          lds R24,106
+ 009E 8F7C              andi R24,207
+ 00A0 80936A00          sts 106,R24
+ 00A4                   .dbline 67
+ 00A4           ;               }
+ 00A4           L20:
+ 00A4                   .dbline 68
+ 00A4           ;               if (intTrigger == FALLINGEDGE)
+ 00A4 2230              cpi R18,2
+ 00A6 E0E0              ldi R30,0
+ 00A8 3E07              cpc R19,R30
+ 00AA 51F4              brne L22
+ 00AC           X10:
+ 00AC                   .dbline 69
+ 00AC           ;               {
+ 00AC                   .dbline 70
+ 00AC           ;                  EICRA |= (1 << ISC21);
+ 00AC 80916A00          lds R24,106
+ 00B0 8062              ori R24,32
+ 00B2 80936A00          sts 106,R24
+ 00B6                   .dbline 71
+ 00B6           ;                  EICRA &= ~(1 << ISC20);
+ 00B6 80916A00          lds R24,106
+ 00BA 8F7E              andi R24,239
+ 00BC 80936A00          sts 106,R24
+ 00C0                   .dbline 72
+ 00C0           ;               }
+ 00C0           L22:
+ 00C0                   .dbline 73
+ 00C0           ;               if (intTrigger == RISINGEDGE)
+ 00C0 2330              cpi R18,3
+ 00C2 E0E0              ldi R30,0
+ 00C4 3E07              cpc R19,R30
+ 00C6 29F4              brne L24
+ 00C8           X11:
+ 00C8                   .dbline 74
+ 00C8           ;               {
+ 00C8                   .dbline 75
+ 00C8           ;                  EICRA |= ((1 << ISC21) | (1 << ISC20));
+ 00C8 80916A00          lds R24,106
+ 00CC 8063              ori R24,48
+ 00CE 80936A00          sts 106,R24
+ 00D2                   .dbline 76
+ 00D2           ;               }
+ 00D2           L24:
+ 00D2                   .dbline 77
+ 00D2           ;        }
+ 00D2           L18:
+ 00D2                   .dbline 78
+ 00D2           ;        if (intPin == BIT3)
+ 00D2 0830              cpi R16,8
+ 00D4 E0E0              ldi R30,0
+ 00D6 1E07              cpc R17,R30
+ 00D8 F9F4              brne L26
+ 00DA           X12:
+ 00DA                   .dbline 79
+ 00DA           ;        {
+ 00DA                   .dbline 80
+ 00DA           ;               if (intTrigger == ACTIVELOW)
+ 00DA 2030              cpi R18,0
+ 00DC 2307              cpc R18,R19
+ 00DE 29F4              brne L28
+ 00E0           X13:
+ 00E0                   .dbline 81
+ 00E0           ;               {
+ 00E0                   .dbline 82
+ 00E0           ;                  EICRA &= ~((1 << ISC31) | (1 << ISC30));
+ 00E0 80916A00          lds R24,106
+ 00E4 8F73              andi R24,63
+ 00E6 80936A00          sts 106,R24
+ 00EA                   .dbline 83
+ 00EA           ;               }
+ 00EA           L28:
+ 00EA                   .dbline 84
+ 00EA           ;               if (intTrigger == FALLINGEDGE)
+ 00EA 2230              cpi R18,2
+ 00EC E0E0              ldi R30,0
+ 00EE 3E07              cpc R19,R30
+ 00F0 51F4              brne L30
+ 00F2           X14:
+ 00F2                   .dbline 85
+ 00F2           ;               {
+ 00F2                   .dbline 86
+ 00F2           ;                  EICRA |= (1 << ISC31);
+ 00F2 80916A00          lds R24,106
+ 00F6 8068              ori R24,128
+ 00F8 80936A00          sts 106,R24
+ 00FC                   .dbline 87
+ 00FC           ;                  EICRA &= ~(1 << ISC30);
+ 00FC 80916A00          lds R24,106
+ 0100 8F7B              andi R24,191
+ 0102 80936A00          sts 106,R24
+ 0106                   .dbline 88
+ 0106           ;               }
+ 0106           L30:
+ 0106                   .dbline 89
+ 0106           ;               if (intTrigger == RISINGEDGE)
+ 0106 2330              cpi R18,3
+ 0108 E0E0              ldi R30,0
+ 010A 3E07              cpc R19,R30
+ 010C 29F4              brne L32
+ 010E           X15:
+ 010E                   .dbline 90
+ 010E           ;               {
+ 010E                   .dbline 91
+ 010E           ;                  EICRA |= ((1 << ISC31) | (1 << ISC30));
+ 010E 80916A00          lds R24,106
+ 0112 806C              ori R24,192
+ 0114 80936A00          sts 106,R24
+ 0118                   .dbline 92
+ 0118           ;               }
+ 0118           L32:
+ 0118                   .dbline 93
+ 0118           ;        }
+ 0118           L26:
+ 0118                   .dbline 94
+ 0118           ;        if (intPin == BIT4)
+ 0118 0031              cpi R16,16
+ 011A E0E0              ldi R30,0
+ 011C 1E07              cpc R17,R30
+ 011E 09F5              brne L34
+ 0120           X16:
+ 0120                   .dbline 95
+ 0120           ;        {
+ 0120                   .dbline 96
+ 0120           ;               if (intTrigger == ACTIVELOW)
+ 0120 2030              cpi R18,0
+ 0122 2307              cpc R18,R19
+ 0124 19F4              brne L36
+ 0126           X17:
+ 0126                   .dbline 97
+ 0126           ;               {
+ 0126                   .dbline 98
+ 0126           ;                  EICRB &= ~((1 << ISC41) | (1 << ISC40));
+ 0126 8AB7              in R24,0x3a
+ 0128 8C7F              andi R24,252
+ 012A 8ABF              out 0x3a,R24
+ 012C                   .dbline 99
+ 012C           ;               }
+ 012C           L36:
+ 012C                   .dbline 100
+ 012C           ;               if (intTrigger == TOGGLE)
+ 012C 2130              cpi R18,1
+ 012E E0E0              ldi R30,0
+ 0130 3E07              cpc R19,R30
+ 0132 31F4              brne L38
+ 0134           X18:
+ 0134                   .dbline 101
+ 0134           ;               {
+ 0134                   .dbline 102
+ 0134           ;                  EICRB &= ~(1 << ISC41);
+ 0134 8AB7              in R24,0x3a
+ 0136 8D7F              andi R24,253
+ 0138 8ABF              out 0x3a,R24
+ 013A                   .dbline 103
+ 013A           ;                  EICRB |= (1 << ISC40);
+ 013A 8AB7              in R24,0x3a
+ 013C 8160              ori R24,1
+ 013E 8ABF              out 0x3a,R24
+ 0140                   .dbline 104
+ 0140           ;               }
+ 0140           L38:
+ 0140                   .dbline 105
+ 0140           ;               if (intTrigger == FALLINGEDGE)
+ 0140 2230              cpi R18,2
+ 0142 E0E0              ldi R30,0
+ 0144 3E07              cpc R19,R30
+ 0146 31F4              brne L40
+ 0148           X19:
+ 0148                   .dbline 106
+ 0148           ;               {
+ 0148                   .dbline 107
+ 0148           ;                  EICRB |= (1 << ISC41);
+ 0148 8AB7              in R24,0x3a
+ 014A 8260              ori R24,2
+ 014C 8ABF              out 0x3a,R24
+ 014E                   .dbline 108
+ 014E           ;                  EICRB &= ~(1 << ISC40);
+ 014E 8AB7              in R24,0x3a
+ 0150 8E7F              andi R24,254
+ 0152 8ABF              out 0x3a,R24
+ 0154                   .dbline 109
+ 0154           ;               }
+ 0154           L40:
+ 0154                   .dbline 110
+ 0154           ;               if (intTrigger == RISINGEDGE)
+ 0154 2330              cpi R18,3
+ 0156 E0E0              ldi R30,0
+ 0158 3E07              cpc R19,R30
+ 015A 19F4              brne L42
+ 015C           X20:
+ 015C                   .dbline 111
+ 015C           ;               {
+ 015C                   .dbline 112
+ 015C           ;                  EICRB |= ((1 << ISC41) | (1 << ISC40));
+ 015C 8AB7              in R24,0x3a
+ 015E 8360              ori R24,3
+ 0160 8ABF              out 0x3a,R24
+ 0162                   .dbline 113
+ 0162           ;               }
+ 0162           L42:
+ 0162                   .dbline 114
+ 0162           ;        }      
+ 0162           L34:
+ 0162                   .dbline 115
+ 0162           ;        if (intPin == BIT5)
+ 0162 0032              cpi R16,32
+ 0164 E0E0              ldi R30,0
+ 0166 1E07              cpc R17,R30
+ 0168 09F5              brne L44
+ 016A           X21:
+ 016A                   .dbline 116
+ 016A           ;        {
+ 016A                   .dbline 117
+ 016A           ;               if (intTrigger == ACTIVELOW)
+ 016A 2030              cpi R18,0
+ 016C 2307              cpc R18,R19
+ 016E 19F4              brne L46
+ 0170           X22:
+ 0170                   .dbline 118
+ 0170           ;               {
+ 0170                   .dbline 119
+ 0170           ;                  EICRB &= ~((1 << ISC51) | (1 << ISC50));
+ 0170 8AB7              in R24,0x3a
+ 0172 837F              andi R24,243
+ 0174 8ABF              out 0x3a,R24
+ 0176                   .dbline 120
+ 0176           ;               }
+ 0176           L46:
+ 0176                   .dbline 121
+ 0176           ;               if (intTrigger == TOGGLE)
+ 0176 2130              cpi R18,1
+ 0178 E0E0              ldi R30,0
+ 017A 3E07              cpc R19,R30
+ 017C 31F4              brne L48
+ 017E           X23:
+ 017E                   .dbline 122
+ 017E           ;               {
+ 017E                   .dbline 123
+ 017E           ;                  EICRB &= ~(1 << ISC51);
+ 017E 8AB7              in R24,0x3a
+ 0180 877F              andi R24,247
+ 0182 8ABF              out 0x3a,R24
+ 0184                   .dbline 124
+ 0184           ;                  EICRB |= (1 << ISC50);
+ 0184 8AB7              in R24,0x3a
+ 0186 8460              ori R24,4
+ 0188 8ABF              out 0x3a,R24
+ 018A                   .dbline 125
+ 018A           ;               }
+ 018A           L48:
+ 018A                   .dbline 126
+ 018A           ;               if (intTrigger == FALLINGEDGE)
+ 018A 2230              cpi R18,2
+ 018C E0E0              ldi R30,0
+ 018E 3E07              cpc R19,R30
+ 0190 31F4              brne L50
+ 0192           X24:
+ 0192                   .dbline 127
+ 0192           ;               {
+ 0192                   .dbline 128
+ 0192           ;                  EICRB |= (1 << ISC51);
+ 0192 8AB7              in R24,0x3a
+ 0194 8860              ori R24,8
+ 0196 8ABF              out 0x3a,R24
+ 0198                   .dbline 129
+ 0198           ;                  EICRB &= ~(1 << ISC50);
+ 0198 8AB7              in R24,0x3a
+ 019A 8B7F              andi R24,251
+ 019C 8ABF              out 0x3a,R24
+ 019E                   .dbline 130
+ 019E           ;               }
+ 019E           L50:
+ 019E                   .dbline 131
+ 019E           ;               if (intTrigger == RISINGEDGE)
+ 019E 2330              cpi R18,3
+ 01A0 E0E0              ldi R30,0
+ 01A2 3E07              cpc R19,R30
+ 01A4 19F4              brne L52
+ 01A6           X25:
+ 01A6                   .dbline 132
+ 01A6           ;               {
+ 01A6                   .dbline 133
+ 01A6           ;                  EICRB |= ((1 << ISC51) | (1 << ISC50));
+ 01A6 8AB7              in R24,0x3a
+ 01A8 8C60              ori R24,12
+ 01AA 8ABF              out 0x3a,R24
+ 01AC                   .dbline 134
+ 01AC           ;               }
+ 01AC           L52:
+ 01AC                   .dbline 135
+ 01AC           ;        }
+ 01AC           L44:
+ 01AC                   .dbline 136
+ 01AC           ;        if (intPin == BIT6)
+ 01AC 0034              cpi R16,64
+ 01AE E0E0              ldi R30,0
+ 01B0 1E07              cpc R17,R30
+ 01B2 09F5              brne L54
+ 01B4           X26:
+ 01B4                   .dbline 137
+ 01B4           ;        {   
+ 01B4                   .dbline 138
+ 01B4           ;               if (intTrigger == ACTIVELOW)
+ 01B4 2030              cpi R18,0
+ 01B6 2307              cpc R18,R19
+ 01B8 19F4              brne L56
+ 01BA           X27:
+ 01BA                   .dbline 139
+ 01BA           ;               {
+ 01BA                   .dbline 140
+ 01BA           ;                  EICRB &= ~((1 << ISC61) | (1 << ISC60));
+ 01BA 8AB7              in R24,0x3a
+ 01BC 8F7C              andi R24,207
+ 01BE 8ABF              out 0x3a,R24
+ 01C0                   .dbline 141
+ 01C0           ;               }
+ 01C0           L56:
+ 01C0                   .dbline 142
+ 01C0           ;               if (intTrigger == TOGGLE)
+ 01C0 2130              cpi R18,1
+ 01C2 E0E0              ldi R30,0
+ 01C4 3E07              cpc R19,R30
+ 01C6 31F4              brne L58
+ 01C8           X28:
+ 01C8                   .dbline 143
+ 01C8           ;               {
+ 01C8                   .dbline 144
+ 01C8           ;                  EICRB &= ~(1 << ISC61);
+ 01C8 8AB7              in R24,0x3a
+ 01CA 8F7D              andi R24,223
+ 01CC 8ABF              out 0x3a,R24
+ 01CE                   .dbline 145
+ 01CE           ;                  EICRB |= (1 << ISC60);
+ 01CE 8AB7              in R24,0x3a
+ 01D0 8061              ori R24,16
+ 01D2 8ABF              out 0x3a,R24
+ 01D4                   .dbline 146
+ 01D4           ;               }
+ 01D4           L58:
+ 01D4                   .dbline 147
+ 01D4           ;               if (intTrigger == FALLINGEDGE)
+ 01D4 2230              cpi R18,2
+ 01D6 E0E0              ldi R30,0
+ 01D8 3E07              cpc R19,R30
+ 01DA 31F4              brne L60
+ 01DC           X29:
+ 01DC                   .dbline 148
+ 01DC           ;               {
+ 01DC                   .dbline 149
+ 01DC           ;                  EICRB |= (1 << ISC61);
+ 01DC 8AB7              in R24,0x3a
+ 01DE 8062              ori R24,32
+ 01E0 8ABF              out 0x3a,R24
+ 01E2                   .dbline 150
+ 01E2           ;                  EICRB &= ~(1 << ISC60);
+ 01E2 8AB7              in R24,0x3a
+ 01E4 8F7E              andi R24,239
+ 01E6 8ABF              out 0x3a,R24
+ 01E8                   .dbline 151
+ 01E8           ;               }
+ 01E8           L60:
+ 01E8                   .dbline 152
+ 01E8           ;               if (intTrigger == RISINGEDGE)
+ 01E8 2330              cpi R18,3
+ 01EA E0E0              ldi R30,0
+ 01EC 3E07              cpc R19,R30
+ 01EE 19F4              brne L62
+ 01F0           X30:
+ 01F0                   .dbline 153
+ 01F0           ;               {
+ 01F0                   .dbline 154
+ 01F0           ;                  EICRB |= ((1 << ISC61) | (1 << ISC60));
+ 01F0 8AB7              in R24,0x3a
+ 01F2 8063              ori R24,48
+ 01F4 8ABF              out 0x3a,R24
+ 01F6                   .dbline 155
+ 01F6           ;               }
+ 01F6           L62:
+ 01F6                   .dbline 156
+ 01F6           ;        }
+ 01F6           L54:
+ 01F6                   .dbline 157
+ 01F6           ;        if (intPin == BIT7)
+ 01F6 0038              cpi R16,128
+ 01F8 E0E0              ldi R30,0
+ 01FA 1E07              cpc R17,R30
+ 01FC 09F5              brne L64
+ 01FE           X31:
+ 01FE                   .dbline 158
+ 01FE           ;        {
+ 01FE                   .dbline 159
+ 01FE           ;               if (intTrigger == ACTIVELOW)
+ 01FE 2030              cpi R18,0
+ 0200 2307              cpc R18,R19
+ 0202 19F4              brne L66
+ 0204           X32:
+ 0204                   .dbline 160
+ 0204           ;               {
+ 0204                   .dbline 161
+ 0204           ;                  EICRB &= ~((1 << ISC71) | (1 << ISC70));
+ 0204 8AB7              in R24,0x3a
+ 0206 8F73              andi R24,63
+ 0208 8ABF              out 0x3a,R24
+ 020A                   .dbline 162
+ 020A           ;               }
+ 020A           L66:
+ 020A                   .dbline 163
+ 020A           ;               if (intTrigger == TOGGLE)
+ 020A 2130              cpi R18,1
+ 020C E0E0              ldi R30,0
+ 020E 3E07              cpc R19,R30
+ 0210 31F4              brne L68
+ 0212           X33:
+ 0212                   .dbline 164
+ 0212           ;               {
+ 0212                   .dbline 165
+ 0212           ;                  EICRB &= ~(1 << ISC71);
+ 0212 8AB7              in R24,0x3a
+ 0214 8F77              andi R24,127
+ 0216 8ABF              out 0x3a,R24
+ 0218                   .dbline 166
+ 0218           ;                  EICRB |= (1 << ISC70);
+ 0218 8AB7              in R24,0x3a
+ 021A 8064              ori R24,64
+ 021C 8ABF              out 0x3a,R24
+ 021E                   .dbline 167
+ 021E           ;               }
+ 021E           L68:
+ 021E                   .dbline 168
+ 021E           ;               if (intTrigger == FALLINGEDGE)
+ 021E 2230              cpi R18,2
+ 0220 E0E0              ldi R30,0
+ 0222 3E07              cpc R19,R30
+ 0224 31F4              brne L70
+ 0226           X34:
+ 0226                   .dbline 169
+ 0226           ;               {
+ 0226                   .dbline 170
+ 0226           ;                  EICRB |= (1 << ISC71);
+ 0226 8AB7              in R24,0x3a
+ 0228 8068              ori R24,128
+ 022A 8ABF              out 0x3a,R24
+ 022C                   .dbline 171
+ 022C           ;                  EICRB &= ~(1 << ISC70);
+ 022C 8AB7              in R24,0x3a
+ 022E 8F7B              andi R24,191
+ 0230 8ABF              out 0x3a,R24
+ 0232                   .dbline 172
+ 0232           ;               }
+ 0232           L70:
+ 0232                   .dbline 173
+ 0232           ;               if (intTrigger == RISINGEDGE)
+ 0232 2330              cpi R18,3
+ 0234 E0E0              ldi R30,0
+ 0236 3E07              cpc R19,R30
+ 0238 19F4              brne L72
+ 023A           X35:
+ 023A                   .dbline 174
+ 023A           ;               {
+ 023A                   .dbline 175
+ 023A           ;                  EICRB |= ((1 << ISC71) | (1 << ISC70));
+ 023A 8AB7              in R24,0x3a
+ 023C 806C              ori R24,192
+ 023E 8ABF              out 0x3a,R24
+ 0240                   .dbline 176
+ 0240           ;               }
+ 0240           L72:
+ 0240                   .dbline 177
+ 0240           ;        }
+ 0240           L64:
+ 0240                   .dbline -2
+ 0240           L1:
+ 0240                   .dbline 0 ; func end
+ 0240 0895              ret
+ 0242                   .dbsym r intTrigger 18 I
+ 0242                   .dbsym r intPin 16 I
+ 0242                   .dbend
+ 0242                   .dbfunc e interruptEnable _interruptEnable fV
+ 0242           ;         intPin -> R16,R17
+                        .even
+ 0242           _interruptEnable::
+ 0242                   .dbline -1
+ 0242                   .dbline 183
+ 0242           ; }
+ 0242           ; //This function sets the interrupt enable bit INTn
+ 0242           ; //where n corresponds to the external interrupt port being used.
+ 0242           ; //Ex. PORT D BIT 0 will set the EIMSK INT0 bit.
+ 0242           ; void interruptEnable(int intPin)
+ 0242           ; {
+ 0242                   .dbline 184
+ 0242           ;        if (intPin == BIT0)
+ 0242 0130              cpi R16,1
+ 0244 E0E0              ldi R30,0
+ 0246 1E07              cpc R17,R30
+ 0248 19F4              brne L75
+ 024A           X36:
+ 024A                   .dbline 185
+ 024A           ;        {
+ 024A                   .dbline 186
+ 024A           ;               EIMSK |= (1 << INT0);
+ 024A 89B7              in R24,0x39
+ 024C 8160              ori R24,1
+ 024E 89BF              out 0x39,R24
+ 0250                   .dbline 187
+ 0250           ;        }
+ 0250           L75:
+ 0250                   .dbline 188
+ 0250           ;        if (intPin == BIT1)
+ 0250 0230              cpi R16,2
+ 0252 E0E0              ldi R30,0
+ 0254 1E07              cpc R17,R30
+ 0256 19F4              brne L77
+ 0258           X37:
+ 0258                   .dbline 189
+ 0258           ;        {
+ 0258                   .dbline 190
+ 0258           ;               EIMSK |= (1 << INT1);
+ 0258 89B7              in R24,0x39
+ 025A 8260              ori R24,2
+ 025C 89BF              out 0x39,R24
+ 025E                   .dbline 191
+ 025E           ;        }
+ 025E           L77:
+ 025E                   .dbline 192
+ 025E           ;        if (intPin == BIT2)
+ 025E 0430              cpi R16,4
+ 0260 E0E0              ldi R30,0
+ 0262 1E07              cpc R17,R30
+ 0264 19F4              brne L79
+ 0266           X38:
+ 0266                   .dbline 193
+ 0266           ;        {
+ 0266                   .dbline 194
+ 0266           ;               EIMSK |= (1 << INT2);
+ 0266 89B7              in R24,0x39
+ 0268 8460              ori R24,4
+ 026A 89BF              out 0x39,R24
+ 026C                   .dbline 195
+ 026C           ;        }
+ 026C           L79:
+ 026C                   .dbline 196
+ 026C           ;        if (intPin == BIT3)
+ 026C 0830              cpi R16,8
+ 026E E0E0              ldi R30,0
+ 0270 1E07              cpc R17,R30
+ 0272 19F4              brne L81
+ 0274           X39:
+ 0274                   .dbline 197
+ 0274           ;        {
+ 0274                   .dbline 198
+ 0274           ;               EIMSK |= (1 << INT3);
+ 0274 89B7              in R24,0x39
+ 0276 8860              ori R24,8
+ 0278 89BF              out 0x39,R24
+ 027A                   .dbline 199
+ 027A           ;      }
+ 027A           L81:
+ 027A                   .dbline 200
+ 027A           ;        if (intPin == BIT4)
+ 027A 0031              cpi R16,16
+ 027C E0E0              ldi R30,0
+ 027E 1E07              cpc R17,R30
+ 0280 19F4              brne L83
+ 0282           X40:
+ 0282                   .dbline 201
+ 0282           ;        {
+ 0282                   .dbline 202
+ 0282           ;               EIMSK |= (1 << INT4);
+ 0282 89B7              in R24,0x39
+ 0284 8061              ori R24,16
+ 0286 89BF              out 0x39,R24
+ 0288                   .dbline 203
+ 0288           ;      }
+ 0288           L83:
+ 0288                   .dbline 204
+ 0288           ;        if (intPin == BIT5)
+ 0288 0032              cpi R16,32
+ 028A E0E0              ldi R30,0
+ 028C 1E07              cpc R17,R30
+ 028E 19F4              brne L85
+ 0290           X41:
+ 0290                   .dbline 205
+ 0290           ;        {
+ 0290                   .dbline 206
+ 0290           ;            EIMSK |= (1 << INT5);
+ 0290 89B7              in R24,0x39
+ 0292 8062              ori R24,32
+ 0294 89BF              out 0x39,R24
+ 0296                   .dbline 207
+ 0296           ;      }
+ 0296           L85:
+ 0296                   .dbline 208
+ 0296           ;        if (intPin == BIT6)
+ 0296 0034              cpi R16,64
+ 0298 E0E0              ldi R30,0
+ 029A 1E07              cpc R17,R30
+ 029C 19F4              brne L87
+ 029E           X42:
+ 029E                   .dbline 209
+ 029E           ;        {
+ 029E                   .dbline 210
+ 029E           ;               EIMSK |= (1 << INT6);
+ 029E 89B7              in R24,0x39
+ 02A0 8064              ori R24,64
+ 02A2 89BF              out 0x39,R24
+ 02A4                   .dbline 211
+ 02A4           ;      }
+ 02A4           L87:
+ 02A4                   .dbline 212
+ 02A4           ;        if (intPin == BIT7)
+ 02A4 0038              cpi R16,128
+ 02A6 E0E0              ldi R30,0
+ 02A8 1E07              cpc R17,R30
+ 02AA 19F4              brne L89
+ 02AC           X43:
+ 02AC                   .dbline 213
+ 02AC           ;        {
+ 02AC                   .dbline 214
+ 02AC           ;               EIMSK |= (1 << INT7);
+ 02AC 89B7              in R24,0x39
+ 02AE 8068              ori R24,128
+ 02B0 89BF              out 0x39,R24
+ 02B2                   .dbline 215
+ 02B2           ;      }
+ 02B2           L89:
+ 02B2                   .dbline -2
+ 02B2           L74:
+ 02B2                   .dbline 0 ; func end
+ 02B2 0895              ret
+ 02B4                   .dbsym r intPin 16 I
+ 02B4                   .dbend
+ 02B4                   .dbfunc e externalInterruptInit _externalInterruptInit fV
+ 02B4           ;     intTrigger -> y+12
+ 02B4           ;  intPullUpDown -> R20,R21
+ 02B4           ;         intDDR -> R14,R15
+ 02B4           ;         intPin -> R10,R11
+ 02B4           ;        intPort -> R12,R13
+                        .even
+ 02B4           _externalInterruptInit::
+ 02B4 0E940000          xcall push_xgset30FC
+ 02B8 5901              movw R10,R18
+ 02BA 6801              movw R12,R16
+ 02BC E884              ldd R14,y+8
+ 02BE F984              ldd R15,y+9
+ 02C0 4A85              ldd R20,y+10
+ 02C2 5B85              ldd R21,y+11
+ 02C4                   .dbline -1
+ 02C4                   .dbline 222
+ 02C4           ; }       
+ 02C4           ; 
+ 02C4           ; //This function sets the Port and Pin assignments for the interrupt
+ 02C4           ; //and calls the previous functions (interruptEnable and interruptTriggerSetup)
+ 02C4           ; //to enable the interrupt and set the trigger type.
+ 02C4           ; void externalInterruptInit(volatile unsigned char *intPort, int intPin, volatile unsigned char *intDDR, int intPullUpDown, int intTrigger)
+ 02C4           ; {
+ 02C4                   .dbline 225
+ 02C4           ;        //if (intPort == &INTPORT)
+ 02C4           ;        //{
+ 02C4           ;               *intDDR &= ~intPin;
+ 02C4 1501              movw R2,R10
+ 02C6 2094              com R2
+ 02C8 3094              com R3
+ 02CA F701              movw R30,R14
+ 02CC 4080              ldd R4,z+0
+ 02CE 5524              clr R5
+ 02D0 4220              and R4,R2
+ 02D2 5320              and R5,R3
+ 02D4 4082              std z+0,R4
+ 02D6                   .dbline 227
+ 02D6           ;    
+ 02D6           ;               if (intPullUpDown == PULL_DOWN)
+ 02D6 4030              cpi R20,0
+ 02D8 4507              cpc R20,R21
+ 02DA 51F4              brne L92
+ 02DC           X44:
+ 02DC                   .dbline 228
+ 02DC           ;               {
+ 02DC                   .dbline 229
+ 02DC           ;                  *intPort &= ~intPin;
+ 02DC 1501              movw R2,R10
+ 02DE 2094              com R2
+ 02E0 3094              com R3
+ 02E2 F601              movw R30,R12
+ 02E4 4080              ldd R4,z+0
+ 02E6 5524              clr R5
+ 02E8 4220              and R4,R2
+ 02EA 5320              and R5,R3
+ 02EC 4082              std z+0,R4
+ 02EE                   .dbline 230
+ 02EE           ;               }
+ 02EE 0AC0              xjmp L93
+ 02F0           L92:
+ 02F0                   .dbline 231
+ 02F0           ;               else if (intPullUpDown == PULL_UP)
+ 02F0 4130              cpi R20,1
+ 02F2 E0E0              ldi R30,0
+ 02F4 5E07              cpc R21,R30
+ 02F6 31F4              brne L94
+ 02F8           X45:
+ 02F8                   .dbline 232
+ 02F8           ;               {
+ 02F8                   .dbline 233
+ 02F8           ;                  *intPort |= intPin;
+ 02F8 F601              movw R30,R12
+ 02FA 2080              ldd R2,z+0
+ 02FC 3324              clr R3
+ 02FE 2A28              or R2,R10
+ 0300 3B28              or R3,R11
+ 0302 2082              std z+0,R2
+ 0304                   .dbline 234
+ 0304           ;               }
+ 0304           L94:
+ 0304           L93:
+ 0304                   .dbline 237
+ 0304           ;      //}
+ 0304           ;       
+ 0304           ;        interruptEnable(intPin);
+ 0304 8501              movw R16,R10
+ 0306 9DDF              xcall _interruptEnable
+ 0308                   .dbline 238
+ 0308           ;        interruptTriggerSetup(intPin, intTrigger);
+ 0308 2C85              ldd R18,y+12
+ 030A 3D85              ldd R19,y+13
+ 030C 8501              movw R16,R10
+ 030E 78DE              xcall _interruptTriggerSetup
+ 0310                   .dbline -2
+ 0310           L91:
+ 0310                   .dbline 0 ; func end
+ 0310 0C940000          xjmp pop_xgset30FC
+ 0314                   .dbsym l intTrigger 12 I
+ 0314                   .dbsym r intPullUpDown 20 I
+ 0314                   .dbsym r intDDR 14 pc
+ 0314                   .dbsym r intPin 10 I
+ 0314                   .dbsym r intPort 12 pc
+ 0314                   .dbend
+ 0314           ;       
+ 0314           ; }

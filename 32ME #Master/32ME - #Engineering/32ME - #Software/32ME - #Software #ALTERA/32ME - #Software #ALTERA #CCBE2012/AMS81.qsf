@@ -1,0 +1,224 @@
+# Copyright (C) 1991-2005 Altera Corporation
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and its AMPP partner logic       
+# functions, and any output files any of the foregoing           
+# (including device programming or simulation files), and any    
+# associated documentation or information are expressly subject  
+# to the terms and conditions of the Altera Program License      
+# Subscription Agreement, Altera MegaCore Function License       
+# Agreement, or other applicable license agreement, including,   
+# without limitation, that your use is for the sole purpose of   
+# programming logic devices manufactured by Altera and sold by   
+# Altera or its authorized distributors.  Please refer to the    
+# applicable agreement for further details.
+
+
+# The default values for assignments are stored in the file
+#		AMS81_assignment_defaults.qdf
+# If this file doesn't exist, and for assignments not listed, see file
+#		assignment_defaults.qdf
+
+# Altera recommends that you do not modify this file. This
+# file is updated automatically by the Quartus II software
+# and any changes you make may be lost or overwritten.
+
+
+# Project-Wide Assignments
+# ========================
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION "4.1 SP2"
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "08:57:10  NOVEMBER 18, 2004"
+set_global_assignment -name LAST_QUARTUS_VERSION 10.1
+
+# Pin & Location Assignments
+# ==========================
+set_location_assignment PIN_73 -to AES_IN_1
+set_location_assignment PIN_84 -to AES_IN_2
+set_location_assignment PIN_77 -to AES_IN_3
+set_location_assignment PIN_83 -to AES_IN_4
+set_location_assignment PIN_75 -to AES_IN_5
+set_location_assignment PIN_76 -to AES_IN_6
+set_location_assignment PIN_79 -to AES_IN_7
+set_location_assignment PIN_82 -to AES_IN_8
+set_location_assignment PIN_95 -to AES_OUT_1
+set_location_assignment PIN_105 -to AES_OUT_2
+set_location_assignment PIN_106 -to AES_OUT_3
+set_location_assignment PIN_98 -to AES_OUT_4
+set_location_assignment PIN_93 -to AES_OUT_5
+set_location_assignment PIN_107 -to AES_OUT_6
+set_location_assignment PIN_113 -to AES_OUT_7
+set_location_assignment PIN_94 -to AES_OUT_8
+set_location_assignment PIN_239 -to DATA_OUT_1
+set_location_assignment PIN_240 -to DATA_OUT_2
+set_location_assignment PIN_237 -to DATA_OUT_3
+set_location_assignment PIN_236 -to DATA_OUT_4
+set_location_assignment PIN_233 -to DATA_OUT_5
+set_location_assignment PIN_234 -to DATA_OUT_6
+set_location_assignment PIN_235 -to DATA_OUT_7
+set_location_assignment PIN_238 -to DATA_OUT_8
+set_location_assignment PIN_115 -to "AES-5_ref_out"
+set_location_assignment PIN_119 -to AES5_REF_MCLK
+set_location_assignment PIN_12 -to BYPASS1
+set_location_assignment PIN_46 -to BYPASS2
+set_location_assignment PIN_56 -to BYPASS3
+set_location_assignment PIN_62 -to BYPASS4
+set_location_assignment PIN_11 -to RMCK1
+set_location_assignment PIN_45 -to RMCK2
+set_location_assignment PIN_55 -to RMCK3
+set_location_assignment PIN_61 -to RMCK4
+set_location_assignment PIN_17 -to SCLK1
+set_location_assignment PIN_50 -to SCLK2
+set_location_assignment PIN_60 -to SCLK3
+set_location_assignment PIN_66 -to SCLK4
+set_location_assignment PIN_16 -to LRCLK1
+set_location_assignment PIN_49 -to LRCLK2
+set_location_assignment PIN_59 -to LRCLK3
+set_location_assignment PIN_65 -to LRCLK4
+set_location_assignment PIN_15 -to SRCDATA1
+set_location_assignment PIN_48 -to SRCDATA2
+set_location_assignment PIN_58 -to SRCDATA3
+set_location_assignment PIN_64 -to SRCDATA4
+set_location_assignment PIN_13 -to DSP_clk_out
+set_location_assignment PIN_23 -to DAC_D1
+set_location_assignment PIN_7 -to DAC_LRCK
+set_location_assignment PIN_8 -to DAC_MCK
+set_location_assignment PIN_6 -to DAC_SCLK
+set_location_assignment PIN_14 -to AES8416_1
+set_location_assignment PIN_47 -to AES8416_2
+set_location_assignment PIN_57 -to AES8416_3
+set_location_assignment PIN_63 -to AES8416_4
+set_location_assignment PIN_20 -to DAC_D2
+set_location_assignment PIN_19 -to DAC_D3
+set_location_assignment PIN_216 -to DAC_D4
+set_location_assignment PIN_187 -to DADA
+set_location_assignment PIN_188 -to DADB
+set_location_assignment PIN_181 -to DADC
+set_location_assignment PIN_184 -to DADM
+set_location_assignment PIN_179 -to DAFS
+set_location_assignment PIN_185 -to EAD
+set_location_assignment PIN_183 -to EABC
+set_location_assignment PIN_186 -to EAFS
+set_location_assignment PIN_226 -to ACS
+set_location_assignment PIN_180 -to DABC
+set_location_assignment PIN_182 -to DADD
+set_location_assignment PIN_208 -to DLM0
+set_location_assignment PIN_207 -to DLM1
+set_location_assignment PIN_206 -to DLM2
+set_location_assignment PIN_5 -to MAP0
+set_location_assignment PIN_4 -to MAP1
+set_location_assignment PIN_227 -to PDN
+set_location_assignment PIN_202 -to PGP
+set_location_assignment PIN_203 -to PLE
+set_location_assignment PIN_201 -to PLS
+set_location_assignment PIN_3 -to PRG0
+set_location_assignment PIN_1 -to PRG2
+set_location_assignment PIN_2 -to PRG1
+set_location_assignment PIN_170 -to DR0A
+set_location_assignment PIN_169 -to DR0B
+set_location_assignment PIN_166 -to DT0A
+set_location_assignment PIN_165 -to DT0B
+set_location_assignment PIN_174 -to RFS0
+set_location_assignment PIN_168 -to TFS0
+set_location_assignment PIN_173 -to RCLK0
+set_location_assignment PIN_167 -to TCLK0
+set_location_assignment PIN_225 -to TP1
+set_location_assignment PIN_224 -to TP2
+set_location_assignment PIN_223 -to TP3
+set_location_assignment PIN_222 -to TP4
+set_location_assignment PIN_217 -to TP5
+set_location_assignment PIN_219 -to TP6
+set_location_assignment PIN_152 -to DSPCLK1
+set_location_assignment PIN_153 -to DSPCLK2
+set_location_assignment PIN_125 -to portc0
+set_location_assignment PIN_126 -to portc1
+set_location_assignment PIN_127 -to portc2
+set_location_assignment PIN_128 -to portc3
+set_location_assignment PIN_163 -to RCLK1
+set_location_assignment PIN_164 -to RFS1
+set_location_assignment PIN_162 -to DR1A
+set_location_assignment PIN_158 -to DT1A
+set_location_assignment PIN_159 -to TCLK1
+set_location_assignment PIN_160 -to TFS1
+set_location_assignment PIN_218 -to TP7
+set_location_assignment PIN_131 -to portc4
+set_location_assignment PIN_132 -to portc5
+set_location_assignment PIN_133 -to portc6
+set_location_assignment PIN_134 -to portc7
+set_location_assignment PIN_178 -to flag0
+set_location_assignment PIN_177 -to flag1
+set_location_assignment PIN_176 -to flag2
+set_location_assignment PIN_175 -to flag3
+set_location_assignment PIN_123 -to portg0
+set_location_assignment PIN_124 -to portg1
+set_location_assignment PIN_18 -to altera37
+set_location_assignment PIN_38 -to altera38
+set_location_assignment PIN_39 -to altera39
+set_location_assignment PIN_41 -to altera41
+set_location_assignment PIN_42 -to altera42
+set_location_assignment PIN_43 -to altera43
+set_location_assignment PIN_44 -to altera44
+set_location_assignment PIN_53 -to altera53
+
+# Analysis & Synthesis Assignments
+# ================================
+set_global_assignment -name DEVICE_FILTER_SPEED_GRADE 7
+set_global_assignment -name FAMILY Cyclone
+set_global_assignment -name TOP_LEVEL_ENTITY AMS81
+
+# Fitter Assignments
+# ==================
+set_global_assignment -name DEVICE EP1C6Q240C7
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name RESERVE_ASDO_AFTER_CONFIGURATION "AS INPUT TRI-STATED"
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD LVCMOS
+
+# Assembler Assignments
+# =====================
+set_global_assignment -name CYCLONE_CONFIGURATION_DEVICE EPCS1
+
+# LogicLock Region Assignments
+# ============================
+set_global_assignment -name LOGICLOCK_INCREMENTAL_COMPILE_ASSIGNMENT OFF
+
+set_location_assignment PIN_215 -to MUTE
+set_global_assignment -name LL_ROOT_REGION ON -section_id "Root Region"
+set_global_assignment -name LL_MEMBER_STATE LOCKED -section_id "Root Region"
+set_global_assignment -name USE_CONFIGURATION_DEVICE ON
+set_global_assignment -name OPTIMIZE_HOLD_TIMING "ALL PATHS"
+set_global_assignment -name OPTIMIZE_MULTI_CORNER_TIMING ON
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_location_assignment PIN_144 -to flag4
+set_location_assignment PIN_143 -to flag5
+set_location_assignment PIN_141 -to flag6
+set_global_assignment -name MISC_FILE "C:/Ali/Projects/32ChannelMon/AMS8/Altera/v203/AMS81.dpf"
+set_location_assignment PIN_140 -to flag7
+set_location_assignment PIN_138 -to flag8
+set_location_assignment PIN_137 -to flag9
+set_global_assignment -name ENABLE_SIGNALTAP ON
+set_global_assignment -name USE_SIGNALTAP_FILE stp1.stp
+set_global_assignment -name HUB_INSTANCE_NAME auto_hub
+set_global_assignment -name SDC_FILE AMS81.sdc
+set_global_assignment -name QIP_FILE altpll0.qip
+set_global_assignment -name SIGNALTAP_FILE stp1.stp
+set_global_assignment -name QIP_FILE altpll1.qip
+set_global_assignment -name VERILOG_FILE clkdiv2.v
+set_global_assignment -name PHYSICAL_SYNTHESIS_EFFORT EXTRA
+set_global_assignment -name CYCLONE_OPTIMIZATION_TECHNIQUE SPEED
+set_global_assignment -name SYNTH_TIMING_DRIVEN_SYNTHESIS OFF
+set_global_assignment -name TIMEQUEST_MULTICORNER_ANALYSIS ON
+set_global_assignment -name TIMEQUEST_DO_CCPP_REMOVAL OFF
+set_global_assignment -name MISC_FILE "C:/Documents and Settings/Ward Beck/Desktop/ams81_32chan/altera/v203alioriginalv1/AMS81.dpf"
+set_global_assignment -name VERILOG_FILE "divisor-setting.v"
+set_global_assignment -name VERILOG_INPUT_VERSION SYSTEMVERILOG_2005
+set_global_assignment -name VERILOG_SHOW_LMF_MAPPING_MESSAGES OFF
+set_global_assignment -name VERILOG_FILE const_divisor.v
+set_global_assignment -name PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA ON
+set_global_assignment -name PHYSICAL_SYNTHESIS_MAP_LOGIC_TO_MEMORY_FOR_AREA ON
+set_global_assignment -name PHYSICAL_SYNTHESIS_COMBO_LOGIC ON
+set_global_assignment -name PHYSICAL_SYNTHESIS_REGISTER_RETIMING ON
+set_global_assignment -name PHYSICAL_SYNTHESIS_ASYNCHRONOUS_SIGNAL_PIPELINING ON
+set_global_assignment -name PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION ON
+set_global_assignment -name ADV_NETLIST_OPT_SYNTH_WYSIWYG_REMAP ON
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

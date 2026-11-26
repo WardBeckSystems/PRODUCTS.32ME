@@ -1,0 +1,21 @@
+---------------------------------------------------------------------------
+NCDrill File Report For: 32ME-2-iss1-pnl.PcbDoc   15/01/2014  2:01:50 PM
+---------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII Plated RoundHoles File : 32ME-2-iss1-pnl-Plated.TXT
+ASCII Non-Plated RoundHoles File : 32ME-2-iss1-pnl-NonPlated.TXT
+EIA File   : 32ME-2-iss1-pnl.DRL
+
+Tool         Hole Size           Hole Type     Hole Count Plated       Tool Travel
+---------------------------------------------------------------------------
+T1        38mil (0.9652mm)         Round          270              345.08 Inch (8765.03 mm)
+T2        46mil (1.1684mm)         Round          300              337.53 Inch (8573.39 mm)
+T3        55mil (1.397mm)          Round          36               300.40 Inch (7630.17 mm)
+T4        124mil (3.1496mm)        Round          24               317.06 Inch (8053.31 mm)
+T5        124mil (3.1496mm)        Round          12        NPTH   330.29 Inch (8389.48 mm)
+T6        130mil (3.302mm)         Round          4         NPTH   306.18 Inch (7776.92 mm)
+---------------------------------------------------------------------------
+Totals                                            646              1936.55 Inch (49188.30 mm)
+
+Total Processing Time (hh:mm:ss) : 00:00:00

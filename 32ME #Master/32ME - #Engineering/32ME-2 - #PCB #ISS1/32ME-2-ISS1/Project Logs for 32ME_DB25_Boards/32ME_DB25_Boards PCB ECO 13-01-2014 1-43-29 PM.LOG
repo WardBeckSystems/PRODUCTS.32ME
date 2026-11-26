@@ -1,0 +1,10 @@
+Added Component: Designator=TB1(PHEN3RA)
+Added Component: Designator=TB2(PHEN3RA)
+Added Pin To Net: NetName=NetP3_3 Pin=TB1-1
+Added Pin To Net: NetName=NetP3_4 Pin=TB1-2
+Added Pin To Net: NetName=GND Pin=TB1-3
+Added Pin To Net: NetName=NetP3_1 Pin=TB2-1
+Added Pin To Net: NetName=NetP3_2 Pin=TB2-2
+Added Pin To Net: NetName=GND Pin=TB2-3
+Added Member To Class: ClassName=32ME_DB25_Boards Member=Component TB1 PHEN3RA
+Added Member To Class: ClassName=32ME_DB25_Boards Member=Component TB2 PHEN3RA

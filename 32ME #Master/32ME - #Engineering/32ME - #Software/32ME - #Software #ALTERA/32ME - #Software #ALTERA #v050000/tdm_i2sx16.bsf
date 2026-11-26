@@ -1,0 +1,183 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 1991-2011 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+*/
+(header "symbol" (version "1.1"))
+(symbol
+	(rect 16 16 176 368)
+	(text "tdm_i2sx16" (rect 5 0 75 12)(font "Arial" ))
+	(text "inst" (rect 8 336 36 348)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "mclk" (rect 0 0 28 12)(font "Arial" ))
+		(text "mclk" (rect 21 27 49 39)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32)(line_width 1))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "tdm_fsynch" (rect 0 0 70 12)(font "Arial" ))
+		(text "tdm_fsynch" (rect 21 43 91 55)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48)(line_width 1))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "tdm_data" (rect 0 0 56 12)(font "Arial" ))
+		(text "tdm_data" (rect 21 59 77 71)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 1))
+	)
+	(port
+		(pt 160 32)
+		(output)
+		(text "sclk" (rect 0 0 28 12)(font "Arial" ))
+		(text "sclk" (rect 111 27 139 39)(font "Arial" ))
+		(line (pt 160 32)(pt 144 32)(line_width 1))
+	)
+	(port
+		(pt 160 48)
+		(output)
+		(text "lrclk" (rect 0 0 35 12)(font "Arial" ))
+		(text "lrclk" (rect 104 43 139 55)(font "Arial" ))
+		(line (pt 160 48)(pt 144 48)(line_width 1))
+	)
+	(port
+		(pt 160 64)
+		(output)
+		(text "i2s1" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s1" (rect 111 59 139 71)(font "Arial" ))
+		(line (pt 160 64)(pt 144 64)(line_width 1))
+	)
+	(port
+		(pt 160 80)
+		(output)
+		(text "i2s2" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s2" (rect 111 75 139 87)(font "Arial" ))
+		(line (pt 160 80)(pt 144 80)(line_width 1))
+	)
+	(port
+		(pt 160 96)
+		(output)
+		(text "i2s3" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s3" (rect 111 91 139 103)(font "Arial" ))
+		(line (pt 160 96)(pt 144 96)(line_width 1))
+	)
+	(port
+		(pt 160 112)
+		(output)
+		(text "i2s4" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s4" (rect 111 107 139 119)(font "Arial" ))
+		(line (pt 160 112)(pt 144 112)(line_width 1))
+	)
+	(port
+		(pt 160 128)
+		(output)
+		(text "i2s5" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s5" (rect 111 123 139 135)(font "Arial" ))
+		(line (pt 160 128)(pt 144 128)(line_width 1))
+	)
+	(port
+		(pt 160 144)
+		(output)
+		(text "i2s6" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s6" (rect 111 139 139 151)(font "Arial" ))
+		(line (pt 160 144)(pt 144 144)(line_width 1))
+	)
+	(port
+		(pt 160 160)
+		(output)
+		(text "i2s7" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s7" (rect 111 155 139 167)(font "Arial" ))
+		(line (pt 160 160)(pt 144 160)(line_width 1))
+	)
+	(port
+		(pt 160 176)
+		(output)
+		(text "i2s8" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s8" (rect 111 171 139 183)(font "Arial" ))
+		(line (pt 160 176)(pt 144 176)(line_width 1))
+	)
+	(port
+		(pt 160 192)
+		(output)
+		(text "i2s9" (rect 0 0 28 12)(font "Arial" ))
+		(text "i2s9" (rect 111 187 139 199)(font "Arial" ))
+		(line (pt 160 192)(pt 144 192)(line_width 1))
+	)
+	(port
+		(pt 160 208)
+		(output)
+		(text "i2s10" (rect 0 0 35 12)(font "Arial" ))
+		(text "i2s10" (rect 104 203 139 215)(font "Arial" ))
+		(line (pt 160 208)(pt 144 208)(line_width 1))
+	)
+	(port
+		(pt 160 224)
+		(output)
+		(text "i2s11" (rect 0 0 35 12)(font "Arial" ))
+		(text "i2s11" (rect 104 219 139 231)(font "Arial" ))
+		(line (pt 160 224)(pt 144 224)(line_width 1))
+	)
+	(port
+		(pt 160 240)
+		(output)
+		(text "i2s12" (rect 0 0 35 12)(font "Arial" ))
+		(text "i2s12" (rect 104 235 139 247)(font "Arial" ))
+		(line (pt 160 240)(pt 144 240)(line_width 1))
+	)
+	(port
+		(pt 160 256)
+		(output)
+		(text "i2s13" (rect 0 0 35 12)(font "Arial" ))
+		(text "i2s13" (rect 104 251 139 263)(font "Arial" ))
+		(line (pt 160 256)(pt 144 256)(line_width 1))
+	)
+	(port
+		(pt 160 272)
+		(output)
+		(text "i2s14" (rect 0 0 35 12)(font "Arial" ))
+		(text "i2s14" (rect 104 267 139 279)(font "Arial" ))
+		(line (pt 160 272)(pt 144 272)(line_width 1))
+	)
+	(port
+		(pt 160 288)
+		(output)
+		(text "i2s15" (rect 0 0 35 12)(font "Arial" ))
+		(text "i2s15" (rect 104 283 139 295)(font "Arial" ))
+		(line (pt 160 288)(pt 144 288)(line_width 1))
+	)
+	(port
+		(pt 160 304)
+		(output)
+		(text "i2s16" (rect 0 0 35 12)(font "Arial" ))
+		(text "i2s16" (rect 104 299 139 311)(font "Arial" ))
+		(line (pt 160 304)(pt 144 304)(line_width 1))
+	)
+	(port
+		(pt 160 320)
+		(output)
+		(text "sync" (rect 0 0 28 12)(font "Arial" ))
+		(text "sync" (rect 111 315 139 327)(font "Arial" ))
+		(line (pt 160 320)(pt 144 320)(line_width 1))
+	)
+	(drawing
+		(rectangle (rect 16 16 144 336)(line_width 1))
+	)
+)

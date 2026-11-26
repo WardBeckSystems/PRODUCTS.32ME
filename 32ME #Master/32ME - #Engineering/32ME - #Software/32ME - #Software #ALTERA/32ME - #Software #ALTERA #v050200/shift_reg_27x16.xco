@@ -1,0 +1,44 @@
+# BEGIN Project Options
+SET flowvendor = MentorHDL
+SET vhdlsim = False
+SET verilogsim = True
+SET workingdirectory = C:\Work\ISE_projects\Coregen_projects\AES3\tmp
+SET speedgrade = -10
+SET simulationfiles = Behavioral
+SET asysymbol = False
+SET addpads = False
+# SET outputdirectory = C:\Work\ISE_projects\Coregen_projects\AES3\
+SET device = xc4vfx60
+# SET projectname = AES3
+SET implementationfiletype = Edif
+SET busformat = BusFormatParenNotRipped
+SET foundationsym = False
+SET package = ff672
+SET createndf = False
+SET designentry = Verilog
+SET devicefamily = virtex4
+SET formalverification = False
+SET removerpms = False
+# END Project Options
+# BEGIN Select
+SELECT RAM-based_Shift_Register family Xilinx,_Inc. 7.0
+# END Select
+# BEGIN Parameters
+CSET create_rpm=true
+CSET synchronous_settings=none
+CSET clock_enable=true
+CSET depth=16
+CSET asynchronous_settings=clear
+CSET ce_overrides=Sync_Controls_override_CE
+CSET data_width=27
+CSET set_clear_priority=Clear_overrides_Set
+CSET register_final_bit=false
+CSET default_data=0
+CSET shift_type=Fixed_Length
+CSET component_name=shift_reg_27x16
+CSET default_data_radix=16
+CSET asynchronous_init_value=0
+CSET synchronous_init_value=0
+# END Parameters
+GENERATE
+

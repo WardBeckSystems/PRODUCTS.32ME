@@ -1,0 +1,1 @@
+SIEMENS8.o RotaryEncoder.o Atmega128Driver.o ExternalInterrupt.o PaliComProtocolPackager.o TimerLib.o Main.o UART128V2.o eeprom.o 
