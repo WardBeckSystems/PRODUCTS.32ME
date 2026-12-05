@@ -1,0 +1,61 @@
+{
+ "source": "WBS-CUSTOM / Metal Shop catalogue",
+ "parts": [
+  {
+   "part": "32ME-M1",
+   "name": "32ME Front Panel",
+   "catalogue": "32ME FRONT PANEL",
+   "rohs": true,
+   "shop": "Metal Shop / 32ME",
+   "product": "32ME"
+  },
+  {
+   "part": "32ME-M2",
+   "name": "32ME Rear Panel",
+   "catalogue": "32ME REAR PANEL",
+   "rohs": true,
+   "shop": "Metal Shop / 32ME",
+   "product": "32ME"
+  },
+  {
+   "part": "32ME-M3",
+   "name": "Meter Chroma Filter",
+   "catalogue": "METER CHROMA FILTER",
+   "rohs": true,
+   "shop": "Metal Shop / 32ME",
+   "product": "32ME"
+  },
+  {
+   "part": "32ME-M4",
+   "name": "Character Display Chroma Filter",
+   "catalogue": "CHARACTER DISPLAY CHROMA FILTER",
+   "rohs": false,
+   "shop": "Metal Shop / 32ME",
+   "product": "32ME"
+  },
+  {
+   "part": "32ME-M6-1",
+   "name": "Standoff-Brass",
+   "catalogue": "STANDOFF-BRASS",
+   "rohs": true,
+   "shop": "Metal Shop / 32ME",
+   "product": "32ME"
+  },
+  {
+   "part": "32ME-M6-2",
+   "name": "Standoff-Brass",
+   "catalogue": "STANDOFF-BRASS",
+   "rohs": true,
+   "shop": "Metal Shop / 32ME",
+   "product": "32ME"
+  },
+  {
+   "part": "32ME-M7",
+   "name": "2-56x7/16 Flathead Screw Black",
+   "catalogue": "2-56x7/16 FLATHEAD SCREW BLACK",
+   "rohs": true,
+   "shop": "Metal Shop / 32ME",
+   "product": "32ME"
+  }
+ ]
+}
